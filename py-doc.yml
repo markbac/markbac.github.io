@@ -350,8 +350,8 @@ documents:
     outputs: {docx: {}, pdf: {}}
 
   firmitas:
-    # Firmitas (Firmitas 2 from docs-WoW): front matter, the three parts with their chapters, and the
-    # appendices, which come from the first edition. Chapters sit one level below their part.
+    # Firmitas (Book I of the Vitruvian Trilogy): front matter, Parts One to Three (23 chapters),
+    # and Appendices A to G. Chapters and appendices sit one level below their parent landing page.
     sources:
       - content/firmitas/index.md
       - {file: content/firmitas/01-preface.md, page_break: true}
@@ -366,39 +366,119 @@ documents:
       - {file: content/firmitas/part-1-why-programmes-fail/06-engineering-is-a-systems-discipline.md, heading_offset: 1}
       - {file: content/firmitas/part-2-the-framework/index.md, page_break: true}
       - {file: content/firmitas/part-2-the-framework/07-leadership-owns-the-system.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/08-delivery-knowledge-lives-closest-to-the-work.md, heading_offset: 1}
+      - {file: content/firmitas/part-2-the-framework/08-delivery-knowledge-and-calibrated-trust.md, heading_offset: 1}
       - {file: content/firmitas/part-2-the-framework/09-commitments-estimates-and-honest-plans.md, heading_offset: 1}
       - {file: content/firmitas/part-2-the-framework/10-risk-issues-and-the-register-that-actually-works.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/11-requirements-from-customer-need-to-testable-specification.md, heading_offset: 1}
+      - {file: content/firmitas/part-2-the-framework/11-requirements-from-intent-to-testable-specification.md, heading_offset: 1}
       - {file: content/firmitas/part-2-the-framework/12-slack-flow-and-why-efficiency-thinking-fails.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/13-architecture-as-delivery-infrastructure.md, heading_offset: 1}
+      - {file: content/firmitas/part-2-the-framework/13-architecture-change-and-technical-debt-governance.md, heading_offset: 1}
       - {file: content/firmitas/part-2-the-framework/14-the-delivery-model.md, heading_offset: 1}
       - {file: content/firmitas/part-2-the-framework/15-quality-as-a-system-property.md, heading_offset: 1}
       - {file: content/firmitas/part-2-the-framework/16-governance-guardrails-and-decision-authority.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/17-teams-cognitive-load-and-organisation-for-flow.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/18-communication-information-flow-and-documentation.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/19-technical-debt-and-change-management.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/20-capability-people-and-building-for-the-long-term.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/21-portfolio-flow-and-prioritisation.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/22-business-alignment-economics-and-the-customer.md, heading_offset: 1}
-      - {file: content/firmitas/part-2-the-framework/23-ai-automation-and-human-accountability.md, heading_offset: 1}
+      - {file: content/firmitas/part-2-the-framework/17-teams-distributed-ownership-and-capability-risk.md, heading_offset: 1}
+      - {file: content/firmitas/part-2-the-framework/18-commercial-context-ai-and-human-accountability.md, heading_offset: 1}
       - {file: content/firmitas/part-3-making-it-stick/index.md, page_break: true}
-      - {file: content/firmitas/part-3-making-it-stick/24-the-leader-who-has-to-change.md, heading_offset: 1}
-      - {file: content/firmitas/part-3-making-it-stick/25-assessing-readiness-and-adopting-progressively.md, heading_offset: 1}
-      - {file: content/firmitas/part-3-making-it-stick/26-common-failure-modes-and-anti-patterns.md, heading_offset: 1}
-      - {file: content/firmitas/part-3-making-it-stick/27-measuring-what-actually-matters.md, heading_offset: 1}
-      - {file: content/firmitas/part-3-making-it-stick/28-what-firmitas-cannot-fix.md, heading_offset: 1}
-      - {file: content/firmitas/part-3-making-it-stick/29-the-long-view.md, heading_offset: 1}
+      - {file: content/firmitas/part-3-making-it-stick/19-the-leader-who-has-to-change.md, heading_offset: 1}
+      - {file: content/firmitas/part-3-making-it-stick/20-assessing-readiness-and-adopting-progressively.md, heading_offset: 1}
+      - {file: content/firmitas/part-3-making-it-stick/21-anti-patterns-and-measuring-what-matters.md, heading_offset: 1}
+      - {file: content/firmitas/part-3-making-it-stick/22-what-firmitas-cannot-fix.md, heading_offset: 1}
+      - {file: content/firmitas/part-3-making-it-stick/23-the-long-view.md, heading_offset: 1}
       - {file: content/firmitas/appendices/index.md, page_break: true}
-      - {file: content/firmitas/appendices/a-glossary-of-terms.md, heading_offset: 1}
-      - {file: content/firmitas/appendices/b-firmitas-templates.md, heading_offset: 1}
-      - {file: content/firmitas/appendices/c-architectural-principles-for-firmitas.md, heading_offset: 1}
-      - {file: content/firmitas/appendices/d-minimal-balanced-and-regulated-firmitas-profiles.md, heading_offset: 1}
+      - {file: content/firmitas/appendices/a-the-twelve-principles.md, heading_offset: 1}
+      - {file: content/firmitas/appendices/b-glossary-of-terms.md, heading_offset: 1}
+      - {file: content/firmitas/appendices/c-firmitas-instruments-and-templates.md, heading_offset: 1}
+      - {file: content/firmitas/appendices/d-operating-profiles-and-regulatory-assurance.md, heading_offset: 1}
       - {file: content/firmitas/appendices/e-end-to-end-worked-example.md, heading_offset: 1}
-      - {file: content/firmitas/appendices/f-leadership-and-delivery-anti-patterns-firmitas-is-designed-to-prevent.md, heading_offset: 1}
-      - {file: content/firmitas/appendices/g-bibliography-and-further-reading.md, heading_offset: 1}
-      - {file: content/firmitas/appendices/h-engineering-practice-across-disciplines.md, heading_offset: 1}
-      - {file: content/firmitas/appendices/i-quality-regulation-and-assurance.md, heading_offset: 1}
+      - {file: content/firmitas/appendices/f-further-reading-where-to-start.md, heading_offset: 1}
+      - {file: content/firmitas/appendices/g-full-bibliography.md, heading_offset: 1}
+    outputs: {docx: {}, pdf: {}}
+
+  utilitas:
+    # Utilitas (Book II of the Vitruvian Trilogy): front matter, Parts One to Three (20 chapters),
+    # and Appendices A to G. Chapters and appendices sit one level below their parent landing page.
+    sources:
+      - content/utilitas/index.md
+      - {file: content/utilitas/01-preface.md, page_break: true}
+      - {file: content/utilitas/02-acknowledgements.md, page_break: true}
+      - {file: content/utilitas/03-introduction.md, page_break: true}
+      - {file: content/utilitas/part-1-why-capable-programmes-build-the-wrong-thing/index.md, page_break: true}
+      - {file: content/utilitas/part-1-why-capable-programmes-build-the-wrong-thing/01-the-product-that-delivered-on-spec-and-failed-anyway.md, heading_offset: 1}
+      - {file: content/utilitas/part-1-why-capable-programmes-build-the-wrong-thing/02-the-customer-is-not-the-business.md, heading_offset: 1}
+      - {file: content/utilitas/part-1-why-capable-programmes-build-the-wrong-thing/03-the-twin-economic-blind-spots.md, heading_offset: 1}
+      - {file: content/utilitas/part-1-why-capable-programmes-build-the-wrong-thing/04-precision-theatre-and-fictional-business-cases.md, heading_offset: 1}
+      - {file: content/utilitas/part-1-why-capable-programmes-build-the-wrong-thing/05-engineering-is-an-economic-discipline.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/index.md, page_break: true}
+      - {file: content/utilitas/part-2-the-framework/06-quantified-intent-customer-line-of-sight-and-good-enough.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/07-requirements-as-testable-value-hypotheses.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/08-cash-flows-time-value-and-range-based-proposals.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/09-physical-digital-lifecycle-total-cost-of-ownership.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/10-cost-of-delay-and-the-economics-of-flow.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/11-reuse-rework-buy-build.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/12-decision-making-under-uncertainty-and-the-value-of-information.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/13-commercial-structures-and-surviving-rigid-procurement.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/14-cross-discipline-cost-and-capability-allocation.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/15-portfolio-flow-capital-allocation-and-kill-criteria.md, heading_offset: 1}
+      - {file: content/utilitas/part-2-the-framework/16-field-telemetry-honest-value-metrics-and-boardroom-fluency.md, heading_offset: 1}
+      - {file: content/utilitas/part-3-making-value-stick/index.md, page_break: true}
+      - {file: content/utilitas/part-3-making-value-stick/17-bridging-the-commercial-engineering-divide.md, heading_offset: 1}
+      - {file: content/utilitas/part-3-making-value-stick/18-assessing-readiness-and-the-utilitas-diagnostic.md, heading_offset: 1}
+      - {file: content/utilitas/part-3-making-value-stick/19-what-utilitas-cannot-fix.md, heading_offset: 1}
+      - {file: content/utilitas/part-3-making-value-stick/20-the-long-view-of-value.md, heading_offset: 1}
+      - {file: content/utilitas/appendices/index.md, page_break: true}
+      - {file: content/utilitas/appendices/a-the-twelve-principles-of-utilitas.md, heading_offset: 1}
+      - {file: content/utilitas/appendices/b-glossary-of-terms.md, heading_offset: 1}
+      - {file: content/utilitas/appendices/c-utilitas-instruments-and-worksheets.md, heading_offset: 1}
+      - {file: content/utilitas/appendices/d-economic-operating-profiles.md, heading_offset: 1}
+      - {file: content/utilitas/appendices/e-end-to-end-worked-example.md, heading_offset: 1}
+      - {file: content/utilitas/appendices/f-further-reading-where-to-start.md, heading_offset: 1}
+      - {file: content/utilitas/appendices/g-full-bibliography.md, heading_offset: 1}
+    outputs: {docx: {}, pdf: {}}
+
+  venustas:
+    # Venustas (Book III of the Vitruvian Trilogy): front matter, Parts One to Three (20 chapters),
+    # and Appendices A to G. Chapters and appendices sit one level below their parent landing page.
+    sources:
+      - content/venustas/index.md
+      - {file: content/venustas/01-preface.md, page_break: true}
+      - {file: content/venustas/02-acknowledgements.md, page_break: true}
+      - {file: content/venustas/03-introduction.md, page_break: true}
+      - {file: content/venustas/part-1-why-successful-systems-decay-from-within/index.md, page_break: true}
+      - {file: content/venustas/part-1-why-successful-systems-decay-from-within/01-the-system-that-slowly-froze.md, heading_offset: 1}
+      - {file: content/venustas/part-1-why-successful-systems-decay-from-within/02-entropy-drift-and-the-loss-of-conceptual-integrity.md, heading_offset: 1}
+      - {file: content/venustas/part-1-why-successful-systems-decay-from-within/03-accidental-complexity-shallow-modules-and-fractured-disciplines.md, heading_offset: 1}
+      - {file: content/venustas/part-1-why-successful-systems-decay-from-within/04-the-quiet-erosion-of-craft-and-institutional-memory.md, heading_offset: 1}
+      - {file: content/venustas/part-1-why-successful-systems-decay-from-within/05-beauty-is-clarity-simplicity-and-maintainability.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/index.md, page_break: true}
+      - {file: content/venustas/part-2-the-framework/06-conceptual-integrity-and-deep-modules.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/07-hardware-firmware-and-software-co-design-as-one-craft.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/08-mechanical-manufacturing-and-physical-world-interfaces.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/09-evolutionary-architecture-variants-and-long-lived-platforms.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/10-code-and-architecture-forensics.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/11-verification-as-craft-from-host-simulation-to-hil.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/12-observability-diagnostics-and-systems-that-explain-themselves.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/13-clear-writing-living-models-and-friction-free-standards.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/14-designing-teams-and-boundaries-for-low-cognitive-load.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/15-growing-technical-leaders-through-dual-systems-thinking.md, heading_offset: 1}
+      - {file: content/venustas/part-2-the-framework/16-humane-engineering-environments.md, heading_offset: 1}
+      - {file: content/venustas/part-3-sustaining-coherence-over-decades/index.md, page_break: true}
+      - {file: content/venustas/part-3-sustaining-coherence-over-decades/17-aesthetic-anti-patterns-and-progressive-legacy-rehabilitation.md, heading_offset: 1}
+      - {file: content/venustas/part-3-sustaining-coherence-over-decades/18-assessing-readiness-and-the-venustas-diagnostic.md, heading_offset: 1}
+      - {file: content/venustas/part-3-sustaining-coherence-over-decades/19-what-venustas-cannot-fix.md, heading_offset: 1}
+      - {file: content/venustas/part-3-sustaining-coherence-over-decades/20-the-vitruvian-whole.md, heading_offset: 1}
+      - {file: content/venustas/appendices/index.md, page_break: true}
+      - {file: content/venustas/appendices/a-the-twelve-principles-of-venustas.md, heading_offset: 1}
+      - {file: content/venustas/appendices/b-glossary-of-terms.md, heading_offset: 1}
+      - {file: content/venustas/appendices/c-venustas-instruments-and-checklists.md, heading_offset: 1}
+      - {file: content/venustas/appendices/d-lifecycle-and-longevity-profiles.md, heading_offset: 1}
+      - {file: content/venustas/appendices/e-end-to-end-worked-example.md, heading_offset: 1}
+      - {file: content/venustas/appendices/f-further-reading-where-to-start.md, heading_offset: 1}
+      - {file: content/venustas/appendices/g-full-bibliography.md, heading_offset: 1}
+    outputs: {docx: {}, pdf: {}}
+
+  bibliography:
+    # Master Bibliography across all three volumes of the Vitruvian Engineering Trilogy.
+    sources:
+      - content/bibliography/index.md
     outputs: {docx: {}, pdf: {}}
 
 
@@ -415,14 +495,15 @@ site:
   dir: site
   # Only the sections that have moved in are published. Add each section here when its pull request
   # merges; until then its placeholder page stays off both sites.
-  documents: [guidelines, standards, templates, firmitas, primers, guides, handbook, glossary, radar]
+  documents: [guidelines, standards, templates, firmitas, utilitas, venustas, primers, guides, handbook, glossary, radar, bibliography]
   downloads: [pdf, docx]
   targets:
     github: mkdocs.yml        # https://markbac.github.io/, personal home page
     tarf: mkdocs.tarf.yml     # https://tarf.co.uk/, the tarf home page
-  groups:                     # the top of the navigation: four headings over the sections
-    Ways of working: [guidelines, standards, templates, firmitas]
+  groups:                     # the top of the navigation: headings over the sections
+    Ways of working: [guidelines, standards, templates]
+    Books: [firmitas, utilitas, venustas]
     Learn: [primers, guides, handbook]
-    Reference: [glossary, radar]
+    Reference: [glossary, radar, bibliography]
   pages:                      # pages of our own, after the sections in the navigation. The radar chart and
     Blog: blog/index.md       # the blog's All posts page are linked from their sections rather than listed here.

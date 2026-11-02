@@ -32,6 +32,15 @@ jobs:
         run: python -m pip install "py-doc @ git+https://github.com/markbac/py-doc"
       - name: Install Vale (py-doc lint runs it as well as its own rules)
         run: curl -fsSL https://github.com/errata-ai/vale/releases/download/v3.24.0/vale_3.24.0_Linux_64-bit.tar.gz | sudo tar -xz -C /usr/local/bin vale
+      - name: Cache rendered diagrams and py-doc state
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/py-doc
+            .py-doc
+          key: py-doc-cache-${{ runner.os }}-${{ hashFiles('content/**/*.md', 'py-doc.yml') }}
+          restore-keys: |
+            py-doc-cache-${{ runner.os }}-
       - name: Build the tool image (pandoc, diagrams, MkDocs)
         run: py-doc tools build
       - name: Lint
