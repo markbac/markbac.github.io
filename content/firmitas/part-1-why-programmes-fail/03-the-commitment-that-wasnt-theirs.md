@@ -62,11 +62,7 @@ An executive signs a contract. A sales director confirms a delivery date to a cl
 
 The commitment then flows down through the organisation. By the time it reaches the people who will actually do the work, it has the weight of contractual obligation, management expectation, and commercial necessity behind it. Challenging it is not simply a matter of offering a different estimate. It is a matter of challenging something that is already agreed, already communicated, already built into someone else's plans.
 
-This is the structural mechanism behind the failure in Chapter 1. The commercial director did not intend to set an unachievable date. They were doing their job - winning business, making commercial commitments, managing client relationships. The engineering team did not intend to fail to deliver. They were doing their job - assessing the work honestly, flagging the risks, producing the best estimate they could with the information available.
-
-The failure was not in either of those individual actions. It was in the gap between them. A commitment was made before the assessment was possible. The assessment, when it came, showed that the commitment was at risk. The governance structure had no mechanism for connecting the two - for treating the gap between the commitment and the honest assessment as a risk to be managed rather than an awkward fact to be noted and moved past.
-
-The commitment was not the engineering team's. It became their problem the moment it was handed to them.
+This is the structural mechanism behind Chapter 1. A date was set before technical assessment was possible; when the assessment revealed the gap, governance had no mechanism to reconcile the two. The commitment was not the engineering team's, yet it became their problem the moment it was handed down.
 
 ---
 

@@ -58,7 +58,7 @@ This is the authority-experience gap operating at the level of organisational st
 
 The performance evaluation framework reinforced this. Programme board members were evaluated on commercial outcomes - the contract was won, the relationship was maintained, the date was held as long as possible. They were not evaluated on whether the governance decisions they made in programme reviews were good decisions. The cost of those decisions - the six weeks of rework, the four-week architecture redesign, the two months of delayed integration testing - was attributed to execution rather than governance. The organisational system ensured that the people who made the decisions that produced the failure never bore the cost of it.
 
-## Socio-technical systems
+### Socio-technical systems
 
 Socio-technical systems sit at the intersection of people and technology. They include the toolchains, documentation practices, reporting tools, communication platforms, and workflows through which work gets done and information flows.
 
@@ -148,16 +148,14 @@ flowchart TB
     style F fill:#2B2B2B,stroke:#000,color:#FFFFFF
 ```
 
-The important observation is not that any one of these systems caused the failure. It is that each one was necessary. If the human system had been designed to make honesty safe rather than expensive, the risk information would have been acted on rather than noted. If the organisational system had aligned decision authority with delivery knowledge, the programme board would have had the operational understanding to treat the risk register as urgent rather than routine. If the socio-technical system had been designed as a decision instrument rather than a reporting tool, the three red items would have generated escalation rather than mitigation plans. If the delivery system had used short feedback loops and early integration, the firmware specification problem would have surfaced in week four rather than month four. If the technical architecture had treated the third-party dependency as an architectural risk, it would have been validated before the architecture was built around it. If the economic system had attributed the cost of governance decisions to governance rather than execution, the incentive to suppress risk would have been weaker.
+None of these six systems failed alone; their interaction produced the outcome. Had honesty been safe, authority aligned with operational knowledge, the risk register built to trigger decisions, integration brought forward, third-party assumptions tested early, or governance costs attributed to governance choices, week three would have broken the trajectory.
 
-Change any one of these systems in isolation and the others reassert themselves. Improve the risk register template without changing the human system and the new template is filed with the same consequences as the old one. Align decision authority with delivery knowledge without changing the economic system and the financial incentives to suppress risk remain. This is why process improvements applied to individual elements consistently fail to change outcomes. The failure is systemic. The response must be too.
+Change any one of these systems in isolation and the others reassert themselves. Improve the risk register template without changing the human system and the new template is filed with the same consequences as the old one. Align decision authority with delivery knowledge without changing the economic incentives and the pressure to suppress risk remains. Process improvements applied to single elements fail because the failure itself is systemic.
 
 ---
 
-## What this means for the framework
+## What happens next
 
-Part One has described a failure - in Chapter 1, through a specific programme - and explained it - in Chapters 2, 3, and 4, through the belief system, the structural mechanism, and the interacting systems that produce it.
+Chapters 1 to 4 have traced a single trajectory: an unvalidated commitment, a corrupted estimation environment, a reverse-engineered plan, and six interacting systems that neutralised accurate early warnings.
 
-The framework in Part Two is built as a direct response to what Part One has described. Every element of the framework addresses one or more of the six systems identified in this chapter. The principles that open Part Two are not abstract values. They are structural positions designed to address specific failure mechanisms. The governance model, the estimation approach, the risk register treatment, the delivery model, the team design principles - each is the structural response to a named problem.
-
-Chapter 5 completes Part One's diagnosis by describing what happens when the failure cycle runs without interruption - and specifically, what the organisation learns from it, and why what it learns makes the next failure more likely than the last.
+Chapter 5 completes the diagnosis by examining what happens after the programme overruns - why conventional post-mortems draw the wrong lesson, and how that misattribution makes the next failure more likely than the last.

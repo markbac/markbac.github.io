@@ -4,260 +4,130 @@ title: "Appendix E: End-to-End Worked Example"
 
 # Appendix E: End-to-End Worked Example
 
-## A Single Product Through the Full Firmitas Lifecycle
+Chapter 1 opened with an engineering programme that failed predictably because leadership signed a commercial target before the work was understood, compressed estimates to fit that date, noted risks without acting on them, and treated late integration failure as an execution surprise.
 
-This appendix provides a **concrete, end-to-end example** of how Firmitas is applied to a single product across its full lifecycle.
+This appendix traces a comparable multi-disciplinary programme run deliberately under Firmitas (**Balanced-to-Regulated operating profile**). Every phase shows the exact governance instruments in use and how leadership handles real hardware, firmware, electromagnetic compatibility (EMC), and commercial friction without theatrics.
 
-The goal is not to prescribe a “correct” implementation, but to **demonstrate how philosophy, framework, and process interact** in practice, and how artefacts remain lightweight, living, and value-focused.
+---
 
+## Programme context: TrackWatch-R2 wayside rail telemetry unit
 
+- **Product system:** Ruggedised trackside acoustic and triaxial vibration monitoring unit mounted adjacent to freight and passenger rail corridors to detect early wheelset bearing degradation and track-bed impact anomalies.
+- **Disciplines:** Ruggedised electronics and solar/battery power hardware (`BS EN 50155` environmental and EMC envelope), `SIL 2` partitioned safety-threshold watchdog firmware (`BS EN 50128`), edge digital signal processing (DSP) Linux/RTOS analytics, and cloud fleet ingestion software (`BS EN 50129` safety case).
+- **Team size:** 24 engineers across two sites (hardware, mechanical, and safety firmware in Manchester; edge analytics and cloud ingestion in Krakow, structured with full domain ownership per Chapter 17).
 
-## E.1 Product Context
+---
 
-### Product Overview
+## Stage 0: Commercial enquiry and pre-bid spike (Weeks -3 to 0)
 
-**Product:** Smart Gas Metre (NB‑IoT enabled)  
-**Domain:** Regulated IoT / critical national infrastructure  
-**Disciplines:** Firmware, hardware, cloud software, manufacturing, operations  
-**Regulatory Context:** MID, security standards, safety requirements  
-**Profile Used:** Regulated Firmitas (with a Balanced delivery core)
+### The commercial trap presented
 
+The rail infrastructure customer issued a fixed-price tender requesting pilot corridor deployment in **36 weeks**, containing two clauses that created a severe **asymmetric ambiguity gap** (Chapters 9 and 11):
 
+1. *"Unit shall stream continuous high-resolution acoustic and vibration telemetry in real time over cellular backhaul."*
+2. *"Unit shall operate autonomously year-round from a standard trackside 15 W solar pole kit across northern UK winter insolation."*
 
-### Business Objectives
+Under Chapter 1's governance habits, sales would have signed the 36-week contract and handed the contradiction to engineering on day one.
 
-- Enable accurate, remote gas metering
-- Support prepayment and credit modes
-- Reduce operational cost via remote management
-- Meet regulatory, security, and safety obligations
+### The Firmitas response
 
-Value is realised **only when meters operate reliably in the field over many years**, not when features are shipped.
+Applying Chapter 9's fixed-price tender playbook, leadership refused to sign an unvalidated single-point date and funded a **two-week pre-bid technical spike** (£18k internal cost) staffed by one principal hardware engineer, one embedded DSP lead, and the systems architect.
 
+Bench calculations proved immediately that streaming raw `25.6 kHz` triaxial vibration data continuously over `LTE-M` required `3.8 W` average radio power, whereas northern UK December solar yield on a `15 W` panel sustained an average continuous load budget of **under `420 mW`** after battery heater losses at `-25 degC`. Raw continuous streaming violated physics by nearly an order of magnitude.
 
+Armed with empirical data before contract signature, commercial and engineering leads returned to the customer with two priced options:
 
-## E.2 Philosophy in Action
+- **Option A (36-week non-compliant physics):** Declined under explicit **no-bid** red lines.
+- **Option B (Edge-feature architecture, 44–48 week conditional commitment):** Compute Fast Fourier Transform (FFT) bearing fault envelopes locally on the edge DSP, transmit compact signed health summaries every 15 minutes plus raw burst captures only on threshold breach (`average budget: 290 mW`), and deliver safety-assured pilot units in **44 to 48 weeks** subject to an explicit **Priced Assumption Schedule**.
 
-From day one, leadership explicitly sets context:
+The customer accepted Option B because nobody else in the tender had done the power arithmetic honestly.
 
-- **Purpose:** Safe, reliable metering that customers trust
-- **Constraints:** Regulation, security, battery life, field longevity
-- **Non‑Goals:** Rapid feature churn, experimental hardware in production
-- **Slack:** Explicit buffer for learning, audits, and field feedback
+---
 
-This context enables teams to make local decisions without constant escalation.
+## Phase 1: Structured Foundations and Gate 1 (Weeks 1 to 6)
 
+During Phase 1, the cross-disciplinary leads established testable specifications, froze primary boundaries, sized conditional estimates, and populated the six-field risk register before committing full build spend.
 
+### Artefact 1: Requirement Breakdown Structure (RBS) extract
 
-## E.3 Structured Foundation Phase
+| Req ID | Requirement Statement (Testable Operational Intent) | Verification Method |
+| :--- | :--- | :--- |
+| **SYS-PWR-04** | Operating from the specified `15 W` solar assembly and `48 Wh` `LiFePO4` pack, the unit shall maintain uninterrupted bearing-fault monitoring for `14` consecutive days of `<= 0.35 kWh/m2/day` solar irradiance at `-25 degC` ambient (`mean total load <= 310 mW`). | Climate-chamber cold-soak current profiling + battery discharge rig. |
+| **SYS-SAF-02** | Upon detecting an axle-box acoustic/vibration signature exceeding the configured critical alarm envelope, the `SIL 2` watchdog partition shall assert a signed alarm frame to wayside signalling ingestion within `<= 2.5 s` (`99.99%` reliability, independent of Linux analytics state). | Automated Hardware-in-the-Loop (HIL) fault injection including Linux kernel hang test. |
 
-### E.3.1 Vision Brief
+[[CAPTION:Table]] Sample testable requirements from the TrackWatch-R2 Phase 1 RBS baseline.
 
-A concise Vision Brief is created:
+### Artefact 2: Key Architecture Decision Record (`ADR-004`)
 
-- Problem statement
-- Customer and regulator needs
-- Success criteria (accuracy, uptime, audit success)
-- Explicit constraints
-- Known risks
+- **Context:** Running `BS EN 50128 SIL 2` certification across the entire edge Linux analytics stack and cellular TLS stack would triple verification cost and freeze diagnostic algorithm updates.
+- **Decision (`ADR-004`):** Partition hardware into two physically isolated compute domains connected via a galvanic-isolated, CRC-protected serial contract (`ICD-002`):
+  1. **Safety Watchdog MCU (`STM32` bare-metal, `MISRA C:2025`, `SIL 2`):** Samples primary accelerometer threshold comparators, enforces power-rail watchdogs, and owns hardware alarm relay/authenticated alarm frame signing.
+  2. **Edge Analytics Processor (`SIL 0` / Balanced profile):** Computes spectral trend diagnostics, manages bulk ring-buffer storage, and handles non-safety fleet telemetry.
+- **Consequence:** `SIL 2` audit scope shrinks to `9,400` lines of deterministic C firmware with zero dynamic allocation, cutting certification schedule tail by 10 weeks while allowing Krakow's analytics team to iterate freely behind `ICD-002`.
 
-This document is reviewed once, then evolves slowly.
+### Artefact 3: Conditional three-point estimate (`EST-2026-001`)
 
+| Workstream | Optimistic (`O`) | Most Likely (`M`) | Pessimistic (`P`) | Primary Pessimistic Tail Driver |
+| :--- | :--- | :--- | :--- | :--- |
+| Ruggedised PCB & Enclosure (`BS EN 50155`) | 18 wks | 22 wks | 30 wks | Radiated EMC / surge re-spin on Rev B |
+| `SIL 2` Watchdog Firmware & Unit V&V | 16 wks | 20 wks | 26 wks | Independent safety assessor finding turnaround |
+| Edge DSP & Krakow Cloud Ingestion | 14 wks | 18 wks | 23 wks | Customer legacy signalling gateway simulator delay |
+| Accredited Lab Validation & Safety Case | 8 wks | 10 wks | 14 wks | External test house chamber booking contention |
+| **Integrated Critical-Path Forecast** | **38 wks** | **44 wks** | **54 wks** | **Committed Delivery Band: Weeks 44 to 48** |
 
+[[CAPTION:Table]] TrackWatch-R2 Gate 1 conditional three-point schedule forecast.
 
-### E.3.2 System Requirements
+Team loading was capped at **80% scheduled task allocation**, protecting **20% operational and improvement slack** (Chapter 12) and holding four weeks of explicit programme schedule contingency at governance level.
 
-System-level requirements are captured:
+### Artefact 4: Gate 1 Risk Register extract (six mandatory fields)
 
-- Functional (metering, communications, updates)
-- Non-functional (battery life, latency, reliability)
-- Regulatory and safety requirements
+| Risk ID | Risk Event & Consequence | Likelihood / Impact | Owner | Concrete Mitigation | Trigger Date | Contingency Action |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **RSK-01** | Piezoelectric rail sensor lead time extends beyond 14 weeks, stalling Rev B HIL calibration. | Med / +5 wks, £22k | H. Patel (HW Lead) | Place bonded stock order for 60 sensors immediately upon Gate 1; qualify secondary MEMS footprint on Rev A PCB. | **Week 10** | Switch pilot batch to pre-qualified secondary sensor footprint (`ADR-006`). |
+| **RSK-02** | Switching buck-boost solar charger fails `BS EN 50155` radiated emissions near `160 MHz` rail VHF band at formal Phase 3 lab test. | Med / +6 wks, £35k | M. Nowak (EMC Lead) | Book 2-day pre-compliance near-field & chamber scan on Rev A boards during Phase 2. | **Week 16** | Execute immediate Rev B filter/layout spin inside Phase 2 slack before tooling lock. |
+| **RSK-03** | Customer fails to deliver wayside ingestion test endpoint by Week 8, blocking Krakow integration tests. | High / +4 wks | K. Zielinski (SW Lead) | Build internal contract emulator from `ICD-005` during Weeks 3–5; price assumption `ASM-03` in contract. | **Week 8** | Verify against signed `ICD-005` emulator and invoke contractual milestone relief if customer endpoint absent at Week 24. |
 
-Requirements are written to **express intent**, not implementation.
+[[CAPTION:Table]] TrackWatch-R2 Phase 1 actionable risk register extract.
 
+### Gate 1 outcome (End of Week 6)
 
+All Gate 1 evidence criteria passed. The sponsor signed `GATE-1-REC`, funding bonded sensor stock (£14k) and pre-booking the Week 16 pre-compliance EMC chamber slot (£4.5k).
 
-### E.3.3 High-Level Architecture
+---
 
-Architecture work focuses on:
+## Phase 2: Iterative Development Core and Gate 2 (Weeks 7 to 34)
 
-- System boundaries (metre, cloud, head-end)
-- Key interfaces (radio, security, manufacturing)
-- Failure modes and recovery paths
+Across Phase 2, the disciplines ran on distinct cadences synchronised through frozen ICDs (Chapter 14):
 
-C4 Context and Container diagrams are created and version-controlled.
+- **Hardware** executed two planned PCB iterations (Rev A bench/pre-compliance prototypes at Week 13; Rev B production-intent boards at Week 25).
+- **Manchester `SIL 2` firmware** and **Krakow edge/cloud software** integrated continuously from Week 7 using a shared Python/QEMU hardware emulator implementing `ICD-002` before physical Rev A boards arrived.
 
+### How the system handled two real surprises without crisis
 
+1. **Week 8 (`RSK-03` triggered):** As feared, the customer's wayside gateway team slipped their test server delivery. Because `ASM-03` had been priced in the Assumption Schedule and Krakow had already built the `ICD-005` contract emulator, zero engineering engineers sat idle. Commercial notified the customer in writing on Week 8 - calmly, with zero hostility - preserving contractual schedule protection while engineering maintained full flow.
+2. **Week 16 (`RSK-02` triggered and promoted to Active Issue `ISS-04`):** During the booked Week 16 pre-compliance EMC scan on Rev A hardware, the solar charger's switching harmonic exceeded the radiated limit by `7 dB` at `161.4 MHz`.
+   - Under Chapter 1's dysfunctions, this defect would not have been discovered until Week 38 formal certification, wrecking the programme.
+   - Under Firmitas, `RSK-02` hit its **Week 16 Trigger Date**, left the Risk Register, and moved immediately onto the **Active Issues Register (`ISS-04`)** owned by M. Nowak.
+   - Within 72 hours, the **in-team ARB** approved `ADR-009` (adding a common-mode choke, shield can, and spread-spectrum clocking into the already-scheduled Week 25 Rev B PCB layout). Total schedule slip to the critical path: **zero weeks**; contingency consumed: **£6.2k** of chamber re-test budget.
 
-### E.3.4 Early Architectural Decisions
+### Bounded deliberate technical debt (`DEBT-02`)
 
-Key ADRs are written for:
-- Communications protocol
-- Security model
-- Key hardware components
+At Week 22, to unblock outdoor trackside vibration trials in northern England, Krakow took a deliberate tactical shortcut in the local maintenance technician CLI tool (hardcoding static diagnostic capture profiles rather than dynamic schema negotiation). It was logged as `DEBT-02` under Chapter 13's four rules: isolated strictly outside the `SIL 2` boundary, quantified carrying cost (`2 hours` manual config per trial site), scheduled for repayment in Iteration 12 prior to Gate 2, and co-signed by the software lead and programme manager. It was repaid and closed in Week 29.
 
-Each ADR captures trade-offs and future implications.
+### Gate 2 outcome (End of Week 34)
 
+Rev B hardware passed pre-compliance thermal (`-40 degC` to `+70 degC`), solar cold-soak (`284 mW` measured vs `310 mW` budget), and radiated EMC scans. `SIL 2` firmware stood at `100%` requirement test pass and `100%` statement/branch coverage in CI with zero MISRA deviations unapproved. Gate 2 approved entry into formal accredited validation.
 
+---
 
-## E.4 Iterative Development Core
+## Phase 3: Rigorous Validation, Gate 3, and outcome (Weeks 35 to 46)
 
-### E.4.1 Breaking Down Work
+Because requirements, ADRs, ICDs, hazard mitigations, and automated HIL verification runs had been maintained in Git throughout Phases 1 and 2, generating the `BS EN 50128 / 50129` Safety Case submission package took four days of script-assisted assembly rather than four months of forensic archaeology.
 
-System requirements are decomposed into:
-- Firmware features
-- Hardware revisions
-- Cloud services
-- Manufacturing processes
+- **Accredited `BS EN 50155` EMC & environmental type testing:** Passed first time in Week 41.
+- **Independent Safety Assessor (`ISA`) audit:** Raised two minor clarification observations on watchdog brown-out timing documentation, resolved in three days using recorded HIL oscilloscope captures.
+- **Gate 3 & Pilot Deployment:** Signed off at **Week 46** - squarely inside the **44 to 48 week** conditional commitment established before contract signature, within budget, with zero weekend death marches and zero attrition across Manchester or Krakow.
 
-A lightweight RTM links:
-- Requirement → ADR → implementation → tests
+### Systemic post-programme review (Week 48)
 
-
-
-### E.4.2 Firmware & Software Iterations
-
-Development proceeds in short cycles:
-
-- Firmware stubs against simulated hardware
-- Cloud services mocked early
-- Continuous integration on every change
-- Automated tests executed on-host and on-target
-
-Feedback is constant and visible.
-
-
-
-### E.4.3 Hardware Iteration
-
-Hardware progresses in parallel:
-
-- Early prototypes
-- Iterative PCB revisions
-- Emulators used to decouple firmware from hardware delays
-
-Hardware lead times are treated as **explicit risks**, not surprises.
-
-
-
-### E.4.4 Managing Risk
-
-A living risk register tracks:
-- Supply chain risks
-- Security risks
-- Performance uncertainties
-
-High-risk items are addressed early through spikes and prototypes.
-
-
-
-## E.5 Validation and Verification Arm
-
-### E.5.1 System Integration
-
-Software, firmware, and hardware converge:
-
-- Full system builds
-- Integration testing
-- Fault injection and failure testing
-
-Integration is incremental, not a “big bang”.
-
-
-
-### E.5.2 Formal Verification
-
-Formal V&V includes:
-- Accuracy testing
-- Environmental testing
-- Security penetration testing
-- Compliance verification
-
-Evidence is generated **as part of normal delivery**, not as a separate phase.
-
-
-
-### E.5.3 Acceptance and Release
-
-Release readiness is assessed against:
-- System requirements
-- Risk posture
-- Operational readiness
-
-Sign-off is based on **confidence**, not checkbox completion.
-
-
-
-## E.6 Operational Feedback Loop
-
-### E.6.1 Field Deployment
-
-Once deployed:
-- Telemetry feeds back into engineering
-- Operational incidents are reviewed blamelessly
-- Assumptions are validated or challenged
-
-The system continues to evolve.
-
-
-
-### E.6.2 Incident Learning
-
-When incidents occur:
-- Root causes are systemic
-- ADRs are updated if assumptions change
-- Architecture evolves deliberately
-
-Failure strengthens the system.
-
-
-
-## E.7 Artefact Summary
-
-| Artefact | Nature |
-|--|-|
-| Vision Brief | Stable, concise |
-| Requirements | Living, traceable |
-| ADRs | Continuous |
-| Architecture Diagrams | Updated as system evolves |
-| Risk Register | Actively maintained |
-| Test Evidence | Generated continuously |
-
-No artefact exists without purpose.
-
-
-
-## E.8 Profile Transitions
-
-During early discovery:
-- Minimal Firmitas applied locally
-
-During development:
-- Balanced practices dominate
-
-For release and compliance:
-- Regulated profile governs
-
-Profile changes are explicit and communicated.
-
-
-
-## E.9 What This Example Demonstrates
-
-- Firmitas scales without changing philosophy
-- Regulation does not require waterfall
-- Slack enables learning and resilience
-- Architecture is a delivery enabler
-- Leadership is exercised through system design
-
-
-
-## E.10 Key Takeaway
-
-Firmitas works when:
-- Context is explicit
-- Systems are designed intentionally
-- Learning is prioritised over blame
-- Governance serves delivery, not the reverse
-
-This example is representative, not exhaustive.
-Its purpose is to show **how the pieces fit together in reality**.
+Even successful programmes hold honest learning reviews (Chapters 5 and 19). Comparing original conditional estimates to actuals revealed that ruggedised enclosure connector sealing took three weeks longer than `M` (`P` tail was accurate), prompting an update to the organisation's hardware reference checklists for future trackside units. Success was attributed accurately to early physics spikes, honest boundaries, and protected slack - strengthening institutional memory for the next programme.
