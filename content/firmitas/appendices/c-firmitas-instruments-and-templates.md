@@ -1,0 +1,269 @@
+---
+title: "Appendix C: Firmitas Instruments and Templates"
+---
+
+# Appendix C: Firmitas Instruments and Templates
+
+The templates in this appendix are designed to live in version control alongside engineering source material as plain-text Markdown files (Chapters 13 and 17). None of them exist for administrative completeness. Each instrument enforces a specific structural discipline from Part Two: separating commercial targets from conditional estimates, distinguishing future risks from active issues, recording irreversible decisions, and bounding cross-discipline interfaces.
+
+Copy and adapt the formatting freely, provided you keep the mandatory fields intact. Removing fields such as **Trigger Date** on a risk register or **Invalidation Conditions** on an estimate strips the instrument of its governance function.
+
+---
+
+## 1. Conditional three-point estimate and assumption schedule
+
+*Reference: Chapter 9 (Commitments, Estimates, and Honest Plans).*
+
+```markdown
+# Conditional Estimate: [Work Package / Programme Name]
+
+- **Identifier:** EST-[YYYY]-[NNN]
+- **Date / Baseline Version:** [YYYY-MM-DD] / v[1.0]
+- **Commercial Target Date (External / Sponsor Goal):** [YYYY-MM-DD - kept visibly separate from engineering baseline]
+- **Prepared by (Practitioner Leads):** [Names and disciplines - HW / FW / SW / QA]
+- **Reviewed and Accepted by (Governance):** [Sponsor / Programme Lead]
+
+## 1. Effort and Duration Forecast
+
+| Discipline / Subsystem | Optimistic (O) | Most Likely (M) | Pessimistic (P) | Key Driver of Pessimistic Tail |
+| :--- | :--- | :--- | :--- | :--- |
+| Hardware / Electronics | [e.g. 10 wks] | [e.g. 14 wks] | [e.g. 22 wks] | [e.g. EMC chamber re-spin if filter fails] |
+| Embedded Firmware | [e.g. 12 wks] | [e.g. 16 wks] | [e.g. 24 wks] | [e.g. Modem vendor stack stability] |
+| Platform / Cloud Software | [e.g. 8 wks] | [e.g. 11 wks] | [e.g. 15 wks] | [e.g. Legacy ingestion API throughput] |
+| System Integration & V&V | [e.g. 6 wks] | [e.g. 8 wks] | [e.g. 14 wks] | [e.g. Environmental test house slot] |
+| **Critical-Path Duration** | **[XX wks]** | **[YY wks]** | **[ZZ wks]** | **Committed Band: [M to P contingency = WW wks]** |
+
+## 2. Priced Assumption Schedule
+
+| ID | Explicit Assumption | Owner to Verify | Verification Date | Impact if False |
+| :--- | :--- | :--- | :--- | :--- |
+| ASM-01 | [e.g. Selected MCU remains in stock with <= 8-week lead time] | [Procurement Lead] | [YYYY-MM-DD] | [+6 to +10 weeks PCB re-layout] |
+| ASM-02 | [e.g. Customer supplies test harness protocol simulator by Week 4] | [Commercial Lead] | [YYYY-MM-DD] | [+3 weeks internal emulator build] |
+
+## 3. Explicit Exclusions (Out of Scope)
+
+- [Item 1 explicitly excluded from this forecast]
+- [Item 2 explicitly excluded from this forecast]
+
+## 4. Automatic Re-baselining Triggers
+
+This estimate holds only while the assumptions above remain valid and active WIP limits are respected. Any failed assumption, unapproved scope addition, or unmitigated risk passing its trigger date requires formal re-baselining at the next governance review.
+```
+
+---
+
+## 2. Actionable risk register (six mandatory fields)
+
+*Reference: Chapter 10 (Risk, Issues, and the Register That Actually Works).*
+
+A valid risk entry describes an **uncertain future event**, never a problem that has already happened. Every entry requires all six fields below; an entry without a **Trigger Date** or **Named Owner** is incomplete.
+
+```markdown
+# Programme Risk Register: [Programme Name]
+
+- **Last Reviewed:** [YYYY-MM-DD]
+
+| Risk ID | 1. Risk Event & Consequence | 2. Likelihood & Rationale | 3. Explicit Estimate Impact | 4. Single Named Owner | 5. Concrete Mitigation & Fallback Plan | 6. Trigger Date |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| RSK-01 | If [specific uncertain event], then [quantified impact on critical path or compliance]. | [Med - factual one-sentence rationale] | [+6 wks, £45k toward P] | [Single Name] | [Specific spike, dual-source layout, or pre-compliance test; fallback if triggered: execute contingency X]. | [YYYY-MM-DD] |
+```
+
+---
+
+## 3. Active issues register (five mandatory fields)
+
+*Reference: Chapter 10 (Risk, Issues, and the Register That Actually Works).*
+
+When a risk materialises or an unforeseen blocker strikes today, remove it from the risk register and manage it here until resolved.
+
+```markdown
+# Active Issues Register: [Programme Name]
+
+- **Last Reviewed:** [YYYY-MM-DD]
+
+| Issue ID (Origin) | 1. Confirmed Condition & Live Impact | 2. Root Mechanism (Learning, Not Blame) | 3. Named Resolution Owner | 4. Committed Resolution Sequence & Target Date | 5. Immediate Baseline Impact & Escalation |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| ISS-01 (from RSK-03) | [What has failed right now and exact impact on current milestone or build]. | [Unacted risk / ambiguous requirement / untested assumption / external surprise]. | [Single Name] | [Step-by-step fix, containment, and closure date YYYY-MM-DD]. | [Exact schedule/budget move reflected today; leadership barrier removal needed within 48h]. |
+```
+
+---
+
+## 4. Phase gate decision record (Gates 1, 2, and 3)
+
+*Reference: Chapters 8, 14, and 16.*
+
+Gates exist to make an honest investment and risk decision based on verified evidence, never to rubber-stamp calendar dates.
+
+```markdown
+# Phase Gate Decision Record: [Gate 1: Foundation | Gate 2: Core | Gate 3: Validation]
+
+- **Programme:** [Programme Name]
+- **Date:** [YYYY-MM-DD]
+- **Accountable Gate Chair:** [Name & Role]
+- **Practitioner Leads Present:** [HW, FW, SW, Systems, QA Leads]
+
+## 1. Evidence Verified Against Gate Criteria
+
+- **Requirements & Traceability (RBS):** [Status + link to repository baseline]
+- **Architecture & Boundary Contracts (ADRs / ICDs):** [Status + links]
+- **Conditional Estimate & Slack Reserve:** [Current band: O / M / P + remaining reserve]
+- **Verification & Quality Evidence:** [Test pass rates, pre-compliance results, defect escape trend]
+
+## 2. Open Risks and Active Issues Requiring Explicit Acceptance
+
+- [List any high-impact open risks or unresolved deviations carried across the gate]
+
+## 3. Formal Gate Decision
+
+- **Decision:** [ ] Proceed  [ ] Proceed with Accepted Conditions  [ ] Hold and Re-plan  [ ] Stop Programme
+- **Binding Conditions / Scope Adjustments:** [Record exact trade-offs or funding authorised]
+- **Risk Acceptance Sign-off:** By signing below, leadership explicitly accepts the residual risks listed in Section 2 rather than delegating unmitigated schedule compression to delivery teams.
+  - **Signed:** [Accountable Sponsor] / [Engineering Lead]
+```
+
+---
+
+## 5. Architecture Decision Record (ADR)
+
+*Reference: Chapters 13 and 16.*
+
+```markdown
+# ADR-[NNNN]: [Short Noun Phrase Naming the Architectural Choice]
+
+- **Date:** [YYYY-MM-DD]
+- **Status:** [Proposed | Accepted | Superseded by ADR-XXXX]
+- **Deciders:** [In-Team ARB members and domain leads]
+- **Related Requirements / Risks:** [RBS IDs, Risk IDs]
+
+## Context and Problem Statement
+
+[State the technical, operational, commercial, and regulatory forces constraining this boundary in 3 to 6 sentences. Include hard budgets such as power, latency, memory, safety integrity, or unit BOM cost.]
+
+## Considered Options
+
+1. **[Option A]** - [1-2 sentence summary]
+2. **[Option B]** - [1-2 sentence summary]
+3. **[Option C]** - [1-2 sentence summary]
+
+## Decision Outcome
+
+Chosen option: **[Option X]**, because [concise technical and lifecycle rationale].
+
+## Consequences and Trade-Offs
+
+- **Positive:** [What becomes simpler, safer, or better isolated]
+- **Negative / Accepted Cost:** [What becomes harder or constrained]
+- **Re-evaluation Trigger:** Revisit this ADR if [specific assumption or scale threshold changes].
+```
+
+---
+
+## 6. Interface Control Document (ICD) skeleton
+
+*Reference: Chapters 11, 13, and 14.*
+
+```markdown
+# ICD-[NNN]: [Upstream Subsystem] to [Downstream Subsystem] Boundary
+
+- **Version / Status:** v[1.0] / [Frozen for Iteration N]
+- **Provider Owner:** [Team / Lead]
+- **Consumer Owner:** [Team / Lead]
+
+## 1. Physical, Electrical, or Transport Layer
+
+- **Medium / Connector / Bus / Protocol:** [e.g. Isolated RS-485, SPI @ 8 MHz, TLS 1.3 over LTE-M]
+- **Voltage / Framing / Polarity / MTU Bounds:** [Exact physical or transport limits]
+
+## 2. Message Schema, Units, and Invariants
+
+| Msg ID | Field | Type & Endianness | Engineering Units & Range | Invalid / Sentinel Value |
+| :--- | :--- | :--- | :--- | :--- |
+| 0x10 | [sample_temp_deci_c] | `int16_t` LE | `0.1 degC` (`-400` to `+850`) | `0x7FFF` (sensor fault) |
+
+## 3. Timing, Concurrency, and Fault Behaviour
+
+- **Nominal Rate & Worst-Case Latency:** [e.g. 10 Hz +/- 2 ms; timeout after 3 missed frames]
+- **Checksum / Integrity Protection:** [e.g. CRC-32C / AEAD tag]
+- **Safe Degraded State on Timeout or Corruption:** [Exact deterministic behaviour on both sides]
+
+## 4. Independent Verification Contract
+
+- **Stub / Emulator Artefact:** [Repo path to executable simulator or hardware test jig]
+- **Contract Test Suite:** [Automated CI target verifying both sides against this ICD]
+```
+
+---
+
+## 7. Deliberate technical debt record (four mandatory conditions)
+
+*Reference: Chapter 13 (Architecture, Change, and Technical Debt Governance).*
+
+Unrecorded shortcuts are defects in engineering discipline, not technical debt. Legitimate debt requires all four conditions below before merge or gate passage.
+
+```markdown
+# Technical Debt Record: DEBT-[NNN]
+
+- **Date Logged:** [YYYY-MM-DD]
+- **Affected Component / Interface:** [Module, PCB rev, or ICD reference]
+
+1. **Bounded Technical Compromise:** [Describe the exact tactical shortcut taken and confirm how blast radius is isolated behind a clean interface so it cannot leak into adjacent subsystems.]
+2. **Quantified Carrying Cost:** [State the ongoing friction per iteration, operational constraint, or verification overhead incurred while this shortcut remains in place.]
+3. **Explicit Repayment Trigger or Milestone:** [Specify the exact calendar milestone, volume threshold, or phase gate before which repayment work is scheduled in the baseline plan.]
+4. **Joint Engineering and Commercial Sign-Off:**
+   - **Technical Lead:** [Name - confirming containment]
+   - **Programme / Product Sponsor:** [Name - accepting future repayment capacity]
+```
+
+---
+
+## 8. Firmitas delivery diagnostic scorecard (26 questions)
+
+*Reference: Chapter 20 (Assessing Readiness and Adopting Progressively).*
+
+**Scoring rule:** Answer **Yes** (`1`) or **No** (`0`) for `Q1–Q25`. If you hesitate, score **No**. If you answer **Yes**, apply Chapter 20's five-minute evidence check: if you cannot produce concrete verifiable evidence within five minutes, revert the score to **No** (`0`). `Q26` is an unscored reality-calibration check.
+
+| # | Diagnostic Question | Score (`0 / 1`) |
+| :--- | :--- | :---: |
+| **1** | **Commitments and planning** | |
+| Q1 | Was your current delivery date set jointly with the people accountable for building and verifying it? | |
+| Q2 | Does your live plan include a worst-case estimate tied to the specific named risks that would cause it? | |
+| Q3 | When an engineering estimate last diverged materially from a commercial target, were both numbers preserved visibly in programme records? | |
+| Q4 | Has a phase gate in your organisation ever paused, descoped, or stopped a programme because readiness evidence fell short? | |
+| Q5 | When schedule or budget pressure was last applied, was the risk register formally updated to record the added risk? | |
+| **2** | **Requirements and specifications** | |
+| Q6 | Can you trace a mid-level requirement upward to its operational/contractual source and downward to its verification test case? | |
+| Q7 | Are high-risk requirements specific enough that two engineers could not build materially incompatible implementations that both satisfy the text? | |
+| Q8 | Are baselined specifications free of catch-all escape words (*appropriate, adequate, suitable, as required, as necessary, etc.*, or `to-be-determined` markers)? | |
+| Q9 | Was every baselined requirement agreed by both the stakeholder owning the need and the engineering lead owning implementation? | |
+| Q10 | Does every requirement carry an explicit, deterministic pass/fail verification condition? | |
+| Q11 | When a requirement changes, can you assess full impact across interfaces, derived constraints, tests, and estimates within one working day? | |
+| **3** | **Architecture, knowledge, and capability** | |
+| Q12 | Can an engineer who joined within the last three months find the written rationale for your three most consequential architectural decisions without asking a colleague? | |
+| Q13 | Do you hold a current assessment of technical and domain capability gaps logged against programme milestones? | |
+| Q14 | Is deliberate technical debt documented, risk-assessed, business-accepted, and allocated remediation capacity? | |
+| Q15 | If your three longest-serving engineers left tomorrow, are system constraints, ICDs, and design rationale preserved well enough to prevent archaeological stalls? | |
+| Q16 | When your programme last lacked a critical-path skill, was the intervention matched honestly to criticality and runway rather than dumped onto unsupported on-the-job learning? | |
+| **4** | **Delivery flow and operations** | |
+| Q17 | Were operations, manufacturing, or field-support leads active in Phase 1 reviews early enough to shape day-two requirements? | |
+| Q18 | Could operations diagnose and recover your three likeliest field incidents today using living runbooks and telemetry without waking the build team? | |
+| Q19 | Do engineers have direct sight of real operational use rather than relying purely on commercial intermediaries? | |
+| Q20 | Are deadline-driven workarounds logged immediately in the Technical Debt Register with an expiry trigger? | |
+| **5** | **Leadership and governance** | |
+| Q21 | Can engineers state without hesitation which decisions they own outright, which require peer ARB consultation, and which escalate to the board? | |
+| Q22 | Has your governance forum materially improved or altered a major programme decision in the past quarter rather than merely recording sign-off? | |
+| Q23 | Does your senior programme board spend the majority of its time deciding escalated issues and trigger-breaching risks rather than reviewing task status? | |
+| Q24 | Following your last major programme miss, did accountability land on the governance decisions that set the constraints rather than solely on execution teams? | |
+| Q25 | Over your last three challenged estimates, did engineering's original most-likely figure prove closer to actual delivery duration than management's compressed target? | |
+| | **Total Scored Readiness (Maximum `25`)** | **`__ / 25`** |
+| **6** | **Reality calibration (unscored)** | |
+| Q26 | *If you wrote down your twenty-five answers above and shared them anonymously with the engineers building the product, would they agree?* | *(Calibration)* |
+
+[[CAPTION:Table]] Standalone 26-question Firmitas Delivery Diagnostic scorecard matching Chapter 20.
+
+### Interpreting your total score
+
+- **`0–6` (Stage 1 - Localised programme discipline):** Classic Chapter 1 conditions across most systems; insulate one bounded pilot programme with conditional estimates, trigger-dated registers, and exception-driven board agendas before attempting wider rollout.
+- **`7–11` (Stage 1 - Localised programme discipline):** Delivery relies on personal heroics rather than sustainable systems; stabilise one pilot programme and stop compressing honest baselines.
+- **`12–16` (Stage 2 - Cross-discipline alignment):** Reporting looks calmer than operational reality; address Dimensions 1 and 2 urgently and establish explicit RBS decomposition, versioned ICDs/ADRs, and in-team ARBs.
+- **`17–21` (Stage 3 - Portfolio and commercial integration):** Capable foundation carrying active, localised risks; align fixed-price tender guardrails, pre-signed date protocols, and portfolio WIP limits.
+- **`22–25` (Stage 4 - Enduring system stewardship):** Strong structural health; protect slack, audit against governance drift (Chapter 21), and extend focus into customer value economics (*Utilitas*) and architectural craft (*Venustas*).

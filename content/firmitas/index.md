@@ -11,9 +11,9 @@ author: Mark Bacon
 
 [[CAPTION:Figure]] Firmitas, by Mark Bacon.
 
-Most engineering programmes that fail do not fail suddenly. They fail slowly, visibly and predictably, in ways the people closest to the work could see coming. Firmitas is about why that happens and what to do about it. Part One describes how programmes fail. Part Two sets out the framework that responds to it. Part Three is about making it stick.
+Most engineering programmes that fail do not fail suddenly. They fail slowly, visibly, and predictably, in ways the people closest to the work could see coming. Firmitas is about why that happens and what to do about it. Part One describes how programmes fail. Part Two sets out the framework that responds to those failure mechanisms. Part Three addresses what it takes to make the change stick.
 
-© 2025 Mark Bacon. Firmitas is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+© 2025–2026 Mark Bacon. Firmitas is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
 ## Contents
 
@@ -31,38 +31,30 @@ Most engineering programmes that fail do not fail suddenly. They fail slowly, vi
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 6: Engineering Is a Systems Discipline](part-1-why-programmes-fail/06-engineering-is-a-systems-discipline.md) |
 | [Part Two: The Framework](part-2-the-framework/index.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 7: Leadership Owns the System](part-2-the-framework/07-leadership-owns-the-system.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 8: Delivery Knowledge Lives Closest to the Work](part-2-the-framework/08-delivery-knowledge-lives-closest-to-the-work.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 8: Delivery Knowledge and Calibrated Trust](part-2-the-framework/08-delivery-knowledge-and-calibrated-trust.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 9: Commitments, Estimates, and Honest Plans](part-2-the-framework/09-commitments-estimates-and-honest-plans.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 10: Risk, Issues, and the Register That Actually Works](part-2-the-framework/10-risk-issues-and-the-register-that-actually-works.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 11: Requirements: From Customer Need to Testable Specification](part-2-the-framework/11-requirements-from-customer-need-to-testable-specification.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 11: Requirements: From Intent to Testable Specification](part-2-the-framework/11-requirements-from-intent-to-testable-specification.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails](part-2-the-framework/12-slack-flow-and-why-efficiency-thinking-fails.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 13: Architecture as Delivery Infrastructure](part-2-the-framework/13-architecture-as-delivery-infrastructure.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 13: Architecture, Change, and Technical Debt Governance](part-2-the-framework/13-architecture-change-and-technical-debt-governance.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 14: The Delivery Model](part-2-the-framework/14-the-delivery-model.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 15: Quality as a System Property](part-2-the-framework/15-quality-as-a-system-property.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 16: Governance, Guardrails, and Decision Authority](part-2-the-framework/16-governance-guardrails-and-decision-authority.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 17: Teams, Cognitive Load, and Organisation for Flow](part-2-the-framework/17-teams-cognitive-load-and-organisation-for-flow.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 18: Communication, Information Flow, and Documentation](part-2-the-framework/18-communication-information-flow-and-documentation.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 19: Technical Debt and Change Management](part-2-the-framework/19-technical-debt-and-change-management.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 20: Capability, People, and Building for the Long Term](part-2-the-framework/20-capability-people-and-building-for-the-long-term.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 21: Portfolio Flow and Prioritisation](part-2-the-framework/21-portfolio-flow-and-prioritisation.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 22: Business Alignment, Economics, and the Customer](part-2-the-framework/22-business-alignment-economics-and-the-customer.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 23: AI, Automation, and Human Accountability](part-2-the-framework/23-ai-automation-and-human-accountability.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 17: Teams, Distributed Ownership, and Capability Risk](part-2-the-framework/17-teams-distributed-ownership-and-capability-risk.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 18: Commercial Context, AI, and Human Accountability](part-2-the-framework/18-commercial-context-ai-and-human-accountability.md) |
 | [Part Three: Making It Stick](part-3-making-it-stick/index.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 24: The Leader Who Has to Change](part-3-making-it-stick/24-the-leader-who-has-to-change.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 25: Assessing Readiness and Adopting Progressively](part-3-making-it-stick/25-assessing-readiness-and-adopting-progressively.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 26: Common Failure Modes and Anti-Patterns](part-3-making-it-stick/26-common-failure-modes-and-anti-patterns.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 27: Measuring What Actually Matters](part-3-making-it-stick/27-measuring-what-actually-matters.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 28: What Firmitas Cannot Fix](part-3-making-it-stick/28-what-firmitas-cannot-fix.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 29: The Long View](part-3-making-it-stick/29-the-long-view.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 19: The Leader Who Has to Change](part-3-making-it-stick/19-the-leader-who-has-to-change.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 20: Assessing Readiness and Adopting Progressively](part-3-making-it-stick/20-assessing-readiness-and-adopting-progressively.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 21: Anti-Patterns and Measuring What Matters](part-3-making-it-stick/21-anti-patterns-and-measuring-what-matters.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 22: What Firmitas Cannot Fix](part-3-making-it-stick/22-what-firmitas-cannot-fix.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 23: The Long View](part-3-making-it-stick/23-the-long-view.md) |
 | [Appendices](appendices/index.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix A: Glossary of Terms](appendices/a-glossary-of-terms.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix B: Firmitas Templates](appendices/b-firmitas-templates.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix C: Architectural Principles for Firmitas](appendices/c-architectural-principles-for-firmitas.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix D: Minimal, Balanced, and Regulated Firmitas Profiles](appendices/d-minimal-balanced-and-regulated-firmitas-profiles.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix A: The Twelve Principles](appendices/a-the-twelve-principles.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix B: Glossary of Terms](appendices/b-glossary-of-terms.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix C: Firmitas Instruments and Templates](appendices/c-firmitas-instruments-and-templates.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix D: Operating Profiles and Regulatory Assurance](appendices/d-operating-profiles-and-regulatory-assurance.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Appendix E: End-to-End Worked Example](appendices/e-end-to-end-worked-example.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix F: Leadership and Delivery Anti-Patterns Firmitas Is Designed to Prevent](appendices/f-leadership-and-delivery-anti-patterns-firmitas-is-designed-to-prevent.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix G: Bibliography and Further Reading](appendices/g-bibliography-and-further-reading.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix H: Engineering Practice Across Disciplines](appendices/h-engineering-practice-across-disciplines.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix I: Quality, Regulation, and Assurance](appendices/i-quality-regulation-and-assurance.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix F: Further Reading: Where to Start](appendices/f-further-reading-where-to-start.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Appendix G: Full Bibliography](appendices/g-full-bibliography.md) |
 
 [[CAPTION:Table]] The contents of Firmitas.

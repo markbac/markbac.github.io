@@ -78,36 +78,20 @@ The next programme failed in the same way.
 
 What happened here was not unusual. The same sequence - honest assessment, noted risks, unchanged date, deferred decisions, accumulated failure, surprised senior management, blame distributed downward - plays out across engineering organisations in every sector, at every scale, with a consistency that suggests it is not a series of individual failures but a single systemic one.
 
-The engineers on this programme were not incompetent. The programme manager was not negligent. The programme board members were not indifferent to the outcome. Everyone involved was doing what their system had shaped them to do. The engineers produced an honest assessment and flagged the risks because that was their job. The programme board noted the risks and moved on because that was what programme boards in their organisation did with risk registers. The commercial director held the date because dates in fixed-price contracts are not moved without significant commercial and reputational cost. The lessons-learned exercise blamed process rather than structure because blaming process produces recommendations that are easier to implement than the ones that would actually change the outcome.
+The engineers on this programme were not incompetent. The programme manager was not negligent. The programme board members were not indifferent to the outcome. Everyone involved was doing what their system had shaped them to do. The engineers produced an honest assessment and flagged the risks because that was their job. The programme board noted the risks and moved on because that was what programme boards in their organisation did with risk registers. The commercial director held the date because moving dates in fixed-price contracts carries real commercial and reputational cost. The lessons-learned exercise blamed process rather than structure because process changes are easier to adopt than structural ones.
 
 Each individual in this story behaved rationally within the system they were in. The system produced a predictable failure. The failure was attributed to the individuals. The system was adjusted at the edges. The next programme began.
 
 ---
 
-There is a variant of this pattern worth naming, because it produces an additional layer of cost that is rarely counted.
+This book is about why programmes fail in the way this one did - and what it takes to build organisations where that failure pattern is no longer the default.
 
-When an organisation delivers for a third party - a customer, a client under contract - the overrun carries a defined, bounded cost. Contractual penalties, reputational damage, a difficult client relationship. Real costs, but contained ones. The delivering organisation bears those costs and moves on. The failure is painful but it does not reach inside the business and damage its ability to operate.
+The answer is not better risk register templates, more frequent programme reviews, or a revised escalation protocol. Those are the responses of an organisation that has identified the symptoms and misidentified the cause.
 
-When an organisation delivers a product or platform for its own use - building the infrastructure it needs to run as a business - the overrun hits twice. The first hit is the delivery overrun. The second is the operational consequence: every week the platform does not exist is a week the business operates on workarounds, on legacy systems, on manual processes, on capabilities it does not yet have. And when the platform eventually arrives - built under cost pressure, with risks deferred, with quality shortcuts taken to hit a date - it becomes the infrastructure the business depends on. The technical debt is not deferred to a future project. It is baked into the system that now runs the business. The cost of delivery decisions made under pressure becomes an ongoing operational cost that the project budget never captured and the lessons-learned exercise never measured.
+The cause is structural. The people who made the decisions that determined the outcome of this programme did not bear the consequences of those decisions. The commercial director who committed to the date did not write the firmware. The programme board members who filed the risk register did not spend six weeks on rework. The account team who won the contract did not spend month seven integrating a system in a test environment that should have arrived in month two.
 
-Organisations delivering for their own use tend to feel the consequences of poor delivery more acutely for this reason. They take the full hit - delivery cost, operational lateness cost, and the long-term cost of what was built under pressure - with none of the insulation that the distance between a delivering organisation and an external client provides. That proximity to consequence can, when leadership is willing to act on it, create the conditions for more honest delivery governance. It does not always do so. The same failure patterns occur. But the cost of them is harder to ignore.
+This separation between decision-makers and those who live with the consequences is the predictable product of how most engineering organisations are structured. Authority flows upward while operational knowledge stays close to the work. Those who best understand what a programme requires hold the least authority to act on that understanding. Those with the authority to act have the least visibility into what the work actually demands.
 
----
+Firmitas is built on a straightforward conviction: aligning delivery decision authority with the knowledge required to exercise it well is the primary structural challenge of engineering governance. Everything else in this book follows from that alignment.
 
-This book is about why programmes fail in the way this one did - and what it would take to build organisations where that failure pattern is no longer the default.
-
-The answer is not better risk register templates. It is not more frequent programme reviews. It is not a revised escalation protocol. These are the responses of an organisation that has correctly identified the symptoms and incorrectly identified the cause.
-
-The cause is structural. The people who made the decisions that determined the outcome of this programme were not the people who bore the consequences of those decisions. The commercial director who committed to the date did not write the firmware. The programme board members who filed the risk register did not spend six weeks on rework. The account team who won the contract did not spend month seven integrating a system in a test environment that should have been available in month two.
-
-This separation - between the people who make delivery decisions and the people who live with the consequences of those decisions - is not an accident. It is the predictable product of how most engineering organisations are structured. Authority flows upward. Knowledge stays down. The people with the most accurate understanding of what a programme requires have the least authority to act on that understanding. The people with the most authority to act have the least visibility of what the programme actually needs.
-
-Firmitas is built on the conviction that closing that gap - aligning the authority to make delivery decisions with the knowledge required to make them well - is the primary structural challenge of engineering programme governance. Everything else in this book follows from that conviction.
-
-The next chapter examines the belief that most commonly prevents that gap from being closed: the assumption that engineers are being conservative, that their estimates are negotiating positions, and that pressure will extract the real number.
-
-It is almost always wrong. Understanding why - and understanding the specific, measurable damage it causes - is where the structural argument begins.
-
----
-
-*End of Chapter 1*
+The next chapter examines the assumption that most commonly keeps that gap open: the belief that engineering estimates are negotiating positions, and that management pressure extracts the real number. Understanding why that assumption fails - and the measurable damage it causes - is where the structural argument begins.

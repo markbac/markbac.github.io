@@ -96,7 +96,7 @@ The organisation is not failing dramatically. It is failing gradually, in ways t
 
 ## What learning would actually look like
 
-The contrast with an organisation that learns correctly from programme failure is instructive, not because it is common - it is not - but because it illustrates what the diagnostic process would need to be capable of producing in order to generate the right lesson.
+The contrast with an organisation that learns from programme failure is instructive. It is rare, yet it shows what a diagnostic review must examine to produce the right lesson.
 
 A governance structure that learns correctly from the programme in Chapter 1 would ask different questions in the lessons-learned exercise.
 
@@ -114,22 +114,12 @@ The outcome, over subsequent programmes, is measurably different. Not perfect - 
 
 ---
 
-## The original claim
+## Breaking the cycle
 
-Part One has now described the specific structural mechanism that Firmitas is built to address.
+Chapters 1 to 5 have traced the full anatomy of preventable programme failure. Delivery commitments are made by people who do not have to keep them. The gap between commercial aspiration and engineering assessment is suppressed rather than managed. Governance forums receive timely risk information and treat it as a status update rather than a decision request. When the programme overruns, the post-mortem attributes the failure to execution rather than governance, adding tighter controls and heavier reporting that degrade trust for the programme after that.
 
-Engineering programmes fail when the people who make delivery commitments are not the people who have to keep them. When the gap between honest engineering assessment and commercial commitment is treated as a fact to be suppressed rather than a risk to be managed. When the governance structure receives accurate, timely information about programme risk and does not generate the decisions that information requires. When the failure that results is attributed to execution rather than governance. And when the lesson drawn from that failure makes the next one more likely - by adding process without changing behaviour, by tightening control without aligning authority with knowledge, by reducing trust in engineering judgement without examining the conditions that produced the judgement it distrusts.
+This pattern does not require incompetent engineers or malicious leaders. Capable, well-intentioned people produce it reliably whenever their organisation separates authority from operational knowledge and insulates decision-makers from the consequences of their choices.
 
-This is not a description of incompetent organisations or bad people. It is a description of a structural problem that affects capable organisations with well-intentioned people across every sector, at every scale, producing outcomes that nobody wanted and that could have been avoided if the system had been designed differently.
+The people closest to the work almost always see the failure coming. The structural question is whether the system routes their knowledge to those with the authority to act - and whether leadership treats that knowledge as a decision obligation rather than paperwork to file.
 
-The people closest to the work almost always know what is wrong. The question is whether the system allows that knowledge to reach the people who can act on it - and whether those people, when they receive it, have the operational understanding and the governance discipline to treat it as the decision request it is rather than the reporting artefact it is so often mistaken for.
-
-Firmitas is the structural response to that question. Not a process to be installed. Not a methodology to be adopted. A framework built on an explicit philosophy about where knowledge lives, who should own commitments, how governance should treat risk information, and what leadership actually means in the context of systems that consistently produce outcomes their participants did not intend.
-
-Part Two describes that framework. Every element of it connects back to what Part One has described. The principles are not values. They are structural positions. The governance model is not a preference. It is the direct response to a specific governance failure. The estimation approach, the risk register treatment, the delivery model, the team design - each is built around the specific failure mechanism that the programme in Chapter 1 so faithfully illustrated.
-
-The framework cannot prevent all programme failures. Complex systems operating under genuine uncertainty will always produce some outcomes that could not have been predicted or prevented. What the framework is designed to prevent is the specific, common, and entirely avoidable failure of accurate information not reaching the people who need to act on it - and of the people who needed to act on it not doing so.
-
-That failure is not inevitable. It is structural. Structural problems have structural solutions.
-
-Part Two is the solution.
+Answering that question requires stepping back from individual templates and ceremonies to establish the systems discipline and foundational principles that constrain every mechanism in Firmitas. Chapter 6 sets out those twelve principles.

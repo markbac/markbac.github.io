@@ -4,18 +4,22 @@
   "Guidelines": "Engineering guidelines: how to plan, design, build, review, release and run software.",
   "Standards": "Coding and platform standards for C, Python, MISRA, LwM2M and constrained IoT devices.",
   "Guides": "Long-form guides and deep dives: architecture, IoT, cyber security, testing, Git and ways of working.",
-  "Firmitas": "A framework for sustainable engineering delivery: why programmes fail, and how to design for success.",
+  "Firmitas": "Book I: A framework for sustainable engineering delivery - why programmes fail, and how to design for success.",
+  "Utilitas": "Book II: A framework for customer value and engineering economics - building the right thing at the right lifecycle cost.",
+  "Venustas": "Book III: A framework for architectural coherence and engineering craft - designing systems and cultures that endure.",
+  "AI Engineering Playbook": "Shared trilogy companion: AI governance (Firmitas), lifecycle TCO (Utilitas) and comprehension craft (Venustas).",
   "Architecture Handbook": "Patterns, principles, API design and governance for software architecture.",
   "Primers": "Short introductions to architecture, cloud, IoT, security and methods. The Tech 101s.",
   "Glossary": "Terms used across software, IoT and architecture: a page per letter, then numbers and symbols.",
   "Templates & Checklists": "Checklists and templates: design, code review, definition of done and ready, defects.",
   "Tech Radar": "The technologies, tools and methods I adopt, trial, assess or hold.",
+  "Bibliography": "Books, seminal papers and engineering standards informing Firmitas, Utilitas and Venustas.",
 } -%}
 {%- macro first_url(item) -%}
   {%- if item.url -%}{{ item.url | url }}{%- elif item.children -%}{{ first_url(item.children | first) }}{%- endif -%}
 {%- endmacro -%}
 {#- The navigation's top level groups the sections (site.groups in py-doc.yml): a card for each section. -#}
-{%- set groups = ["Ways of working", "Learn", "Reference"] -%}
+{%- set groups = ["Ways of working", "Books", "Learn", "Reference"] -%}
 <div class="home-cards">
   {%- for top in nav if not top.is_homepage and top.title != "Home" %}
     {%- for item in (top.children if top.title in groups else [top]) %}
