@@ -56,7 +56,7 @@ if (g_motor_hal->read_window_ma(&current_ma) == HAL_OK) {
 }
 ```
 
-Neither `motor_hal` nor `heater_policy_eval` knows a customer name or a PCB revision letter. Every new regional operator adds a signed 48-byte policy file and zero C branches.
+Neither `motor_hal` nor `heater_policy_eval` knows a customer name or a PCB revision letter. Every new regional operator adds a 48-byte policy block (plus its 64-byte signature) and zero C branches.
 
 ---
 

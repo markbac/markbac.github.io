@@ -18,7 +18,7 @@ Even on a microcontroller with `64 KB` of RAM and `2 KB/day` of radio budget, fo
 
 ### 1. Persistent post-mortem crash and reset tombstones
 
-Every unexpected reset - hard fault, stack overflow guard hit, watchdog timeout, brown-out comparator trip, or failed assertion - must record a compact, CRC-protected **Crash Tombstone (`128` to `256` bytes)** in retained `.noinit` SRAM, persisted safely to a dedicated non-volatile flash ring on the **next clean early boot**:
+Every unexpected reset - hard fault, stack overflow guard hit, watchdog timeout, brown-out comparator trip, or failed assertion - must record a compact, CRC-protected **Crash Tombstone (`64` bytes in the layout below)** in retained `.noinit` SRAM, persisted safely to a dedicated non-volatile flash ring on the **next clean early boot**:
 
 ```c
 typedef struct {
@@ -32,6 +32,8 @@ typedef struct {
     uint8_t  fsm_ring[16][2];  /* Last 16 (state_id, event_id) transitions */
     uint32_t crc32;            /* Integrity check across fields above */
 } crash_tombstone_t;
+
+_Static_assert(sizeof(crash_tombstone_t) == 64, "tombstone layout changed");
 
 __attribute__((section(".noinit"))) static crash_tombstone_t g_tombstone;
 ```
