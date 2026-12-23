@@ -26,7 +26,7 @@ No single reckless shortcut had ruined SignalCore-V3. Every step on the road fro
 
 Operator Two needed French-standard heater duty-cycle thresholds and a slightly different cellular heartbeat interval. Rather than factoring operator policy out into a clean capability configuration schema, an engineer under a tight tender window wrapped seventeen lines of C in `#ifdef CUST_OP2_HEATER`. It passed tests and shipped on Friday.
 
-Over the next twenty-eight months, three PCB component substitutions (driven by ADC and power-supervisor lead times) and eleven regional customer wins added twenty-eight more conditional compilation flags (`#if defined(HW_REV_C) && !defined(CUST_NORDIC_LP) || defined(LEGACY_MODEM_V2)`).
+Over the next twenty-eight months, three PCB component substitutions (driven by ADC and power-supervisor lead times) and eleven regional network deployments across those operators added twenty-eight more conditional compilation flags (`#if defined(HW_REV_C) && !defined(CUST_NORDIC_LP) || defined(LEGACY_MODEM_V2)`).
 
 Mathematically, twenty-nine boolean compile flags define over half a billion possible source combinations; operationally, twenty-two distinct firmware binaries were actively shipped to factories and field fleets. Fixing a single buffer-framing edge case in the telemetry serialiser now broke compilation on four regional variants nobody had loaded onto a bench in eight months.
 

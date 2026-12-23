@@ -37,7 +37,7 @@ Spending `£1.15` on silicon saves `£3.40` on day-one battery BOM **and** `£16
 
 Mechanical cost reductions that complicate installation or environmental sealing fail field economics almost immediately.
 
-Suppose replacing a fiddly cable-gland terminal block (`£1.40` BOM, `14 minutes` trackside wiring in cold rain, `3%` human torque/seal error rate) with a keyed bayonet `IP68` quick-connect receptacle adds `£3.10` to unit BOM (`+£1.70` delta).
+Suppose replacing a fiddly cable-gland terminal block (`£1.40` BOM, `14 minutes` trackside wiring in cold rain, `3%` human torque/seal error rate) with a keyed bayonet `IP68` quick-connect receptacle costs `£3.10` (`+£1.70` unit BOM delta).
 
 Check the customer and warranty side of the ledger:
 
@@ -48,9 +48,9 @@ Net economic gain from the `£1.70` connector upgrade: **`+£15.24` per unit** a
 
 ### 4. Design for Testability (`DFT`) on PCB/firmware versus factory floor cost
 
-Contract manufacturers bill assembly lines by machine-seconds and bench-operator minutes. Designing `£0.35` of pogo-pin test pads, hardware self-test loopback muxes, and fast parallel JTAG/SWD factory provisioning firmware (`£28,000` NRE) cuts per-unit end-of-line calibration and cryptographic identity injection from `210 seconds` to `22 seconds` (`saving £2.80` per unit in factory test charges).
+Contract manufacturers bill assembly lines by machine-seconds and bench-operator minutes. Designing `£0.35` of pogo-pin test pads, hardware self-test loopback muxes, and fast parallel JTAG/SWD factory provisioning firmware (`£28,000` NRE) cuts per-unit end-of-line calibration and cryptographic identity injection from `210 seconds` to `22 seconds` (`£2.80` gross factory test saving, or `£2.45` net per unit after the `£0.35` pads).
 
-Above `10,000` units, that collaboration between PCB layout, factory firmware, and production engineering pays back completely in Year 1 and yields `£250,000+` across a `100,000`-unit run while eliminating manual calibration escapes.
+Above `11,400` units, that collaboration between PCB layout, factory firmware, and production engineering pays back completely in Year 1 and yields `£217,000` net across a `100,000`-unit run while eliminating manual calibration escapes.
 
 ### 5. Supply-chain dual-sourcing NRE versus component shortage Cost of Delay
 

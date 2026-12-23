@@ -51,7 +51,7 @@ Static dependency graphs only see explicit `#include` or `import` statements. Th
 - When `adc_driver.c` and `adc_driver.h` change together `80%` of the time, that is expected local cohesion inside one module.
 - When `firmware/src/motor_sampler.c` and `cloud-ingest/parsers/frame_v3.py` and `factory-rig/cal_test.cs` change together on **eleven out of fourteen tickets**, you have uncovered a **severe architectural leak across three team boundaries**!
 
-Temporal coupling makes Chapter 1's invisible `I2C`/cloud-version-filter tangle show up in hard numbers before an outage occurs. Whenever distant files exhibit > `40%` co-change coupling across more than ten commits, extract the shared secret into a single versioned schema or deep module.
+Temporal coupling makes Chapter 1's invisible `I2C`/cloud-version-filter tangle show up in hard numbers before an outage occurs. Whenever distant files exhibit >= `30%` co-change coupling across more than ten commits, extract the shared secret into a single versioned schema or deep module.
 
 ---
 

@@ -33,7 +33,7 @@ Compare two real trade-offs across a **low-volume specialist industrial system (
 
 | Engineering Choice | Low Volume (`2,000` units) | High Volume (`200,000` units) |
 | :--- | :--- | :--- |
-| **Option 1: Pre-certified cellular module (`£14.50` BOM, `£25k` NRE/cert)** vs **discrete chipset design (`£7.20` BOM, `£190k` RF NRE + lab cert)** | Module total: `£54k`. Discrete total: `£204.6k`. **Module wins by `£150.6k`** (breakeven sits at `~22,600` units). | Module total: `£2.925m`. Discrete total: `£1.63m`. **Discrete wins by `£1.295m`** (provided RF skill exists in-house). |
+| **Option 1: Pre-certified cellular module (`£14.50` BOM, `£25k` NRE/cert)** vs **discrete chipset design (`£7.20` BOM, `£190k` RF NRE + lab cert)** | Module total: `£54k`. Discrete total: `£204.4k`. **Module wins by `£150.4k`** (breakeven sits at `~22,600` units). | Module total: `£2.925m`. Discrete total: `£1.63m`. **Discrete wins by `£1.295m`** (provided RF skill exists in-house). |
 | **Option 2: Automated pogo-pin factory test & crypto-provisioning jig (`£38k` NRE, `25s` test = `£0.45`/unit)** vs **manual cable bench test (`£4k` NRE, `240s` test = `£4.10`/unit)** | Automated: `£38.9k`. Manual: `£12.2k`. **Manual bench harness wins by `£26.7k`** (breakeven sits at `~9,300` units). | Automated: `£128k`. Manual: `£824k` (plus human calibration escapes). **Automated jig wins by `£696k`**. |
 
 [[CAPTION:Table]] How fleet volume reverses optimal hardware and manufacturing NRE-versus-unit-cost choices.
@@ -53,7 +53,7 @@ Run the numbers honestly. Suppose unit manufacturing cost is `£42`, gross selli
 
 If weak built-in diagnostics cause just **`2%` of a `100,000`-unit fleet per year** to appear silent or suspect - even if half are "No Fault Found" mast blackspots or loose external cables that could have been diagnosed remotely with `£35,000` of firmware health counters and last-gasp power telemetry - annual field call-out cost is:
 
-$$100,000 \times 2\% \times £180 = £360,000 \text{ per year} \quad (\approx £1.48\text{m PV over 5 years at } 12\%)$$
+$$100,000 \times 2\% \times £180 = £360,000 \text{ per year} \quad (\approx £1.30\text{m PV over 5 years at } 12\%)$$
 
 Observability, cryptographic remote reset safety, dual-bank rollback, and clear local fault codes are not "nice-to-have technical polish". They are high-yield insurance policies against the single largest Destroyer of physical-digital margin.
 

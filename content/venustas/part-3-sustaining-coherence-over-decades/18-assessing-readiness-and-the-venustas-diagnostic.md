@@ -22,7 +22,7 @@ The **Venustas Craft and Coherence Diagnostic** evaluates twenty-five observable
   *Evidence check:* Ask your most recent joiner to walk through the last module they modified.
 - **Q2.** Do internal interfaces hide silicon, database, and protocol secrets behind narrow, SI-unit-explicit contracts rather than leaking raw register counts or chatty setup sequences?
   *Evidence check:* Sample three core headers/interfaces for leaked vendor types or unscaled raw integers.
-- **Q3.** Are customer, regional, and PCB variations driven through clean HAL bindings and validated policy data rather than `#ifdef` customer/board forks scattered across domain code?
+- **Q3.** Are customer, regional, and PCB variations driven through clean HAL bindings and validated policy data rather than `#ifdef` customer/board forks scattered across domain code (`0` domain `#ifdef` forks)?
   *Evidence check:* Count `#ifdef` / `#if defined` directives inside `src/domain` or application directories.
 - **Q4.** Is architectural coherence stewarded by active, bought-in **in-team ARB** practitioners rather than either local anarchy or detached external tribunals?
   *Evidence check:* Check whether ARB reviewers actively ship/steward code and hardware inside the product stream.
@@ -41,7 +41,7 @@ The **Venustas Craft and Coherence Diagnostic** evaluates twenty-five observable
   *Evidence check:* Check CI build gates for stack/flash budget enforcement and grep for ad-hoc dynamic allocation.
 - **Q9.** Are firmware-to-cloud and inter-MCU wire contracts versioned, schema-generated (`e.g. CBOR / Protobuf`), and backward-compatible across multi-year fleet coexistence?
   *Evidence check:* Verify whether cloud and firmware can deploy out of lockstep without version-string hacks.
-- **Q10.** Are Design for Manufacture and Test (`DFM / DFT`) and gloved 10-minute field serviceability (keyed *poka-yoke* connectors, single-side pogo pads, captive fasteners) engineered in from Phase 1?
+- **Q10.** Are Design for Manufacture and Test (`DFM / DFT`, `< 45s` factory test) and gloved `< 10m` field serviceability (keyed *poka-yoke* connectors, single-side pogo pads, captive fasteners) engineered in from Phase 1?
   *Evidence check:* Time an end-of-line factory test and a simulated wet-glove field unit swap.
 
 ---
@@ -84,7 +84,7 @@ The **Venustas Craft and Coherence Diagnostic** evaluates twenty-five observable
   *Evidence check:* Inspect cross-site PRs and `ICD` ownership splits.
 - **Q23.** Do internal developer platforms and HIL tools earn voluntary adoption by being the fastest, lowest-friction path rather than relying on management mandates?
   *Evidence check:* Ask stream leads whether shared platform tools speed them up or slow them down.
-- **Q24.** Are senior/principal engineers actively mentoring via collaborative boundary critiques and rotating `ADR` authorship (`dual systems thinking`) rather than acting as lone heroic bottleneck fixers?
+- **Q24.** Are senior/principal engineers actively mentoring via collaborative boundary critiques and rotating `ADR` authorship (`dual systems thinking`, maintaining `Bus Factor >= 3` on critical subsystems) rather than acting as lone heroic bottleneck fixers?
   *Evidence check:* Check bus-factor trends and who authored the last five `ADRs`.
 - **Q25.** Do engineers have at least **three to four uninterrupted hours of meeting-free deep work daily**, free from status-readout call sprawl?
   *Evidence check:* Open the actual calendars of four senior/mid engineers from last week.

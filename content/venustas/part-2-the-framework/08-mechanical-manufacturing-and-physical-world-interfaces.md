@@ -10,7 +10,7 @@ In physical-digital products, **mechanics, thermal paths, radio physics, factory
 
 ---
 
-## Designing with physical physics, never against it
+## Designing with physical reality, never against it
 
 Four physical interfaces require joint mechanical, electronic, and firmware sign-off before prototype enclosures are machined or moulded:
 
@@ -40,7 +40,7 @@ flowchart LR
 ```
 
 1. **Physical *poka-yoke* (mistake-proofing):** If a battery harness, sensor lead, or daughterboard *can* physically mate backwards or shifted by one pin under factory shift pressure, eventually it *will*. Use keyed, colour-differentiated connectors and asymmetric mounting bosses so incorrect assembly is physically impossible.
-2. **Single-sided automated test access:** Place `100%` of factory power, programming (`SWD / JTAG`), serial command, and analogue calibration test pads on one PCB side with >= `1.27 mm` centres and fiducials, allowing a clam-shell pogo-pin fixture to power, flash, self-test, and calibrate a board in twenty seconds without human cable plugging.
+2. **Single-sided automated test access:** Place `100%` of factory power, programming (`SWD / JTAG`), serial command, and analogue calibration test pads on one PCB side with >= `1.0 mm` diameter on >= `2.54 mm` centres and fiducials, allowing a clam-shell pogo-pin fixture to power, flash, self-test, and calibrate a board in under forty-five seconds without human cable plugging.
 3. **Built-in factory self-test and cryptographic serialisation mode:** Ship production firmware with a lockable factory test command interface (`disabled permanently via eFuse/OTP bit after end-of-line pass`) that exercises every sensor bus, flash chip, radio RSSI loopback, watchdog path, and hardware security element (`injecting unique X.509 device identity and binding it atomically to the laser-etched enclosure QR/NFC UID`).
 4. **Maintainability in gloved hands (`Design for Service`):** Never require a field technician on a ladder in sleet to juggle four loose `M3` washers, peel silicone sealant, or probe internal headers to replace a battery cassette or verify power. Use captive quarter-turn or Torx fasteners, externally visible sealed light-pipes, and modular replaceable wear packs.
 

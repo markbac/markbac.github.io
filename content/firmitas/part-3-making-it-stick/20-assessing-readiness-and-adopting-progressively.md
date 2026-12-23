@@ -123,7 +123,7 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 **Q24.** Following your last major programme miss, did accountability land on the governance decisions that set the constraints rather than solely on execution teams?
 *Evidence check:* Compare the root commitment/governance decision-maker against who absorbed the post-mortem blame.
 
-**Q25.** Over your last three challenged estimates, did management compression prove closer to actual delivery duration than engineering's original most-likely figure?
+**Q25.** Over your last three challenged estimates, did engineering's original most-likely figure prove closer to actual delivery duration than management's compressed target?
 *Evidence check:* Compare original conditional estimates, compressed targets, and actual completion dates.
 
 ---
@@ -138,7 +138,7 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 ## Interpreting scores and clusters
 
 - **22–25:** Strong structural health; use remaining Nos for targeted continuous improvement.
-- **17–21:** Capable foundation carrying active, localized structural risks in one or two dimensions.
+- **17–21:** Capable foundation carrying active, localised structural risks in one or two dimensions.
 - **12–16:** Reporting looks calmer than operational reality; address Dimensions 1 and 2 urgently before downstream rework compounds.
 - **7–11:** Delivery currently relies on personal heroics rather than sustainable systems; burnout and surprise slips are likely.
 - **0–6:** Classic Chapter 1 conditions across most systems; intervene on one bounded pilot programme first.
@@ -155,9 +155,9 @@ Pay close attention to **where Nos cluster**:
 
 Close diagnostic gaps incrementally across four stages:
 
-1. **Stage 1 - Localised programme discipline (Scores 7–12):** One willing sponsor and programme lead establish conditional three-point estimates, trigger-dated risk/issue registers, and exception-driven board agendas on a single programme. Credibility comes from calmer execution, not org-wide mandates.
-2. **Stage 2 - Cross-discipline alignment (Scores 12–17):** Explicit RBS decomposition (Chapter 11), versioned ICDs and ADRs (Chapter 13), in-team ARBs (Chapter 16), and aligned stream/subsystem boundaries (Chapter 17) connect hardware, firmware, software, and operations cleanly.
-3. **Stage 3 - Portfolio and commercial integration (Scores 17–22):** Fixed-price tender guardrails, honest pre-signed date protocols, portfolio WIP limits, and lifecycle economics (Chapters 9 and 18) align executive commercial behaviour with delivery reality.
+1. **Stage 1 - Localised programme discipline (Scores 0–11):** One willing sponsor and programme lead establish conditional three-point estimates, trigger-dated risk/issue registers, and exception-driven board agendas on a single programme. Credibility comes from calmer execution, not org-wide mandates.
+2. **Stage 2 - Cross-discipline alignment (Scores 12–16):** Explicit RBS decomposition (Chapter 11), versioned ICDs and ADRs (Chapter 13), in-team ARBs (Chapter 16), and aligned stream/subsystem boundaries (Chapter 17) connect hardware, firmware, software, and operations cleanly.
+3. **Stage 3 - Portfolio and commercial integration (Scores 17–21):** Fixed-price tender guardrails, honest pre-signed date protocols, portfolio WIP limits, and lifecycle economics (Chapters 9 and 18) align executive commercial behaviour with delivery reality.
 4. **Stage 4 - Enduring system stewardship (Scores 22–25):** Deliberate slack, candid post-mortems, and long-term capability stewardship are internalised into everyday organisational habit rather than treated as an external framework.
 
 ---

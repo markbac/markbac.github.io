@@ -64,21 +64,21 @@ These seven plain-text Markdown worksheets put the Part Two and Part Three instr
 - **Discount Rate (`r`) / Horizon (`N`):** [12%] / [5 years]
 - **Status-Quo ("Do Nothing") Cash Bleed:** [-£XXXk / year] ([Explain lost margin, manual triage, or warranty burn])
 
-## 1. Eight-Bucket Lifecycle TCO & Return (`£`)
+## 1. Eight-Bucket Lifecycle TCO & Return (`£`, All Multi-Year Rows Discounted at `r = 12%`)
 
 | Cost / Revenue Bucket | Downside (`P10`) | Base Case (`P50`) | Upside (`P90`) | Primary Driver / Cross-Silo Note |
 | :--- | :---: | :---: | :---: | :--- |
-| **Shipped Active Fleet Volume** | [18,000] | [38,000] | [65,000] | [Breakeven Volume = XX,XXX units] |
-| **1. Upfront NRE (HW/FW/SW/V&V)** | [-£720k] | [-£580k] | [-£510k] | [Includes AI/automation QA verification tax] |
-| **2. Tooling, Jigs & Lab Cert** | [-£160k] | [-£120k] | [-£110k] | [Includes £34k automated pogo-pin factory rig] |
-| **3. Unit BOM & Assembly (`x Vol`)** | [-£702k] | [-£1,406k] | [-£2,340k] | [£37.00 P50 BOM incl. +£1.70 IP68 connector] |
-| **4. Factory Test & Provisioning** | [-£9k] | [-£17k] | [-£28k] | [£0.45/unit automated vs £3.90 manual] |
-| **5. Comms & Cloud Op-Ex (`PV`)** | [-£95k] | [-£180k] | [-£290k] | [Edge FFT cuts cellular data by 85%] |
-| **6. Field Support, NFF & Warranty** | [-£180k] | [-£95k] | [-£65k] | [Target <= 0.4% annual RMA @ £180/visit] |
-| **7. Sustaining & Security Upkeep** | [-£210k] | [-£175k] | [-£150k] | [CRA / IEC 62443 patching + HIL upkeep] |
-| **8. End-of-Life / Disposal (`PV`)** | [-£18k] | [-£32k] | [-£50k] | [Battery cassette recycling reserve] |
-| **Gross Revenue / Savings (`PV`)** | [+£1,784k] | [+£3,245k] | [+£5,463k] | |
-| **Net Present Value (`NPV` @ `r`)** | **`-£310k`** | **`+£640k`** | **`+£1,920k`** | **Discounted Payback (P50): [Yr 3.1]** |
+| **Shipped Active Fleet Volume (`Y1–Y5`)** | [18,000] | [38,000] | [65,000] | [P50 Breakeven Volume = ~24,800 units] |
+| **1. Upfront NRE (`Y0`, HW/FW/SW/V&V)** | [-£720k] | [-£580k] | [-£510k] | [Includes AI/automation QA verification tax] |
+| **2. Tooling, Jigs & Lab Cert (`Y0`)** | [-£160k] | [-£120k] | [-£110k] | [Includes £34k automated pogo-pin factory rig] |
+| **3. Unit BOM & Assembly (`PV`)** | [-£513k] | [-£1,027k] | [-£1,710k] | [£39.50 / £37.50 / £36.50 BOM across Y1–Y5, discounted @ 12%] |
+| **4. Factory Test & Provisioning (`PV`)** | [-£6k] | [-£14k] | [-£23k] | [£0.50/unit automated across Y1–Y5, discounted @ 12%] |
+| **5. Comms & Cloud Op-Ex (`PV`)** | [-£90k] | [-£162k] | [-£252k] | [£25k / £45k / £70k per yr; edge FFT cuts data 85%] |
+| **6. Field Support, NFF & Warranty (`PV`)** | [-£198k] | [-£90k] | [-£54k] | [£55k / £25k / £15k per yr; target <= 0.4% RMA @ £180/visit] |
+| **7. Sustaining & Security Upkeep (`PV`)** | [-£198k] | [-£162k] | [-£144k] | [£55k / £45k / £40k per yr; CRA / IEC 62443 + HIL upkeep] |
+| **8. End-of-Life / Disposal (`Y5 PV`)** | [-£17k] | [-£31k] | [-£48k] | [£30k / £55k / £85k Year-5 cassette recycling reserve] |
+| **Gross Revenue / Savings (`PV`)** | [+£1,246k] | [+£2,794k] | [+£4,921k] | [£96 / £102 / £105 ASP across Y1–Y5, discounted @ 12%] |
+| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** | **Discounted Payback (P50): [Yr 2.3]** *(rows rounded to £1k)* |
 
 ## 2. Top Two Sensitivity Drivers & Early Falsifier Spikes
 
@@ -140,7 +140,7 @@ These seven plain-text Markdown worksheets put the Part Two and Part Three instr
 | Rank | Initiative | Weekly `CoD` (`£/wk`) | Remaining Bottleneck Wks | `CD3` Score | Forward Incremental `NPV` (Sunk Ignored) | Kill / Trigger Status | Decision |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | 1 | [Fleet Drain Patch] | £32k | 2 | `16,000` | +£840k | Healthy | **Continue (#1)** |
-| 2 | [PumpGuard-X3] | £45k | 10 | `4,500` | +£1,120k | Pilot trigger met | **Continue (#2)** |
+| 2 | [PumpGuard-X3] | £38k | 10 | `3,800` | +£1,120k | Pilot trigger met | **Continue (#2)** |
 | 3 | [Legacy Portal v4] | £6k | 14 | `428` | -£90k | Pilot orders < 40% floor | **KILL & Reallocate** |
 ```
 

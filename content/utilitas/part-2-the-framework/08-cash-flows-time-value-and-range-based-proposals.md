@@ -55,22 +55,34 @@ Look at two immediate engineering consequences hidden inside those seven numbers
 
 Because engineering duration, fleet sales volume, and field fault rates are uncertain before build, Utilitas **forbids single-point NPV approval**. Every significant product or architectural business case is presented as a **Three-Scenario Range Table** paired with **Breakeven Bounds**:
 
-| Metric (`12%` Discount, 5-Year Horizon) | Downside (`P10` Conservative) | Base Case (`P50` Likely) | Upside (`P90` Favourable) |
+| Metric (`12%` Discount, 5-Year Uniform Shipments) | Downside (`P10` Conservative) | Base Case (`P50` Likely) | Upside (`P90` Favourable) |
 | :--- | :--- | :--- | :--- |
-| **Upfront NRE & Certification** | `-£880k` (52 wks) | `-£700k` (44 wks) | `-£620k` (40 wks) |
-| **5-Year Shipped Volume** | `18,000` units | `38,000` units | `65,000` units |
-| **Net Unit Margin (after BOM & factory test)** | `£52` / unit | `£61` / unit | `£66` / unit |
-| **Annual Support, Cloud & Warranty Op-Ex** | `-£190k` / yr (`2.5%` fault) | `-£115k` / yr (`0.8%` fault) | `-£85k` / yr (`0.4%` fault) |
-| **Net Present Value (`NPV` @ `12%`)** | **`-£310k`** | **`+£640k`** | **`+£1,920k`** |
-| **Discounted Payback Period** | Not reached in 5 yrs | **Year 3.1** | **Year 2.0** |
+| **Upfront NRE & Certification (`Year 0`)** | `-£880k` (52 wks) | `-£700k` (44 wks) | `-£620k` (40 wks) |
+| **5-Year Shipped Volume (`Y1–Y5` uniform)** | `18,000` units (`3,600/yr`) | `38,000` units (`7,600/yr`) | `65,000` units (`13,000/yr`) |
+| **Net Unit Margin (ASP minus BOM & test)** | `£56` / unit (`£96 - £40`) | `£64` / unit (`£102 - £38`) | `£68` / unit (`£105 - £37`) |
+| **Annual Support, Cloud & Warranty Op-Ex** | `-£135k` / yr (`2.5%` fault) | `-£115k` / yr (`0.8%` fault) | `-£125k` / yr (`0.4%` fault) |
+| **End-of-Life Disposal Reserve (`Year 5`)** | `-£30k` | `-£55k` | `-£85k` |
+| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** |
+| **Discounted Payback Period** | Not reached in 5 yrs | **Year 2.3** | **Year 0.9** |
 
-[[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre.
+[[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre (exact `12%` discounting, rounded to nearest `£1k`; full eight-bucket breakdown in Appendix C).
 
-Read what that compact table tells an investment committee in sixty seconds that a single cell reading `NPV = £641,218.92` completely conceals:
+To verify the Base Case (`P50`) line by hand, lay out the annual net cash flows across Years `0` through `5`: each year ships `7,600` units at `£64` net margin (`+£486.4k`) minus `£115.0k` annual Op-Ex = **`+£371.4k/year`**, with `-£55.0k` disposal in Year `5` (`+£316.4k`):
 
-- **The base case is solidly profitable (`+£640k`),** clearing the `12%` hurdle rate comfortably.
-- **Downside exposure is real (`-£310k`) and bounded,** driven primarily by two variables: whether 5-year volume drops below the **breakeven threshold of `~24,500` units**, and whether annual field fault rate creeps from `0.8%` to `2.5%`.
-- **Governance action becomes crystal clear:** Before committing `£700k`, spend `£25k` validating customer pilot orders above `25,000` units and protecting environmental/battery reliability in Phase 1 so the `2.5%` fault tail is engineered out early!
+| Base Case (`P50`) Cash Flow (`£k`) | `Year 0` | `Year 1` | `Year 2` | `Year 3` | `Year 4` | `Year 5` | **Total / NPV** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Undiscounted Net Cash Flow** | `-700.0` | `+371.4` | `+371.4` | `+371.4` | `+371.4` | `+316.4` | `+1,102.0` |
+| **Discount Factor (`r = 12%`)** | `1.000` | `0.893` | `0.797` | `0.712` | `0.636` | `0.567` | — |
+| **Present Value (`PV`)** | `-700.0` | `+331.6` | `+296.1` | `+264.4` | `+236.0` | `+179.5` | **`+607.6`** |
+| **Cumulative Discounted Cash Flow** | `-700.0` | `-368.4` | `-72.3` | `+192.0` | `+428.1` | `+607.6` | **Payback: Yr 2.3** |
+
+[[CAPTION:Table]] Year-by-year Base Case (`P50`) discounted cash-flow verification (`NPV ≈ +£608k`).
+
+Read what that compact pair of tables tells an investment committee in sixty seconds that a single cell reading `NPV = £607,614.28` completely conceals:
+
+- **The base case is solidly profitable (`+£608k`),** clearing the `12%` hurdle rate comfortably and reaching discounted payback in **Year 2.3**.
+- **Downside exposure is severe (`-£657k`) and bounded,** driven primarily by two variables: whether 5-year volume drops below the **Base Case breakeven threshold of `~24,800` units**, and whether annual field fault rate creeps from `0.8%` to `2.5%`.
+- **Governance action becomes crystal clear:** Before committing `£700k`, spend `£25k` validating customer pilot orders above `25,000` units and protecting environmental/battery reliability in Phase 1 so the `2.5%` fault tail is engineered out early.
 
 ---
 

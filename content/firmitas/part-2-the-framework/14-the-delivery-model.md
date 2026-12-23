@@ -32,17 +32,17 @@ Firmitas takes the opposite path: keep the **programme governance shell** lean a
 flowchart LR
     subgraph shell["The Firmitas Delivery Shell"]
         direction LR
-        SF["Structured\nFoundations\nAlignment,\nnot certainty"]
-        IDC["Iterative\nDevelopment\nCore\nLearning &\nintegration"]
-        RV["Rigorous\nValidation\nConfidence,\nnot discovery"]
+        SF["Structured<br>Foundations<br>Alignment,<br>not certainty"]
+        IDC["Iterative<br>Development<br>Core<br>Learning &<br>integration"]
+        RV["Rigorous<br>Validation<br>Confidence,<br>not discovery"]
 
-        SF -->|"Gate 1\nFoundations\nComplete"| IDC
-        IDC -->|"Gate 2\nDevelopment\nComplete"| RV
-        RV -->|"Gate 3\nRelease\nReadiness"| OUT["Operational\nDeployment"]
+        SF -->|"Gate 1<br>Foundations<br>Complete"| IDC
+        IDC -->|"Gate 2<br>Development<br>Complete"| RV
+        RV -->|"Gate 3<br>Release<br>Readiness"| OUT["Operational<br>Deployment"]
 
-        SF -.->|"Continuous\nfeedback"| IDC
-        IDC -.->|"Continuous\nV&V"| RV
-        RV -.->|"Risk\nlearning"| IDC
+        SF -.->|"Continuous<br>feedback"| IDC
+        IDC -.->|"Continuous<br>V&V"| RV
+        RV -.->|"Risk<br>learning"| IDC
     end
 
     style SF fill:#E1F5EE,stroke:#0F6E56,color:#085041
@@ -83,7 +83,7 @@ Hardware, firmware, and cloud software move on fundamentally different physical 
 ```mermaid
 flowchart TD
     subgraph hw["Hardware stream - 8-12 week cycles"]
-        H1["Design spike"] --> H2["PCB v0.1<br>Prototype"]
+        H1["Design spike &<br>dev kit selection"] --> H2["PCB v0.1<br>Prototype"]
         H2 --> H3["PCB v1.0<br>Engineering sample"]
         H3 --> H4["PCB v2.0<br>Validation build"]
     end
@@ -101,12 +101,13 @@ flowchart TD
     end
 
     H1 -.->|"Interface constraints"| F1
-    H2 -->|"Early dev hardware"| F2
+    H1 -->|"Dev kit"| F2
     F2 -.->|"Stable firmware API"| S2
-    H3 -->|"Engineering sample"| F3
+    H2 -->|"v0.1 prototype HW"| F3
     F3 -->|"Integrated firmware"| S3
-    H4 -->|"Production-like HW"| F4
+    H3 -->|"v1.0 engineering sample"| F4
     F4 -->|"System-ready firmware"| S4
+    H4 -->|"v2.0 validation HW"| INT
 
     F2 --> INT1["Early integration<br>Dev kit + services"]
     F3 --> INT2["Mid integration<br>v0.1 system slice"]

@@ -95,7 +95,8 @@ flowchart TD
     O --> P["Programme delivers<br>to realistic expectations"]
     P --> Q["Conclusion:<br>Estimates are reliable"]
     Q --> R["Next programme:<br>More trust<br>Better decisions"]
-    R --> A
+    R --> S["Joint early assessment<br>before commitment"]
+    S --> B
 
     %% Styling
     style A fill:#F5F5F5,stroke:#666,color:#222
@@ -120,6 +121,7 @@ flowchart TD
     style P fill:#E1F5EE,stroke:#0F6E56,color:#04342C
     style Q fill:#E1F5EE,stroke:#0F6E56,color:#04342C
     style R fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+    style S fill:#E1F5EE,stroke:#0F6E56,color:#04342C
 ```
 
 The left-hand path - the common one - does not produce a single failure. It produces a cycle. Each iteration of the cycle reinforces the conditions that cause the next failure. Trust in engineering estimates decreases. Control increases. The gap between the people who make commitments and the people who keep them widens. The next programme is harder to run well than the one before it.

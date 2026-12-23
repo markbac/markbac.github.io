@@ -35,9 +35,9 @@ Hold all three together across a product's life - framing the bet with *Utilitas
 
 Watch how Chapter 1's SignalCore-V3 behaves when all three pillars operate as one habit:
 
-- When Operator Twelve asks in Year 4 for dual-channel DC point-machine clamping and authenticated syslog forwarding, *Utilitas* checks operational reality in a two-day trackside visit, sets four-point "good enough" outcome bounds, closes integration boundaries via a five-point gap audit, and prices a clear target-cost proposal (`4` to `6` weeks).
-- Because *Venustas* kept hardware revisions behind boot-read strap pins and narrow HAL headers, expressed operator rules as signed policy data rather than twenty-nine `#ifdef` flags, ran `85%` of logic in two-second laptop host tests, and protected uninterrupted maker mornings for Claire, Tomas, and four mentored peers (`Bus Factor = 5`), adding the new sensor driver and syslog sink touches **two self-contained modules** with zero regression across existing operators.
-- Because *Firmitas* routes the estimate through the engineers doing the work, tracks the clamp-sensor lead time on a trigger-dated risk register, and preserves twenty-percent slack, the adaptation ships calmly in **Week 5** - profitably, cleanly, and leaving the platform even simpler for Operator Thirteen.
+- When a prospective European rail operator asks in Year 4 for dual-channel DC point-machine clamping and authenticated syslog forwarding, *Utilitas* checks operational reality in a two-day trackside visit, sets four-point "good enough" outcome bounds, closes integration boundaries via a five-point gap audit, and prices a clear target-cost proposal (`4` to `6` weeks).
+- Because *Venustas* kept hardware revisions behind boot-read board identification and narrow HAL headers, expressed operator rules as signed policy data rather than twenty-nine `#ifdef` flags, ran `85%` of logic in two-second laptop host tests, and protected uninterrupted maker mornings for Claire, Tomas, and four mentored peers (`Bus Factor = 6`), adding the new sensor driver and syslog sink touches **two self-contained modules** with zero regression across existing operators.
+- Because *Firmitas* routes the estimate through the engineers doing the work, tracks the clamp-sensor lead time on a trigger-dated risk register, and preserves twenty-percent slack, the adaptation ships calmly in **Week 5** - profitably, cleanly, and leaving the platform even simpler for the next operator.
 
 ---
 

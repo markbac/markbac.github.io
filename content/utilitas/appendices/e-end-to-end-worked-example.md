@@ -71,8 +71,8 @@ At Gate 1, the team ran the **Subsystem Acquisition Canvas (`Chapter 11`)** acro
 
 ### Cross-discipline TCO allocation (`Chapters 9 and 14`)
 
-- Approved **`£36,000` NRE** for a 4-up automated pogo-pin sensor calibration shaker & gateway provisioning fixture, cutting contract-manufacturer test time from `195s` to `19s` per unit (`saving £79,000` on Batch 1 and `£185,000` across the full `28,000`-pump rollout).
-- Approved **`+£2.10` per puck** for laser-etched QR/NFC asset tags and keyed stainless `M12` connectors, holding field installation time to `18 minutes` (`beating the 20-minute Target Goal`) and keeping moisture/wiring RMA rates below `0.15%`.
+- Approved **`£36,000` NRE** for a 4-up automated pogo-pin sensor calibration shaker & gateway provisioning fixture, cutting contract-manufacturer test time from `195s` to `19s` per unit (`£2.93/unit` at `£60/hr` CM rate — `£41,000` gross test saving on Batch 1's `14,000` pumps, paying back the fixture inside Batch 1 around unit `12,300`, and delivering `£46,000` net / `£82,000` gross saving across the full `28,000`-pump rollout).
+- Approved **`+£2.10` per puck** for laser-etched QR/NFC asset tags and keyed stainless `M12` connectors, holding field installation time to `19 minutes` (`beating the 20-minute Target Goal`) and keeping moisture/wiring RMA rates below `0.15%`.
 - Agreed programme **Weekly Cost of Delay = `£38,000/week`** (`utility winter burst/cavitation season window`). When lead times on stainless `M12` shells stretched in Week 14, spending `£4,800` on air-freighted machined pre-series shells to protect Phase 2 environmental chamber testing was approved in twenty minutes (`saving 3 weeks = £114,000` delay value).
 
 ---
@@ -88,7 +88,7 @@ Eighteen months into fleet operation across the first `14,000` instrumented pump
 | **Verified Active Reporting Ratio** | `94.0% – 99.2%` (`97.5%`) | **`99.1%`** | Kiosk gateway + `RS-485` topology eliminated underground blackspots completely. |
 | **Mean Per-Pump Install Duration** | `16 – 30 mins` (`20 mins`) | **`19 mins`** | Keyed `M12` + NFC tap workflow adopted as standard across future product lines. |
 | **Annualised Field RMA / NFF Rate** | `0.2% – 1.2%` (`0.5%`) | **`0.22%`** | Remote cable-open vs sensor-fault self-test counter prevented ~110 NFF van visits (`£19.8k` saved). |
-| **Confirmed Cavitation/Seal Saves (Utility)** | `£1.4m – £3.1m/yr` (`£2.2m/yr`) | **`£2.45m/yr`** | `94%` advance warning precision verified; utility unlocked Stage 3 expansion (`+14,000` pumps). |
+| **Confirmed Cavitation/Seal Saves (Utility)** | `£1.4m – £3.1m/yr` (`£2.2m/yr`) | **`£2.45m/yr`** | Highest-risk half of fleet instrumented first; `94%` advance warning precision verified, unlocking Stage 3 expansion (`+14,000` pumps). |
 | **Supplier Cumulative Net Cash Flow** | `+£310k – +£1.15m` (`+£740k`) | **`+£865k`** | Ahead of `P50`; cellular data tariff `18%` lower than `P50` thanks to edge summary framing. |
 
 [[CAPTION:Table]] Eighteen-month realised field and cash-flow audit for PumpGuard-X3 against Gate 1 range forecasts.
