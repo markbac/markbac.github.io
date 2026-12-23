@@ -18,7 +18,7 @@ Launching more concurrent initiatives than bottleneck engineering domains can ab
 
 1. **Delayed cash inflows across every project simultaneously.** Suppose two independent initiatives each require `6 months` of dedicated effort from a core embedded team and each generate `£40,000/month` in net cash flow once launched.
    - **Sequenced (`WIP = 1`):** Project 1 ships at Month 6 (earning `6 x £40k = £240k` during Months 7–12); Project 2 ships at Month 12. Year-1 cash generated: **`£240,000`**.
-   - **Run concurrently (`WIP = 2` with realistic `20%` multitasking context-switching loss):** Neither ships at Month 6; *both* slip to Month 14.4! Year-1 cash generated: **`£0`**, plus extra Year-2 delay loss (`-£192,000` combined). Starting Project 2 six months "earlier" cost the business over four hundred thousand pounds and delivered **nothing** sooner!
+   - **Run concurrently (`WIP = 2` with realistic `20%` multitasking context-switching loss):** Neither ships at Month 6; *both* slip to Month 14.4. Year-1 cash generated: **`£0`**, plus extra Year-2 delay loss (`-£192,000` combined). Starting Project 2 six months "earlier" cost the business over four hundred thousand pounds and delivered **nothing** sooner.
 2. **Unresolved cross-programme and regulatory dependencies.** When Platform Team A is split across five initiatives, its API or safety-evidence deliverable for Programme B slips silently past its trigger date, idling twenty downstream engineers.
 3. **Starvation of strategic slack.** Hundred-percent portfolio loading leaves zero reserve to respond to an urgent customer opportunity, semiconductor obsolescence notice, or high-CD3 field defect without blowing up three other committed dates.
 
@@ -47,7 +47,7 @@ Utilitas neutralises sunk-cost bias by writing **explicit Kill / Re-evaluate Tri
 - **Unit TCO / Physics Trigger:** *"If Rev A hardware + factory test + 5-year connectivity TCO exceeds £54/unit at P50 volume with no viable redesign path, halt before production tooling."*
 - **Remaining-Spend NPV Trigger:** Evaluate **forward incremental NPV** from today onward (`ignoring all sunk spend to date`). Whenever remaining cost to finish and support exceeds remaining discounted cash inflows - or yields a far lower return per bottleneck engineer-month than the top queued opportunity - **stopping or pivoting is a governance success, never a personal failure.**
 
-Celebrate teams whose early Phase 1 falsifier spikes kill a weak `£1.8m` idea for `£35,000` in Week 4! Punishing honest bad news guarantees that teams hide broken economics until `£1.8m` is gone.
+Celebrate teams whose early Phase 1 falsifier spikes kill a weak `£1.8m` idea for `£35,000` in Week 4. Punishing honest bad news guarantees that teams hide broken economics until `£1.8m` is gone.
 
 ---
 

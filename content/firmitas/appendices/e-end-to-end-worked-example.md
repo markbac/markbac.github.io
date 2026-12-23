@@ -13,7 +13,7 @@ This appendix traces a comparable multi-disciplinary programme run deliberately 
 ## Programme context: TrackWatch-R2 wayside rail telemetry unit
 
 - **Product system:** Ruggedised trackside acoustic and triaxial vibration monitoring unit mounted adjacent to freight and passenger rail corridors to detect early wheelset bearing degradation and track-bed impact anomalies.
-- **Disciplines:** Ruggedised electronics and solar/battery power hardware (`BS EN 50155` environmental and EMC envelope), `SIL 2` partitioned safety-threshold watchdog firmware (`BS EN 50128`), edge digital signal processing (DSP) Linux/RTOS analytics, and cloud fleet ingestion software (`BS EN 50129` safety case).
+- **Disciplines:** Ruggedised electronics and solar/battery power hardware (wayside `BS EN 50121-4` EMC and `BS EN 50125-3` environmental envelope, with client-specified `BS EN 50155` thermal/vibration clauses), `SIL 2` partitioned safety-threshold watchdog firmware (`BS EN 50128`), edge digital signal processing (DSP) Linux/RTOS analytics, and cloud fleet ingestion software (`BS EN 50129` safety case).
 - **Team size:** 24 engineers across two sites (hardware, mechanical, and safety firmware in Manchester; edge analytics and cloud ingestion in Krakow, structured with full domain ownership per Chapter 17).
 
 ---
@@ -75,7 +75,7 @@ During Phase 1, the cross-disciplinary leads established testable specifications
 | Accredited Lab Validation & Safety Case | 8 wks | 10 wks | 14 wks | External test house chamber booking contention |
 | **Integrated Critical-Path Forecast** | **38 wks** | **44 wks** | **54 wks** | **Committed Delivery Band: Weeks 44 to 48** |
 
-[[CAPTION:Table]] TrackWatch-R2 Gate 1 conditional three-point schedule forecast.
+[[CAPTION:Table]] TrackWatch-R2 Gate 1 conditional three-point schedule forecast (`44w` Most Likely critical path = `6w` Phase 1 Foundations + `28w` overlapped Phase 2 hardware/integration + `10w` Phase 3 validation).
 
 Team loading was capped at **80% scheduled task allocation**, protecting **20% operational and improvement slack** (Chapter 12) and holding four weeks of explicit programme schedule contingency at governance level.
 
@@ -104,7 +104,7 @@ Across Phase 2, the disciplines ran on distinct cadences synchronised through fr
 
 ### How the system handled two real surprises without crisis
 
-1. **Week 8 (`RSK-03` triggered):** As feared, the customer's wayside gateway team slipped their test server delivery. Because `ASM-03` had been priced in the Assumption Schedule and Krakow had already built the `ICD-005` contract emulator, zero engineering engineers sat idle. Commercial notified the customer in writing on Week 8 - calmly, with zero hostility - preserving contractual schedule protection while engineering maintained full flow.
+1. **Week 8 (`RSK-03` triggered):** As feared, the customer's wayside gateway team slipped their test server delivery. Because `ASM-03` had been priced in the Assumption Schedule and Krakow had already built the `ICD-005` contract emulator, zero engineers sat idle. Commercial notified the customer in writing on Week 8 - calmly, with zero hostility - preserving contractual schedule protection while engineering maintained full flow.
 2. **Week 16 (`RSK-02` triggered and promoted to Active Issue `ISS-04`):** During the booked Week 16 pre-compliance EMC scan on Rev A hardware, the solar charger's switching harmonic exceeded the radiated limit by `7 dB` at `161.4 MHz`.
    - Under Chapter 1's dysfunctions, this defect would not have been discovered until Week 38 formal certification, wrecking the programme.
    - Under Firmitas, `RSK-02` hit its **Week 16 Trigger Date**, left the Risk Register, and moved immediately onto the **Active Issues Register (`ISS-04`)** owned by M. Nowak.

@@ -15,7 +15,7 @@ Across engineering organisations, the most common risk management failure is not
 Most programme registers blur two fundamentally different states: **risks** and **issues**.
 
 - A **risk** is an uncertain future condition that, if it occurs, alters the programme's ability to meet its baseline. It has a likelihood, a priced impact on the conditional estimate, and a finite **trigger window** within which preventive action remains cheap.
-- An **issue** is a present fact already affecting the programme. Its probability is 100 per cent. Rating its likelihood or writing "mitigation plans" hides the truth that the consequence has arrived and demands an active **resolution plan** plus immediate baseline adjustment.
+- An **issue** is a present fact already affecting the programme. Its probability is 100 percent. Rating its likelihood or writing "mitigation plans" hides the truth that the consequence has arrived and demands an active **resolution plan** plus immediate baseline adjustment.
 
 Keeping materialised problems inside a risk register lets programmes drift silently from potential trouble into active delay without ever acknowledging the transition. Firmitas separates the two explicitly (templates for both appear in Appendix C).
 

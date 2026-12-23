@@ -47,7 +47,7 @@ At a `12%` annual discount rate, the discount multipliers for years `0` through 
 Look at two immediate engineering consequences hidden inside those seven numbers:
 
 1. **Schedule delay hurts twice.** Slipping launch by twelve months pushes every positive revenue year one column to the right (cutting present value by `~11%` automatically at `12%` discount), *and* usually burns twelve extra months of `t = 0 / 1` engineering outflow at `1.00x` full weight, *and* shortens total market life before obsolescence.
-2. **Multi-year operational savings are still huge.** Even discounted at `12%`, a `£200,000` annual saving in warranty truck-rolls or cloud compute across Years 1 to 6 sums to `£200k x (0.89 + 0.80 + 0.71 + 0.64 + 0.57 + 0.51) = £824,000` in present value today! Spending `£120,000` of upfront Phase 1 engineering (`t = 0`) to prevent a `£200,000/year` operational bleed yields a net present gain of **`+£704,000`**. That single calculation wins boardroom arguments that purely technical pleas lose every week.
+2. **Multi-year operational savings are still huge.** Even discounted at `12%`, a `£200,000` annual saving in warranty truck-rolls or cloud compute across Years 1 to 6 sums to `£200k x (0.89 + 0.80 + 0.71 + 0.64 + 0.57 + 0.51) = £824,000` in present value today. Spending `£120,000` of upfront Phase 1 engineering (`t = 0`) to prevent a `£200,000/year` operational bleed yields a net present gain of **`+£704,000`**. That single calculation wins boardroom arguments that purely technical pleas lose every week.
 
 ---
 
@@ -91,5 +91,3 @@ Read what that compact pair of tables tells an investment committee in sixty sec
 Never waste days arguing over a `±15%` uncertainty in cloud storage fees if cloud storage represents two percent of lifecycle cash flow. Run a quick **one-at-a-time sensitivity swing** across your four or five uncertain inputs (swinging each from its `P10` to `P90` bound while holding others at `P50`).
 
 In almost every physical-digital engineering decision, two variables dominate ninety percent of the NPV swing - typically **time to market / adoption volume** and **field failure / unit margin**, not minor variations in developer tool licences. Directing early engineering spikes and management attention onto those top two sensitivity drivers is the essence of capital discipline.
-
-Chapter 9 applies this cash-flow lens across the full physical-digital product lifecycle so no hidden production, connectivity, field-service, or AI verification cost slips off the page.

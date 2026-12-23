@@ -36,16 +36,16 @@ Most engineering programmes that fail do not fail suddenly. They fail slowly, vi
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 10: Risk, Issues, and the Register That Actually Works](part-2-the-framework/10-risk-issues-and-the-register-that-actually-works.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 11: Requirements: From Intent to Testable Specification](part-2-the-framework/11-requirements-from-intent-to-testable-specification.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails](part-2-the-framework/12-slack-flow-and-why-efficiency-thinking-fails.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 13: Architecture, Change, and Technical Debt as Governance Infrastructure](part-2-the-framework/13-architecture-change-and-technical-debt-governance.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 13: Architecture, Change, and Technical Debt Governance](part-2-the-framework/13-architecture-change-and-technical-debt-governance.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 14: The Delivery Model](part-2-the-framework/14-the-delivery-model.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 15: Quality as a System Property](part-2-the-framework/15-quality-as-a-system-property.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 16: Governance, Guardrails, and Decision Authority](part-2-the-framework/16-governance-guardrails-and-decision-authority.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 17: Teams, Distributed Ownership, and Capability Risk](part-2-the-framework/17-teams-distributed-ownership-and-capability-risk.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 18: Commercial Context, AI Supervision, and Human Accountability](part-2-the-framework/18-commercial-context-ai-and-human-accountability.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 18: Commercial Context, AI, and Human Accountability](part-2-the-framework/18-commercial-context-ai-and-human-accountability.md) |
 | [Part Three: Making It Stick](part-3-making-it-stick/index.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 19: The Leader Who Has to Change](part-3-making-it-stick/19-the-leader-who-has-to-change.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 20: Assessing Readiness and Adopting Progressively](part-3-making-it-stick/20-assessing-readiness-and-adopting-progressively.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 21: Governance Anti-Patterns and Measuring What Actually Matters](part-3-making-it-stick/21-anti-patterns-and-measuring-what-matters.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 21: Anti-Patterns and Measuring What Matters](part-3-making-it-stick/21-anti-patterns-and-measuring-what-matters.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 22: What Firmitas Cannot Fix](part-3-making-it-stick/22-what-firmitas-cannot-fix.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 23: The Long View](part-3-making-it-stick/23-the-long-view.md) |
 | [Appendices](appendices/index.md) |

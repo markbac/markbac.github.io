@@ -42,7 +42,7 @@ Choices made in governance forums and architectural reviews shape programme outc
 
 ### Principle 7: Flow matters more than utilisation
 
-Busy systems stall; fully loaded systems shatter under routine variation. What matters is the steady, predictable movement of verified value from intent to operation. Queues represent ageing risk, waiting represents hidden cost, and excess work in progress (WIP) degrades quality and throughput alike.
+Busy systems stall; fully loaded systems shatter under routine variation. What matters is the steady, predictable movement of verified value from intent to operation. Queues represent ageing risk, waiting represents hidden cost, and excess work in progress degrades quality and throughput alike.
 
 ### Principle 8: Slack is not waste - it is the capacity to improve
 

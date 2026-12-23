@@ -34,7 +34,7 @@ $$\text{EMV}(\text{Choice A}) = (0.70 \times £0) + (0.30 \times -£950,000) = -
 
 $$\text{EMV}(\text{Choice B}) = -£160,000 - £10,000 = -£170,000$$
 
-Without further information, gambling blindly on Choice A to "save `£160,000` on BOM and tooling" carries an expected value **`£115,000` worse** than Choice B, plus catastrophic tail risk!
+Without further information, gambling blindly on Choice A to "save `£160,000` on BOM and tooling" carries an expected value **`£115,000` worse** than Choice B, plus catastrophic tail risk.
 
 ---
 
@@ -44,8 +44,8 @@ Now ask the decisive Utilitas question: **what if we run a two-week accelerated 
 
 Suppose the lab test costs `£14,000` (including `0.5` weeks of schedule float consumed, priced at `£10k/wk CoD` = `£5,000`, so **`£19,000` total spike cost**) and reliably reveals whether the weld survives:
 
-- **In the `70%` case where the weld passes accelerated life testing** (reducing residual failure probability from `30%` down to `2%`): we confidently select **Choice A**, incurring only `0.02 x -£950k = -£19,000` residual risk instead of `-£170,000` on Choice B!
-- **In the `30%` case where the weld cracks in the chamber:** we select **Choice B** (`-£170,000`) *before* shipping forty thousand defective units into customer plants!
+- **In the `70%` case where the weld passes accelerated life testing** (reducing residual failure probability from `30%` down to `2%`): we confidently select **Choice A**, incurring only `0.02 x -£950k = -£19,000` residual risk instead of `-£170,000` on Choice B.
+- **In the `30%` case where the weld cracks in the chamber:** we select **Choice B** (`-£170,000`) *before* shipping forty thousand defective units into customer plants.
 
 ```mermaid
 flowchart LR
@@ -66,7 +66,7 @@ Compare `-£83,300` (with the `£19,000` spike) against `-£170,000` (best decis
 
 $$\text{Net Economic Gain from the 2-Week Spike} = £170,000 - £83,300 = \mathbf{+£86,700}$$
 
-Spending `£19,000` on two weeks of empirical physics testing generates **`+£86,700` in net expected value** (`> 4.5x` return on investment) while capping catastrophic downside!
+Spending `£19,000` on two weeks of empirical physics testing generates **`+£86,700` in net expected value** (`> 4.5x` return on investment) while capping catastrophic downside.
 
 ---
 
@@ -77,5 +77,3 @@ Applying Value of Information across engineering governance enforces three crisp
 1. **Zero value in measuring variables that cannot change a decision.** If Choice B would still be chosen even if a test succeeded (for example, because regulatory rules mandate metal housings anyway), the economic value of testing Choice A is **strictly `£0`**. Cancel curiosity spikes that do not sit on a real decision fork.
 2. **Cap spike spend well below the Value of Information.** Never spend `£80,000` and eight weeks studying a decision whose maximum swing between options is `£50,000`. Timebox every Phase 1 spike explicitly with a clear falsifiable question.
 3. **Sequence high-uncertainty, high-consequence falsifiers into Weeks 1 to 4.** As Barry Boehm's spiral economics showed, buying information on the riskiest physical, power, RF, or customer-workflow assumption first maximises option value: if the core physics fails, you pivot or kill the programme after spending three percent of budget rather than ninety percent.
-
-Chapter 13 brings these uncertainty and pricing mechanics directly to the commercial negotiating table - showing how to structure healthy contracts and how to survive rigid fixed-price public and regulated tenders without signing away the business.

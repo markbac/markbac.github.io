@@ -74,6 +74,6 @@ Presented with honest status-quo bleed, bounded cost ranges, four-month payback,
 
 ## Institutionalising the 18-month business-case retro
 
-Close Chapter 4's learning gap with one lightweight annual habit: every six months, review products that passed `12` to `24` months in the field against their original Gate 1 three-point proposal sheet. No blame, no theatre - simply ask: *Were our volume, BOM, factory test, cellular/cloud, and support ranges calibrated accurately, and what assumption caught us out?* Within two cycles, precision theatre evaporates and institutional economic judgement compounds.
+Close Chapter 4's learning gap with one lightweight semi-annual habit: every six months, review products that passed `12` to `24` months in the field against their original Gate 1 three-point proposal sheet. No blame, no theatre - simply ask: *Were our volume, BOM, factory test, cellular/cloud, and support ranges calibrated accurately, and what assumption caught us out?* Within two cycles, precision theatre evaporates and institutional economic judgement compounds.
 
 Part Two is complete. Part Three (`Chapters 17–20`) addresses what it takes humanly and organisationally to make *Utilitas* stick across commercial and engineering teams.

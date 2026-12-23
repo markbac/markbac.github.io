@@ -34,10 +34,10 @@ Shipping megabytes of unstructured ASCII `printf("Error in read\n")` logs over c
 Define a compact, versioned array of **32-bit saturating or wrapping monotonic health counters** across every hardware and protocol seam, transmitted once per heartbeat:
 
 - Bus integrity: `spi_crc_err_cnt`, `i2c_bus_recovery_cnt`, `rs485_framing_err_cnt`.
-- Power & thermal: `solar_charge_mah_today`, `battery_internal_r_mohm` (estimated from voltage sag during known radio TX pulses!), `min_vcc_mv_24h`.
+- Power & thermal: `solar_charge_mah_today`, `battery_internal_r_mohm` (estimated from voltage sag during known radio TX pulses), `min_vcc_mv_24h`.
 - Connectivity: `cell_attach_attempts`, `cell_attach_failures`, `tls_session_resumptions`, `ota_chunk_retries`.
 
-Watching `battery_internal_r_mohm` rise steadily six weeks before cold-weather voltage collapse - or seeing `rs485_framing_err_cnt` climb on one specific pump kiosk after heavy rain - lets maintenance crews fix degraded cabling on a routine daytime round before a single alarm drops!
+Watching `battery_internal_r_mohm` rise steadily six weeks before cold-weather voltage collapse - or seeing `rs485_framing_err_cnt` climb on one specific pump kiosk after heavy rain - lets maintenance crews fix degraded cabling on a routine daytime round before a single alarm drops.
 
 ### 3. Fault-containment bulkheads
 
@@ -54,5 +54,3 @@ Enforce strict **fault-containment bulkheads** across priorities and storage:
 For the technician standing in front of the unit without a laptop, map internal health onto a tiny, unmistakable physical grammar (`for example: solid green = healthy & reporting; slow amber blink = local sensing healthy, backhaul queued/offline; double red blink = sensor cable open/short; dark/fast red = power rail below floor`) plus a read-only local diagnostic summary (`NFC` or isolated service port) showing live sensor engineering units and last fault code.
 
 When a technician can see in ten seconds *"unit is healthy; sensor cable Channel 2 is open-circuit three metres down the conduit"*, healthy hardware stays bolted on the asset and only real faults come back to the bench.
-
-Chapter 13 turns from self-explaining runtime systems to keeping human-written models, documentation, and coding standards equally alive, clear, and friction-free.

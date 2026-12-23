@@ -4,7 +4,7 @@ title: "Appendix F: Further Reading: Where to Start"
 
 # Appendix F: Further Reading: Where to Start
 
-Most books on finance ignore how physical and software systems are actually built, while most books on engineering treat money as someone else's problem. The fourteen works below bridge that divide cleanly. They are grouped by the practical challenge in front of you and ordered by where to start.
+Most books on finance ignore how physical and software systems are actually built, while most books on engineering treat money as someone else's problem. The sixteen works below bridge that divide cleanly. They are grouped into fourteen numbered recommendations by the practical challenge in front of you and ordered by where to start.
 
 ---
 
@@ -22,7 +22,7 @@ Read these when fighting mediated requirements, feature wish lists, or asymmetri
 
 4. **Tom Gilb - *Competitive Engineering* (2005) [or his shorter classic *Principles of Software Engineering Management*, 1988].** Gilb pioneered insisting that every quality and value objective carry explicit numeric scales (*Past/Baseline*, *Must/Survival*, *Plan/Target*) rather than empty buzzwords. Skip the dense *Planguage* syntax if you wish and absorb the core discipline of quantified stakeholder outcomes.
 5. **Suzanne Robertson and James Robertson - *Mastering the Requirements Process: Getting Requirements Right* (3rd edn, 2012).** Grounded, field-tested guidance on separating the real operational problem ("the essence") from premature technical solutions, uncovering hidden stakeholders (especially day-two maintainers), and fit criteria.
-6. **Karl Wiegers and Joy Beatty - *Software Requirements* (3rd edn, 2013).** Particularly strong on requirements prioritisation economics, managing scope Expectations across commercial boundaries, and bridging business objectives to verifiable engineering rules.
+6. **Karl Wiegers and Joy Beatty - *Software Requirements* (3rd edn, 2013).** Particularly strong on requirements prioritisation economics, managing scope expectations across commercial boundaries, and bridging business objectives to verifiable engineering rules.
 
 ---
 
@@ -32,7 +32,7 @@ Read these when structuring contracts, pricing risk reserves, or pushing back on
 
 7. **Steve McConnell - *Software Estimation: Demystifying the Black Art* (2006).** Essential on separating commercial targets from conditional range estimates, counting/computing rather than guessing, and avoiding off-the-cuff point commitments.
 8. **Tom DeMarco and Timothy Lister - *Waltzing with Bears: Managing Risk on Software Projects* (2003).** Short, sharp, and commercially honest on why unpriced uncertainty destroys fixed-price bids and how risk reserves connect directly to schedule and budget exposure.
-9. **Matt Parker - *Humble Pi: A Comedy of Maths Errors* (2019)** and **Robert L. Glass - *Facts and Fallacies of Software Engineering* (2002).** Two brisk antidotes to numerical hubris: Parker shows what happens in the physical world when engineering units, bounds, and rounding assumptions go unchecked, while Glass grounds reuse, maintenance cost (`40–80%` of lifecycle spend!), and estimation claims in empirical industry data.
+9. **Matt Parker - *Humble Pi: A Comedy of Maths Errors* (2019)** and **Robert L. Glass - *Facts and Fallacies of Software Engineering* (2002).** Two brisk antidotes to numerical hubris: Parker shows what happens in the physical world when engineering units, bounds, and rounding assumptions go unchecked, while Glass grounds reuse, maintenance cost (`40–80%` of lifecycle spend), and estimation claims in empirical industry data.
 
 ---
 

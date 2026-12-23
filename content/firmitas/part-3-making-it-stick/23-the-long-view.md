@@ -26,9 +26,9 @@ Operational sustainability is not a perk for comfortable times; it is the struct
 
 Left unattended, four assets decay quietly between budget cycles:
 
-- **Slack erodes one "urgent exception" at a time.** Moving planned loading from 78 per cent to 88 per cent to 96 per cent across three quarters looks painless on a spreadsheet right up until a minor integration snag triggers a six-week cascade.
+- **Slack erodes one "urgent exception" at a time.** Moving planned loading from 78 percent to 88 percent to 96 percent across three quarters looks painless on a spreadsheet right up until a minor integration snag triggers a six-week cascade.
 - **Governance candour erodes one deferred decision at a time.** The first board meeting that notes a red risk without assigning an executive decision feels pragmatic; by the fifth meeting, passive noting has become the house norm.
-- **Technical debt compounds non-linearly.** Year one's unlogged shortcuts slow year two slightly; by year five, seventy per cent of engineering effort goes into tiptoeing around fragile legacy coupling rather than delivering customer value.
+- **Technical debt compounds non-linearly.** Year one's unlogged shortcuts slow year two slightly; by year five, seventy percent of engineering effort goes into tiptoeing around fragile legacy coupling rather than delivering customer value.
 - **Institutional memory walks out one quiet resignation at a time.** Capable engineers rarely storm out over a single bad week; they leave after concluding that evidence no longer shapes decisions and technical mastery carries no voice. Every unrecorded constraint in their heads becomes an invisible wall the next team hits at speed.
 
 ---

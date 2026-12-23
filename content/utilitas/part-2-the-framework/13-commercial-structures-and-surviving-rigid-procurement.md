@@ -27,7 +27,7 @@ Four primary commercial structures govern bespoke and platform engineering work.
 
 Notice the power of **Model 3 (Two-Stage Discovery-Gated with Target-Cost Pain/Gain Share)** and **Model 4 (Fleet Availability)** whenever commercial counterparts are open to rational negotiation:
 
-- Under **Two-Stage Target-Cost**, if Stage 1 establishes a conditional target cost of `£1.20m` and joint collaboration delivers cleanly for `£1.04m`, customer and supplier split the `£160k` saving `50/50` (`£80k` rebate to buyer, `+£80k` bonus margin to supplier). Suddenly both sides have a direct financial incentive to eliminate gold-plating, unblock dependencies in hours, and close ambiguity early!
+- Under **Two-Stage Target-Cost**, if Stage 1 establishes a conditional target cost of `£1.20m` and joint collaboration delivers cleanly for `£1.04m`, customer and supplier split the `£160k` saving `50/50` (`£80k` rebate to buyer, `+£80k` bonus margin to supplier). Suddenly both sides have a direct financial incentive to eliminate gold-plating, unblock dependencies in hours, and close ambiguity early.
 - Under **Fleet Availability**, the supplier pays for its own warranty truck-rolls and cellular retries - instantly curing Chapter 1's temptation to save `£1.75` on a battery that costs `£185` to replace in the rain.
 
 ---
@@ -67,4 +67,4 @@ The highest-return commercial decision an engineering business makes is **declin
 - Refusal by procurement to accept any technical boundary definitions on open-ended third-party integrations.
 - Negative expected lifecycle margin at `P50` once realistic Risk Reserves, factory test, and warranty TCO are included, unless explicitly funded as a bounded strategic market-entry investment with capped exposure.
 
-Letting a desperate competitor win a loss-making fixed-price trap preserves your best engineers for contracts that actually pay. Chapter 14 moves inside the technical design itself to show how hardware, firmware, mechanical, manufacturing, and cloud leads co-optimise cost and capability across boundaries.
+Letting a desperate competitor win a loss-making fixed-price trap preserves your best engineers for contracts that actually pay.

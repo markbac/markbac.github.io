@@ -38,7 +38,7 @@ Across almost every industrial, embedded, and cloud codebase ever studied, chang
 
 Why does a file become a chronic hotspot? Because it violates single-responsibility and deep-module hiding (`Chapter 6`): every new customer variant, every new telemetry field, and every power-state tweak forces engineers back into the exact same central file (`telemetry_task.c` or `device_controller.py`), raising merge conflicts and cognitive risk on every release.
 
-Focusing refactoring budgets strictly onto the **top five verified hotspots** delivers eighty percent of the velocity and quality gain for ten percent of the cost of an unfocused cleanup!
+Focusing refactoring budgets strictly onto the **top five verified hotspots** delivers eighty percent of the velocity and quality gain for ten percent of the cost of an unfocused cleanup.
 
 ---
 
@@ -49,7 +49,7 @@ Static dependency graphs only see explicit `#include` or `import` statements. Th
 **Temporal coupling** asks a sharper forensic question of Git history: *When File A changes in a commit or pull request (excluding mechanical repo-wide renames), how often does File B change within the same ticket or within forty-eight hours?*
 
 - When `adc_driver.c` and `adc_driver.h` change together `80%` of the time, that is expected local cohesion inside one module.
-- When `firmware/src/motor_sampler.c` and `cloud-ingest/parsers/frame_v3.py` and `factory-rig/cal_test.cs` change together on **eleven out of fourteen tickets**, you have uncovered a **severe architectural leak across three team boundaries**!
+- When `firmware/src/motor_sampler.c` and `cloud-ingest/parsers/frame_v3.py` and `factory-rig/cal_test.cs` change together on **eleven out of fourteen tickets**, you have uncovered a **severe architectural leak across three team boundaries**.
 
 Temporal coupling makes Chapter 1's invisible `I2C`/cloud-version-filter tangle show up in hard numbers before an outage occurs. Whenever distant files exhibit >= `30%` co-change coupling across more than ten commits, extract the shared secret into a single versioned schema or deep module.
 
@@ -65,6 +65,4 @@ For every critical subsystem (bootloader, safety watchdog, RF power state machin
 - **Knowledge monopoly (`Bus Factor = 1`):** One quiet principal (`92%` of commits) owns a `12,000`-line subsystem nobody else has edited in two years.
 - **Abandoned orphan (`Bus Factor = 0`):** `85%` of historical lines were written by engineers who left the company last year (`knowledge loss`), leaving current staff applying nervous three-line band-aids around logic nobody fully understands.
 
-Treat any critical-path module with `Bus Factor <= 1` or `> 70%` departed-author ownership as an explicit **architectural and capability risk**. Pair a second engineer onto the next change in that subsystem deliberately, write characterisation tests (`Chapter 11` and `Chapter 17`), and capture the hidden invariants in a concise living model (`Chapter 13`) while your domain expert is still in the building!
-
-Forensics tells you *where* to improve structure; fast, multi-tier verification gives engineers the safety net to *make* those improvements fearlessly - Chapter 11.
+Treat any critical-path module with `Bus Factor <= 1` or `> 70%` departed-author ownership as an explicit **architectural and capability risk**. Pair a second engineer onto the next change in that subsystem deliberately, write characterisation tests (`Chapter 11` and `Chapter 17`), and capture the hidden invariants in a concise living model (`Chapter 13`) while your domain expert is still in the building.

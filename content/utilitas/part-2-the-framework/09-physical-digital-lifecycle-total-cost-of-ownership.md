@@ -55,7 +55,7 @@ If weak built-in diagnostics cause just **`2%` of a `100,000`-unit fleet per yea
 
 $$100,000 \times 2\% \times £180 = £360,000 \text{ per year} \quad (\approx £1.30\text{m PV over 5 years at } 12\%)$$
 
-Observability, cryptographic remote reset safety, dual-bank rollback, and clear local fault codes are not "nice-to-have technical polish". They are high-yield insurance policies against the single largest Destroyer of physical-digital margin.
+Observability, cryptographic remote reset safety, dual-bank rollback, and clear local fault codes are not "nice-to-have technical polish". They are high-yield insurance policies against the single largest destroyer of physical-digital margin.
 
 ---
 
@@ -71,5 +71,3 @@ Artificial intelligence assistants and code-generation tools require full-lifecy
 4. **Tooling and pipeline op-ex vs human friction saved:** Build/HIL automation and static analysis earn positive TCO whenever recurring execution savings (`hours saved per week x loaded engineering rate + escaped-defect cost avoided`) exceed setup and maintenance overhead within a sensible horizon (typically `6` to `18` months).
 
 When an automation or AI workflow demonstrably reduces day-to-day engineering friction, passes strict QA, and lowers total five-year cost to develop *and* maintain, fund it decisively. When it merely generates unowned code faster today while inflating verification and maintenance debt tomorrow, reject the false saving.
-
-Chapter 10 turns from total lifecycle cost to the price of calendar time itself: **Cost of Delay**.

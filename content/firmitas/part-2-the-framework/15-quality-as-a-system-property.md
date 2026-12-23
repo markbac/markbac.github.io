@@ -42,7 +42,7 @@ Verification and validation answer two distinct questions that must both run thr
 - **Verification (*did we build the system right?*):** Confirms objective conformance to baselined requirements, ICDs, and coding/hardware standards through static analysis, peer reviews, unit tests, and automated bench suites.
 - **Validation (*did we build the right system?*):** Confirms fitness for real operational use under representative field conditions - noisy links, power brownouts, cold-weather commissioning, and operator error recovery.
 
-A product can pass 100 per cent of internal verification suites and fail validation on day one in the field if its specification missed operational reality. Continuous validation starts in Phase 1 with operational scenario walkthroughs, continues in Phase 2 through early vertical slices exercised with real operators or field rigs, and culminates in Phase 3's formal qualification.
+A product can pass 100 percent of internal verification suites and fail validation on day one in the field if its specification missed operational reality. Continuous validation starts in Phase 1 with operational scenario walkthroughs, continues in Phase 2 through early vertical slices exercised with real operators or field rigs, and culminates in Phase 3's formal qualification.
 
 ---
 

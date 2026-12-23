@@ -73,7 +73,6 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Meadows, D.H.** (2008) *Thinking in Systems: A Primer*. White River Junction, VT: Chelsea Green Publishing.
 - **Medjaoui, M., Wilde, E., Mitra, R. and Amundsen, M.** (2021) *Continuous API Management: Making the Right Decisions in an Evolving Landscape*, 2nd edn. Sebastopol, CA: O'Reilly Media.
 - **Millett, S. and Tune, N.** (2015) *Patterns, Principles, and Practices of Domain-Driven Design*. Indianapolis, IN: Wrox/Wiley.
-- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
 - **Monson-Haefel, R. (ed.)** (2009) *97 Things Every Software Architect Should Know*. Sebastopol, CA: O'Reilly Media.
 - **Oram, A. and Wilson, G. (eds.)** (2007) *Beautiful Code: Leading Programmers Explain How They Think*. Sebastopol, CA: O'Reilly Media.
 - **Ousterhout, J.** (2021) *A Philosophy of Software Design*, 2nd edn. Palo Alto, CA: Yaknyam Press.
@@ -91,7 +90,7 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Skelton, M. and Pais, M.** (2019) *Team Topologies: Organizing Business and Technology Teams for Fast Flow*. Portland, OR: IT Revolution Press.
 - **Sommerville, I.** (2015) *Software Engineering*, 10th edn. Harlow: Pearson.
 - **Spolsky, J.** (2004) *Joel on Software* and (2008) *More Joel on Software*. Berkeley, CA: Apress.
-- **Starke, G., Simons, M., Zorner, S. and Muller, R.D.** (2019) *arc42 by Example: Software Architecture Documentation in Practice*. Leanpub / Packt.
+- **Starke, G., Simons, M., Zörner, S. and Müller, R.D.** (2019) *arc42 by Example: Software Architecture Documentation in Practice*. Leanpub / Packt.
 - **Stevens, W.R.** (1994) *TCP/IP Illustrated, Vol. 1: The Protocols*. Reading, MA: Addison-Wesley.
 - **Tornhill, A.** (2024) *Your Code as a Crime Scene: Use Forensic Techniques to Arrest Defects, Bottlenecks, and Bad Design in Your Programs*, 2nd edn. Dallas, TX: Pragmatic Bookshelf.
 - **Vitruvius** (1999) *Ten Books on Architecture* (*De Architectura*), trans. I.D. Rowland. Cambridge: Cambridge University Press. *(Original c. 25 BCE.)*
@@ -107,6 +106,7 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Beck, K. et al.** (2001) *Manifesto for Agile Software Development*. Available at: https://agilemanifesto.org.
 - **Brooks, F.P., Jr.** (1987) 'No Silver Bullet: Essence and Accidents of Software Engineering', *IEEE Computer*, 20(4), pp. 10–19.
 - **Conway, M.E.** (1968) 'How Do Committees Invent?', *Datamation*, 14(4), pp. 28–31.
+- **Graham, P.** (2009) 'Maker's Schedule, Manager's Schedule', *Paul Graham Essays*, July. Available at: https://paulgraham.com/makersschedule.html.
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50.
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076.
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November.
@@ -124,4 +124,5 @@ This bibliography lists all books, seminal papers, and international engineering
 - **ISO 26262:2018** - *Road Vehicles - Functional Safety*, 2nd edn. Geneva: International Organization for Standardization (ISO).
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE.
 - **ISO/IEC/IEEE 42010:2022** - *Software, Systems and Enterprise - Architecture Description*. Geneva: ISO / IEC / IEEE.
+- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
 - **RTCA DO-178C / EUROCAE ED-12C** (2011) - *Software Considerations in Airborne Systems and Equipment Certification*. Washington, DC: RTCA.

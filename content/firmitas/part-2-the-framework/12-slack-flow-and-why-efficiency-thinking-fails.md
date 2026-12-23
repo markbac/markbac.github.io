@@ -4,7 +4,7 @@ title: "Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails"
 
 # Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails
 
-Alongside the belief that pressure improves estimates sits an equally destructive management instinct: that the most efficient engineering organisation is one in which every engineer is booked to 100 per cent capacity every week.
+Alongside the belief that pressure improves estimates sits an equally destructive management instinct: that the most efficient engineering organisation is one in which every engineer is booked to 100 percent capacity every week.
 
 Full utilisation looks tidy on a resource spreadsheet and reassures finance leaders that paid capacity is busy. In complex engineering delivery, it guarantees long queues, brittle schedules, silent quality decay, and staff burnout. This chapter establishes how flow and deliberate slack govern delivery capacity across Firmitas.
 
@@ -40,12 +40,12 @@ Measuring **flow efficiency** - the ratio of active touch time to total elapsed 
 
 Queueing behaviour under variability is unforgiving and well established (formalised across operations science by Little's Law and Kingman's congestion relationship, and documented in engineering delivery by Donald Reinertsen and Tom DeMarco).
 
-When work arrives and resolves with natural variability - as all non-trivial engineering does - wait times do not rise linearly with utilisation; they curve sharply upward past roughly 80 per cent loading and shoot toward infinity as utilisation approaches 100 per cent.
+When work arrives and resolves with natural variability - as all non-trivial engineering does - wait times do not rise linearly with utilisation; they curve sharply upward past roughly 80 percent loading and shoot toward infinity as utilisation approaches 100 percent.
 
-- **At ~75–80 per cent planned allocation:** A team absorbs a two-day silicon erratum investigation, answers an urgent interface query from a partner team, and reviews pull requests promptly without forming cascading queues.
-- **At 95–100 per cent planned allocation:** Every minor surprise triggers a queue. Blocked engineers switch tasks, review turnaround stretches from hours to days, defects escape hurried checks, and minor slips cascade across every dependent workstream.
+- **At ~75–80 percent planned allocation:** A team absorbs a two-day silicon erratum investigation, answers an urgent interface query from a partner team, and reviews pull requests promptly without forming cascading queues.
+- **At 95–100 percent planned allocation:** Every minor surprise triggers a queue. Blocked engineers switch tasks, review turnaround stretches from hours to days, defects escape hurried checks, and minor slips cascade across every dependent workstream.
 
-Driving resource plans to 100 per cent allocation buys the *appearance* of resource efficiency by destroying *flow efficiency*. As DeMarco observed in *Slack*, an organisation with zero spare capacity cannot adapt, cannot improve, and slows down precisely when pressure rises.
+Driving resource plans to 100 percent allocation buys the *appearance* of resource efficiency by destroying *flow efficiency*. As DeMarco observed in *Slack*, an organisation with zero spare capacity cannot adapt, cannot improve, and slows down precisely when pressure rises.
 
 ---
 
@@ -64,7 +64,7 @@ Slack is neither idleness nor padded waste. It is **capacity reserved by design*
 
 When leadership strips slack out of plans, three casualties follow in predictable order:
 
-- **Quality erodes silently first.** Rigorous code and schematic reviews, root-cause defect investigation, test-bench automation, and clear decision records are never as visibly urgent on Tuesday afternoon as shipping the next feature ticket. Under 100 per cent utilisation they are skipped, converting apparent short-term speed into expensive late-stage validation failures.
+- **Quality erodes silently first.** Rigorous code and schematic reviews, root-cause defect investigation, test-bench automation, and clear decision records are never as visibly urgent on Tuesday afternoon as shipping the next feature ticket. Under 100 percent utilisation they are skipped, converting apparent short-term speed into expensive late-stage validation failures.
 - **Institutional learning stops.** Diagnosing systemic causes and improving toolchains require reflection capacity. Fully loaded teams patch symptoms, close the incident, and rush back to backlog items, guaranteeing repeat failures.
 - **Capable people burn out or leave.** Chronic overload degrades technical judgement first and retention second. Losing a senior systems engineer who carries five years of architectural context inflicts a replacement and productivity cost dwarfing whatever hours utilisation pressure extracted.
 
@@ -85,7 +85,7 @@ A simple leadership test separates them: *if we remove this activity or buffer, 
 
 Slack is politically uncomfortable wherever finance and PMO dashboards equate unallocated hours with idle cost. Defending it is therefore a non-delegable leadership duty under Principle 8.
 
-Stop asking *"is every engineer 100 per cent booked across three concurrent projects?"* Ask instead:
+Stop asking *"is every engineer 100 percent booked across three concurrent projects?"* Ask instead:
 
 - *Where is work currently waiting in queues, and what barrier clears the longest queue this week?*
 - *How many concurrent projects or workstreams is each engineer forced to switch across?*

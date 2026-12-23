@@ -61,7 +61,6 @@ This bibliography records the books, seminal papers, and international engineeri
 - **McConnell, S.** (2004) *Code Complete: A Practical Handbook of Software Construction*, 2nd edn. Redmond, WA: Microsoft Press.
 - **McConnell, S.** (2006) *Software Estimation: Demystifying the Black Art*. Redmond, WA: Microsoft Press.
 - **Meadows, D.H.** (2008) *Thinking in Systems: A Primer*. White River Junction, VT: Chelsea Green Publishing.
-- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
 - **Nicolette, D.** (2015) *Software Development Metrics*. Shelter Island, NY: Manning Publications.
 - **Ousterhout, J.** (2021) *A Philosophy of Software Design*, 2nd edn. Palo Alto, CA: Yaknyam Press.
 - **Parker, M.** (2019) *Humble Pi: A Comedy of Maths Errors*. London: Allen Lane.
@@ -105,6 +104,7 @@ This bibliography records the books, seminal papers, and international engineeri
 - **Boehm, B.W.** (1988) 'A Spiral Model of Software Development and Enhancement', *IEEE Computer*, 21(5), pp. 61–72.
 - **Brooks, F.P., Jr.** (1987) 'No Silver Bullet: Essence and Accidents of Software Engineering', *IEEE Computer*, 20(4), pp. 10–19.
 - **Conway, M.E.** (1968) 'How Do Committees Invent?', *Datamation*, 14(4), pp. 28–31.
+- **Cunningham, W.** (1992) 'The WyCash Portfolio Management System', *OOPSLA '92 Experience Report*, ACM SIGPLAN OOPS Messenger, 4(2), pp. 29–30.
 - **Feynman, R.P.** (1988) 'Appendix F: Personal Observations on the Reliability of the Shuttle', in *What Do You Care What Other People Think?*. New York: W.W. Norton, pp. 220–237.
 - **Goodhart, C.A.E.** (1975) 'Problems of Monetary Management: The U.K. Experience', *Papers in Monetary Economics*, Vol. I. Sydney: Reserve Bank of Australia.
 - **Kingman, J.F.C.** (1961) 'The Single Server Queue in Heavy Traffic', *Mathematical Proceedings of the Cambridge Philosophical Society*, 57(4), pp. 902–904.
@@ -117,6 +117,8 @@ This bibliography records the books, seminal papers, and international engineeri
 
 ## 3. Engineering, quality, and safety assurance standards
 
+- **BS EN 50121-4:2016+A1:2019** - *Railway Applications: Electromagnetic Compatibility - Emission and Immunity of the Signalling and Telecommunications Apparatus*. London: British Standards Institution (BSI) / CENELEC.
+- **BS EN 50125-3:2003** - *Railway Applications: Environmental Conditions for Equipment - Equipment for Signalling and Telecommunications*. London: BSI / CENELEC.
 - **BS EN 50126-1:2017** - *Railway Applications: The Specification and Demonstration of Reliability, Availability, Maintainability and Safety (RAMS)*. London: British Standards Institution (BSI) / CENELEC.
 - **BS EN 50128:2011+A2:2020** - *Railway Applications: Communication, Signalling and Processing Systems - Software for Railway Control and Protection Systems*. London: BSI / CENELEC.
 - **BS EN 50129:2018** - *Railway Applications: Communication, Signalling and Processing Systems - Safety Related Electronic Systems for Signalling*. London: BSI / CENELEC.
@@ -125,7 +127,9 @@ This bibliography records the books, seminal papers, and international engineeri
 - **IEC 62304:2006+AMD1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC.
 - **IEC 62443** (Series) - *Industrial Communication Networks - Network and System Security* (including Part 4-1: *Secure Product Development Lifecycle Requirements*). Geneva: IEC / ISA.
 - **ISO 9001:2015** - *Quality Management Systems - Requirements*. Geneva: International Organization for Standardization (ISO).
+- **ISO 14971:2019** - *Medical Devices - Application of Risk Management to Medical Devices*. Geneva: ISO.
 - **ISO 26262:2018** - *Road Vehicles - Functional Safety*, 2nd edn. Geneva: ISO.
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE.
 - **ISO/IEC/IEEE 29148:2018** - *Systems and Software Engineering - Life Cycle Processes - Requirements Engineering*. Geneva: ISO / IEC / IEEE.
+- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
 - **RTCA DO-178C / EUROCAE ED-12C** (2011) - *Software Considerations in Airborne Systems and Equipment Certification*. Washington, DC: RTCA.

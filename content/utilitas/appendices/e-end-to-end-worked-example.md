@@ -25,7 +25,7 @@ Three field facts emerged on the first afternoon:
 
 1. **Zero cellular signal inside buried concrete chambers:** Sixty percent of pump sets sat three metres underground behind reinforced concrete roofs where direct cellular modems had `-122 dBm` dead spots, whereas every starter kiosk at ground level (`12` to `30` metres away by cable tray) already had `24 V DC` auxiliary rails and rooftop antenna knockouts.
 2. **Chlorine-damp atmosphere and wet gauntlets:** Nobody inside a damp pump chamber wanted to crouch beside a 7-inch local screen; technicians wanted an unmistakable green/amber/red status strobe visible from the ladder hatch plus acoustic/bearing trends inside their existing tablet maintenance app.
-3. **Maintenance overhaul rhythm:** Pump mechanical seals were serviced on `36-month` planned cycles; catching cavitation or bearing cage wear **14 to 30 days ahead of seizure** converted a `£6,400` emergency night-shift failure into a `£680` planned daytime seal swap. Sub-second cloud latency bought **zero** extra operational value!
+3. **Maintenance overhaul rhythm:** Pump mechanical seals were serviced on `36-month` planned cycles; catching cavitation or bearing cage wear **14 to 30 days ahead of seizure** converted a `£6,400` emergency night-shift failure into a `£680` planned daytime seal swap. Sub-second cloud latency bought **zero** extra operational value.
 
 ### Agreed four-point quantified outcome bands (`VAL-2026-004`)
 
@@ -38,7 +38,7 @@ Three field facts emerged on the first afternoon:
 
 [[CAPTION:Table]] PumpGuard-X3 quantified operational outcome bands replacing the initial touchscreen/streaming wish list.
 
-Dropping the `7-inch` chamber touchscreen (`-£68` BOM per pump = **`£1.90m` saved across `28,000` pumps**) and splitting the hardware into a sealed `IP68` stainless `M12` sensor puck wired over `RS-485` to a ground-level kiosk gateway solved the underground RF dead-spot problem cleanly on day three!
+Dropping the `7-inch` chamber touchscreen (`-£68` BOM per pump = **`£1.90m` saved across `28,000` pumps**) and splitting the hardware into a sealed `IP68` stainless `M12` sensor puck wired over `RS-485` to a ground-level kiosk gateway solved the underground RF dead-spot problem cleanly on day three.
 
 ---
 
@@ -50,7 +50,7 @@ Rather than gambling on a single-stage fixed-price guess, commercial and enginee
 
 - **Core uncertainty:** Could a `£9.50` industrial MEMS triaxial accelerometer (`bandwidth 10 kHz`) detect high-frequency incipient cavitation reliably enough to clear the `92%` recall Target Goal, or did every pump require a `£46.00` wideband piezoelectric sensor (`+£36.50 x 28,000 = +£1,022,000` fleet BOM delta)?
 - **Two-week falsifier spike (`£16,500` cost):** Instrumented six live utility pumps (three healthy, three with known throttling cavitation and worn bearings) with both MEMS and reference piezo sensors side by side.
-- **Empirical result:** Above `8.5 kHz`, cavitation impeller bubble collapse was `14 dB` clearer on the piezo element on variable-speed drives, whereas low-speed borehole pumps worked cleanly on MEMS. Even better, a **dual-input conditioned front-end (`+£1.40` PCB BOM)** allowed standard pumps (`75%` of fleet) to use the `£9.50` MEMS puck and high-head variable-speed pumps (`25%` of fleet) to plug in the `£46.00` piezo puck on the exact same gateway! **Fleet BOM saved versus all-piezo assumption: `£725,000`.**
+- **Empirical result:** Above `8.5 kHz`, cavitation impeller bubble collapse was `14 dB` clearer on the piezo element on variable-speed drives, whereas low-speed borehole pumps worked cleanly on MEMS. Even better, a **dual-input conditioned front-end (`+£1.40` PCB BOM)** allowed standard pumps (`75%` of fleet) to use the `£9.50` MEMS puck and high-head variable-speed pumps (`25%` of fleet) to plug in the `£46.00` piezo puck on the exact same gateway. **Fleet BOM saved versus all-piezo assumption: `£725,000`.**
 
 ### Closing asymmetric ambiguity gaps (`5-Point Audit`)
 

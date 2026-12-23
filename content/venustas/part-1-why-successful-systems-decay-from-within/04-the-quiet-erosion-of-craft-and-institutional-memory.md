@@ -18,7 +18,7 @@ This reflects one of the most pervasive superstitions in modern management: **th
 
 Meetings do not fix coupled architectures; they **subsidise** coupled architectures at ruinous human cost. Deep engineering design - tracing race conditions across interrupt priorities, simplifying a noisy state machine, or verifying worst-case thermal and timing margins - requires uninterrupted blocks of two to four hours of quiet mental immersion.
 
-Slice an engineer's Tuesday into six thirty-minute alignment calls separated by forty-five-minute fragments, and deep design becomes neurologically impossible. Engineers survive fragmented days by writing shallow, tactical patches during the forty-five-minute gaps - creating *more* cross-team regressions next month, which management answers with *two more* weekly sync meetings!
+Slice an engineer's Tuesday into six thirty-minute alignment calls separated by forty-five-minute fragments, and deep design becomes neurologically impossible. Engineers survive fragmented days by writing shallow, tactical patches during the forty-five-minute gaps - creating *more* cross-team regressions next month, which management answers with *two more* weekly sync meetings.
 
 ---
 
@@ -55,4 +55,4 @@ Deep architectural mastery of a multi-disciplinary product - knowing how low-tem
 
 Left behind are capable newcomers reading undocumented `#ifdef` mazes without context, afraid to delete dead code ("Chesterton's Fence" with all signposts burned), adding defensive wrapper layers around modules nobody trusts anymore.
 
-Reversing all four forces requires anchoring technical and organisational design on a clear, unpretentious philosophy of engineering craft - Chapter 5.
+Reversing all four forces requires anchoring technical and organisational design on a clear, unpretentious philosophy of engineering craft.

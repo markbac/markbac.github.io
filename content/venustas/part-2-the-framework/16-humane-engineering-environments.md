@@ -32,7 +32,7 @@ Humane environments are sometimes caricatured as cosy clubs where nobody challen
 Enduring engineering cultures combine **unconditional personal respect and safety to speak truth** with **uncompromising care for structural simplicity and maintainability**:
 
 - **Hard on interfaces and assumptions, gentle and respectful with people.** Critique the coupling in `motor_sampler.h` directly and specifically; never belittle the colleague who wrote the first draft.
-- **Normalise saying *"I don't understand this interface yet"*.** In unhealthy ego cultures, engineers nod silently at convoluted designs to avoid looking slow. In a *Venustas* culture, when a capable teammate says *"I have read this module twice and still cannot tell who owns buffer lifetime"*, the room treats that confusion as **proof that the interface is too clever and needs simplifying**!
+- **Normalise saying *"I don't understand this interface yet"*.** In unhealthy ego cultures, engineers nod silently at convoluted designs to avoid looking slow. In a *Venustas* culture, when a capable teammate says *"I have read this module twice and still cannot tell who owns buffer lifetime"*, the room treats that confusion as **proof that the interface is too clever and needs simplifying**.
 - **Sustainable Boy-Scout stewardship inside normal slack:** Because *Firmitas* protects `15–20%` operational and improvement slack (`Book I`, Chapter 12), teams do not need permission slips to rename a misleading variable, add a missing host boundary test, or update an outdated C4 container line while working in a hotspot. Small daily care prevents multi-year rot.
 
 ---

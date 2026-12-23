@@ -38,7 +38,7 @@ Walk into a healthy *Venustas* pull request review, and you will see **zero** co
 Why? Because **if a machine can check a rule deterministically, a machine checks it in half a second before a human reviewer ever opens the diff.**
 
 - **Zero-debate formatting:** Enforce `clang-format`, `ruff`, `rustfmt`, or `prettier` automatically on save and in CI. Pick one sensible configuration once and never spend another minute of human review energy on whitespace.
-- **High-signal safety and reliability rules (`MISRA C:2025`, Barr Group Embedded C, `clang-tidy`, `cppcheck`):** Configure static analysis in CI at commit one (`zero warnings on mainline`), tuning out noisy false-positive pedantry and documenting any rare justified hardware-register deviation inline with a reviewed rationale comment. Engineers embrace `MISRA` and static analysers enthusiastically when fast local scripts catch signed/unsigned overflow bugs on their laptop in two seconds rather than dumping a `4,000-warning` PDF on their desk two weeks before certification!
+- **High-signal safety and reliability rules (`MISRA C:2025`, Barr Group Embedded C, `clang-tidy`, `cppcheck`):** Configure static analysis in CI at commit one (`zero warnings on mainline`), tuning out noisy false-positive pedantry and documenting any rare justified hardware-register deviation inline with a reviewed rationale comment. Engineers embrace `MISRA` and static analysers enthusiastically when fast local scripts catch signed/unsigned overflow bugs on their laptop in two seconds rather than dumping a `4,000-warning` PDF on their desk two weeks before certification.
 - **Short, reasoned rules with stable IDs:** Express remaining semantic design rules (`e.g. "ISR-02: Never invoke blocking bus transfers inside an interrupt handler"`) in one sentence plus *one sentence explaining the physical failure it prevents*. Engineers follow rules whose physical *why* makes sense; they route around arbitrary decrees.
 
 ---
@@ -55,4 +55,4 @@ Enforce three craft rules on every AI-assisted contribution:
 2. **Enforce strict module depth and line-count austerity.** Challenge generated pass-through abstractions ruthlessly; reward deleting unnecessary lines over generating volume.
 3. **Never let AI bypass living architectural invariants.** Provide your repository's concise architectural rules, unit conventions, and coding standard directly in versioned agent context files (`e.g. AGENTS.md`), and gate every output through the exact same static analysis, runtime sanitisers, and behavioural test pyramid (`Chapter 11`).
 
-Clear artefacts only stay clear when the teams owning them are structured within human cognitive limits - Chapter 14.
+Clear artefacts stay clear only when the teams owning them are structured within human cognitive limits.

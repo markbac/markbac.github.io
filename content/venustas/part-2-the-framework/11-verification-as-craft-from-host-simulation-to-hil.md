@@ -31,7 +31,7 @@ flowchart TD
 
 ### Tier 1: Sub-second off-target host execution (`~80%` of checks)
 
-Because Chapter 7 isolated silicon registers behind narrow, domain-named Hardware Abstraction Layer (`HAL`) headers, `85%` to `90%` of embedded firmware - state machines, spectral DSP algorithms, protocol framing, alarm hysteresis, configuration validation, and wear-levelling journals - is **pure, portable C or Rust** with zero hardware headers!
+Because Chapter 7 isolated silicon registers behind narrow, domain-named Hardware Abstraction Layer (`HAL`) headers, `85%` to `90%` of embedded firmware - state machines, spectral DSP algorithms, protocol framing, alarm hysteresis, configuration validation, and wear-levelling journals - is **pure, portable C or Rust** with zero hardware headers.
 
 Compile that portable core natively on every engineer's workstation and CI runner (`gcc / clang -fsanitize=address,undefined` or `cargo test`) alongside deterministic fake time (`virtual_clock_advance_ms(5000)`):
 
@@ -62,5 +62,3 @@ Many teams invest heavily in unit tests and *still* hate refactoring because eve
 Mocking internal helper functions couples your test suite directly to today's private implementation details - turning tests from a safety net into concrete poured around your ankles.
 
 Follow one crisp rule: **test exclusively across public deep-module interfaces using lightweight stateful fakes rather than call-sequence mocks.** Feed calibrated input waveforms or simulated bus frames in at the top of the module, advance virtual time, and assert observable output states and invariants at the boundary. When you rewrite the internal algorithm tomorrow to make it twice as simple, **100% of your behavioural tests stay green without editing a single test line.**
-
-Chapter 12 applies the same clarity discipline to what happens after the unit leaves the lab and enters ten years of unattended field service.

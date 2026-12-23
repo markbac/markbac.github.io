@@ -77,6 +77,6 @@ Architecture carries direct financial **option value**: the right, without the o
 
 Suppose at `5,000` Year-1 units **Buying** a pre-certified third-party cellular/GNSS module (`£16` BOM) beats **Building** a discrete RF design (`£8` BOM, `£220k` NRE), whereas at `100,000` Year-3 units **Building** saves `£800,000` in unit BOM (`£580,000` net after the `£220k` NRE).
 
-If firmware scatters vendor-specific `AT` modem commands across forty application files, switching at Year 3 costs `£350,000` of painful firmware surgery and regression risk - wiping out half the gain. If Phase 1 isolates the modem behind a clean `200`-line transport interface (`Venustas` deep-module craft), the company captures **both** halves of the economic curve: fast, low-NRE market entry via **Buy** in Year 1, followed by a cheap `£35,000` swap to high-margin hardware in Year 3 once volume is proven!
+If firmware scatters vendor-specific `AT` modem commands across forty application files, switching at Year 3 costs `£350,000` of painful firmware surgery and regression risk - wiping out half the gain. If Phase 1 isolates the modem behind a clean `200`-line transport interface (`Venustas` deep-module craft), the company captures **both** halves of the economic curve: fast, low-NRE market entry via **Buy** in Year 1, followed by a cheap `£35,000` swap to high-margin hardware in Year 3 once volume is proven.
 
-Good architecture turns irreversible bets into affordable options. Chapter 12 shows how to price uncertainty directly when deciding how much to spend on early discovery before committing.
+Good architecture turns irreversible bets into affordable options.

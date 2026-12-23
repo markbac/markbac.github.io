@@ -133,7 +133,7 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 - **Ousterhout, J.** (2021) *A Philosophy of Software Design*, 2nd edn. Palo Alto, CA: Yaknyam Press. `[I, III]`
 - **Richards, M. and Ford, N.** (2020) *Fundamentals of Software Architecture: An Engineering Approach*. Sebastopol, CA: O'Reilly Media. `[I, III]`
 - **Rozanski, N. and Woods, E.** (2011) *Software Systems Architecture: Working With Stakeholders Using Viewpoints and Perspectives*, 2nd edn. Upper Saddle River, NJ: Addison-Wesley. `[III]`
-- **Starke, G., Simons, M., Zorner, S. and Muller, R.D.** (2019) *arc42 by Example: Software Architecture Documentation in Practice*. Leanpub / Packt. `[III]`
+- **Starke, G., Simons, M., Zörner, S. and Müller, R.D.** (2019) *arc42 by Example: Software Architecture Documentation in Practice*. Leanpub / Packt. `[III]`
 
 ### 4.2 Embedded systems, cross-discipline craft, forensics, and living documentation
 
@@ -158,7 +158,6 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 - **Lea, P.** (2020) *IoT and Edge Computing for Architects*, 2nd edn. Birmingham: Packt Publishing. `[II, III]`
 - **Maguire, S.** (1993) *Writing Solid Code*. Redmond, WA: Microsoft Press. `[III]`
 - **McConnell, S.** (2004) *Code Complete: A Practical Handbook of Software Construction*, 2nd edn. Redmond, WA: Microsoft Press. `[III]`
-- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium. `[I, III]`
 - **Raymond, E.S.** (2003) *The Art of UNIX Programming*. Boston, MA: Addison-Wesley. `[III]`
 - **Reijn, G.** (2023) *The Docs as Code Primer: A Practical Handbook*. Independently published. `[III]`
 - **Simmonds, C.** (2021) *Mastering Embedded Linux Programming*, 3rd edn. Birmingham: Packt Publishing. `[III]`
@@ -192,7 +191,10 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 - **Boehm, B.W.** (1988) 'A Spiral Model of Software Development and Enhancement', *IEEE Computer*, 21(5), pp. 61–72. `[I, II]`
 - **Brooks, F.P., Jr.** (1987) 'No Silver Bullet: Essence and Accidents of Software Engineering', *IEEE Computer*, 20(4), pp. 10–19. `[I, III]`
 - **Conway, M.E.** (1968) 'How Do Committees Invent?', *Datamation*, 14(4), pp. 28–31. `[I, III]`
+- **Cunningham, W.** (1992) 'The WyCash Portfolio Management System', *OOPSLA '92 Experience Report*, ACM SIGPLAN OOPS Messenger, 4(2), pp. 29–30. `[I, III]`
 - **Goodhart, C.A.E.** (1975) 'Problems of Monetary Management: The U.K. Experience', *Papers in Monetary Economics*, Vol. I. Sydney: Reserve Bank of Australia. `[I, II]`
+- **Graham, P.** (2009) 'Maker's Schedule, Manager's Schedule', *Paul Graham Essays*, July. Available at: https://paulgraham.com/makersschedule.html. `[III]`
+- **Kingman, J.F.C.** (1961) 'The Single Server Queue in Heavy Traffic', *Mathematical Proceedings of the Cambridge Philosophical Society*, 57(4), pp. 902–904. `[I, II]`
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50. `[III]`
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076. `[III]`
 - **Little, J.D.C.** (1961) 'A Proof for the Queuing Formula: L = lambda W', *Operations Research*, 9(3), pp. 383–387. `[I, II]`
@@ -204,15 +206,22 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 
 ## 6. International engineering, safety, and assurance standards
 
-- **BS EN 50126 / EN 50128 / EN 50129** - *Railway Applications: The Specification and Demonstration of Reliability, Availability, Maintainability and Safety (RAMS)*; *Software for Railway Control and Protection Systems*; *Safety Related Electronic Systems for Signalling*. London: British Standards Institution (BSI) / CENELEC. `[I, III]`
-- **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC. `[II, III]`
+- **ATEX Directive 2014/34/EU** - *Equipment and Protective Systems Intended for Use in Potentially Explosive Atmospheres*. Brussels: European Parliament and Council. `[II]`
+- **BS EN 50121-4:2016+A1:2019 / BS EN 50125-3:2003** - *Railway Applications: EMC and Environmental Conditions for Signalling and Telecommunications Apparatus*. London: British Standards Institution (BSI) / CENELEC. `[I]`
+- **BS EN 50126 / EN 50128 / EN 50129** - *Railway Applications: The Specification and Demonstration of Reliability, Availability, Maintainability and Safety (RAMS)*; *Software for Railway Control and Protection Systems*; *Safety Related Electronic Systems for Signalling*. London: British Standards Institution (BSI) / CENELEC. `[I, II, III]`
+- **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC. `[I, II, III]`
+- **EU Cyber Resilience Act (CRA) - Regulation (EU) 2024/2847** - *Horizontal Cybersecurity Requirements for Products with Digital Elements*. Brussels: European Parliament and Council. `[II]`
 - **IEC 60300-3-3:2017** - *Dependability Management - Part 3-3: Application Guide - Life Cycle Costing*. Geneva: International Electrotechnical Commission (IEC). `[II]`
 - **IEC 61508:2010** - *Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems* (Parts 1–7). Geneva: IEC. `[I, III]`
-- **IEC 62304:2006+A1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC. `[I, III]`
+- **IEC 62304:2006+A1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC. `[I, II, III]`
 - **IEC 62443** (Series) - *Industrial Communication Networks - Network and System Security*. Geneva: IEC / ISA. `[I, II, III]`
 - **ISO 9001:2015** - *Quality Management Systems - Requirements*. Geneva: International Organization for Standardization (ISO). `[I]`
+- **ISO 14971:2019** - *Medical Devices - Application of Risk Management to Medical Devices*. Geneva: ISO. `[I]`
+- **ISO/IEC 27001:2022** - *Information Security, Cybersecurity and Privacy Protection - Information Security Management Systems*. Geneva: ISO / IEC. `[II]`
 - **ISO 26262:2018** - *Road Vehicles - Functional Safety*, 2nd edn. Geneva: ISO. `[I, III]`
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE. `[I, II, III]`
 - **ISO/IEC/IEEE 29148:2018** - *Systems and Software Engineering - Life Cycle Processes - Requirements Engineering*. Geneva: ISO / IEC / IEEE. `[I, II]`
 - **ISO/IEC/IEEE 42010:2022** - *Software, Systems and Enterprise - Architecture Description*. Geneva: ISO / IEC / IEEE. `[III]`
+- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium. `[I, II, III]`
 - **RTCA DO-178C / EUROCAE ED-12C** (2011) - *Software Considerations in Airborne Systems and Equipment Certification*. Washington, DC: RTCA. `[I, III]`
+- **UK Product Security and Telecommunications Infrastructure (PSTI) Act 2022** - *Product Security Regime for Consumer Connectable Products*. London: HM Government. `[II]`

@@ -152,7 +152,7 @@ Phase 3 compiles four deliverables for **Gate 3 (Release Readiness)**:
 
 ## Gates that can actually say pause
 
-A phase gate that passes 100 per cent of submissions on calendar schedule is theatre. Gates 1, 2, and 3 exist to verify evidence before burning irreversible capital - such as PCB tooling, certification test-house slots, or fleet rollout. When evidence falls short, pausing or staging scope at the gate is governance succeeding, not failing.
+A phase gate that passes 100 percent of submissions on calendar schedule is theatre. Gates 1, 2, and 3 exist to verify evidence before burning irreversible capital - such as PCB tooling, certification test-house slots, or fleet rollout. When evidence falls short, pausing or staging scope at the gate is governance succeeding, not failing.
 
 ---
 

@@ -29,7 +29,7 @@ Every byte transmitted over cellular, satellite, or LPWAN carries three recurrin
 Adding `£1.15` of external `NOR` flash and DSP headroom on the PCB so firmware computes compact spectral health features locally - transmitting `240-byte` CBOR summaries four times a day instead of raw waveform bursts every five minutes - routinely:
 
 - Cuts cellular data and cloud ingestion bills by `£4.50` per unit per year (`£22.50` undiscounted / `~£16.20` PV over five years).
-- Shrinks primary battery capacity needed by `60%` (`saving £3.40` immediately on lithium cells and enclosure volume!).
+- Shrinks primary battery capacity needed by `60%` (saving `£3.40` immediately on lithium cells and enclosure volume).
 
 Spending `£1.15` on silicon saves `£3.40` on day-one battery BOM **and** `£16.20` in lifecycle op-ex - a net gain of **`+£18.45` per unit** invisible to any siloed BOM review.
 
@@ -66,6 +66,4 @@ Make cross-discipline economic co-design routine by holding a focused **half-day
 
 1. Put the **Target Unit Cost**, **5-Year Volume Range (`P10 / P50 / P90`)**, **Weekly Cost of Delay**, and **Field Visit Cost (`£/visit`)** visibly on the whiteboard.
 2. Walk every cross-boundary interface (`Sensor <-> PCB <-> Firmware <-> Enclosure <-> Factory Rig <-> Radio <-> Cloud <-> Field Technician`) asking one question: *"Where are we spending £1 inside one silo to cause £5 of cost in another - or starving £1 in one silo that would save £5 downstream?"*
-3. Record agreed cross-silo budget transfers explicitly (`e.g. raising PCB BOM ceiling by £1.90 to cut battery size by £3.10 and warranty exposure by £4.50`) in an **Architecture Decision Record (`ADR`)** co-signed by product, finance, and engineering leads so procurement does not accidentally "value-engineer" the critical connector out six months later!
-
-Chapter 15 scales this economic flow lens up from single products to the **enterprise portfolio** - governing WIP limits, capital allocation, and clean project kill gates.
+3. Record agreed cross-silo budget transfers explicitly (e.g. raising PCB BOM ceiling by `£1.90` to cut battery size by `£3.10` and warranty exposure by `£4.50`) in an **Architecture Decision Record (`ADR`)** co-signed by product, finance, and engineering leads so procurement does not accidentally "value-engineer" the critical connector out six months later.

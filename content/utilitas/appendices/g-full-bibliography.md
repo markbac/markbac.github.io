@@ -59,10 +59,17 @@ This bibliography lists all books, seminal papers, and international engineering
 
 ---
 
-## 3. Engineering, lifecycle, and requirements standards
+## 3. Engineering, lifecycle, security, and requirements standards
 
-- **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: British Standards Institution (BSI) / CENELEC.
+- **ATEX Directive 2014/34/EU** - *Equipment and Protective Systems Intended for Use in Potentially Explosive Atmospheres*. Brussels: European Parliament and Council.
+- **BS EN 50128:2011+A2:2020** - *Railway Applications: Communication, Signalling and Processing Systems - Software for Railway Control and Protection Systems*. London: British Standards Institution (BSI) / CENELEC.
+- **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC.
+- **EU Cyber Resilience Act (CRA) - Regulation (EU) 2024/2847** - *Horizontal Cybersecurity Requirements for Products with Digital Elements*. Brussels: European Parliament and Council.
 - **IEC 60300-3-3:2017** - *Dependability Management - Part 3-3: Application Guide - Life Cycle Costing*. Geneva: International Electrotechnical Commission (IEC).
+- **IEC 62304:2006+AMD1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC.
 - **IEC 62443** (Series) - *Industrial Communication Networks - Network and System Security*. Geneva: IEC / ISA.
+- **ISO/IEC 27001:2022** - *Information Security, Cybersecurity and Privacy Protection - Information Security Management Systems*. Geneva: International Organization for Standardization (ISO) / IEC.
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE.
 - **ISO/IEC/IEEE 29148:2018** - *Systems and Software Engineering - Life Cycle Processes - Requirements Engineering*. Geneva: ISO / IEC / IEEE.
+- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
+- **UK Product Security and Telecommunications Infrastructure (PSTI) Act 2022** - *Product Security Regime for Consumer Connectable Products*. London: HM Government.

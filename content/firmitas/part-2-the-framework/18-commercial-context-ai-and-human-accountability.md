@@ -16,7 +16,7 @@ No programme runs in a vacuum. Even a disciplined delivery team will stall if th
 
 ### Protecting programme flow from portfolio overload and plan inertia
 
-Excessive portfolio work in progress (WIP) inflicts the exact queueing penalty described in Chapter 12 at enterprise scale: engineers split across three "top-priority" projects lose weeks to context switching, cross-programme platform dependencies slip silently, and projects linger at "90 per cent complete" for quarters.
+Excessive portfolio work in progress (WIP) inflicts the exact queueing penalty described in Chapter 12 at enterprise scale: engineers split across three "top-priority" projects lose weeks to context switching, cross-programme platform dependencies slip silently, and projects linger at "90 percent complete" for quarters.
 
 Often leadership already possesses the risk and capacity data showing the portfolio is overloaded, yet **plan inertia** keeps every initiative running because pausing or sequencing work requires confronting stakeholder expectations built around an outdated annual roadmap.
 

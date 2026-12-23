@@ -51,7 +51,7 @@ Inside an organisation where plan inertia and upward management remain the norm,
 
 Systems explain most recurring failures, yet one case demands plain speaking: the leader whose personal conduct actively manufactures fear - punishing messengers, overriding domain specialists by rank, demanding curated green dashboards, and scapegoating engineers for unachievable dates they never set.
 
-No framework survives a leader who relies on intimidation to hide commercial gaps. Those habits produce the exact silence described in Chapter 17: risks go underground, estimates turn into defensive games, and your strongest engineers quietly leave. Recognising those reflexes in yourself under stress - and choosing to replace them - is a personal decision no template can make on your behalf.
+No framework survives a leader who relies on intimidation to hide commercial gaps. Those habits produce the exact silence described in Chapter 5: risks go underground, estimates turn into defensive games, and your strongest engineers quietly leave. Recognising those reflexes in yourself under stress - and choosing to replace them - is a personal decision no template can make on your behalf.
 
 ---
 

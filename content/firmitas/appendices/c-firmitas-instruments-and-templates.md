@@ -19,6 +19,7 @@ Copy and adapt the formatting freely, provided you keep the mandatory fields int
 
 - **Identifier:** EST-[YYYY]-[NNN]
 - **Date / Baseline Version:** [YYYY-MM-DD] / v[1.0]
+- **Commercial Target Date (External / Sponsor Goal):** [YYYY-MM-DD - kept visibly separate from engineering baseline]
 - **Prepared by (Practitioner Leads):** [Names and disciplines - HW / FW / SW / QA]
 - **Reviewed and Accepted by (Governance):** [Sponsor / Programme Lead]
 
@@ -30,7 +31,7 @@ Copy and adapt the formatting freely, provided you keep the mandatory fields int
 | Embedded Firmware | [e.g. 12 wks] | [e.g. 16 wks] | [e.g. 24 wks] | [e.g. Modem vendor stack stability] |
 | Platform / Cloud Software | [e.g. 8 wks] | [e.g. 11 wks] | [e.g. 15 wks] | [e.g. Legacy ingestion API throughput] |
 | System Integration & V&V | [e.g. 6 wks] | [e.g. 8 wks] | [e.g. 14 wks] | [e.g. Environmental test house slot] |
-| **Critical-Path Duration** | **[XX wks]** | **[YY wks]** | **[ZZ wks]** | **Committed Band: [e.g. M to P80 = WW wks]** |
+| **Critical-Path Duration** | **[XX wks]** | **[YY wks]** | **[ZZ wks]** | **Committed Band: [M to P contingency = WW wks]** |
 
 ## 2. Priced Assumption Schedule
 
@@ -62,9 +63,9 @@ A valid risk entry describes an **uncertain future event**, never a problem that
 
 - **Last Reviewed:** [YYYY-MM-DD]
 
-| Risk ID | 1. Risk Event and Consequence (If X, then Y) | 2. Likelihood / Impact (Schedule & Cost) | 3. Named Owner | 4. Concrete Mitigation Action | 5. Trigger Date | 6. Pre-Agreed Contingency (If Triggered) |
+| Risk ID | 1. Risk Event & Consequence | 2. Likelihood & Rationale | 3. Explicit Estimate Impact | 4. Single Named Owner | 5. Concrete Mitigation & Fallback Plan | 6. Trigger Date |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| RSK-01 | If [specific uncertain event], then [quantified impact on critical path or compliance]. | [Med] / [+6 wks, £45k] | [Single Name] | [Specific engineering spike, dual-source layout, or early pre-compliance test]. | [YYYY-MM-DD] | Promote to Active Issue Register; execute [specific fallback option] using contingency reserve. |
+| RSK-01 | If [specific uncertain event], then [quantified impact on critical path or compliance]. | [Med - factual one-sentence rationale] | [+6 wks, £45k toward P] | [Single Name] | [Specific spike, dual-source layout, or pre-compliance test; fallback if triggered: execute contingency X]. | [YYYY-MM-DD] |
 ```
 
 ---
@@ -80,9 +81,9 @@ When a risk materialises or an unforeseen blocker strikes today, remove it from 
 
 - **Last Reviewed:** [YYYY-MM-DD]
 
-| Issue ID (Origin) | 1. Confirmed Condition and Baseline Impact | 2. Named Resolution Owner | 3. Immediate Containment and Resolution Plan | 4. Target Closure Date | 5. Governance Escalation Needed |
+| Issue ID (Origin) | 1. Confirmed Condition & Live Impact | 2. Root Mechanism (Learning, Not Blame) | 3. Named Resolution Owner | 4. Committed Resolution Sequence & Target Date | 5. Immediate Baseline Impact & Escalation |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ISS-01 (from RSK-03) | [What has failed right now and exact impact on current milestone or build]. | [Single Name] | [Step-by-step fix and interim workaround for blocked teams]. | [YYYY-MM-DD] | [Specific barrier, funding, or scope trade-off needed from leadership within 48h]. |
+| ISS-01 (from RSK-03) | [What has failed right now and exact impact on current milestone or build]. | [Unacted risk / ambiguous requirement / untested assumption / external surprise]. | [Single Name] | [Step-by-step fix, containment, and closure date YYYY-MM-DD]. | [Exact schedule/budget move reflected today; leadership barrier removal needed within 48h]. |
 ```
 
 ---
@@ -195,7 +196,7 @@ Chosen option: **[Option X]**, because [concise technical and lifecycle rational
 
 ## 7. Deliberate technical debt record (four mandatory conditions)
 
-*Reference: Chapter 13 (Architecture, Change, and Technical Debt as Governance Infrastructure).*
+*Reference: Chapter 13 (Architecture, Change, and Technical Debt Governance).*
 
 Unrecorded shortcuts are defects in engineering discipline, not technical debt. Legitimate debt requires all four conditions below before merge or gate passage.
 

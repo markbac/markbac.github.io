@@ -36,7 +36,7 @@ The table below defines how Firmitas scales across three operating profiles with
 
 ---
 
-## 2. Regulatory assurance as a continuous byproduct
+## 2. Regulatory assurance as a continuous by-product
 
 In poorly governed organisations, regulatory compliance is treated as a separate documentation project bolted onto the end of engineering execution. Engineers build the product under schedule pressure, and a quality or compliance team spends the final four months chasing retrospective design justifications, reconstructing missing requirement links, and explaining anomalies to external auditors. That pattern is slow, expensive, demoralising, and fragile.
 
@@ -74,7 +74,7 @@ The summary below shows how Firmitas instruments align by engineering intent wit
 
 ### IEC 62304 (Medical device software lifecycle processes)
 
-- **Core statutory intent:** Software safety classification (`Class A, B, C`), risk control measures integrated with `ISO 14971`, soup/third-party component governance, configuration management, and verified problem resolution.
+- **Core statutory intent:** Software safety classification (`Class A, B, C`), risk control measures integrated with `ISO 14971`, `SOUP` (Software of Unknown Provenance) and third-party component governance, configuration management, and verified problem resolution.
 - **Firmitas alignment:** Explicit supervision of third-party and AI-generated code (Chapter 18), deterministic build reproducibility, defect escape containment, and traceable change governance (Chapters 13 and 15).
 
 ### RTCA DO-178C / EUROCAE ED-12C (Airborne systems software certification)

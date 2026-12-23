@@ -30,7 +30,7 @@ flowchart TD
 ```
 
 1. **Steady lifecycle contribution or cost-saving delay:** An internal test-automation rig or steady-market industrial upgrade generates `£75,000` per month (`~£17,300/week`) in verified net margin or factory labour savings without altering peak share. One week's slip delays (or forfeits at end-of-life) roughly `£17,000` of value.
-2. **Competitive market-window erosion:** Launching six months behind a rival allows the rival to lock key fleet accounts into five-year supply contracts, permanently lowering your peak market share by `15%`. Spread across a `£6m` lifecycle contribution pool, twenty-six weeks of delay costs `£900,000` - roughly **`£35,000/week`**, far higher than a single week's steady sales!
+2. **Competitive market-window erosion:** Launching six months behind a rival allows the rival to lock key fleet accounts into five-year supply contracts, permanently lowering your peak market share by `15%`. Spread across a `£6m` lifecycle contribution pool, twenty-six weeks of delay costs `£900,000` - roughly **`£35,000/week`**, far higher than a single week's steady sales.
 3. **Hard calendar or regulatory cliff:** A rail trackside unit must pass certification before the operator's annual autumn track-possession window, or a connected radio product must ship firmware before a statutory cybersecurity enforcement date (`e.g. EU CRA`). Four weeks early buys modest buffer; two weeks *past* the cliff forfeits an entire year's rollout or triggers daily liquidated damages.
 4. **Live field bleed:** A deployed cellular retry bug (like Chapter 1's FreightSense-M4) is draining `180` wagon batteries a week at `£185` per visit (`£33,300/week` direct cash burn plus reputational damage) every week until the over-the-air fix ships.
 
@@ -70,7 +70,7 @@ Consider three work packages competing for the same four-person embedded systems
 Compare total delay cost incurred across the eighteen weeks:
 
 - **Running `B -> C -> A` (biggest project first):** Delay cost sums to `(12 x £48k) + (16 x £4k) + (18 x £32k) = £576k + £64k + £576k = £1,216,000`.
-- **Running `A -> B -> C` (highest CD3 first):** Delay cost sums to `(2 x £32k) + (14 x £48k) + (18 x £4k) = £64k + £672k + £72k = £808,000` - **saving `£408,000` of pure cash value** with the exact same four engineers, zero overtime, and zero multitasking!
+- **Running `A -> B -> C` (highest CD3 first):** Delay cost sums to `(2 x £32k) + (14 x £48k) + (18 x £4k) = £64k + £672k + £72k = £808,000` - **saving `£408,000` of pure cash value** with the exact same four engineers, zero overtime, and zero multitasking.
 - **Running all three in parallel (`33%` split with `20%` context-switching penalty):** Every single item finishes late, pushing total delay cost past `£1,450,000`.
 
-Limiting active work in progress and sequencing by CD3 is one of the highest-return financial levers available to engineering leadership. Chapter 11 turns to an equally consequential architectural lever: deciding systematically when to **Reuse, Rework, Buy, or Build**.
+Limiting active work in progress and sequencing by CD3 is one of the highest-return financial levers available to engineering leadership.

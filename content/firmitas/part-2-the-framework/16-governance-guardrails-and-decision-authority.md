@@ -70,7 +70,7 @@ Management by exception (Chapter 10) connects the layers cleanly:
 
 Governance theatre occurs whenever rituals survive after their decision-making function has died. Five warning signs expose it immediately:
 
-1. Phase gates pass 100 per cent of submissions regardless of open defects or unretired assumptions.
+1. Phase gates pass 100 percent of submissions regardless of open defects or unretired assumptions.
 2. Risk registers grow longer each month while red items rarely close through executive action.
 3. Programme board meetings end with action items solely for engineers to write more reports, and zero decisions taken by board members.
 4. External review boards mandate patterns without owning the schedule or operational cost they impose.

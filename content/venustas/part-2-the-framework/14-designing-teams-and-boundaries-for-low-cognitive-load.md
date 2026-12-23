@@ -46,7 +46,7 @@ Distributed engineering across countries (`for instance, UK, Finland, Poland, US
 
 Coherence across sites thrives when structured around **peer-to-peer domain ownership**:
 
-- **Align site boundaries with clean architectural seams (`Inverse Conway Manoeuvre`).** Give Site A full end-to-end stewardship of the edge gateway and fleet OTA subsystem, and Site B full stewardship of the sensing node and factory test rig - joined across one versioned, contract-tested `ICD` (`Chapter 7`) rather than sharing editing rights on the exact same hotspot files across five time zones!
+- **Align site boundaries with clean architectural seams (`Inverse Conway Manoeuvre`).** Give Site A full end-to-end stewardship of the edge gateway and fleet OTA subsystem, and Site B full stewardship of the sensing node and factory test rig - joined across one versioned, contract-tested `ICD` (`Chapter 7`) rather than sharing editing rights on the exact same hotspot files across five time zones.
 - **Direct engineer-to-engineer communication over shared living artefacts.** Engineers in Krakow and Manchester review shared C4 models, `ADRs`, and contract tests peer-to-peer in Git without routing technical questions up and down two management chains.
 - **Shared toolchain mastery.** Every site runs the exact same containerised one-command local build (`./scripts/check.sh`) and Tier-1/Tier-2 host simulation suite (`Chapter 11`) in seconds, so nobody works blind waiting overnight for another time zone's lab bench.
 
@@ -60,5 +60,3 @@ Mandated monopolies breed high-friction tools. Under *Venustas* (echoing *Utilit
 
 - When the platform team's containerised firmware SDK + automated HIL runner lets a product team spin up reproducible builds, static analysis, and crash-tombstone decoding in **twenty minutes** instead of two weeks of yak-shaving, teams flock to it voluntarily.
 - If three strong product teams actively avoid an internal platform library because its interface is shallow, undocumented, or buggy, treat that avoidance as vital architectural feedback to fix or retire the platform - never an excuse to issue a policy memo forcing compliance.
-
-Designing socio-technical boundaries well takes leaders who can see technical structure and human dynamics together - the craft of Chapter 15.

@@ -16,10 +16,10 @@ Good electronics engineers design circuits not merely to function when everythin
 
 1. **Interrupt and DMA-friendly pin allocation co-signed with firmware:** Never route a high-rate pulse, fault line, or serial bus onto a non-interrupt pin or shared blocking expander (`Chapter 1`'s `I2C` trap) without checking the firmware concurrency budget first. Freeze pin mux tables jointly in version control before layout starts.
 2. **Dedicated trace and diagnostic pins accessible on assembled boards:** Expose Serial Wire Viewer (`SWO`), a dedicated non-multiplexed diagnostic `UART`, and three or four spare GPIO timing-probe pads on standard pogo/header footprints so engineers can measure exact interrupt latency and state transitions on an oscilloscope in seconds.
-3. **Hardware-readable board revision and variant straps:** Place three cheap resistor-divider or GPIO strap pins on every PCB spin so firmware reads exact hardware revision (`Rev A`, `Rev B`, `Rev C`) deterministically at boot rather than requiring separate per-board firmware binaries!
+3. **Hardware-readable board revision and variant straps:** Place three cheap resistor-divider or GPIO strap pins on every PCB spin so firmware reads exact hardware revision (`Rev A`, `Rev B`, `Rev C`) deterministically at boot rather than requiring separate per-board firmware binaries.
 4. **Clean power-domain isolation and brown-out signalling:** Provide an early power-fail comparator interrupt (`10–20 ms` ahead of rail collapse from hold-up capacitance) so firmware can flush last-gasp fault counters cleanly without corrupting non-volatile flash.
 5. **Independent hardware watchdog with testable windowing:** Ensure runaway interrupt storms cannot pat the watchdog accidentally, and let factory/HIL self-tests verify watchdog reset paths deterministically.
-6. **Software-controllable peripheral reset lines:** Never hardwire an external cellular modem, Ethernet PHY, or smart sensor's `RESET` or power-enable pin straight to `VCC`! Give firmware a clean GPIO/load-switch transistor to hard-power-cycle wedged external silicon in the field without needing a human van visit.
+6. **Software-controllable peripheral reset lines:** Never hardwire an external cellular modem, Ethernet PHY, or smart sensor's `RESET` or power-enable pin straight to `VCC`. Give firmware a clean GPIO/load-switch transistor to hard-power-cycle wedged external silicon in the field without needing a human van visit.
 
 ---
 
@@ -54,5 +54,3 @@ Extend the exact same boundary discipline across the air gap between embedded fi
 
 - **Self-describing, versioned, unit-explicit wire schemas:** Never ship unversioned raw C structs (`#pragma pack`) over networks. Use compact, schema-governed binary framing (`CBOR` or `Protobuf`) generated from a single shared repository definition, carrying explicit schema version tags and SI engineering units so firmware and cloud deploy independently without version-string hacks (`Chapter 1`).
 - **Idempotent ingestion and explicit edge sequence numbers:** Wireless networks drop, duplicate, and reorder packets routinely. Designing telemetry frames with monotonic sequence IDs and timestamps makes cloud ingestion naturally idempotent and gap-aware.
-
-Chapter 8 extends this co-design craft into the physical enclosure, electromagnetic environment, assembly factory, and maintenance technician's hands.

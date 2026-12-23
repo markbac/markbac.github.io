@@ -22,7 +22,7 @@ A concise, version-controlled document capturing a significant technical or stru
 
 ## Asymmetric ambiguity gap
 
-The structural disparity in commercial contracts whereby vague customer requirements bind the supplier to fixed delivery dates and penalties while leaving acceptance criteria open to late reinterpretation. Closed prior to commitment through a priced assumption schedule and testable specification boundaries (Chapters 9 and 11).
+The structural disparity whereby vague, high-level requirements are interpreted silently upward toward richer capability by customers, downward toward whatever is cheapest and fastest by the business, and omit day-two operational reality until deployment. Closed prior to commitment through a priced assumption schedule and testable specification boundaries (Chapters 9 and 11).
 
 ## Blame
 

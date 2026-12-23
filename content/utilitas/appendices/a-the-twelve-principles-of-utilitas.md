@@ -38,7 +38,7 @@ Compressing realistic schedules or cutting engineering foundations transfers cos
 
 ### Principle 6: Total cost of ownership spans the entire physical and digital lifecycle
 
-Evaluating upfront non-recurring engineering (NRE) or unit bill of materials (BOM) in isolation systematically optimises one departmental silo at the expense of the enterprise. Honest economics weighs NRE, BOM, factory test, certification, cloud/comms op-ex, support, field replacement, and decommissioning together.
+Evaluating upfront NRE or unit BOM in isolation systematically optimises one departmental silo at the expense of the enterprise. Honest economics weighs NRE, BOM, factory test, certification, cloud/comms op-ex, support, field replacement, and decommissioning together.
 
 ### Principle 7: Honest ranges beat four-decimal fiction
 

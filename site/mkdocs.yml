@@ -1,6 +1,6 @@
-# https://markbac.github.io/ . py-doc writes the section pages (docs/<section>/) and py-doc-nav.yml.
+# https://markbac.github.io/ . techwright writes the section pages (docs/<section>/) and techwright-nav.yml.
 # mkdocs.tarf.yml inherits this file and changes only the address and the home page.
-INHERIT: py-doc-nav.yml
+INHERIT: techwright-nav.yml
 site_name: Mark Bacon
 site_url: https://markbac.github.io/
 site_author: Mark Bacon
