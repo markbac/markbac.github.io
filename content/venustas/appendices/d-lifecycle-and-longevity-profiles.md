@@ -6,7 +6,7 @@ title: "Appendix D: Lifecycle and Longevity Profiles"
 
 The twelve philosophical principles of Venustas hold across every engineering domain, yet the weight of architectural ceremony, hardware margin, and backwards-compatibility discipline must match the intended service life of the system. Applying twenty-five-year railway signalling rigour to a six-month proof-of-value trial wastes time; applying startup prototype shortcuts to sealed wayside infrastructure creates a decade-long maintenance disaster.
 
-Use the three longevity profiles below to calibrate Venustas instruments proportionally.
+Use the four operating and longevity profiles below to calibrate Venustas instruments proportionally across physical-digital and pure-software environments.
 
 ---
 
@@ -47,16 +47,28 @@ Use the three longevity profiles below to calibrate Venustas instruments proport
 
 ---
 
+## Profile 4: Pure-software and cloud-native platforms (`3–10+ years` continuous service life)
+
+*Typical context:* B2B/B2C SaaS applications, cloud APIs, enterprise data and AI platforms, and continuously deployed web/mobile backends with no physical hardware manufacturing or truck-roll maintenance.
+
+- **Module & service boundaries (`Ch 6`):** Deep modular monolith or narrow-contract services hiding datastore schemas, ORM models, and third-party vendor SDKs behind explicit interfaces. Treat public APIs and event topics (`OpenAPI`, `AsyncAPI`, `Protobuf`) as long-lived wire contracts evolved strictly via backward-compatible expand-contract migrations — never sharing internal database tables across service boundaries.
+- **Co-design translated to CI/CD & operational boundaries (`Ch 7 & 8`):** Replace physical PCB/enclosure freezes with joint product, engineering, security, and SRE/platform sign-off on API contracts, service-level objectives (`SLOs`), idempotency, rate limits, back-pressure, and zero-downtime database migration paths before build begins.
+- **Variants & multi-tenancy (`Ch 9`):** Express customer tiers and regional compliance (`data residency, SSO, billing rules`) through typed tenant configuration and short-lived feature flags carrying explicit expiry dates — never long-lived per-customer Git branches or uncleaned flag sprawl.
+- **Verification & self-explaining observability (`Ch 11 & 12`):** Sub-5-second local domain unit suites, ephemeral PR integration and contract-test pipelines (`Testcontainers` / consumer-driven contracts), progressive canary rollouts with automated SLO rollback, and structured OpenTelemetry logs, metrics, and distributed traces carrying correlation IDs from edge ingress to datastore.
+- **Living docs, forensics & stewardship (`Ch 10, 13–16`):** C4-in-Git diagrams, concise `arc42` summaries, and ADRs reviewed alongside code; automated formatting, static typing, SAST, and dependency checks in CI; quarterly Git hotspot and temporal-coupling scans with `15–20%` continuous mainline capacity; `Bus Factor >= 3` on critical services; and protected `3–4 h` daily maker blocks.
+
+---
+
 ## Side-by-side profile calibration summary
 
-| Dimension | Profile 1: Exploratory (`< 2 yr`) | Profile 2: Commercial Fleet (`5–10 yr`) | Profile 3: Infrastructure (`10–25+ yr`) |
-| :--- | :--- | :--- | :--- |
-| **Hardware & `HAL` seam** | `COTS` dev kit + 1 clean domain seam | Custom PCB + `HW_REV` straps + strict `HAL` | Multi-source silicon + `MPU` bulkheads + `40%` headroom |
-| **Variant mechanism** | None (single trial config) | Capability primitives + signed policy data | Formally verified policy tables + reproducible container builds |
-| **Host verification loop** | Core algorithm unit tests (`< 2 s`) | `>= 75%` domain code on host (`< 5 s`) + fuzzing | Deterministic host suite + property/fuzz + `WCET`/stack gates |
-| **Target / `HIL` rig** | Bench smoke test | PR virtual-target + nightly `HIL` suite | Automated `HIL` physical fault, thermal & power-sag injection |
-| **Field diagnostics** | Local serial / SD debug logs | Crash Tombstone + boundary health counters | Signed Tombstone + `A/B` rollback + degraded local autonomy |
-| **Living docs & `MISRA`** | `README` + C4 Mermaid + 2–3 `ADRs` | C4-in-Git + concise `arc42` + automated lint | Full Docs-as-Code traceability + automated `MISRA C:2025` CI |
-| **Minimum Bus Factor** | `>= 2` | `>= 3` | `>= 4` across multi-year cohort overlap |
+| Dimension | Profile 1: Exploratory (`< 2 yr`) | Profile 2: Commercial Fleet (`5–10 yr`) | Profile 3: Infrastructure (`10–25+ yr`) | Profile 4: Pure-Software / Cloud-Native (`3–10+ yr`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Core seam / boundary** | `COTS` dev kit or SaaS + 1 clean domain seam | Custom PCB + `HW_REV` straps + strict `HAL` | Multi-source silicon + `MPU` bulkheads + `40%` headroom | Deep modular monolith / narrow APIs + zero shared-DB coupling |
+| **Variant mechanism** | None (single trial config) | Capability primitives + signed policy data | Formally verified policy tables + reproducible container builds | Typed tenant config + expiry-dated feature flags (zero customer branches) |
+| **Fast verification loop** | Core algorithm unit tests (`< 2 s`) | `>= 75%` domain code on host (`< 5 s`) + fuzzing | Deterministic host suite + property/fuzz + `WCET`/stack gates | Local domain unit tests (`< 5 s`) + PR contract & `Testcontainers` CI |
+| **System / runtime gate** | Bench or staging smoke test | PR virtual-target + nightly `HIL` suite | Automated `HIL` physical fault, thermal & power-sag injection | Ephemeral preview environments + canary deploys with auto SLO rollback |
+| **Diagnostics & telemetry** | Local serial / SD / console logs | Crash Tombstone + boundary health counters | Signed Tombstone + `A/B` rollback + degraded local autonomy | Structured OpenTelemetry traces, correlation IDs, SLO error-budget alerts |
+| **Living docs & static checks** | `README` + C4 Mermaid + 2–3 `ADRs` | C4-in-Git + concise `arc42` + automated lint | Full Docs-as-Code traceability + automated `MISRA C:2025` CI | C4-in-Git + `arc42` + `ADRs` + CI type, lint, SAST & schema-compat gates |
+| **Minimum Bus Factor** | `>= 2` | `>= 3` | `>= 4` across multi-year cohort overlap | `>= 3` across on-call & core service owners |
 
-[[CAPTION:Table]] Tailoring Venustas architectural and socio-technical controls by system longevity profile.
+[[CAPTION:Table]] Tailoring Venustas architectural and socio-technical controls across physical-digital longevity and pure-software profiles.

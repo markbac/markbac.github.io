@@ -37,6 +37,8 @@ Engineers shielded from unit-cost and operational economics over-engineer in a c
 
 ## Governing AI like an external software house
 
+> **Canonical home (*Governance & Accountability*):** This section defines the delivery governance, verification, and accountability rules for AI-assisted engineering. Lifecycle economic pricing sits in *Utilitas* (Chapter 9), code-craft and `AGENTS.md` comprehension gates sit in *Venustas* (Chapter 13), and all three pillars are consolidated in the companion [AI Engineering Playbook](../../ai-playbook/index.md).
+
 Generative AI and automated engineering assistants have dramatically lowered the time required to draft requirements, generate boilerplate or protocol code, scaffold test suites, and summarise traceability links.
 
 Enthusiasts mistake cheaper artefact generation for cheaper engineering. In reality, **as generation cost drops toward zero, the engineering bottleneck shifts decisively upstream to specification clarity and downstream to rigorous verification**.

@@ -26,26 +26,23 @@ Utilitas provides a practical framework to replace all three habits. Like its co
 
 ---
 
-## Dependency order versus chronological order
+## Trilogy primer
 
-This book is the second volume in a Vitruvian engineering trilogy (*Firmitas*, *Utilitas*, *Venustas*), written to stand completely on its own. Understanding how the three volumes relate requires distinguishing two different sequences:
+> **How this volume fits the Vitruvian trilogy (*Firmitas*, *Utilitas*, *Venustas*):** All three volumes share the **Philosophy → Framework → Process** spine (twelve invariant principles, repeatable Part Two instruments, adaptable team processes) and stand completely on their own. The full exposition of the Vitruvian dependency model sits in *Firmitas* (Introduction); the summary below captures the two sequences at a glance.
 
 ```mermaid
-flowchart TD
-    subgraph Chronological["Chronological Order on a New Initiative"]
+flowchart LR
+    subgraph Chron["New Initiative (Calendar)"]
         direction LR
-        T1["1. Utilitas (Day 1)<br>Frame customer problem,<br>value ranges & TCO bet"] --> T2["2. Firmitas (Execution)<br>Govern honest commitments,<br>risk triggers & delivery flow"] --> T3["3. Venustas (Years 1-15)<br>Sustain interface clarity,<br>simplicity & maintainability"]
+        C1["1. Utilitas (Day 1)<br>Value & TCO bet"] --> C2["2. Firmitas (Build)<br>Commitments & flow"] --> C3["3. Venustas (Yrs 1-15)<br>Clarity & craft"]
     end
-    subgraph Structural["Structural Dependency Order of Capabilities"]
+    subgraph Dep["Capability Dependency"]
         direction LR
-        S1["Foundation: Firmitas<br>Delivery system holds load"] --> S2["Worth: Utilitas<br>Investments generate real<br>customer & economic return"] --> S3["Endurance: Venustas<br>Architecture & craft survive<br>multi-year evolution"]
+        D1["Firmitas<br>Load-bearing base"] --> D2["Utilitas<br>Economic worth"] --> D3["Venustas<br>Enduring form"]
     end
 ```
 
-- **Chronologically on any new product or bid**, *Utilitas* comes **first**. Before committing an engineering team to build anything, leadership and practitioners must verify what problem is being solved, what "good enough" looks like in measurable operational terms, whether to reuse, rework, buy, or build, and whether lifecycle revenues or savings outweigh full lifecycle cost.
-- **In structural capability**, *Utilitas* rests on *Firmitas*. A business case or cost-of-delay calculation is meaningless if the delivery organisation fabricates schedules, ignores risk registers, and thrashes across forty concurrent projects. Equally, long-term lifecycle economics depend on *Venustas* to prevent architectural decay from multiplying maintenance cost in years three to ten.
-
-You do not need to have read *Firmitas* to apply *Utilitas*. Where delivery mechanics such as conditional three-point estimates, Architecture Decision Records (ADRs), or external-software-house supervision of artificial intelligence (AI) intersect with economics, this book states the interface cleanly and focuses strictly on the economic and customer-value mechanics.
+*Utilitas* comes **first on the calendar** when framing a product or bid, while resting structurally on *Firmitas* (so delivery estimates hold) and handing off to *Venustas* (so multi-year maintenance cost does not erase margin). Where cross-cutting mechanics such as ADRs, ICDs, deliberate debt, or AI governance intersect with economics, this book states the interface cleanly and focuses strictly on **economic pricing and customer worth** (with consolidated AI rules in the companion [AI Engineering Playbook](../ai-playbook/index.md)).
 
 ---
 
@@ -61,6 +58,18 @@ The book comprises twenty chapters across three parts, supported by seven standa
 ---
 
 ## How to read this book
+
+Before applying Part Two's economic worksheets, verify which structural pillar is failing first:
+
+| Observed Organisational Symptom | Primary Missing Pillar | Where to Intervene First |
+| :--- | :--- | :--- |
+| Teams miss dates predictably; red risks are noted without action; commitments are imposed top-down | ***Firmitas*** (Solidity) | Redesign authority boundaries, conditional estimates, trigger-dated risks, and slack (*Book I*) |
+| Teams hit dates and specs cleanly, yet products fail users in the field or lose lifecycle margin | ***Utilitas*** (Worth & Economics) | Establish customer line of sight, close asymmetric gaps, govern 8-bucket TCO & CD3 (*Book II — this volume*) |
+| Profitable, well-governed product lines grind slowly to a halt under `#ifdef` forks and complexity | ***Venustas*** (Clarity & Craft) | Restore deep modules, clean HW/FW/SW seams, forensics, and dual systems craft (*Book III*) |
+
+[[CAPTION:Table]] Symptom triage across the Vitruvian Engineering Trilogy: diagnosing which pillar is broken before applying Part Two's instruments.
+
+Once you confirm that customer worth or lifecycle economics is a primary constraint, choose the reading path for your role:
 
 - **Engineers, tech leads, and architects:** Read Part One to recognise the commercial traps around your team, then focus closely on Chapters 6, 8, 9, 10, 11, 14, and 16 to arm your technical recommendations with honest lifecycle numbers.
 - **Executives, product leaders, commercial managers, and finance partners:** Read Chapters 1 to 5, then prioritise Chapters 6, 9, 10, 13, 15, 17, and 18 to redesign how bids, business cases, and portfolios are governed.

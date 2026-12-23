@@ -475,6 +475,12 @@ documents:
       - {file: content/venustas/appendices/g-full-bibliography.md, heading_offset: 1}
     outputs: {docx: {}, pdf: {}}
 
+  ai-playbook:
+    # Shared AI Engineering Playbook across Firmitas, Utilitas, and Venustas.
+    sources:
+      - content/ai-playbook/index.md
+    outputs: {docx: {}, pdf: {}}
+
   bibliography:
     # Master Bibliography across all three volumes of the Vitruvian Engineering Trilogy.
     sources:
@@ -495,14 +501,14 @@ site:
   dir: site
   # Only the sections that have moved in are published. Add each section here when its pull request
   # merges; until then its placeholder page stays off both sites.
-  documents: [guidelines, standards, templates, firmitas, utilitas, venustas, primers, guides, handbook, glossary, radar, bibliography]
+  documents: [guidelines, standards, templates, firmitas, utilitas, venustas, ai-playbook, primers, guides, handbook, glossary, radar, bibliography]
   downloads: [pdf, docx]
   targets:
     github: mkdocs.yml        # https://markbac.github.io/, personal home page
     tarf: mkdocs.tarf.yml     # https://tarf.co.uk/, the tarf home page
   groups:                     # the top of the navigation: headings over the sections
     Ways of working: [guidelines, standards, templates]
-    Books: [firmitas, utilitas, venustas]
+    Books: [firmitas, utilitas, venustas, ai-playbook]
     Learn: [primers, guides, handbook]
     Reference: [glossary, radar, bibliography]
   pages:                      # pages of our own, after the sections in the navigation. The radar chart and

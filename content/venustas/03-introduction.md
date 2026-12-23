@@ -27,14 +27,23 @@ Under that definition, a "clever" subsystem that saves twenty lines of code at t
 
 ---
 
-## Dependency order versus chronological order across the trilogy
+## Trilogy primer
 
-*Venustas* completes a three-book arc written so each volume stands completely on its own:
+> **How this volume fits the Vitruvian trilogy (*Firmitas*, *Utilitas*, *Venustas*):** All three volumes share the **Philosophy → Framework → Process** spine (twelve invariant principles, repeatable Part Two instruments, adaptable team processes) and stand completely on their own. The full exposition of the Vitruvian dependency model sits in *Firmitas* (Introduction); the summary below captures the two sequences at a glance.
 
-- **Chronologically on an initiative:** *Utilitas* frames the operational worth and lifecycle TCO bet on day one; *Firmitas* governs honest commitments, risk triggers, and delivery flow through execution; and *Venustas* sustains architectural coherence, multi-generation evolution, and engineering mastery across Years 1 to 15 (anchored by clean modular seams established during Phase 1).
-- **In structural capability:** *Firmitas* is the load-bearing delivery foundation; *Utilitas* ensures that solid delivery produces genuine customer and economic return; and *Venustas* ensures that commercial success does not choke itself to death in Year 4 through complexity, brittle interfaces, and burned-out teams.
+```mermaid
+flowchart LR
+    subgraph Chron["New Initiative (Calendar)"]
+        direction LR
+        C1["1. Utilitas (Day 1)<br>Value & TCO bet"] --> C2["2. Firmitas (Build)<br>Commitments & flow"] --> C3["3. Venustas (Yrs 1-15)<br>Clarity & craft"]
+    end
+    subgraph Dep["Capability Dependency"]
+        direction LR
+        D1["Firmitas<br>Load-bearing base"] --> D2["Utilitas<br>Economic worth"] --> D3["Venustas<br>Enduring form"]
+    end
+```
 
-Where *Firmitas* established the governance rules for Architecture Decision Records (`ADRs`), Interface Control Documents (`ICDs`), deliberate debt tracking, and supervising artificial intelligence (`AI`) like an external software house, and *Utilitas* priced their lifecycle TCO and option value, *Venustas* goes inside the engineering craft itself: **how to shape deep modules, co-design hardware/firmware/mechanics, tame variant sprawl, run codebase forensics, build living C4/Docs-as-Code models that reduce daily friction, and grow technical leaders who think systematically about both the product and the organisation.**
+Where *Firmitas* owns governance, decision authority, and human accountability, and *Utilitas* owns customer worth and lifecycle economic pricing, *Venustas* goes inside the engineering craft itself: deep modules, cross-discipline co-design, variant primitives, forensics, living Docs-as-Code models, and low-cognitive-load stewardship (with consolidated AI rules in the companion [AI Engineering Playbook](../ai-playbook/index.md)).
 
 ---
 
@@ -46,3 +55,22 @@ The book comprises twenty chapters across three parts, plus seven standalone app
 - **Part Two: The Framework** (`Chapters 6–16`) builds the multi-disciplinary craft and socio-technical toolkit: conceptual integrity and deep modules (`Chapter 6`); hardware, firmware, and software co-design (`Chapter 7`); mechanical, manufacturing, and physical-world interfaces (`Chapter 8`); evolutionary architecture, taming multi-SKU variants, and proving when new technology earns its keep (`Chapter 9`); code and architecture forensics (`Chapter 10`); verification craft from host simulation to hardware-in-the-loop (`Chapter 11`); observability and self-explaining field diagnostics (`Chapter 12`); clear writing, C4/arc42 living models, friction-free standards, and AI readability (`Chapter 13`); low-cognitive-load team topologies (`Chapter 14`); growing technical leaders via dual systems thinking (`Chapter 15`); and humane deep-work environments (`Chapter 16`).
 - **Part Three: Sustaining Coherence Over Decades** (`Chapters 17–20`) covers aesthetic anti-patterns and progressive legacy rehabilitation without "Big Rewrite" disasters (`Chapter 17`), the 26-question Venustas Craft and Coherence Diagnostic (`Chapter 18`), what Venustas cannot fix (`Chapter 19`), and the trilogy capstone uniting *Firmitas*, *Utilitas*, and *Venustas* (`Chapter 20`).
 - **Appendices A–G** provide a one-page principles table (`Appendix A`), normative glossary (`Appendix B`), copy-ready checklists and templates (`Appendix C`), longevity profiles (`Appendix D`), a complete legacy-rehabilitation worked example (`Appendix E`), curated reading guide (`Appendix F`), and full formal bibliography (`Appendix G`).
+
+---
+
+## How to read this book
+
+Before applying Part Two's craft instruments, verify which structural pillar is failing first:
+
+| Observed Organisational Symptom | Primary Missing Pillar | Where to Intervene First |
+| :--- | :--- | :--- |
+| Teams miss dates predictably; red risks are noted without action; commitments are imposed top-down | ***Firmitas*** (Solidity) | Redesign authority boundaries, conditional estimates, trigger-dated risks, and slack (*Book I*) |
+| Teams hit dates and specs cleanly, yet products fail users in the field or lose lifecycle margin | ***Utilitas*** (Worth & Economics) | Establish customer line of sight, close asymmetric gaps, govern 8-bucket TCO & CD3 (*Book II*) |
+| Profitable, well-governed product lines grind slowly to a halt under `#ifdef` forks and complexity | ***Venustas*** (Clarity & Craft) | Restore deep modules, clean HW/FW/SW seams, forensics, and dual systems craft (*Book III — this volume*) |
+
+[[CAPTION:Table]] Symptom triage across the Vitruvian Engineering Trilogy: diagnosing which pillar is broken before applying Part Two's instruments.
+
+Once you confirm that architectural decay, cross-discipline friction, or cognitive overload is a primary constraint, choose the reading path for your role:
+
+- **Engineers, staff/principal leads, and architects:** Read Part One to diagnose how decay accumulates, then focus on Chapters 6 to 13 and Chapter 17 for deep modules, co-design seams, forensics, host-to-HIL verification, living models, and progressive rehabilitation.
+- **Engineering managers, directors, and VPs of engineering:** Read Chapters 1, 4, and 5, then focus on Chapters 10, 14, 15, 16, 18, and 20 to align team cognitive load, protect deep work, grow dual-systems leaders, and sequence 90-day rehabilitation safely.

@@ -101,8 +101,30 @@ The **Venustas Craft and Coherence Diagnostic** evaluates twenty-five observable
 
 | Diagnostic Score | System Reality | Immediate 90-Day Focus |
 | :--- | :--- | :--- |
-| **`0–16` (Freezing / High Friction)** | `#ifdef` forks, lab bottlenecks, fragmented calendars, departing veterans. | **Stage 1 (Breathing Room):** Carve 3h daily no-meeting maker blocks; run Git hotspot + bus-factor forensics; extract #1 hotspot behind a host-compilable seam (`< 3s` test loop). |
-| **`17–33` (Patchwork Craft)** | Good local code undermined by leaky cross-discipline seams or shelfware docs. | **Stage 2 & 3 (Co-Design & Living Spine):** Enforce PCB/FW/Mech co-sign checklists, crash tombstones, automated formatting/`MISRA` CI gates, and C4-in-Git living models; retire `#ifdef` forks progressively. |
-| **`34–50` (Enduring Venustas)** | Deep modules, sub-second host tests, automated HIL fault injection, thriving stewards. | **Stage 4 (Multi-Generation Mastery):** Grow next-wave dual-systems principals, audit platform friction quarterly, and compound reusable capability primitives across product generations. |
+| **`0–16` (Freezing / High Friction)** | `#ifdef` forks, lab bottlenecks, fragmented calendars, departing veterans. | **Stage 1 (Breathing Room):** Carve `3h` daily no-meeting maker blocks; run Git hotspot + bus-factor forensics; extract the `#1` hotspot behind a host-compilable seam (`< 3s` test loop). |
+| **`17–25` (Local Craft Pockets)** | Strong individual modules undermined by leaky cross-discipline seams and manual testing. | **Stage 2 (Co-Design & Seams):** Enforce cross-discipline co-design freezes (PCB/FW/Mech or API/SLO/CI), persistent Crash Tombstones or structured traces, and automated virtual-target / contract tests. |
+| **`26–33` (Living Guardrails)** | Core seams hold, yet variant forks, shelfware standards, or bus-factor concentration remain. | **Stage 3 (Living Spine):** Automate formatting and static analysis (`MISRA`/SAST) in CI, move C4/`arc42`/ADRs into Git, retire `#ifdef` forks into signed policy data, and pair to lift `Bus Factor >= 3`. |
+| **`34–50` (Enduring Venustas)** | Deep modules, fast host tests, automated fault injection, thriving stewards. | **Stage 4 (Multi-Generation Mastery):** Grow next-wave dual-systems principals, audit platform friction quarterly, and compound reusable capability primitives across product generations. |
 
-[[CAPTION:Table]] Progressive Venustas adoption roadmap matched to diagnostic score.
+[[CAPTION:Table]] Progressive four-stage Venustas adoption roadmap matched to diagnostic score.
+
+---
+
+## Carving out an insulated 90-day Venustas pilot
+
+When broader organisational culture still equates busy calendars and massive design binders with rigour, launch **Venustas Stage 1** inside one insulated product stream before asking for division-wide policy changes:
+
+1. **Bound one high-churn product stream:** Pick one active revenue-generating product line where slow adaptations and lab or CI bottlenecks are already visible to management.
+2. **Shield maker blocks and `15–20%` rehabilitation capacity:** Cancel redundant status calls for the pilot team to protect `09:00–12:30` deep-work blocks, and ring-fence `15–20%` of sprint capacity (keeping total planned load below `80–85%`) strictly for mainline hotspot rehabilitation.
+3. **Prove value on the `#1` forensic hotspot only:** Leave cold legacy files untouched; carve one narrow interface seam, pin current behaviour with `< 3 s` host characterisation tests, and convert one customer `#ifdef` cluster or tangled service boundary into clean data or contracts while continuing to ship customer features.
+4. **Present Day-90 operational proof:** Show measurable drops in pull-request turnaround time, lab/CI wait queues, escaped defects, and onboarding hours — letting faster, calmer delivery sell Stage 2 across neighbouring streams.
+
+---
+
+## Synchronising diagnostics across the trilogy (90-day sequence)
+
+Each book's 26-question diagnostic works standalone (*Firmitas* scored `0–25`; *Utilitas* and *Venustas* scored `0–50`), yet architectural rehabilitation stalls immediately if commitments are still fabricated and teams run at `100%` load. Sequence multi-pillar recovery along the structural dependency order:
+
+1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured/heroic range (`0–11 / 25`), stabilise **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85% slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct customer field visibility and weekly Cost of Delay) on one insulated pilot first.
+2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: `3-hour` daily maker blocks and `#1` hotspot extraction behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
+3. **Days 181+ (Compound all three pillars):** Advance all three pillars together into Stages 2–4 so delivery honesty, economic clarity, and enduring craft compound into one unified operating habit (Chapter 20).

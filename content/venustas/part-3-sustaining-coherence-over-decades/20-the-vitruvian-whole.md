@@ -31,6 +31,31 @@ Hold all three together across a product's life - framing the bet with *Utilitas
 
 ---
 
+## Compounding the three 90-day loops into one operating habit
+
+Organisations rarely transform all three pillars in one quarter — and trying to install sixty-three chapters of practice at once guarantees ceremony fatigue. Instead, the trilogy's three 26-question diagnostics lock together as a **staged 90-day compounding loop** anchored on an insulated pilot stream:
+
+```mermaid
+flowchart LR
+    L1["Days 1-90: Insulated Pilot<br>Firmitas Stage 1 (0-11/25)<br>+ Utilitas Stage 1 (0-16/50)<br>Honest estimates, risks, slack,<br>field sight & weekly CoD"]
+    L2["Days 91-180: Breathing Room<br>Layer Venustas Stage 1 (0-16/50)<br>3h maker blocks + #1 hotspot seam<br>Advance Firmitas & Utilitas -> Stage 2"]
+    L3["Days 181+: Compounding Habit<br>All 3 pillars advance Stages 2-4<br>Quarterly diagnostics, CD3 flow,<br>living docs & dual-systems stewards"]
+
+    L1 -->|"Commitments hold &<br>slack is protected"| L2
+    L2 -->|"Hotspots shrink &<br>cycle speed rises"| L3
+    L3 -.->|"Quarterly Q1-Q26<br>reality calibration"| L1
+
+    style L1 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style L2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style L3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+```
+
+- **First 90 days:** Stabilise *Firmitas* Stage 1 alongside *Utilitas* Stage 1 on one bounded value stream. Honest conditional estimates, trigger-dated risks, protected sub-85% slack, direct field visibility, and weekly Cost of Delay stop the immediate bleeding and prove calmer predictability to leadership.
+- **Second 90 days:** Once commitments hold and slack is real, layer *Venustas* Stage 1 (*Breathing Room*: `3-hour` daily maker blocks and `#1` hotspot extraction behind fast host tests) while expanding *Firmitas* and *Utilitas* to Stage 2.
+- **Beyond Day 180:** Quarterly re-scoring of all three diagnostics (paired with each volume's unscored `Q26` calibration check) keeps all three pillars advancing in balance — turning isolated pilot habits into enduring organisational capability.
+
+---
+
 ## Replaying SignalCore-V3 across the whole trilogy
 
 Watch how Chapter 1's SignalCore-V3 behaves when all three pillars operate as one habit:

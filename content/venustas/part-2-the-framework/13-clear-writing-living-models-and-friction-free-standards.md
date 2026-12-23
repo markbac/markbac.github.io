@@ -45,9 +45,7 @@ Why? Because **if a machine can check a rule deterministically, a machine checks
 
 ## Preserving human mental models when supervising AI-generated code
 
-Artificial intelligence coding assistants add a sharp new dimension to readability and maintainability.
-
-As *Firmitas* (Chapter 18) established for accountability and *Utilitas* (Chapter 9) priced for lifecycle TCO, AI works well when managed like an **external software house**: productive at generating test harnesses, protocol boilerplate, migration scripts, and alternative design sketches under tight specification and QA.
+> **Canonical home (*Technical Craft*):** *Firmitas* (Chapter 18) owns AI governance and accountability, *Utilitas* (Chapter 9) owns lifecycle TCO pricing, and the companion [AI Engineering Playbook](../../ai-playbook/index.md) unites all three pillars. This section sets the craft gates that protect readability and module depth.
 
 Where AI quietly threatens *Venustas* is **comprehension bloat**: an assistant happily emits `450` lines of defensive, repetitive, plausible-looking wrapper code where a thoughtful human engineer seeing the domain symmetry writes `65` crystal-clear lines. Merge twenty pull requests like that, and your codebase swells into an unfamiliar jungle that nobody on the team truly holds in their head.
 

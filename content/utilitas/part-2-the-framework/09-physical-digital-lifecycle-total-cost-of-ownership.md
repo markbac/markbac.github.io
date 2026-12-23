@@ -61,11 +61,9 @@ Observability, cryptographic remote reset safety, dual-bank rollback, and clear 
 
 ## Lifecycle TCO of AI and engineering automation
 
-Artificial intelligence assistants and code-generation tools require the exact same full-lifecycle TCO discipline rather than silver-bullet accounting.
+> **Canonical home (*Economic Pricing*):** *Firmitas* (Chapter 18) owns AI delivery governance and human accountability, *Venustas* (Chapter 13) owns code-craft and comprehension gates, and the companion [AI Engineering Playbook](../../ai-playbook/index.md) consolidates all three pillars. This section prices the economic slice strictly.
 
-In delivery governance (*Firmitas*, Chapter 18), AI is supervised like an **external software house**: productive for prototyping, boilerplate, test scaffolding, and review assistance when given tight specifications and rigorous quality assurance, and lethal when managers imagine they can cut senior engineers and ship unverified output.
-
-Economically, evaluating AI or heavy test/build automation requires pricing **all four lifecycle terms**, never initial typing speed alone:
+Artificial intelligence assistants and code-generation tools require full-lifecycle TCO discipline rather than silver-bullet accounting. Evaluating AI or heavy test/build automation requires pricing **all four lifecycle terms**, never initial typing speed alone:
 
 1. **Specification and context setup cost:** Writing unambiguous interface contracts, constraints, and acceptance suites clean enough that generated output solves the right problem.
 2. **Immediate verification and QA tax:** Reviewing, static-analysing, fuzzing, and hardware-in-the-loop testing generated code - which often takes *more* senior scrutiny per thousand lines than reviewing code written by a trusted domain colleague because AI defects fail silently on subtle concurrency, memory, or timing invariants.

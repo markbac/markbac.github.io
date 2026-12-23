@@ -44,6 +44,18 @@ The book is organised in three parts across twenty-three chapters, followed by s
 
 ## How to read this book
 
+Before committing to Part Two's instruments, check which structural pillar is actually failing in your organisation. Applying delivery governance to a broken business model, or architectural refactoring to a chaotic schedule commitment, treats the wrong layer:
+
+| Observed Organisational Symptom | Primary Missing Pillar | Where to Intervene First |
+| :--- | :--- | :--- |
+| Teams miss dates predictably; red risks are noted without action; commitments are imposed top-down | ***Firmitas*** (Solidity) | Redesign authority boundaries, conditional estimates, trigger-dated risks, and slack (*Book I — this volume*) |
+| Teams hit dates and specs cleanly, yet products fail users in the field or lose lifecycle margin | ***Utilitas*** (Worth & Economics) | Establish customer line of sight, close asymmetric gaps, govern 8-bucket TCO & CD3 (*Book II*) |
+| Profitable, well-governed product lines grind slowly to a halt under `#ifdef` forks and complexity | ***Venustas*** (Clarity & Craft) | Restore deep modules, clean HW/FW/SW seams, forensics, and dual systems craft (*Book III*) |
+
+[[CAPTION:Table]] Symptom triage across the Vitruvian Engineering Trilogy: diagnosing which pillar is broken before applying Part Two's instruments.
+
+Once you confirm that delivery solidity is a primary constraint, choose the reading path that matches your seat:
+
 - **If you doubt your problem is structural** - start at Chapter 1 and read Part One straight through with your last troubled programme in mind.
 - **If you already accept the diagnosis and want practical mechanics** - read Chapter 6 first for the twelve principles and layered model, then jump straight into Part Two.
 - **If you are a senior executive or commercial leader governing programmes** - focus on Chapters 3, 7, 8, 9, 10, and 19, then run the diagnostic in Chapter 20 (or score sheet in Appendix C) against a live programme.
@@ -51,13 +63,25 @@ The book is organised in three parts across twenty-three chapters, followed by s
 
 ---
 
-## Dependency order versus chronological order
+## The Vitruvian spine: dependency order versus chronological order
 
-Vitruvius argued in the first century BCE that enduring architecture requires *firmitas* (solidity), *utilitas* (usefulness and worth), and *venustas* (clarity, simplicity, and grace).
+Vitruvius argued in the first century BCE that enduring architecture requires *firmitas* (solidity), *utilitas* (usefulness and worth), and *venustas* (clarity, simplicity, and grace). Every volume in this trilogy applies the same three-layer governance hierarchy: non-negotiable **Philosophy** (twelve invariant principles), repeatable **Framework** instruments (Part Two), and team-chosen local **Process** adapted to the physics of the work.
 
-It helps to distinguish two sequences when thinking about those three properties:
+Across the three volumes, it helps to distinguish two different sequences:
 
-1. **Chronological order on a new initiative:** Questions of *utilitas* come first on the calendar. Before committing a delivery team, an organisation must verify that the problem is worth solving, the customer outcome is real, and the lifecycle economics make sense. Once the product ships, *venustas* - clarity of interfaces, simplicity, and maintainability - governs whether the system can evolve over years without freezing.
-2. **Structural dependency order:** *Firmitas* comes first as a foundation. An organisation whose commitments are fictional, whose risk registers are ignored, and whose teams operate at hundred-percent utilisation cannot reliably deliver the economic value it calculated or protect the architectural coherence it designed.
+```mermaid
+flowchart TD
+    subgraph Chronological["Chronological Order on a New Initiative"]
+        direction LR
+        T1["1. Utilitas (Day 1)<br>Frame customer problem,<br>value ranges & TCO bet"] --> T2["2. Firmitas (Execution)<br>Govern honest commitments,<br>risk triggers & delivery flow"] --> T3["3. Venustas (Years 1-15)<br>Sustain interface clarity,<br>simplicity & maintainability"]
+    end
+    subgraph Structural["Structural Dependency Order of Capabilities"]
+        direction LR
+        S1["Foundation: Firmitas<br>Delivery system holds load"] --> S2["Worth: Utilitas<br>Investments generate real<br>customer & economic return"] --> S3["Endurance: Venustas<br>Architecture & craft survive<br>multi-year evolution"]
+    end
+```
 
-This book addresses *firmitas* as a complete, self-contained discipline. Structural integrity in an engineering organisation means what it means in physical engineering: not bureaucracy or rigidity, but the capacity to bear load honestly without failing predictably.
+1. **Chronological order on a new initiative:** Questions of *utilitas* come first on the calendar. Before committing a delivery team, an organisation must verify that the problem is worth solving, the customer outcome is real, and the lifecycle economics make sense. During execution, *firmitas* governs commitments, risk decisions, and flow. Across years one to fifteen, *venustas* - clarity of interfaces, simplicity, and maintainability - governs whether the system can evolve without freezing.
+2. **Structural dependency order:** *Firmitas* comes first as the load-bearing foundation. An organisation whose commitments are fictional, whose risk registers are ignored, and whose teams operate at hundred-percent utilisation cannot reliably deliver the economic value it calculated or protect the architectural coherence it designed.
+
+This book addresses *firmitas* as a complete, self-contained discipline. Where cross-cutting topics such as Architecture Decision Records (ADRs), Interface Control Documents (ICDs), deliberate technical debt, or artificial intelligence (AI) intersect with economics or craft, *Firmitas* owns the governance and accountability rules while pointing cleanly to *Utilitas*, *Venustas*, and the shared companion [AI Engineering Playbook](../ai-playbook/index.md). Structural integrity in an engineering organisation means what it means in physical engineering: not bureaucracy or rigidity, but the capacity to bear load honestly without failing predictably.

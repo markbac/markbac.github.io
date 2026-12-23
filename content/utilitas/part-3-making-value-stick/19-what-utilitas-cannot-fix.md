@@ -61,12 +61,6 @@ In that state, every small feature request that *should* cost `£15,000` and thr
 
 ## Knowing which problem you are actually solving
 
-| Observed Organisational Symptom | Primary Missing Pillar | Where to Intervene First |
-| :--- | :--- | :--- |
-| Teams miss dates predictably; red risks are noted without action; commitments are imposed top-down | ***Firmitas*** (Solidity) | Redesign authority boundaries, conditional estimates, trigger-dated risks, and slack (*Book I*) |
-| Teams hit dates and specs cleanly, yet products fail users in the field or lose lifecycle margin | ***Utilitas*** (Worth & Economics) | Establish customer line of sight, close asymmetric gaps, govern 8-bucket TCO & CD3 (*Book II*) |
-| Profitable, well-governed product lines grind slowly to a halt under `#ifdef` forks and complexity | ***Venustas*** (Clarity & Craft) | Restore deep modules, clean HW/FW/SW seams, forensics, and dual systems craft (*Book III*) |
-
-[[CAPTION:Table]] Diagnosing whether an engineering problem belongs primarily to Firmitas, Utilitas, or Venustas.
+Before expanding economic worksheets across an organisation, re-check the **trilogy symptom triage** in the Introduction (`How to read this book`): if commitments fail predictably and risks sit passive, intervene in *Firmitas* first; if delivery holds yet products miss field reality or lifecycle margin, stay in *Utilitas*; if profitable, well-governed lines are freezing under `#ifdef` forks and complexity, move into *Venustas*. Chapter 18's cross-trilogy 90-day sequencing rule shows how to pair those interventions without overloading teams.
 
 Chapter 20 closes *Utilitas* by stepping back to view customer trust, economic literacy, and engineering agency across the full multi-year arc of an engineering organisation.

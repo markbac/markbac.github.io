@@ -162,6 +162,27 @@ Close diagnostic gaps incrementally across four stages:
 
 ---
 
+## The insulated pilot playbook (when leadership is not yet aligned)
+
+When enterprise-wide red flags — fear-driven reporting, `100 per cent` utilisation mandates, or tool-led transformation theatre — block broad adoption, do not campaign for an organisation-wide mandate. Carve out one **90-day insulated pilot programme** and let calmer delivery results pull expansion:
+
+1. **Bound a single real value stream or delivery programme:** Choose one visible, upcoming 90-day release or subsystem with one willing executive sponsor and one cross-discipline team (`6` to `15` engineers). Never pick a trivial side project — proof only persuades sceptics when it survives real commercial load.
+2. **Protect sub-80–85 per cent allocation slack and cap pilot WIP in writing:** Agree explicitly with the sponsor before Week 1 that pilot engineers will not be raided for ad-hoc urgent tickets or parallel "top-priority" initiatives during the 90-day window. Reserve `15–20 per cent` slack deliberately for spikes, cross-boundary integration, and risk retirement.
+3. **Install Stage 1 load-bearing instruments and subtract legacy theatre:** Put a conditional `O / M / P` baseline, a trigger-dated risk register, an active issues register, and an exception-driven weekly decision review in Git — and **retire** duplicate RAG slides and status-readout meetings for the pilot team.
+4. **Use Day-90 Stage 1 milestones as executive proof:** Present four concrete before-and-after measurements at Day 90: median governance decision latency (days vs. weeks), count of risks resolved ahead of their trigger date, estimate-to-actual variance without hidden overtime, and team agreement on `Q26`. Use that evidence to expand cleanly into Stage 2 on a second stream.
+
+---
+
+## Synchronising diagnostics across the Vitruvian trilogy (90-day sequence)
+
+Each volume of the trilogy carries its own standalone 26-question diagnostic (*Firmitas* scored `0–25`, *Utilitas* and *Venustas* scored `0–50`, each paired with an unscored `Q26` mirror). When an organisation scores weakly across multiple pillars at once, do not attempt all three change programmes simultaneously. Sequence your 90-day loops along the structural dependency order:
+
+1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured or heroic range (`0–11 / 25`), run **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85 per cent slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct engineer field visibility, weekly Cost of Delay, and a 5-point ambiguity gap audit on the next bid) on one insulated pilot.
+2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: `3-hour` daily no-meeting maker blocks, Git hotspot forensics, and extracting the `#1` high-churn hotspot behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
+3. **Days 181+ (Compound all three pillars):** Advance *Firmitas* (`Stages 3–4`), *Utilitas* (`Stages 3–4`), and *Venustas* (`Stages 2–4`) together so governance honesty, lifecycle economics, and architectural craft compound into one operating habit (*Venustas*, Chapter 20).
+
+---
+
 ## Subtracting conflicting habits
 
 The surest way to ruin adoption is **layering** Firmitas artefacts on top of unchanged command-and-control habits - asking teams to write conditional three-point estimates while still enforcing reverse-engineered contract dates, or introducing ADRs while keeping a slow external gatekeeping committee in place.
