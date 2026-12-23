@@ -63,10 +63,10 @@ Firmitas separates debt into two governance states:
 
 Deliberate debt is legitimate **only** when all four conditions hold simultaneously:
 
-1. **Conscious:** Chosen explicitly before the shortcut is merged, with open eyes on what is deferred.
-2. **Documented:** Logged with its principal (remediation effort), ongoing interest (daily friction or operational constraint), and expiry trigger.
-3. **Business-accepted:** Signed off by the programme or commercial owner who benefits from the short-term acceleration. An engineer who silently absorbs long-term maintenance debt to hit a milestone makes a financial commitment on the business's behalf without its consent.
-4. **Resourced for resolution:** Assigned a concrete remediation window or trigger milestone inside planned capacity. A three-year backlog of "tracked" debt items that never receive remediation capacity is not managed debt; it is deferred failure dressed in tidy administration.
+1. **Bounded scope:** Chosen explicitly before the shortcut is merged, and isolated behind a clean interface so it cannot leak into adjacent subsystems.
+2. **Priced carrying cost:** Logged with its principal (remediation effort) and ongoing interest (daily friction or operational constraint).
+3. **Scheduled repayment trigger:** Assigned a concrete milestone, volume threshold, or phase gate, with remediation capacity reserved in the plan. A three-year backlog of "tracked" debt items that never receive remediation capacity is not managed debt; it is deferred failure dressed in tidy administration.
+4. **Joint sign-off:** Accepted by both the technical lead and the programme or commercial owner who benefits from the short-term acceleration. An engineer who silently absorbs long-term maintenance debt to hit a milestone makes a financial commitment on the business's behalf without its consent.
 
 ### Matching response to debt category
 

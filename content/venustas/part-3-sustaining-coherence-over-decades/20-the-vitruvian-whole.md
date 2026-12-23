@@ -35,7 +35,7 @@ In real programmes, the three pillars do not always point to the same Tuesday-af
 
 1. **Use *Utilitas* to price the real trade-off:** Compare `3 weeks x £45k` (`£135k` missed window) against the incremental carrying cost of a bounded temporary adapter (`~£18k` extra cleanup effort in the next release).
 2. **Use *Venustas* to contain the blast radius:** Isolate the tactical bridge behind one narrow header seam so it cannot leak into core state machines or other variants.
-3. **Use *Firmitas* to govern the repayment explicitly:** Log the bridge under Chapter 13's four deliberate-debt conditions — bounded scope, carrying cost, hard repayment milestone in Iteration `N+1`, and joint engineering-sponsor sign-off — so a deliberate commercial decision never silently rots into permanent decay.
+3. **Use *Firmitas* to govern the repayment explicitly:** Log the bridge under *Firmitas* Chapter 13's four deliberate-debt conditions — bounded scope, carrying cost, hard repayment milestone in Iteration `N+1`, and joint engineering-sponsor sign-off — so a deliberate commercial decision never silently rots into permanent decay.
 
 ---
 
@@ -45,7 +45,7 @@ Organisations rarely transform all three pillars in one quarter — and trying t
 
 ```mermaid
 flowchart LR
-    L1["Days 1-90: Insulated Pilot<br>Firmitas Stage 1 (0-11/25)<br>+ Utilitas Stage 1 (0-16/50)<br>Honest estimates, risks, slack,<br>field sight & weekly CoD"]
+    L1["Days 1-90: Insulated Pilot<br>Firmitas Stage 1 (0-23/50)<br>+ Utilitas Stage 1 (0-16/50)<br>Honest estimates, risks, slack,<br>field sight & weekly CoD"]
     L2["Days 91-180: Breathing Room<br>Layer Venustas Stage 1 (0-16/50)<br>3h maker blocks + #1 hotspot seam<br>Advance Firmitas & Utilitas -> Stage 2"]
     L3["Days 181+: Compounding Habit<br>All 3 pillars advance Stages 2-4<br>Quarterly diagnostics, CD3 flow,<br>living docs & dual-systems stewards"]
 

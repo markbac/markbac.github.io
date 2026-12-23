@@ -220,29 +220,33 @@ Unrecorded shortcuts are defects in engineering discipline, not technical debt. 
 
 *Reference: Chapter 20 (Assessing Readiness and Adopting Progressively).*
 
-**Scoring rule:** Answer **Yes** (`1`) or **No** (`0`) for `Q1–Q25`. If you hesitate, score **No**. If you answer **Yes**, apply Chapter 20's five-minute evidence check: if you cannot produce concrete verifiable evidence within five minutes, revert the score to **No** (`0`). `Q26` is an unscored reality-calibration check.
+**Scoring rule:** Score `Q1–Q25` as `2` (systemic), `1` (partial or heroic), or `0` (absent). Apply Chapter 20's five-minute evidence check: if you hesitate, or cannot produce concrete verifiable evidence within five minutes, score `0`. `Q26` is an unscored reality-calibration check.
 
-| # | Diagnostic Question | Score (`0 / 1`) |
+**Not applicable (`N/A`):** Five questions ask about an event that a healthy programme may not have had: `Q3`, `Q5`, `Q16`, `Q24`, and `Q25`. Mark one `N/A` only if no such event has occurred in the past twenty-four months. For `Q25`, use however many challenged estimates you have; mark `N/A` only if there are none. An event that happened but left no evidence scores `0`, never `N/A`.
+
+**Total:** Add the points, multiply by 25, and divide by the number of questions scored, rounding to the nearest whole number. With no `N/A` answers this is simply the sum. The result is always out of `50`, the same scale as *Utilitas* and *Venustas*.
+
+| # | Diagnostic Question | Score (`0 / 1 / 2`; `N/A` where marked †) |
 | :--- | :--- | :---: |
 | **1** | **Commitments and planning** | |
 | Q1 | Was your current delivery date set jointly with the people accountable for building and verifying it? | |
 | Q2 | Does your live plan include a worst-case estimate tied to the specific named risks that would cause it? | |
-| Q3 | When an engineering estimate last diverged materially from a commercial target, were both numbers preserved visibly in programme records? | |
+| Q3† | When an engineering estimate last diverged materially from a commercial target, were both numbers preserved visibly in programme records? | |
 | Q4 | Has a phase gate in your organisation ever paused, descoped, or stopped a programme because readiness evidence fell short? | |
-| Q5 | When schedule or budget pressure was last applied, was the risk register formally updated to record the added risk? | |
+| Q5† | When schedule or budget pressure was last applied, was the risk register formally updated to record the added risk? | |
 | **2** | **Requirements and specifications** | |
 | Q6 | Can you trace a mid-level requirement upward to its operational/contractual source and downward to its verification test case? | |
 | Q7 | Are high-risk requirements specific enough that two engineers could not build materially incompatible implementations that both satisfy the text? | |
-| Q8 | Are baselined specifications free of catch-all escape words (*appropriate, adequate, suitable, as required, as necessary, etc.*, or `to-be-determined` markers)? | |
+| Q8 | Are baselined specifications substantially free of catch-all escape words (*appropriate, adequate, suitable, as required, as necessary, etc.*, or `to-be-determined` markers)? | |
 | Q9 | Was every baselined requirement agreed by both the stakeholder owning the need and the engineering lead owning implementation? | |
 | Q10 | Does every requirement carry an explicit, deterministic pass/fail verification condition? | |
 | Q11 | When a requirement changes, can you assess full impact across interfaces, derived constraints, tests, and estimates within one working day? | |
 | **3** | **Architecture, knowledge, and capability** | |
 | Q12 | Can an engineer who joined within the last three months find the written rationale for your three most consequential architectural decisions without asking a colleague? | |
 | Q13 | Do you hold a current assessment of technical and domain capability gaps logged against programme milestones? | |
-| Q14 | Is deliberate technical debt documented, risk-assessed, business-accepted, and allocated remediation capacity? | |
+| Q14 | Does every deliberate technical debt entry carry bounded scope, a priced carrying cost, a scheduled repayment trigger, and joint sign-off? | |
 | Q15 | If your three longest-serving engineers left tomorrow, are system constraints, ICDs, and design rationale preserved well enough to prevent archaeological stalls? | |
-| Q16 | When your programme last lacked a critical-path skill, was the intervention matched honestly to criticality and runway rather than dumped onto unsupported on-the-job learning? | |
+| Q16† | When your programme last lacked a critical-path skill, was the intervention matched honestly to criticality and runway rather than dumped onto unsupported on-the-job learning? | |
 | **4** | **Delivery flow and operations** | |
 | Q17 | Were operations, manufacturing, or field-support leads active in Phase 1 reviews early enough to shape day-two requirements? | |
 | Q18 | Could operations diagnose and recover your three likeliest field incidents today using living runbooks and telemetry without waking the build team? | |
@@ -252,9 +256,9 @@ Unrecorded shortcuts are defects in engineering discipline, not technical debt. 
 | Q21 | Can engineers state without hesitation which decisions they own outright, which require peer ARB consultation, and which escalate to the board? | |
 | Q22 | Has your governance forum materially improved or altered a major programme decision in the past quarter rather than merely recording sign-off? | |
 | Q23 | Does your senior programme board spend the majority of its time deciding escalated issues and trigger-breaching risks rather than reviewing task status? | |
-| Q24 | Following your last major programme miss, did accountability land on the governance decisions that set the constraints rather than solely on execution teams? | |
-| Q25 | Over your last three challenged estimates, did engineering's original most-likely figure prove closer to actual delivery duration than management's compressed target? | |
-| | **Total Scored Readiness (Maximum `25`)** | **`__ / 25`** |
+| Q24† | Following your last major programme miss, did accountability land on the governance decisions that set the constraints rather than solely on execution teams? | |
+| Q25† | Over your last challenged estimates (up to three), did engineering's original most-likely figure prove closer to actual delivery duration than management's compressed target? | |
+| | **Total Scored Readiness (points x 25 / questions scored; maximum `50`)** | **`__ / 50`** |
 | **6** | **Reality calibration (unscored)** | |
 | Q26 | *If you wrote down your twenty-five answers above and shared them anonymously with the engineers building the product, would they agree?* | *(Calibration)* |
 
@@ -262,8 +266,8 @@ Unrecorded shortcuts are defects in engineering discipline, not technical debt. 
 
 ### Interpreting your total score
 
-- **`0–6` (Stage 1 - Localised programme discipline):** Classic Chapter 1 conditions across most systems; insulate one bounded pilot programme with conditional estimates, trigger-dated registers, and exception-driven board agendas before attempting wider rollout.
-- **`7–11` (Stage 1 - Localised programme discipline):** Delivery relies on personal heroics rather than sustainable systems; stabilise one pilot programme and stop compressing honest baselines.
-- **`12–16` (Stage 2 - Cross-discipline alignment):** Reporting looks calmer than operational reality; address Dimensions 1 and 2 urgently and establish explicit RBS decomposition, versioned ICDs/ADRs, and in-team ARBs.
-- **`17–21` (Stage 3 - Portfolio and commercial integration):** Capable foundation carrying active, localised risks; align fixed-price tender guardrails, pre-signed date protocols, and portfolio WIP limits.
-- **`22–25` (Stage 4 - Enduring system stewardship):** Strong structural health; protect slack, audit against governance drift (Chapter 21), and extend focus into customer value economics (*Utilitas*) and architectural craft (*Venustas*).
+- **`0–13` (Stage 1 - Localised programme discipline):** Classic Chapter 1 conditions across most systems; insulate one bounded pilot programme with conditional estimates, trigger-dated registers, and exception-driven board agendas before attempting wider rollout.
+- **`14–23` (Stage 1 - Localised programme discipline):** Delivery relies on personal heroics rather than sustainable systems; stabilise one pilot programme and stop compressing honest baselines.
+- **`24–33` (Stage 2 - Cross-discipline alignment):** Reporting looks calmer than operational reality; address Dimensions 1 and 2 urgently and establish explicit RBS decomposition, versioned ICDs/ADRs, and in-team ARBs.
+- **`34–43` (Stage 3 - Portfolio and commercial integration):** Capable foundation carrying active, localised risks; align fixed-price tender guardrails, pre-signed date protocols, and portfolio WIP limits.
+- **`44–50` (Stage 4 - Enduring system stewardship):** Strong structural health; protect slack, audit against governance drift (Chapter 21), and extend focus into customer value economics (*Utilitas*) and architectural craft (*Venustas*).
