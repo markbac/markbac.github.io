@@ -40,7 +40,7 @@ Drawing on Tom Gilb's quantified specification discipline and extending it with 
 
 | Value Attribute | Current Baseline | Minimum Floor (`Must-Meet`) | Target (`Goal`) | "Good Enough" Ceiling (`Stop Polishing`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Depot node commissioning time** (gloved, wet conditions) | Manual wired rig: `18 mins` | `<= 120 seconds` per bogie | `45 seconds` (NFC tap + auto-verify LED) | `< 30 seconds` (shunting crew walks for 40s between bogies anyway) |
+| **Depot node commissioning time** (gloved, wet conditions) | Manual wired rig: `18 mins` | `<= 90 seconds` per wagon (the window before shunting, Chapter 1) | `45 seconds` (NFC tap + auto-verify LED) | `< 30 seconds` (shunting crew walks for 40s between wagons anyway) |
 | **Unattended battery service life** (UK route duty cycle) | `14 months` on legacy trial | `>= 60 months` (matches 5-year bogie overhaul) | `72 months` (20% margin over overhaul) | `> 84 months` (wagon enters mandatory 5-year strip-down regardless) |
 | **False critical alarm rate** per `1,000` wagon-days | `14.0` (muted by ops desk) | `<= 0.5` | `<= 0.1` | `< 0.02` (sensor replacement cost exceeds inspection cost below this) |
 | **Cloud fleet ingestion capacity** | `5,000` nodes | `40,000` nodes | `150,000` nodes | `> 250,000` nodes (exceeds total addressable regional fleet) |
@@ -49,7 +49,7 @@ Drawing on Tom Gilb's quantified specification discipline and extending it with 
 
 Look at how that single four-column table transforms both blind spots from Chapter 3 at once:
 
-- **It protects operational usefulness** by making a six-step `4-minute` touchscreen ritual fail the `<= 120 second` gloved depot floor on day one, and by tying battery life directly to the operator's `60-month` mechanical bogie overhaul cycle.
+- **It protects operational usefulness** by making a six-step `4-minute` touchscreen ritual fail the `<= 90 second` gloved depot floor on day one, and by tying battery life directly to the operator's `60-month` mechanical bogie overhaul cycle.
 - **It stops engineering perfectionism cold** by proving visibly that building a ten-million-node custom time-series database or ten-year exotic battery pack buys **zero** extra operational value once the `250,000`-node and `72-month` ceilings are cleared.
 
 ---

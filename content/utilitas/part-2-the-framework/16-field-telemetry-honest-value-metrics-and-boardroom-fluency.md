@@ -24,7 +24,7 @@ Keep two measurement planes cleanly distinct so neither corrupts the other:
 | "12,000 sensor units shipped to customer warehouse" | **Verified active fleet ratio:** `%` of shipped units commissioned and delivering valid telemetry after 90 days |
 | "Alert webhook endpoint delivered on schedule" | **Actionable signal precision:** True maintenance interventions triggered vs muted/ignored alarms per 1,000 unit-days |
 | "Unit BOM held under £38.50 target" | **Realised lifecycle cost per active unit-year:** Amortised BOM + factory test minutes + cellular/cloud burn + RMA/warranty visits |
-| "24 roadmap features released this year" | **Year-2 Cash-Flow Audit:** Realised net contribution and operational savings compared directly against the Gate 1 `P10 / P50 / P90` proposal range |
+| "24 roadmap features released this year" | **Year-2 Cash-Flow Audit:** Realised net contribution and operational savings compared directly against the Gate 1 downside-to-upside proposal range |
 
 [[CAPTION:Table]] Replacing shipped-output vanity counts with verified field and lifecycle value telemetry.
 
@@ -63,7 +63,7 @@ Translate the exact same reality into a **one-page Risk-Adjusted Cash-Flow Propo
 2. **Price the bounded intervention honestly in ranges:**
    - **Outflow:** `4 engineers` for `8 / 10 / 13 weeks` (`-£72k` to `-£117k` NRE, `P50 = -£90k`), isolated strictly to the top three change hotspots (`80%` of friction for `20%` of effort - never a vague open-ended "Big Rewrite").
 3. **Show net present return and payback window:**
-   - Cutting release friction by `70%` and freeing `1.0 FTE` recovers **`£260k` to `£340k` per year** (`P50 = £300k/yr`).
+   - Cutting release friction by `70%` and freeing `1.0 FTE` recovers **`£260k` to `£340k` per year** (`base case = £300k/yr`).
    - **Payback period: `< 4.5 months`; 3-Year NPV at `12%`: `+£630,000`.**
 4. **Commit to a verifiable post-investment metric:**
    - *"Within two releases of completion, end-to-end release regression duration drops from 18 days to <= 4 days and unplanned triage drops below 0.5 FTE."*

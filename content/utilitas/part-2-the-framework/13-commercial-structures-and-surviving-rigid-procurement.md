@@ -65,6 +65,6 @@ The highest-return commercial decision an engineering business makes is **declin
 
 - Mandatory unverified physics or timeline below the `Optimistic (O)` engineering floor paired with uncapped liquidated damages.
 - Refusal by procurement to accept any technical boundary definitions on open-ended third-party integrations.
-- Negative expected lifecycle margin at `P50` once realistic Risk Reserves, factory test, and warranty TCO are included, unless explicitly funded as a bounded strategic market-entry investment with capped exposure.
+- Negative expected lifecycle margin in the base case once realistic Risk Reserves, factory test, and warranty TCO are included, unless explicitly funded as a bounded strategic market-entry investment with capped exposure.
 
 Letting a desperate competitor win a loss-making fixed-price trap preserves your best engineers for contracts that actually pay.

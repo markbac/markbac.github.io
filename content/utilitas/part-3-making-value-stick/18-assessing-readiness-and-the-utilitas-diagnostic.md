@@ -48,7 +48,7 @@ To cut past good intentions, the **Utilitas Value and Economics Diagnostic** tes
 
 ## Domain 3: Range-based proposals and lifecycle TCO (`Q11–Q15`)
 
-- **Q11.** Are investment proposals presented in three-point ranges (`P10 Downside`, `P50 Base`, `P90 Upside`) with explicit breakeven volume rather than single-point four-decimal NPV spreadsheets?
+- **Q11.** Are investment proposals presented in three-point ranges (downside, base, and upside scenarios) with explicit breakeven volume rather than single-point four-decimal NPV spreadsheets?
   *Evidence check:* Open the last two approved board business cases.
 - **Q12.** Do Gate 1 economic models include all eight physical-digital TCO buckets (NRE, tooling/cert, BOM, factory test minutes, comms/cloud op-ex, field truck-rolls/NFF, sustaining compliance, and end-of-life)?
   *Evidence check:* Check whether factory test seconds and field visit rates were priced before PCB freeze.
@@ -104,7 +104,7 @@ Do not score Question 26. Write down the answer privately before leading any Uti
 | Diagnostic Score | Operating Reality | Immediate Adoption Focus (`90 Days`) |
 | :--- | :--- | :--- |
 | **`0–16` (Value-Blind)** | Siloed budgets, mediated specs, single-point ROI fiction, overloaded roadmap. | **Stage 1 (Visibility):** Put engineers into two customer field sites; publish weekly Cost of Delay on your flagship project; run a 5-point Ambiguity Gap Audit on your next bid or charter. |
-| **`17–25` (Emerging Numeracy)** | Direct customer sight exists in pockets, but bids and Gate 1 designs still omit full lifecycle TCO. | **Stage 2 (Lifecycle Pricing):** Mandate range-based (`P10 / P50 / P90`) 8-bucket TCO models, *Reuse -> Rework -> Buy -> Build* canvases, and `EVI`-sized falsifier spikes before Gate 1 freeze. |
+| **`17–25` (Emerging Numeracy)** | Direct customer sight exists in pockets, but bids and Gate 1 designs still omit full lifecycle TCO. | **Stage 2 (Lifecycle Pricing):** Mandate three-scenario (downside / base / upside) 8-bucket TCO models, *Reuse -> Rework -> Buy -> Build* canvases, and `EVI`-sized falsifier spikes before Gate 1 freeze. |
 | **`26–37` (Portfolio Discipline)** | Product economics are sound, yet overloaded shared bottlenecks and zombie projects still drain returns. | **Stage 3 (Portfolio Flow):** Cap portfolio WIP at bottleneck capacity (`15–20%` slack), sequence competing bets by `CD3`, enforce pre-agreed kill triggers, and uphold written No-Bid red lines. |
 | **`38–50` (Economically Coherent)** | Shared engine-room/boardroom fluency, disciplined no-bids, strong lifecycle TCO margins. | **Stage 4 (Compounding):** Institutionalise 12-to-24-month business-case retros, paired field telemetry guardrails, and stable value-stream funding continuity. |
 
@@ -125,8 +125,8 @@ Where finance or commercial leadership still mandates single-point ROI spreadshe
 
 ## Synchronising diagnostics across the trilogy (90-day sequence)
 
-Each book's 26-question diagnostic stands alone (*Firmitas* scored `0–25`; *Utilitas* and *Venustas* scored `0–50`), yet multi-pillar recovery works best when sequenced along the structural dependency order:
+Each book's 26-question diagnostic stands alone (all three scored `0–50`), yet multi-pillar recovery works best when sequenced along the structural dependency order:
 
-1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured/heroic range (`0–11 / 25`), run **Firmitas Stage 1** (honest conditional estimates, trigger-dated risks, sub-85% slack) *alongside* **Utilitas Stage 1** (`0–16 / 50`: direct field line of sight and weekly Cost of Delay) on one insulated pilot.
+1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured/heroic range (`0–23 / 50`), run **Firmitas Stage 1** (honest conditional estimates, trigger-dated risks, sub-85% slack) *alongside* **Utilitas Stage 1** (`0–16 / 50`: direct field line of sight and weekly Cost of Delay) on one insulated pilot.
 2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: 3-hour daily maker blocks and `#1` hotspot extraction behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
 3. **Days 181+ (Compound all three pillars):** Advance all three frameworks together so delivery honesty, lifecycle economics, and architectural clarity reinforce one another (*Venustas*, Chapter 20).

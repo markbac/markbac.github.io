@@ -26,7 +26,7 @@ At the start of a new product or platform initiative, key inputs carry wide, asy
 - **Customer adoption speed and unit volume** routinely vary by a factor of two or three depending on procurement cycles, field reliability, and competitor moves.
 - **Operational support and warranty rates** exhibit fat-tailed behaviour: one subtle environmental seal or cellular retry defect can multiply annual field cost fivefold.
 
-Multiplying three single-point "most likely" guesses together does not produce a "most likely" financial return. Because engineering delays push revenue inflows later while expanding upfront cash outflow, asymmetric downside risks skew expected NPV sharply below the naive point calculation. Reporting `£3,418,620.45` instead of an honest range (`-£400k` at `P10` downside to `+£4.1m` at `P90` upside, sensitive primarily to launch quarter and annual field fault rate) hides the exact variables leadership should be managing.
+Multiplying three single-point "most likely" guesses together does not produce a "most likely" financial return. Because engineering delays push revenue inflows later while expanding upfront cash outflow, asymmetric downside risks skew expected NPV sharply below the naive point calculation. Reporting `£3,418,620.45` instead of an honest range (`-£400k` downside to `+£4.1m` upside, sensitive primarily to launch quarter and annual field fault rate) hides the exact variables leadership should be managing.
 
 ### 2. Departmental budget silos: starving NRE to bloat lifecycle TCO
 
