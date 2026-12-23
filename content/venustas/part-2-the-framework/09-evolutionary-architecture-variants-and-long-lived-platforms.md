@@ -36,6 +36,28 @@ flowchart TD
 
 Instead of compiling, testing, and certifying seventy-two decaying forks, continuous integration builds and hardware-in-the-loop rigs verify **one mainline trunk** plus a clean matrix of validated configuration profiles.
 
+Look at how dramatically domain logic simplifies once hardware binding and customer thresholds leave the preprocessor:
+
+```c
+/* BEFORE: tangled compile-time variant zoo inside domain control loop */
+#if defined(HW_REV_C) && !defined(CUST_NORDIC_LP)
+    int32_t current_ma = read_i2c_expander_adc() * 14 / 10;
+    if (temp_c < 2) { enable_heater(65); }
+#elif defined(CUST_OP2_HEATER)
+    int32_t current_ma = read_spi_adc_rev_b();
+    if (temp_c < -5) { enable_heater(90); }
+#endif
+
+/* AFTER: one unified binary — boot-bound HAL vtable + validated policy data */
+int32_t current_ma = 0;
+if (g_motor_hal->read_window_ma(&current_ma) == HAL_OK) {
+    uint8_t duty_pct = heater_policy_eval(g_active_policy, board_temp_degc_x10);
+    heater_hal_set_duty_pct(duty_pct);
+}
+```
+
+Neither `motor_hal` nor `heater_policy_eval` knows a customer name or a PCB revision letter. Every new regional operator adds a signed 48-byte policy file and zero C branches.
+
 ---
 
 ## Designing for ten-to-fifteen-year field coexistence

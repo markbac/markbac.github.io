@@ -70,6 +70,15 @@ Spending `£19,000` on two weeks of empirical physics testing generates **`+£86
 
 ---
 
+## Calibrating probabilities and accounting for imperfect tests
+
+Two practical questions arise the first time an engineering team runs an `EVI` tree on Monday morning:
+
+1. **Where do the probabilities (`30%` vs. `70%`) come from without guessing blindly?** Following Douglas Hubbard's calibration method, avoid asking engineers for a single intuition number off the cuff. Ask for a **90 percent confidence interval** (*"give me a low bound and a high bound such that you would take a 9-to-1 wager the real failure rate sits between them"*) and test any probability estimate with the **equivalent-bet check**: *"Would you rather bet £100 that the ultrasonic weld survives washdown, or bet £100 on drawing a green ball from a bag containing 7 green balls and 3 red balls?"* Adjusting the ratio until both bets feel equally attractive rapidly cures both overconfidence and false precision.
+2. **What if the early test itself is imperfect?** Accelerated chamber tests are rarely 100 percent decisive — they carry both **false passes** (a lab specimen survives two weeks yet cracks in field chemical exposure) and **false failures** (an overly harsh fixture rejects a viable design). Always price residual risk *after* a positive test (as the `2%` residual tail above did) rather than assuming a spike buys absolute certainty. If a proposed spike still leaves `15%` to `20%` residual ambiguity on a `£1m` failure mode, its true `EVI` drops sharply — either redesign the test to mirror real field stress closer, or skip the weak test and pick the safer hardware directly.
+
+---
+
 ## Three rules that prevent both blind gambling and endless research
 
 Applying Value of Information across engineering governance enforces three crisp rules:

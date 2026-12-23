@@ -29,6 +29,14 @@ flowchart TD
 
 Hold all three together across a product's life - framing the bet with *Utilitas* on day one, governing commitments and flow with *Firmitas* through execution, and stewarding deep modular simplicity and humane craft with *Venustas* across Years 1 to 15 - and engineering ceases to be a recurring cycle of crisis, commercial disappointment, and legacy paralysis.
 
+### Arbitrating live tension when two pillars pull apart
+
+In real programmes, the three pillars do not always point to the same Tuesday-afternoon action. Suppose a seasonal rail-possession window (*Utilitas* Cost of Delay = `£45,000/week`) demands shipping a customer variant in four weeks, while extracting the ideal clean capability seam (*Venustas*) takes seven weeks. The Vitruvian answer is neither blind haste nor architectural dogma:
+
+1. **Use *Utilitas* to price the real trade-off:** Compare `3 weeks x £45k` (`£135k` missed window) against the incremental carrying cost of a bounded temporary adapter (`~£18k` extra cleanup effort in the next release).
+2. **Use *Venustas* to contain the blast radius:** Isolate the tactical bridge behind one narrow header seam so it cannot leak into core state machines or other variants.
+3. **Use *Firmitas* to govern the repayment explicitly:** Log the bridge under Chapter 13's four deliberate-debt conditions — bounded scope, carrying cost, hard repayment milestone in Iteration `N+1`, and joint engineering-sponsor sign-off — so a deliberate commercial decision never silently rots into permanent decay.
+
 ---
 
 ## Compounding the three 90-day loops into one operating habit

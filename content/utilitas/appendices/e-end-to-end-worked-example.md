@@ -75,6 +75,21 @@ At Gate 1, the team ran the **Subsystem Acquisition Canvas (`Chapter 11`)** acro
 - Approved **`+£2.10` per puck** for laser-etched QR/NFC asset tags and keyed stainless `M12` connectors, holding field installation time to `19 minutes` (`beating the 20-minute Target Goal`) and keeping moisture/wiring RMA rates below `0.15%`.
 - Agreed programme **Weekly Cost of Delay = `£38,000/week`** (`utility winter burst/cavitation season window`). When lead times on stainless `M12` shells stretched in Week 14, spending `£4,800` on air-freighted machined pre-series shells to protect Phase 2 environmental chamber testing was approved in twenty minutes (`saving 3 weeks = £114,000` delay value).
 
+### Gate 1 supplier 18-month cumulative cash-flow range (`Batch 1: 14,000 pumps`)
+
+To eliminate single-point margin illusions before Stage 2 contract execution, supplier finance and engineering signed off one concise Gate 1 cash-flow range table for the initial 18-month Batch 1 horizon:
+
+| Supplier Cash-Flow Bucket (`Month 0–18`) | Downside (`P10`) | Base Case (`P50`) | Upside (`P90`) | Primary Variance Driver |
+| :--- | :---: | :---: | :---: | :--- |
+| **Stage 1 + Stage 2 Target-Cost Revenue & Bonus** | `+£1,180k` | `+£1,245k` | `+£1,310k` | Pain/gain share around `£1.18m` target |
+| **Batch 1 Hardware Revenue (`14,000` pumps)** | `+£1,890k` | `+£2,030k` | `+£2,170k` | Mix of MEMS (`75%`) vs. piezo (`25%`) pucks |
+| **Engineering NRE, Tooling & Test Fixture** | `-£1,340k` | `-£1,180k` | `-£1,060k` | Certification lab re-test / firmware slip |
+| **Hardware BOM, CM Test & Freight (`14,000` units)** | `-£1,210k` | `-£1,165k` | `-£1,110k` | Component spot-buy vs. bonded stock |
+| **18-Month Cloud, Sustaining & RMA Warranty** | `-£210k` | `-£190k` | `-£160k` | `1.2%` vs. `0.5%` vs. `0.2%` RMA/NFF rate |
+| **Cumulative Supplier Net Cash Flow (Month 18)** | **`+£310k`** | **`+£740k`** | **`+£1,150k`** | **Verified at Month 18 Retro: `+£865k`** |
+
+[[CAPTION:Table]] Gate 1 three-scenario supplier cash-flow model anchoring the Month 18 Business-Case Retro below.
+
 ---
 
 ## Step 4: Delivery, field telemetry, and 18-month cash-flow audit

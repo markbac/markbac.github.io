@@ -35,6 +35,16 @@ When verification practices and test automation genuinely reduce daily friction 
 
 ---
 
+## Progressive integration, peer review, and defect triage
+
+Architectural testability only pays off when daily engineering habits keep defects from pooling ahead of validation. Three disciplined practices turn Principle 9 from aspiration into routine flow:
+
+1. **Progressive integration and Hardware-in-the-Loop (HIL) benches:** Treat integration rigs as critical-path infrastructure funded in Phase 1, never as spare bench hardware scrounged in month six. Firmware and cloud services integrate weekly against versioned ICD emulators from Iteration 1, stepping onto prototype PCBs and automated HIL fault-injection rigs the week first boards arrive so timing, power-rail, and bus-contention defects surface while layouts can still be corrected cheaply.
+2. **Discipline-appropriate peer review mechanics:** Software pull requests stay small (`< 300` changed lines where possible), rely on automated formatters and static analysers (`MISRA`, `clang-tidy`, `ruff`) for mechanical rules, and focus human reviewers on invariants, concurrency, and failure recovery. Hardware schematic and PCB layout reviews follow a structured cross-discipline checklist — verifying power sequencing, decoupling, interrupt pin allocation, EMC return paths, and factory test access alongside firmware and manufacturing leads *before* Gerber release, because a missed trace costs six weeks rather than six minutes.
+3. **Zero-backlog defect triage hygiene:** Never let hundreds of aged "medium" defects rot unread in an issue tracker. Triage every newly found defect within forty-eight hours into one of three honest outcomes: **fix now** (blocking integration, safety, or core behaviour), **defer explicitly with a recorded trade-off** (logged as bounded debt or Release 1.1 scope with sponsor agreement), or **close as won't-fix** (plainly acknowledging it is not worth engineering capacity). A small, honest defect list maintains focus; a five-hundred-item graveyard teaches everyone to ignore quality signals.
+
+---
+
 ## Continuous verification and continuous validation
 
 Verification and validation answer two distinct questions that must both run throughout the lifecycle:
@@ -58,15 +68,9 @@ When a programme runs Firmitas properly - structured RBS, ADRs in version contro
 
 ## Quality metrics that cannot be gamed easily
 
-Measuring quality carelessly corrupts the exact behaviours leadership wants to encourage (Goodhart's Law):
+Chapter 21 addresses Goodhart's Law and measurement anti-patterns in full; for systemic quality specifically, govern through three harder-to-game health signals rather than open bug counts or raw line-coverage quotas:
 
-- Penalising teams for **open bug counts** teaches people to log fewer bugs or argue severity downward.
-- Mandating crude **line-coverage quotas** produces assertion-free tests written to turn a dashboard green rather than probe failure modes.
-- Rewarding **ticket velocity** penalises thorough code review and root-cause refactoring.
-
-Govern systemic quality instead through three harder-to-game health signals:
-
-1. **Defect escape rate across phase boundaries:** What proportion of defects escape unit/bench checks into system validation or field operation? Rising escape rates point directly to upstream specification or testability gaps.
+1. **Defect escape rate across phase boundaries:** What proportion of defects escape unit and bench checks into system validation or field operation? Rising escape rates point directly to upstream specification or testability gaps.
 2. **Detection lead time:** Elapsed time between a defect entering the build and automated or bench checks catching it.
 3. **Rework ratio:** Proportion of engineering capacity spent fixing post-merge regressions or mis-specified behaviours versus clean forward progress.
 

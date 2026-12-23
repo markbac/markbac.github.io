@@ -33,7 +33,30 @@ Vendor-supplied SDKs (`STM32Cube`, `nRFx`, `ESP-IDF`) are chip drivers, **not** 
 
 ### 2. Replace boolean flag soup with explicit, table-driven state machines
 
-Nothing rots embedded or distributed code faster than implicit state scattered across eight boolean variables (`if (modem_ready && !ota_pending && retry_cnt < 3 && !low_batt_lockout)`). Express every protocol lifecycle, power mode, and safety sequence as an **explicit finite state machine** with named states, named events, deterministic transition tables, and logged illegal-event handlers. Any engineer can draw the state table on a whiteboard in five minutes and test every transition exhaustively on a laptop.
+Nothing rots embedded or distributed code faster than implicit state scattered across eight boolean variables (`if (modem_ready && !ota_pending && retry_cnt < 3 && !low_batt_lockout)`). Express every protocol lifecycle, power mode, and safety sequence as an **explicit finite state machine** with named states, named events, deterministic transition tables, and logged illegal-event handlers. Any engineer can draw the state table on a whiteboard in five minutes and test every transition exhaustively on a laptop:
+
+```c
+/* Explicit transition table replacing scattered boolean flags */
+typedef enum { ST_SLEEP, ST_ATTACH, ST_TX_WAIT, ST_BACKOFF } link_state_t;
+typedef enum { EV_TICK, EV_MODEM_UP, EV_TX_OK, EV_TX_FAIL, EV_LOW_BATT } link_evt_t;
+
+typedef struct {
+    link_state_t from;
+    link_evt_t   evt;
+    link_state_t to;
+    void       (*action)(void);
+} link_rule_t;
+
+static const link_rule_t k_link_table[] = {
+    { ST_SLEEP,   EV_TICK,     ST_ATTACH,  modem_power_on   },
+    { ST_ATTACH,  EV_MODEM_UP, ST_TX_WAIT, tx_queued_frame  },
+    { ST_TX_WAIT, EV_TX_OK,    ST_SLEEP,   modem_power_off  },
+    { ST_TX_WAIT, EV_TX_FAIL,  ST_BACKOFF, schedule_backoff },
+    { ST_ATTACH,  EV_LOW_BATT, ST_SLEEP,   abort_and_sleep  },
+};
+```
+
+An unexpected `(state, event)` pair falls through to a single logged fault counter rather than leaving the modem silently half-powered overnight.
 
 ### 3. Enforce deterministic memory and concurrency rules
 
@@ -52,5 +75,19 @@ Treat flash usage, static RAM, worst-case stack depth (`-fstack-usage`), and sle
 
 Extend the exact same boundary discipline across the air gap between embedded firmware and cloud/enterprise software:
 
-- **Self-describing, versioned, unit-explicit wire schemas:** Never ship unversioned raw C structs (`#pragma pack`) over networks. Use compact, schema-governed binary framing (`CBOR` or `Protobuf`) generated from a single shared repository definition, carrying explicit schema version tags and SI engineering units so firmware and cloud deploy independently without version-string hacks (`Chapter 1`).
+- **Self-describing, versioned, unit-explicit wire schemas:** Never ship unversioned raw C structs (`#pragma pack`) over networks. Use compact, schema-governed binary framing (`CBOR` or `Protobuf`) generated from a single shared repository definition, carrying explicit schema version tags and SI engineering units so firmware and cloud deploy independently without version-string hacks (`Chapter 1`):
+
+```cddl
+; Shared wire contract (schema/telemetry_v2.cddl) -> generates C & Python codecs
+telemetry_frame_v2 = {
+    0: uint,            ; schema_ver = 2 (immutable key)
+    1: uint,            ; seq_num (monotonic per device)
+    2: int,             ; peak_motor_current_ma
+    3: uint,            ; rail_voltage_mv
+    4: int,             ; board_temp_degc_x10
+    5: uint,            ; sample_quality_flags (bit 0 = bus_stretch)
+    ? 6: bstr .size 128 ; optional crash_tombstone_v1
+}
+```
+
 - **Idempotent ingestion and explicit edge sequence numbers:** Wireless networks drop, duplicate, and reorder packets routinely. Designing telemetry frames with monotonic sequence IDs and timestamps makes cloud ingestion naturally idempotent and gap-aware.

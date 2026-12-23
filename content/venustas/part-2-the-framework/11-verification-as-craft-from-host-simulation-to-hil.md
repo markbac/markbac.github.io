@@ -61,4 +61,19 @@ Many teams invest heavily in unit tests and *still* hate refactoring because eve
 
 Mocking internal helper functions couples your test suite directly to today's private implementation details - turning tests from a safety net into concrete poured around your ankles.
 
-Follow one crisp rule: **test exclusively across public deep-module interfaces using lightweight stateful fakes rather than call-sequence mocks.** Feed calibrated input waveforms or simulated bus frames in at the top of the module, advance virtual time, and assert observable output states and invariants at the boundary. When you rewrite the internal algorithm tomorrow to make it twice as simple, **100% of your behavioural tests stay green without editing a single test line.**
+Follow one crisp rule: **test exclusively across public deep-module interfaces using lightweight stateful fakes rather than call-sequence mocks.** Feed calibrated input waveforms or simulated bus frames in at the top of the module, advance virtual time, and assert observable output states and invariants at the boundary:
+
+```c
+/* BRITTLE MOCK: breaks whenever internal SPI framing or retry helper is refactored */
+expect_call(spi_select_cs, 0);
+expect_call(spi_tx_byte, 0x42);
+expect_call(spi_rx_u16, 0x08F0);
+
+/* STATEFUL BOUNDARY FAKE: survives any internal rewrite, executes in < 1 ms */
+fake_sensor_set_current_ma(1850);
+fake_clock_advance_ms(250);
+motor_monitor_step();
+ASSERT_EQ(alarm_sink_last_code(), ALARM_OVERCURRENT_WARN);
+```
+
+When you rewrite the internal filtering algorithm tomorrow to make it twice as simple, **100% of your behavioural tests stay green without editing a single test line.**

@@ -60,6 +60,19 @@ Follow five disciplined steps whenever rehabilitating an existing product:
 
 1. **Triage ruthlessly via Git forensics (`Chapter 10`).** Pick **only the single highest-churn, highest-coupling hotspot** intersecting your next two quarters of planned commercial features (for example, SignalCore-V3's `motor_sampler.c`). Leave ninety-five percent of the codebase untouched initially.
 2. **Carve an explicit boundary seam first (`Chapter 6`).** Before changing internal logic, introduce a clean, narrow domain header (`motor_diagnostics.h`) separating callers from the tangled implementation inside.
-3. **Pin current behaviour with fast characterisation tests (`Chapter 11`).** Legacy code lacks unit tests because hardware calls sit mixed inside calculation loops. Break just the outer hardware call via a link-time or function-table seam, feed twenty real recorded field waveforms/packets in on a host laptop, and assert the **exact current outputs** (including quirks you are not intentionally fixing yet). Now any accidental regression fails loudly in `1.5 seconds`.
+3. **Pin current behaviour with fast characterisation tests (`Chapter 11`).** Legacy code lacks unit tests because hardware calls sit mixed inside calculation loops. Break just the outer hardware call via a link-time or function-table seam, feed twenty real recorded field waveforms/packets in on a host laptop, and assert the **exact current outputs** (including quirks you are not intentionally fixing yet). Now any accidental regression fails loudly in `1.5 seconds`:
+
+```c
+/* Seam: host build links fake_adc.c; target build links stm32_adc.c */
+extern int32_t hw_adc_read_raw(uint8_t ch);
+
+/* Characterisation test pinning undocumented legacy blanking quirk before refactor */
+void test_french_heater_surge_blanking_matches_v3_recording(void) {
+    fake_adc_load_capture("captures/op2_winter_surge_2025.csv");
+    heater_decision_t out = legacy_heater_eval_window();
+    ASSERT_EQ(out.trip_suppressed, true);   /* Pinned quirk: 180 ms inrush blanking */
+    ASSERT_EQ(out.duty_pct, 65);
+}
+```
 4. **Strangle `#ifdef` branches into orthogonal primitives one release at a time (`Chapter 9`).** When a new European rail operator arrives needing a dual-channel DC clamp profile (`Chapter 1`), do **not** add another `#ifdef` flag, and do **not** pause six months to migrate all existing regional deployments at once. Build the clean signed policy-table loader behind the seam (`+2 weeks` bounded CFO-fluent investment, `Utilitas` Chapter 16), onboard the new operator cleanly onto it, and migrate two legacy customer flags per release as those operators come up for routine updates.
 5. **Measure friction drop empirically.** Track PR review turnaround, lab-bench wait time, hotspot commit churn, and onboarding days per new engineer. Within three releases, the deadliest minefield in your repository becomes a calm, host-tested deep module - without a single week of commercial feature freeze.

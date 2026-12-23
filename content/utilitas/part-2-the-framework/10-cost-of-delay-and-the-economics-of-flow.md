@@ -21,13 +21,9 @@ Cost of Delay estimates the **change in total lifecycle present value caused by 
 
 Most engineering initiatives match one of four recognisable urgency profiles:
 
-```mermaid
-flowchart TD
-    P1["1. Steady Lifecycle Margin<br>Linear weekly loss of net<br>contribution or op-ex saving<br>(e.g. £18k/wk)"]
-    P2["2. Market-Share Erosion<br>Late entry shrinks peak market<br>capture across entire product life<br>(e.g. £55k/wk)"]
-    P3["3. Hard Date / Seasonal Cliff<br>Low CoD before track-possession<br>or regulatory window; steep step<br>loss if window missed"]
-    P4["4. Active Operational Bleed<br>Urgent field defect or security<br>incident costing cash every day<br>until deployed"]
-```
+![Four Cost-of-Delay Urgency Shapes](../images/cod-urgency-profiles.png)
+
+[[CAPTION:Figure]] Four Cost-of-Delay urgency profiles showing how remaining lifecycle value decays with delay.
 
 1. **Steady lifecycle contribution or cost-saving delay:** An internal test-automation rig or steady-market industrial upgrade generates `£75,000` per month (`~£17,300/week`) in verified net margin or factory labour savings without altering peak share. One week's slip delays (or forfeits at end-of-life) roughly `£17,000` of value.
 2. **Competitive market-window erosion:** Launching six months behind a rival allows the rival to lock key fleet accounts into five-year supply contracts, permanently lowering your peak market share by `15%`. Spread across a `£6m` lifecycle contribution pool, twenty-six weeks of delay costs `£900,000` - roughly **`£35,000/week`**, far higher than a single week's steady sales.

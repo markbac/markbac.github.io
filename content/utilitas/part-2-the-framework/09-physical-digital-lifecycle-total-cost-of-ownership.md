@@ -38,7 +38,11 @@ Compare two real trade-offs across a **low-volume specialist industrial system (
 
 [[CAPTION:Table]] How fleet volume reverses optimal hardware and manufacturing NRE-versus-unit-cost choices.
 
-Notice the clarity of calculating the **breakeven unit crossover (`Delta NRE / Delta Unit Cost`)**:
+![NRE vs. Unit BOM Volume Crossover](../images/tco-volume-crossover.png)
+
+[[CAPTION:Figure]] Cumulative cost crossover between a pre-certified cellular module and a discrete RF design (`breakeven ~22,600 units`).
+
+Notice the clarity of calculating the **breakeven unit crossover (`Delta NRE / Delta Unit Cost`)** — using undiscounted totals as a rapid Fermi screen for horizons under three years or ratios exceeding `3:1`, and discounting operating streams at `r` whenever multi-year recurring op-ex dominates:
 
 - At `2,000` units, designing a discrete RF front-end or a custom pneumatic test fixture is pure engineering self-indulgence (`Blind Spot 1`).
 - At `200,000` units, refusing `£38,000` of factory test-fixture NRE to "keep R&D cap-ex lean" burns nearly seven hundred thousand pounds on the factory floor (`Blind Spot 2`).

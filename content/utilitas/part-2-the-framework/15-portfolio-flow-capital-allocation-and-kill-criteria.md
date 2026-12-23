@@ -24,6 +24,12 @@ Launching more concurrent initiatives than bottleneck engineering domains can ab
 
 **Hard governance rule:** Cap active portfolio WIP at the throughput capacity of your **tightest bottleneck skill group** (frequently senior systems/RF/safety/verification leads, never total generic headcount), holding **15–20% unallocated capacity** for unplanned operational friction and rapid discovery spikes.
 
+### Managing a shared multi-discipline bottleneck and CapEx/OpEx walls
+
+In multi-product hardware-software divisions, the true constraint is almost never total software headcount — it is a tiny shared specialist pool, such as **two principal RF/EMC and functional-safety engineers serving four active product streams**. If portfolio leadership launches all four programmes simultaneously because each product team has available firmware coders, every hardware spin and safety-case review queues behind those same two specialists, stalling all four launches together. Sequence the shared specialist calendar explicitly by `CD3`, stagger Gate 1 hardware freezes so two PCB EMC pre-compliance runs never collide in the same month, and cross-train one enabling peer per stream to lift the bottleneck deliberately.
+
+Equally, refuse to let **accounting labels (`CapEx` vs. `OpEx`)** distort whole-lifecycle cash flow. Organisations routinely approve an inflated `£400k` capitalised external platform purchase (`CapEx`, amortised over five years on the P&L) while blocking a `£60k` sustaining-engineering cleanup or internal test-rig investment (`OpEx`, hitting this quarter's operating margin). Present portfolio choices on **incremental cash flow and multi-year NPV first** (`Chapter 8`), then let finance classify the approved cash flows cleanly into statutory accounting lines afterward.
+
 ---
 
 ## Four economic questions for every portfolio review

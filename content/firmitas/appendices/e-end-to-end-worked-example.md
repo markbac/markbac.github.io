@@ -102,13 +102,14 @@ Across Phase 2, the disciplines ran on distinct cadences synchronised through fr
 - **Hardware** executed two planned PCB iterations (Rev A bench/pre-compliance prototypes at Week 13; Rev B production-intent boards at Week 25).
 - **Manchester `SIL 2` firmware** and **Krakow edge/cloud software** integrated continuously from Week 7 using a shared Python/QEMU hardware emulator implementing `ICD-002` before physical Rev A boards arrived.
 
-### How the system handled two real surprises without crisis
+### How the system handled three real surprises without crisis
 
 1. **Week 8 (`RSK-03` triggered):** As feared, the customer's wayside gateway team slipped their test server delivery. Because `ASM-03` had been priced in the Assumption Schedule and Krakow had already built the `ICD-005` contract emulator, zero engineers sat idle. Commercial notified the customer in writing on Week 8 - calmly, with zero hostility - preserving contractual schedule protection while engineering maintained full flow.
 2. **Week 16 (`RSK-02` triggered and promoted to Active Issue `ISS-04`):** During the booked Week 16 pre-compliance EMC scan on Rev A hardware, the solar charger's switching harmonic exceeded the radiated limit by `7 dB` at `161.4 MHz`.
    - Under Chapter 1's dysfunctions, this defect would not have been discovered until Week 38 formal certification, wrecking the programme.
    - Under Firmitas, `RSK-02` hit its **Week 16 Trigger Date**, left the Risk Register, and moved immediately onto the **Active Issues Register (`ISS-04`)** owned by M. Nowak.
-   - Within 72 hours, the **in-team ARB** approved `ADR-009` (adding a common-mode choke, shield can, and spread-spectrum clocking into the already-scheduled Week 25 Rev B PCB layout). Total schedule slip to the critical path: **zero weeks**; contingency consumed: **£6.2k** of chamber re-test budget.
+   - Within 72 hours, the **in-team ARB** approved `ADR-009` (adding a common-mode choke, shield can, and spread-spectrum clocking into the already-scheduled Week 25 Rev B PCB layout). Critical-path slip from EMC: **zero weeks**; contingency consumed: **£6.2k** of chamber re-test budget.
+3. **Week 27 (unforecast sub-tier enclosure connector tooling slip — Active Issue `ISS-07`):** Real programmes rarely escape every external shock unscathed. When the custom IP68 bayonet connector sub-supplier missed its die-casting delivery by three weeks, Rev B environmental-chamber entry slipped. Rather than forcing weekend overtime or skipping cold-soak cycles, the programme board exercised two weeks of its four-week held governance contingency and agreed transparently with the customer to move the non-safety acoustic waveform replay viewer into Release 1.1 (`4 weeks post-pilot`) so accredited safety qualification held its slot intact. Firmitas did not make external suppliers infallible; it gave leadership the contingency, visibility, and honest scope options to absorb a real bruise without breaking the committed `44–48` week window.
 
 ### Bounded deliberate technical debt (`DEBT-02`)
 

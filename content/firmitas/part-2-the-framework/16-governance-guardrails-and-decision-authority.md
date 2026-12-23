@@ -52,6 +52,8 @@ An effective ARB operates inside the active delivery structure rather than above
 - **Focused on documenting *what* and *why*:** The output of an ARB is never a slide deck; it is a concise, version-controlled ADR recording the context, options weighed, trade-offs accepted, and revisit conditions so institutional memory stays intact.
 - **Coaching and alignment over policing:** Because every reviewer lives with the integration and operational consequences of the architecture, reviews sharpen technical thinking, align cross-discipline assumptions early, and spread architectural capability across the team.
 
+Leaders running four or more concurrent programmes often raise a fair objection: *without a central board, how do we prevent local groupthink or architectural divergence across sibling products?* Firmitas solves cross-programme coherence without recreating an ivory-tower tribunal through two lightweight mechanisms: **rotating one guest principal reviewer from a sibling product stream** onto major boundary ADRs, and holding a **monthly sixty-minute cross-programme principal forum** focused strictly on shared platform interfaces, common safety/security guardrails, and diverging vendor choices. Authority stays close to delivery while cross-programme learning stays sharp.
+
 ---
 
 ## Scaling governance without central bottlenecks

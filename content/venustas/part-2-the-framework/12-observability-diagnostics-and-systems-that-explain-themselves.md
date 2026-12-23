@@ -18,14 +18,27 @@ Even on a microcontroller with `64 KB` of RAM and `2 KB/day` of radio budget, fo
 
 ### 1. Persistent post-mortem crash and reset tombstones
 
-Every unexpected reset - hard fault, stack overflow guard hit, watchdog timeout, brown-out comparator trip, or failed assertion - must write a compact, CRC-protected **Crash Tombstone (`128` to `256` bytes)** into retained no-init RAM and a dedicated non-volatile flash ring *before* rebooting:
+Every unexpected reset - hard fault, stack overflow guard hit, watchdog timeout, brown-out comparator trip, or failed assertion - must record a compact, CRC-protected **Crash Tombstone (`128` to `256` bytes)** in retained `.noinit` SRAM, persisted safely to a dedicated non-volatile flash ring on the **next clean early boot**:
 
-- Exact hardware reset-cause register (`BOR`, `IWDG`, `PINRST`, `SFTRST`).
-- Faulting program counter (`PC`), link register (`LR`), and build Git commit SHA (`8-byte` binary ID) so automated symbol servers map the exact source line instantly.
-- Active RTOS task ID, stack high-water marks across all tasks, supply rail millivolts, and board temperature at the instant of fault.
-- The last sixteen `(state_id, event_id, timestamp_delta)` transitions from the deterministic state machine (`Chapter 7`).
+```c
+typedef struct {
+    uint32_t magic;            /* 0xDEADBEEF: valid tombstone present */
+    uint32_t reset_cause;      /* MCU RCC/CSR bits (BOR, IWDG, HARDFAULT) */
+    uint32_t pc;               /* Faulting program counter */
+    uint32_t lr;               /* Link register */
+    uint8_t  git_sha[8];       /* Truncated build commit ID for symbol lookup */
+    uint16_t rail_mv;          /* Last ADC supply rail sample before fault */
+    int16_t  board_degc_x10;   /* Board temperature in 0.1 degC */
+    uint8_t  fsm_ring[16][2];  /* Last 16 (state_id, event_id) transitions */
+    uint32_t crc32;            /* Integrity check across fields above */
+} crash_tombstone_t;
 
-On next healthy boot, firmware includes that `200-byte` tombstone automatically in its priority diagnostic frame. Instead of *"Unit #4182 rebooted twice on Tuesday, no idea why"*, engineers read: *"Build `a91f4c2` tripped window watchdog inside `modem_tls_poll` after 4,100 ms stall at `2,710 mV` supply droop and `-18 degC`."* Root cause takes twenty minutes instead of three weeks.
+__attribute__((section(".noinit"))) static crash_tombstone_t g_tombstone;
+```
+
+Two hard-won embedded safety rules govern HardFault capture: **never attempt flash erase/write inside a HardFault handler** (flash may be locked, interrupts are masked, and supply voltage may be drooping toward brown-out), and **validate stack-pointer bounds before dereferencing the stacked exception frame** so a stack overflow does not trigger an infinite double-fault lockup. Write the struct cleanly to `.noinit` RAM, reset via watchdog or `NVIC_SystemReset()`, and commit the verified tombstone from `.noinit` RAM to flash once rails and clocks stabilise on the next boot.
+
+On next healthy connection, firmware includes that compact tombstone automatically in its priority diagnostic frame. Instead of *"Unit #4182 rebooted twice on Tuesday, no idea why"*, engineers read: *"Build `a91f4c2` tripped window watchdog inside `modem_tls_poll` after 4,100 ms stall at `2,710 mV` supply droop and `-18 degC`."* Root cause takes twenty minutes instead of three weeks.
 
 ### 2. Monotonic boundary health counters (not text-log spam)
 

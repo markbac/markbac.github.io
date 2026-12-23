@@ -42,6 +42,10 @@ Queueing behaviour under variability is unforgiving and well established (formal
 
 When work arrives and resolves with natural variability - as all non-trivial engineering does - wait times do not rise linearly with utilisation; they curve sharply upward past roughly 80 percent loading and shoot toward infinity as utilisation approaches 100 percent.
 
+![Utilisation versus Queue Wait Multiplier](../images/utilisation-queue-curve.png)
+
+[[CAPTION:Figure]] Non-linear congestion curve (Kingman's utilisation factor) showing why booking teams above 80–85 percent collapses delivery flow.
+
 - **At ~75–80 percent planned allocation:** A team absorbs a two-day silicon erratum investigation, answers an urgent interface query from a partner team, and reviews pull requests promptly without forming cascading queues.
 - **At 95–100 percent planned allocation:** Every minor surprise triggers a queue. Blocked engineers switch tasks, review turnaround stretches from hours to days, defects escape hurried checks, and minor slips cascade across every dependent workstream.
 

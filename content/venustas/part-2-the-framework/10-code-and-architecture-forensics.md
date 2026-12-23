@@ -16,23 +16,26 @@ Adapted from Adam Tornhill's behavioural code analysis, **architecture forensics
 
 ## 1. Change hotspots: where complexity collides with churn
 
-Plot every file or module in your system across two simple measurements extracted in thirty seconds from `git log`:
+Extract a twelve-month churn ranking from any Git repository in ten seconds without installing a single commercial tool:
 
-- **Change frequency (`Churn`):** Number of commits modifying the file over the past six to twelve months.
-- **Structural weight / complexity:** Lines of code, indentation depth, `#ifdef` count, or defect-fix commit share.
-
-```mermaid
-flowchart TD
-    Q1["Low Churn + High Complexity<br>Stable Legacy ('Sleeping Giant')<br>-> Leave alone; wrap seam only if touched"]
-    Q2["High Churn + High Complexity<br>ACTIVE HOTSPOT (2-5% of files)<br>-> Primary Refactoring Target!"]
-    Q3["Low Churn + Low Complexity<br>Clean, Settled Utility<br>-> Zero action needed"]
-    Q4["High Churn + Low Complexity<br>Active Config / Policy Table<br>-> Normal healthy evolution"]
-
-    style Q2 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
-    style Q1 fill:#FAEEDA,stroke:#854F0B,color:#633806
-    style Q3 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style Q4 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+```bash
+git log --since="12 months ago" --format=format: --name-only \
+  | grep -E '\.(c|h|py|rs|ts)$' \
+  | sort | uniq -c | sort -rn | head -n 15
 ```
+
+Pair that commit count against structural weight (lines of code, `#ifdef` count, defect-fix commits, and active authors) to separate **active hotspots** from **sleeping giants**. Below is the actual forensic triage pattern observed on SignalCore-V3:
+
+| Source File | 12m Commits | LOC | `#ifdef` Flags | Escaped Defects | Temporal Partner (`>= 30%`) | Bus Factor | Forensic Verdict |
+| :--- | :---: | :---: | :---: | :---: | :--- | :---: | :--- |
+| `fw/motor_sampler.c` | `64` | `940` | `11` | `14` | `cloud/frame_ingest.py` (`79%`) | `1` | **#1 Active Hotspot** — carve seam & extract |
+| `fw/heater_ctrl.c` | `51` | `680` | `14` | `9` | `fw/telemetry_pack.c` (`54%`) | `2` | **#2 Active Hotspot** — replace flags with policy data |
+| `fw/telemetry_pack.c` | `47` | `720` | `4` | `8` | `cloud/frame_ingest.py` (`71%`) | `1` | **#3 Active Hotspot** — extract shared CBOR schema |
+| `cloud/frame_ingest.py` | `44` | `810` | `0` | `11` | `fw/motor_sampler.c` (`79%`) | `2` | **#4 Active Hotspot** — remove version-string filter |
+| `fw/crypto_boot.c` | `0` | `1,180` | `0` | `0` | None | `1` | **Sleeping Giant** — ugly 2019 code; leave untouched |
+| `fw/crc32_table.c` | `0` | `210` | `0` | `0` | None | `3` | **Settled Utility** — zero action needed |
+
+[[CAPTION:Table]] Twelve-month Git hotspot, temporal-coupling, and bus-factor triage distinguishing active rehabilitation targets from stable legacy code.
 
 Across almost every industrial, embedded, and cloud codebase ever studied, change hotspots follow a steep power law: **between `2%` and `6%` of files absorb `40%` to `70%` of all engineering churn and production bug fixes.**
 

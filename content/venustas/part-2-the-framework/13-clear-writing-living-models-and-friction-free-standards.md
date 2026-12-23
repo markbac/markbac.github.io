@@ -29,6 +29,30 @@ Capture those missing layers with a **compact Docs-as-Code spine** (`< 15 pages`
 2. **Pragmatic `arc42` overview skeleton:** Keep sections crisp - quality/budget constraints (`RAM, flash, uA, latency`), cross-cutting rules (`units, error codes, security trust roots, crash tombstones`), key runtime fault scenarios, and deployment/provisioning topology.
 3. **Immutable Architecture Decision Records (`ADRs`):** One page per significant choice; when constraints evolve in Year 4, mark `ADR-004` *Superseded by `ADR-019`* rather than erasing history, preserving institutional memory for newcomers (`Chapter 4`).
 
+Below is the exact level of brevity that keeps a living C4 Level-2 container view and an ADR actively read inside Git rather than ignored in a wiki:
+
+```mermaid
+flowchart LR
+    SENS["Point-Machine Sensors<br>(Hall / DC Clamp / NTC)"] -->|"Analogue + EXTI<br>ICD-HW-01"| MCU["SignalCore-V4 MCU<br>(Unified C Binary +<br>Signed CBOR Policy)"]
+    MCU -->|"TLS 1.3 / CBOR v2<br>ICD-NET-02"| CLOUD["Cloud Ingest Service<br>(Python / PostgreSQL)"]
+    RIG["Factory Pogo Rig<br>(32s Cal & Provision)"] -->|"SWD + UART<br>ICD-DFT-03"| MCU
+
+    style SENS fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style MCU fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style CLOUD fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style RIG fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+```
+
+```markdown
+# ADR-014: Replace Customer #ifdef Flags with Signed CBOR Policy Block
+- Date: 2026-04-12 | Status: Accepted | Deciders: Claire (FW), Tomas (Arch), H. Patel (HW)
+- Context: 29 compile-time #ifdef flags yield 22 shipped binaries and 30-week operator adaptations.
+- Decision: Express operator heater thresholds, intervals, and endpoints as a 48-byte CRC/ECDSA-signed
+  CBOR policy block loaded at provisioning or OTA onto one unified firmware image.
+- Trade-Off: +4.2 KB flash for CBOR validator; rejects invalid configs deterministically at load time.
+- Revisit If: A future operator requires distinct real-time DSP algorithms rather than threshold data.
+```
+
 ---
 
 ## Friction-free coding standards and automated static analysis
@@ -53,6 +77,14 @@ Enforce three craft rules on every AI-assisted contribution:
 
 1. **The human author owns every line intellectually.** *"The agent generated it"* is never an acceptable answer in a design or code review. If the submitting engineer cannot explain why every branch, timeout, and memory boundary exists, the pull request is not ready.
 2. **Enforce strict module depth and line-count austerity.** Challenge generated pass-through abstractions ruthlessly; reward deleting unnecessary lines over generating volume.
-3. **Never let AI bypass living architectural invariants.** Provide your repository's concise architectural rules, unit conventions, and coding standard directly in versioned agent context files (`e.g. AGENTS.md`), and gate every output through the exact same static analysis, runtime sanitisers, and behavioural test pyramid (`Chapter 11`).
+3. **Never let AI bypass living architectural invariants.** Provide your repository's concise architectural rules, unit conventions, and coding standard directly in versioned agent context files (`e.g. AGENTS.md`), and gate every output through the exact same static analysis, runtime sanitisers, and behavioural test pyramid (`Chapter 11`):
+
+```markdown
+# AGENTS.md (Repository Invariants — Checked by Humans & CI)
+- Physical units mandatory on all numeric identifiers (`_ma`, `_mv`, `_ms`, `_degc_x10`).
+- ISR-02: Zero blocking bus calls or `malloc()` inside interrupts or domain C modules.
+- MISRA deviations require inline `/* MISRA-DEV-NN: <hardware rationale> */` comment.
+- Verification: Run `./scripts/host_test.sh` (ASan/UBSan, < 2 s) before opening any PR.
+```
 
 Clear artefacts stay clear only when the teams owning them are structured within human cognitive limits.

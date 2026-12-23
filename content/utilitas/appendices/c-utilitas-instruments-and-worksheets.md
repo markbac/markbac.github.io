@@ -4,7 +4,7 @@ title: "Appendix C: Utilitas Instruments and Worksheets"
 
 # Appendix C: Utilitas Instruments and Worksheets
 
-These seven plain-text Markdown worksheets put the Part Two and Part Three instruments into version control alongside product charters, bids, and Architecture Decision Records (`ADRs`). Keep numbers in honest ranges (`£`) and preserve every mandatory boundary field.
+These nine plain-text Markdown worksheets put the Part Two and Part Three instruments into version control alongside product charters, bids, and Architecture Decision Records (`ADRs`). Keep numbers in honest ranges (`£`) and preserve every mandatory boundary field.
 
 ---
 
@@ -186,3 +186,50 @@ These seven plain-text Markdown worksheets put the Part Two and Part Three instr
 | **Q26** | **Unscored Personal Mirror:** *Where in the past 12 months did I defend a pet solution past "good enough", squeeze a silo budget at TCO's expense, or protect a sunk-cost commitment after its assumptions failed?* | *(Written reflection)* |
 
 [[CAPTION:Table]] Standalone Utilitas Value and Economics Diagnostic scorecard.
+
+---
+
+## 8. Expected Value of Information (`EVI`) falsifier spike brief
+
+*Reference: Chapter 12.*
+
+```markdown
+# EVI Falsifier Spike Brief: SPIKE-[YYYY]-[NNN]
+
+- **One-Way Decision Protected:** [e.g. Ultrasonic polycarbonate vs. die-cast bolted housing tooling]
+- **Uninformed Choice (Without Spike):** [Choice B, Expected Cost = -£170k]
+- **Falsifiable Question Tested:** [Single concrete physical, RF, customer, or integration hypothesis]
+- **Timebox & Hard Cost Cap:** [e.g. 2 weeks; £14k lab/parts + £5k schedule CoD = £19k total]
+- **Decision Rule Before Running:**
+  - If [objective pass threshold], select [Choice A] (residual risk = [£X]).
+  - If [objective fail threshold], select [Choice B] before committing tooling/contract.
+- **Estimated Net EVI Gain:** [+£86.7k (> 4.5x spike cost); approve if EVI > 2x spike cost]
+- **Residual Imperfect-Test Caveat:** [False-pass / false-fail limits of the accelerated test]
+```
+
+---
+
+## 9. One-page CFO "Do Nothing" engineering investment proposal
+
+*Reference: Chapters 8 and 16.*
+
+```markdown
+# Risk-Adjusted Engineering Proposal: [Initiative Name, e.g. Hotspot Seam & HIL Upgrade]
+
+- **Sponsor & Engineering Lead:** [Names] | **Date:** [YYYY-MM-DD]
+
+## 1. Status-Quo ("Do Nothing") Annual Cash Bleed (Never £0)
+- **Release / Schedule Delay Cost:** [e.g. 4 releases/yr x 3.5 wks regression x £18k/wk CoD = £252k/yr]
+- **Recurring Operational / Triage Labour:** [e.g. 1.5 FTE manual triage = £135k/yr]
+- **Expected Outage / Warranty Exposure:** [e.g. 25% annual probability x £300k penalty = £75k/yr]
+- **Total Status-Quo Annual Bleed:** [**~£462k / year**]
+
+## 2. Bounded Intervention Cost & 3-Year Return (Discount Rate: 12%)
+- **Upfront Effort Range (`P10 / P50 / P90`):** [8 / 10 / 13 wks = -£72k / -£90k / -£117k NRE]
+- **Verified Annual Recovery Range:** [£260k – £340k / year (`P50 = £300k/yr`)]
+- **Discounted Payback (`P50`):** [< 4.5 months] | **3-Year NPV (`P50`):** [**+£630k**]
+
+## 3. Verifiable Post-Investment Proof
+- **Measured Metric & Window:** [e.g. End-to-end release regression drops from 18 days to <= 4 days
+  and unplanned triage drops below 0.5 FTE within two releases of completion.]
+```
