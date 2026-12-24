@@ -29,7 +29,7 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 
 | Value / NFR Attribute | Current Baseline | Minimum Floor (`Must-Meet`) | Target (`Commercial Goal`) | "Good Enough" Ceiling (`Stop Polishing Above`) |
 | :--- | :--- | :--- | :--- | :--- |
-| [e.g. Gloved depot install time] | [18 mins] | [<= 120 s] | [45 s] | [< 30 s - zero extra crew saving] |
+| [e.g. Gloved depot install time] | [18 mins] | [<= 90 s per wagon] | [45 s] | [< 30 s - zero extra crew saving] |
 | [e.g. Battery service life] | [14 mos] | [>= 60 mos] | [72 mos] | [> 84 mos - exceeds bogie strip-down] |
 | [e.g. False critical alarms] | [14 / 1k days] | [<= 0.5 / 1k days] | [<= 0.1 / 1k days] | [< 0.02 / 1k days] |
 ```
@@ -66,9 +66,9 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 
 ## 1. Eight-Bucket Lifecycle TCO & Return (`£`, All Multi-Year Rows Discounted at `r = 12%`)
 
-| Cost / Revenue Bucket | Downside (`P10`) | Base Case (`P50`) | Upside (`P90`) | Primary Driver / Cross-Silo Note |
+| Cost / Revenue Bucket | Downside Scenario | Base Case | Upside Scenario | Primary Driver / Cross-Silo Note |
 | :--- | :---: | :---: | :---: | :--- |
-| **Shipped Active Fleet Volume (`Y1–Y5`)** | [18,000] | [38,000] | [65,000] | [P50 Breakeven Volume = ~24,800 units] |
+| **Shipped Active Fleet Volume (`Y1–Y5`)** | [18,000] | [38,000] | [65,000] | [Base Case Breakeven Volume = ~24,800 units] |
 | **1. Upfront NRE (`Y0`, HW/FW/SW/V&V)** | [-£720k] | [-£580k] | [-£510k] | [Includes AI/automation QA verification tax] |
 | **2. Tooling, Jigs & Lab Cert (`Y0`)** | [-£160k] | [-£120k] | [-£110k] | [Includes £34k automated pogo-pin factory rig] |
 | **3. Unit BOM & Assembly (`PV`)** | [-£513k] | [-£1,027k] | [-£1,710k] | [£39.50 / £37.50 / £36.50 BOM across Y1–Y5, discounted @ 12%] |
@@ -78,7 +78,7 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 | **7. Sustaining & Security Upkeep (`PV`)** | [-£198k] | [-£162k] | [-£144k] | [£55k / £45k / £40k per yr; CRA / IEC 62443 + HIL upkeep] |
 | **8. End-of-Life / Disposal (`Y5 PV`)** | [-£17k] | [-£31k] | [-£48k] | [£30k / £55k / £85k Year-5 cassette recycling reserve] |
 | **Gross Revenue / Savings (`PV`)** | [+£1,246k] | [+£2,794k] | [+£4,921k] | [£96 / £102 / £105 ASP across Y1–Y5, discounted @ 12%] |
-| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** | **Discounted Payback (P50): [Yr 2.3]** *(rows rounded to £1k)* |
+| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** | **Discounted Payback (Base Case): [Yr 2.3]** *(rows rounded to £1k)* |
 
 ## 2. Top Two Sensitivity Drivers & Early Falsifier Spikes
 
@@ -97,7 +97,7 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 
 - **Linked ADR:** ADR-[NNNN]
 
-| Step (Evaluate in Order) | Candidate Asset | 1. Fitness Gate (`Pass / Fail` + Why) | 2. 5-Yr TCO (`P50`) | 3. In-House Skill & Bus Factor | 4. Horizon & Seam Option Value |
+| Step (Evaluate in Order) | Candidate Asset | 1. Fitness Gate (`Pass / Fail` + Why) | 2. 5-Yr TCO (base case) | 3. In-House Skill & Bus Factor | 4. Horizon & Seam Option Value |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | **1. Reuse (as-is)** | [Legacy Depot Daemon v2] | **FAIL** - synchronous retries blow primary battery budget by 8x in tunnels | N/A (Rejected) | High familiarity, wrong physics | Shoehorning causes £2m RMA risk |
 | **2. Rework** | [Refactor Depot framing + new sleep FSM] | **PASS** - fits RAM, latency & 60-mo power budget | `£68k` | 3 embedded engineers fluent | Clean `200-LoC` transport seam |
@@ -123,7 +123,7 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 - [ ] **5. Hard No-Bid Red-Line Check (Any 'YES' triggers No-Bid unless CEO/CFO signs strategic exception):**
   - [ ] Does mandatory schedule sit below engineering's `Optimistic (O)` floor with uncapped penalties? (`Yes / No`)
   - [ ] Does buyer forbid boundary definitions on open-ended third-party integrations? (`Yes / No`)
-  - [ ] Is `P50` lifecycle net margin negative after realistic factory test and warranty TCO? (`Yes / No`)
+  - [ ] Is base-case lifecycle net margin negative after realistic factory test and warranty TCO? (`Yes / No`)
 ```
 
 ---
@@ -165,7 +165,7 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 | 9 | Do fixed-price bids hold a quantified `EMV` Risk Reserve and dated Customer Dependency Schedule? | |
 | 10 | Are written **No-Bid Red Lines** enforced when mandatory tender physics or risk transfer fail? | |
 | **3** | **Range-Based Proposals & Lifecycle TCO** | |
-| 11 | Do business cases use `P10 / P50 / P90` ranges and breakeven volume instead of 4-decimal point NPV theatre? | |
+| 11 | Do business cases use downside / base / upside scenarios and breakeven volume instead of 4-decimal point NPV theatre? | |
 | 12 | Do Gate 1 models price all eight physical-digital TCO buckets (incl. factory test time & NFF truck-rolls)? | |
 | 13 | Are cross-silo trade-offs (`+£1` BOM/NRE to save `£10` factory/warranty op-ex) approved across departmental budgets? | |
 | 14 | Are AI generation and automation costed across full lifecycle TCO (spec, QA verification tax, Yr 1-7 upkeep)? | |
@@ -226,8 +226,8 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 
 ## 2. Bounded Intervention Cost & 3-Year Return (Discount Rate: 12%)
 - **Upfront Effort Range (`P10 / P50 / P90`):** [8 / 10 / 13 wks = -£72k / -£90k / -£117k NRE]
-- **Verified Annual Recovery Range:** [£260k – £340k / year (`P50 = £300k/yr`)]
-- **Discounted Payback (`P50`):** [< 4.5 months] | **3-Year NPV (`P50`):** [**+£630k**]
+- **Verified Annual Recovery Range:** [£260k – £340k / year (`base case = £300k/yr`)]
+- **Discounted Payback (base case):** [< 4.5 months] | **3-Year NPV (base case):** [**+£630k**]
 
 ## 3. Verifiable Post-Investment Proof
 - **Measured Metric & Window:** [e.g. End-to-end release regression drops from 18 days to <= 4 days

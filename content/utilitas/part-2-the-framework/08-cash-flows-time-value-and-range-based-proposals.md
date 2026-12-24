@@ -55,7 +55,7 @@ Look at two immediate engineering consequences hidden inside those seven numbers
 
 Because engineering duration, fleet sales volume, and field fault rates are uncertain before build, Utilitas **forbids single-point NPV approval**. Every significant product or architectural business case is presented as a **Three-Scenario Range Table** paired with **Breakeven Bounds**:
 
-| Metric (`12%` Discount, 5-Year Uniform Shipments) | Downside (`P10` Conservative) | Base Case (`P50` Likely) | Upside (`P90` Favourable) |
+| Metric (`12%` Discount, 5-Year Uniform Shipments) | Downside Scenario | Base Case | Upside Scenario |
 | :--- | :--- | :--- | :--- |
 | **Upfront NRE & Certification (`Year 0`)** | `-£880k` (52 wks) | `-£700k` (44 wks) | `-£620k` (40 wks) |
 | **5-Year Shipped Volume (`Y1–Y5` uniform)** | `18,000` units (`3,600/yr`) | `38,000` units (`7,600/yr`) | `65,000` units (`13,000/yr`) |
@@ -67,21 +67,23 @@ Because engineering duration, fleet sales volume, and field fault rates are unce
 
 [[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre (exact `12%` discounting, rounded to nearest `£1k`; full eight-bucket breakdown in Appendix C).
 
-To verify the Base Case (`P50`) line by hand, lay out the annual net cash flows across Years `0` through `5`: each year ships `7,600` units at `£64` net margin (`+£486.4k`) minus `£115.0k` annual Op-Ex = **`+£371.4k/year`**, with `-£55.0k` disposal in Year `5` (`+£316.4k`):
+**These columns are scenarios, not percentiles.** The downside column sets every input to its pessimistic value at once, and the upside column does the reverse. Suppose each input is a one-in-ten bad outcome and the inputs are independent. Three of them landing together is then a one-in-a-thousand event, so calling the combined result a `P10` NPV would badly overstate its likelihood. Real inputs are partly correlated, so the true odds lie somewhere in between. Use the scenarios to see how far the outcome can move and why. If the committee needs a genuine `P10 / P50 / P90` NPV, run a Monte Carlo simulation over the input ranges and state the correlations you assumed.
 
-| Base Case (`P50`) Cash Flow (`£k`) | `Year 0` | `Year 1` | `Year 2` | `Year 3` | `Year 4` | `Year 5` | **Total / NPV** |
+To verify the Base Case line by hand, lay out the annual net cash flows across Years `0` through `5`: each year ships `7,600` units at `£64` net margin (`+£486.4k`) minus `£115.0k` annual Op-Ex = **`+£371.4k/year`**, with `-£55.0k` disposal in Year `5` (`+£316.4k`):
+
+| Base Case Cash Flow (`£k`) | `Year 0` | `Year 1` | `Year 2` | `Year 3` | `Year 4` | `Year 5` | **Total / NPV** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Undiscounted Net Cash Flow** | `-700.0` | `+371.4` | `+371.4` | `+371.4` | `+371.4` | `+316.4` | `+1,102.0` |
 | **Discount Factor (`r = 12%`)** | `1.000` | `0.893` | `0.797` | `0.712` | `0.636` | `0.567` | — |
 | **Present Value (`PV`)** | `-700.0` | `+331.6` | `+296.1` | `+264.4` | `+236.0` | `+179.5` | **`+607.6`** |
 | **Cumulative Discounted Cash Flow** | `-700.0` | `-368.4` | `-72.3` | `+192.0` | `+428.1` | `+607.6` | **Payback: Yr 2.3** |
 
-[[CAPTION:Table]] Year-by-year Base Case (`P50`) discounted cash-flow verification (`NPV ≈ +£608k`).
+[[CAPTION:Table]] Year-by-year Base Case discounted cash-flow verification (`NPV ≈ +£608k`).
 
 Read what that compact pair of tables tells an investment committee in sixty seconds that a single cell reading `NPV = £607,614.28` completely conceals:
 
 - **The base case is solidly profitable (`+£608k`),** clearing the `12%` hurdle rate comfortably and reaching discounted payback in **Year 2.3**.
-- **Downside exposure is severe (`-£657k`) and bounded,** driven primarily by two variables: whether 5-year volume drops below the **Base Case breakeven threshold of `~24,800` units**, and whether annual field fault rate creeps from `0.8%` to `2.5%`.
+- **Downside exposure is severe (`-£657k` if everything goes wrong together),** driven primarily by two variables: whether 5-year volume drops below the **Base Case breakeven threshold of `~24,800` units**, and whether annual field fault rate creeps from `0.8%` to `2.5%`.
 - **Governance action becomes crystal clear:** Before committing `£700k`, spend `£25k` validating customer pilot orders above `25,000` units and protecting environmental/battery reliability in Phase 1 so the `2.5%` fault tail is engineered out early.
 
 ---

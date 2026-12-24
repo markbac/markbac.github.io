@@ -47,8 +47,8 @@ flowchart LR
 # ADR-014: Replace Customer #ifdef Flags with Signed CBOR Policy Block
 - Date: 2026-04-12 | Status: Accepted | Deciders: Claire (FW), Tomas (Arch), H. Patel (HW)
 - Context: 29 compile-time #ifdef flags yield 22 shipped binaries and 30-week operator adaptations.
-- Decision: Express operator heater thresholds, intervals, and endpoints as a 48-byte CRC/ECDSA-signed
-  CBOR policy block loaded at provisioning or OTA onto one unified firmware image.
+- Decision: Express operator heater thresholds, intervals, and endpoints as a 48-byte CBOR policy
+  block plus a detached 64-byte ECDSA P-256 signature, loaded at provisioning or OTA onto one unified image.
 - Trade-Off: +4.2 KB flash for CBOR validator; rejects invalid configs deterministically at load time.
 - Revisit If: A future operator requires distinct real-time DSP algorithms rather than threshold data.
 ```

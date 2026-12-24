@@ -29,7 +29,15 @@ Four red flags warn that broad rollout will stall unless addressed first: **fear
 
 Easy self-assessments flatter everyone and fix nothing. Every question below demands verifiable proof.
 
-**Scoring rule:** Answer **Yes** or **No**. If you hesitate, score **No**. If you answer **Yes**, apply the evidence check: if you cannot produce the concrete evidence within five minutes, revert the score to **No**. Score `1` point per verified Yes across `Q1–Q25` (`Q26` is an unscored calibration check).
+**Scoring rule:** Score `Q1–Q25` as follows (`Q26` is an unscored calibration check):
+
+- **`2` (Yes - Systemic):** You can produce the concrete evidence within five minutes, and the practice holds under schedule pressure.
+- **`1` (Partial - Heroic):** You can produce evidence within five minutes, but the practice covers only some teams or depends on one or two strong leads.
+- **`0` (No - Absent):** You cannot produce the evidence within five minutes. If you hesitate, score `0`.
+
+**Not applicable (`N/A`):** Five questions ask about an event that a healthy programme may not have had: `Q3`, `Q5`, `Q16`, `Q24`, and `Q25`. Mark one `N/A` only if no such event has occurred in the past twenty-four months. For `Q25`, use however many challenged estimates you have; mark `N/A` only if there are none. An event that happened but left no evidence scores `0`, never `N/A`.
+
+**Total:** Add the points, multiply by 25, and divide by the number of questions scored, rounding to the nearest whole number. With no `N/A` answers this is simply the sum. The result is always out of `50`, the same scale as *Utilitas* and *Venustas*.
 
 ---
 
@@ -42,10 +50,10 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 *Evidence check:* Point to the worst-case figure, the named risk IDs pricing it, and each risk's single owner and trigger date today.
 
 **Q3.** When an engineering estimate last diverged materially from a commercial target, were both numbers preserved visibly in programme records?
-*Evidence check:* Open the programme record now. If the engineering baseline was overwritten by the target date, score No.
+*Evidence check:* Open the programme record now. If the engineering baseline was overwritten by the target date, score `0`.
 
 **Q4.** Has a phase gate in your organisation ever paused, descoped, or stopped a programme because readiness evidence fell short?
-*Evidence check:* Name the programme, gate, and decision. If every historical gate passed on schedule, score No.
+*Evidence check:* Name the programme, gate, and decision. If every historical gate passed on schedule, score `0`.
 
 **Q5.** When schedule or budget pressure was last applied, was the risk register formally updated to record the added risk?
 *Evidence check:* Produce the compression decision alongside the matching risk register entry.
@@ -60,8 +68,8 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 **Q7.** Are high-risk requirements specific enough that two engineers could not build materially incompatible implementations that both satisfy the text?
 *Evidence check:* Test your three highest-risk requirements against that standard right now.
 
-**Q8.** Are baselined specifications free of catch-all escape words (*appropriate, adequate, suitable, as required, as necessary, etc.*, or `to-be-determined` markers)?
-*Evidence check:* Run a text search across your specification; more than five occurrences per hundred requirements scores No.
+**Q8.** Are baselined specifications substantially free of catch-all escape words (*appropriate, adequate, suitable, as required, as necessary, etc.*, or `to-be-determined` markers)?
+*Evidence check:* Run a text search across your specification; more than five occurrences per hundred requirements scores `0`.
 
 **Q9.** Was every baselined requirement agreed by both the stakeholder owning the need and the engineering lead owning implementation?
 *Evidence check:* Sample three requirements at random and verify both names.
@@ -82,8 +90,8 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 **Q13.** Do you hold a current assessment of technical and domain capability gaps logged against programme milestones?
 *Evidence check:* Open the assessment and point to at least one resourcing, pairing, or schedule decision it changed.
 
-**Q14.** Is deliberate technical debt documented, risk-assessed, business-accepted, and allocated remediation capacity?
-*Evidence check:* Check your Technical Debt Register and verify all four fields on every open entry.
+**Q14.** Does every deliberate technical debt entry carry bounded scope, a priced carrying cost, a scheduled repayment trigger, and joint sign-off?
+*Evidence check:* Check your Technical Debt Register and verify all four conditions on every open entry.
 
 **Q15.** If your three longest-serving engineers left tomorrow, are system constraints, ICDs, and design rationale preserved well enough to prevent archaeological stalls?
 *Evidence check:* List what tacit critical knowledge remains undocumented today.
@@ -112,7 +120,7 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 ### Dimension 5 - Leadership and governance
 
 **Q21.** Can engineers state without hesitation which decisions they own outright, which require peer ARB consultation, and which escalate to the board?
-*Evidence check:* Ask three engineers separately; conflicting answers or *"it depends"* scores No.
+*Evidence check:* Ask three engineers separately; conflicting answers or *"it depends"* scores `0`.
 
 **Q22.** Has your governance forum materially improved or altered a major programme decision in the past quarter rather than merely recording sign-off?
 *Evidence check:* Name the specific decision and how governance changed its course.
@@ -123,7 +131,7 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 **Q24.** Following your last major programme miss, did accountability land on the governance decisions that set the constraints rather than solely on execution teams?
 *Evidence check:* Compare the root commitment/governance decision-maker against who absorbed the post-mortem blame.
 
-**Q25.** Over your last three challenged estimates, did engineering's original most-likely figure prove closer to actual delivery duration than management's compressed target?
+**Q25.** Over your last challenged estimates (up to three), did engineering's original most-likely figure prove closer to actual delivery duration than management's compressed target?
 *Evidence check:* Compare original conditional estimates, compressed targets, and actual completion dates.
 
 ---
@@ -137,13 +145,13 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 
 ## Interpreting scores and clusters
 
-- **22–25:** Strong structural health; use remaining Nos for targeted continuous improvement.
-- **17–21:** Capable foundation carrying active, localised structural risks in one or two dimensions.
-- **12–16:** Reporting looks calmer than operational reality; address Dimensions 1 and 2 urgently before downstream rework compounds.
-- **7–11:** Delivery currently relies on personal heroics rather than sustainable systems; burnout and surprise slips are likely.
-- **0–6:** Classic Chapter 1 conditions across most systems; intervene on one bounded pilot programme first.
+- **44–50:** Strong structural health; use the remaining gaps for targeted continuous improvement.
+- **34–43:** Capable foundation carrying active, localised structural risks in one or two dimensions.
+- **24–33:** Reporting looks calmer than operational reality; address Dimensions 1 and 2 urgently before downstream rework compounds.
+- **14–23:** Delivery currently relies on personal heroics rather than sustainable systems; burnout and surprise slips are likely.
+- **0–13:** Classic Chapter 1 conditions across most systems; intervene on one bounded pilot programme first.
 
-Pay close attention to **where Nos cluster**:
+Pay close attention to **where low scores cluster**:
 
 - **Dimensions 1 + 2 together:** Unvalidated dates paired with ambiguous specifications - the primary engine of predictable programme failure.
 - **Dimension 3 cluster:** High key-person fragility and unmanaged architectural/debt risk.
@@ -155,10 +163,10 @@ Pay close attention to **where Nos cluster**:
 
 Close diagnostic gaps incrementally across four stages:
 
-1. **Stage 1 - Localised programme discipline (Scores 0–11):** One willing sponsor and programme lead establish conditional three-point estimates, trigger-dated risk/issue registers, and exception-driven board agendas on a single programme. Credibility comes from calmer execution, not org-wide mandates.
-2. **Stage 2 - Cross-discipline alignment (Scores 12–16):** Explicit RBS decomposition (Chapter 11), versioned ICDs and ADRs (Chapter 13), in-team ARBs (Chapter 16), and aligned stream/subsystem boundaries (Chapter 17) connect hardware, firmware, software, and operations cleanly.
-3. **Stage 3 - Portfolio and commercial integration (Scores 17–21):** Fixed-price tender guardrails, honest pre-signed date protocols, portfolio WIP limits, and lifecycle economics (Chapters 9 and 18) align executive commercial behaviour with delivery reality.
-4. **Stage 4 - Enduring system stewardship (Scores 22–25):** Deliberate slack, candid post-mortems, and long-term capability stewardship are internalised into everyday organisational habit rather than treated as an external framework.
+1. **Stage 1 - Localised programme discipline (Scores 0–23):** One willing sponsor and programme lead establish conditional three-point estimates, trigger-dated risk/issue registers, and exception-driven board agendas on a single programme. Credibility comes from calmer execution, not org-wide mandates.
+2. **Stage 2 - Cross-discipline alignment (Scores 24–33):** Explicit RBS decomposition (Chapter 11), versioned ICDs and ADRs (Chapter 13), in-team ARBs (Chapter 16), and aligned stream/subsystem boundaries (Chapter 17) connect hardware, firmware, software, and operations cleanly.
+3. **Stage 3 - Portfolio and commercial integration (Scores 34–43):** Fixed-price tender guardrails, honest pre-signed date protocols, portfolio WIP limits, and lifecycle economics (Chapters 9 and 18) align executive commercial behaviour with delivery reality.
+4. **Stage 4 - Enduring system stewardship (Scores 44–50):** Deliberate slack, candid post-mortems, and long-term capability stewardship are internalised into everyday organisational habit rather than treated as an external framework.
 
 ---
 
@@ -175,9 +183,9 @@ When enterprise-wide red flags — fear-driven reporting, `100 percent` utilisat
 
 ## Synchronising diagnostics across the Vitruvian trilogy (90-day sequence)
 
-Each volume of the trilogy carries its own standalone 26-question diagnostic (*Firmitas* scored `0–25`, *Utilitas* and *Venustas* scored `0–50`, each paired with an unscored `Q26` mirror). When an organisation scores weakly across multiple pillars at once, do not attempt all three change programmes simultaneously. Sequence your 90-day loops along the structural dependency order:
+Each volume of the trilogy carries its own standalone 26-question diagnostic (each scored `0–50` and paired with an unscored `Q26` mirror). When an organisation scores weakly across multiple pillars at once, do not attempt all three change programmes simultaneously. Sequence your 90-day loops along the structural dependency order:
 
-1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured or heroic range (`0–11 / 25`), run **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85 percent slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct engineer field visibility, weekly Cost of Delay, and a 5-point ambiguity gap audit on the next bid) on one insulated pilot.
+1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured or heroic range (`0–23 / 50`), run **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85 percent slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct engineer field visibility, weekly Cost of Delay, and a 5-point ambiguity gap audit on the next bid) on one insulated pilot.
 2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: `3-hour` daily no-meeting maker blocks, Git hotspot forensics, and extracting the `#1` high-churn hotspot behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
 3. **Days 181+ (Compound all three pillars):** Advance *Firmitas* (`Stages 3–4`), *Utilitas* (`Stages 3–4`), and *Venustas* (`Stages 2–4`) together so governance honesty, lifecycle economics, and architectural craft compound into one operating habit (*Venustas*, Chapter 20).
 

@@ -38,7 +38,8 @@ Nothing rots embedded or distributed code faster than implicit state scattered a
 ```c
 /* Explicit transition table replacing scattered boolean flags */
 typedef enum { ST_SLEEP, ST_ATTACH, ST_TX_WAIT, ST_BACKOFF } link_state_t;
-typedef enum { EV_TICK, EV_MODEM_UP, EV_TX_OK, EV_TX_FAIL, EV_LOW_BATT } link_evt_t;
+typedef enum { EV_WAKE, EV_MODEM_UP, EV_TX_OK, EV_TX_FAIL, EV_TIMEOUT,
+               EV_RETRY_DUE, EV_LOW_BATT } link_evt_t;
 
 typedef struct {
     link_state_t from;
@@ -48,15 +49,21 @@ typedef struct {
 } link_rule_t;
 
 static const link_rule_t k_link_table[] = {
-    { ST_SLEEP,   EV_TICK,     ST_ATTACH,  modem_power_on   },
-    { ST_ATTACH,  EV_MODEM_UP, ST_TX_WAIT, tx_queued_frame  },
-    { ST_TX_WAIT, EV_TX_OK,    ST_SLEEP,   modem_power_off  },
-    { ST_TX_WAIT, EV_TX_FAIL,  ST_BACKOFF, schedule_backoff },
-    { ST_ATTACH,  EV_LOW_BATT, ST_SLEEP,   abort_and_sleep  },
+    { ST_SLEEP,   EV_WAKE,      ST_ATTACH,  modem_power_on        },
+    { ST_SLEEP,   EV_LOW_BATT,  ST_SLEEP,   defer_next_wake       },
+    { ST_ATTACH,  EV_MODEM_UP,  ST_TX_WAIT, tx_queued_frame       },
+    { ST_ATTACH,  EV_TIMEOUT,   ST_BACKOFF, modem_off_and_backoff },
+    { ST_ATTACH,  EV_LOW_BATT,  ST_SLEEP,   abort_and_sleep       },
+    { ST_TX_WAIT, EV_TX_OK,     ST_SLEEP,   modem_power_off       },
+    { ST_TX_WAIT, EV_TX_FAIL,   ST_BACKOFF, modem_off_and_backoff },
+    { ST_TX_WAIT, EV_TIMEOUT,   ST_BACKOFF, modem_off_and_backoff },
+    { ST_TX_WAIT, EV_LOW_BATT,  ST_SLEEP,   abort_and_sleep       },
+    { ST_BACKOFF, EV_RETRY_DUE, ST_ATTACH,  modem_power_on        },
+    { ST_BACKOFF, EV_LOW_BATT,  ST_SLEEP,   abort_and_sleep       },
 };
 ```
 
-An unexpected `(state, event)` pair falls through to a single logged fault counter rather than leaving the modem silently half-powered overnight.
+Every state has a way out, and both powered states (`ST_ATTACH` and `ST_TX_WAIT`) also exit on timeout and low battery, so a lost event cannot leave the modem powered overnight. Any unexpected `(state, event)` pair falls through to a single logged fault counter. Check both properties in the host test: no state without an exit, and no powered state without a timeout.
 
 ### 3. Enforce deterministic memory and concurrency rules
 
@@ -86,7 +93,7 @@ telemetry_frame_v2 = {
     3: uint,            ; rail_voltage_mv
     4: int,             ; board_temp_degc_x10
     5: uint,            ; sample_quality_flags (bit 0 = bus_stretch)
-    ? 6: bstr .size 128 ; optional crash_tombstone_v1
+    ? 6: bstr .size 64  ; optional crash_tombstone_v1
 }
 ```
 

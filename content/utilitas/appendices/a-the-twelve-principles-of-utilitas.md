@@ -76,7 +76,7 @@ Executives hold portfolio strategy and capital constraints; engineers and field 
 | **4. Pragmatic "good enough"** | Chapters 6, 14 | Four-point outcome band (*Floor* to *Ceiling*) | Custom-building commodity tools or `100x` unneeded scale |
 | **5. Debt is never free** | Chapters 9, 16 | "Do Nothing" cash-bleed baseline calculation | Skipping factory test hooks or field telemetry to hit a date |
 | **6. Whole-lifecycle TCO** | Chapters 9, 14 | Eight-bucket physical-digital TCO model | Saving £1 on BOM/NRE while adding £8 to factory/warranty cost |
-| **7. Ranges over fiction** | Chapters 8, 12 | `P10 / P50 / P90` NPV table & breakeven volume | Single-point `£2,418,612.43` spreadsheet hurdles |
+| **7. Ranges over fiction** | Chapters 8, 12 | Downside / base / upside NPV table & breakeven volume | Single-point `£2,418,612.43` spreadsheet hurdles |
 | **8. Cost of Delay** | Chapters 10, 15 | Weekly `CoD` (`£/wk`) & `CD3` ranking | Three-week procurement delay to save £500 on critical-path PCBs |
 | **9. Fitness-gated Reuse->Build** | Chapter 11 | *Reuse -> Rework -> Buy -> Build* evaluation canvas | Legacy daemon shoehorned across incompatible power/safety constraints |
 | **10. Value of information** | Chapters 12, 13 | Expected Value of Information (`EVI`) timeboxed spike | Cutting steel tooling or signing fixed price before testing top unknown |

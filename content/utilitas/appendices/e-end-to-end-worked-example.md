@@ -79,7 +79,7 @@ At Gate 1, the team ran the **Subsystem Acquisition Canvas (`Chapter 11`)** acro
 
 To eliminate single-point margin illusions before Stage 2 contract execution, supplier finance and engineering signed off one concise Gate 1 cash-flow range table for the initial 18-month Batch 1 horizon:
 
-| Supplier Cash-Flow Bucket (`Month 0–18`) | Downside (`P10`) | Base Case (`P50`) | Upside (`P90`) | Primary Variance Driver |
+| Supplier Cash-Flow Bucket (`Month 0–18`) | Downside Scenario | Base Case | Upside Scenario | Primary Variance Driver |
 | :--- | :---: | :---: | :---: | :--- |
 | **Stage 1 + Stage 2 Target-Cost Revenue & Bonus** | `+£1,180k` | `+£1,245k` | `+£1,310k` | Pain/gain share around `£1.18m` target |
 | **Batch 1 Hardware Revenue (`14,000` pumps)** | `+£1,890k` | `+£2,030k` | `+£2,170k` | Mix of MEMS (`75%`) vs. piezo (`25%`) pucks |
@@ -96,15 +96,15 @@ To eliminate single-point margin illusions before Stage 2 contract execution, su
 
 Stage 2 delivered in **Week 39** at **`£1.11m` actual NRE** (`£70,000` under target cost, earning a `£35k` pain/gain bonus for the supplier and `£35k` saving for the utility).
 
-Eighteen months into fleet operation across the first `14,000` instrumented pumps, leadership ran the **Utilitas Business-Case Retro (`Chapter 16`)** against Gate 1's `P10 / P50 / P90` ranges:
+Eighteen months into fleet operation across the first `14,000` instrumented pumps, leadership ran the **Utilitas Business-Case Retro (`Chapter 16`)** against Gate 1's scenario ranges:
 
-| Lifecycle Metric (At Month 18) | Gate 1 `P10–P90` Range (`P50`) | Realised Field Actual | Learning & Calibration Action |
+| Lifecycle Metric (At Month 18) | Gate 1 Downside–Upside Range (Base Case) | Realised Field Actual | Learning & Calibration Action |
 | :--- | :--- | :--- | :--- |
 | **Verified Active Reporting Ratio** | `94.0% – 99.2%` (`97.5%`) | **`99.1%`** | Kiosk gateway + `RS-485` topology eliminated underground blackspots completely. |
 | **Mean Per-Pump Install Duration** | `16 – 30 mins` (`20 mins`) | **`19 mins`** | Keyed `M12` + NFC tap workflow adopted as standard across future product lines. |
 | **Annualised Field RMA / NFF Rate** | `0.2% – 1.2%` (`0.5%`) | **`0.22%`** | Remote cable-open vs sensor-fault self-test counter prevented ~110 NFF van visits (`£19.8k` saved). |
 | **Confirmed Cavitation/Seal Saves (Utility)** | `£1.4m – £3.1m/yr` (`£2.2m/yr`) | **`£2.45m/yr`** | Highest-risk half of fleet instrumented first; `94%` advance warning precision verified, unlocking Stage 3 expansion (`+14,000` pumps). |
-| **Supplier Cumulative Net Cash Flow** | `+£310k – +£1.15m` (`+£740k`) | **`+£865k`** | Ahead of `P50`; cellular data tariff `18%` lower than `P50` thanks to edge summary framing. |
+| **Supplier Cumulative Net Cash Flow** | `+£310k – +£1.15m` (`+£740k`) | **`+£865k`** | Ahead of base case; cellular data tariff `18%` lower than base case thanks to edge summary framing. |
 
 [[CAPTION:Table]] Eighteen-month realised field and cash-flow audit for PumpGuard-X3 against Gate 1 range forecasts.
 

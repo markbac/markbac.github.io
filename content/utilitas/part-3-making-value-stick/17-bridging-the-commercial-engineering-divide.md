@@ -50,7 +50,7 @@ Audit departmental KPIs ruthlessly. If procurement earns bonuses for shaving eig
 
 Refuse to approve any business case presented as a single-point four-decimal NPV (`£2,418,912.14`). Ask three calm questions at every investment gate:
 
-- *What are the `P10`, `P50`, and `P90` outcomes, and what is our breakeven volume?*
+- *What are the downside, base, and upside outcomes, and what is our breakeven volume?*
 - *Which two assumptions swing this investment into a loss, and what two-week spike will test them before we lock tooling or sign a fixed-price contract?*
 - *What pre-agreed kill or pivot criteria apply if those assumptions fail?*
 
