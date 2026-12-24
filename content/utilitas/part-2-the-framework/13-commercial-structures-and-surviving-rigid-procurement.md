@@ -25,6 +25,8 @@ Four primary commercial structures govern bespoke and platform engineering work.
 
 [[CAPTION:Table]] Aligning commercial contract structures to engineering uncertainty and lifecycle incentives.
 
+A few questions lead to the right row of that table.
+
 ```mermaid
 flowchart LR
     A{"Is the scope clear<br>and proven?"} -->|Yes| F["Fixed price"]

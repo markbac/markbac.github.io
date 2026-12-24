@@ -67,6 +67,8 @@ Because engineering duration, fleet sales volume, and field fault rates are unce
 
 [[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre (exact `12%` discounting, rounded to nearest `£1k`; full eight-bucket breakdown in Appendix C).
 
+The Base Case breaks down as follows.
+
 ```chart type=waterfall title="Base case: from revenue to NPV (present value at 12%)" unit="k" height=360
 Revenue | =2794
 NRE | -580

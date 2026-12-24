@@ -78,6 +78,8 @@ flowchart LR
 ```
 [[CAPTION:Figure]] Eighteen-month progressive mainline rehabilitation from frozen SignalCore-V3 to coherent SignalCore-V4.
 
+The change is easiest to see in the architecture, before and after.
+
 ```archt
 title "SignalCore before and after"
 option direction right

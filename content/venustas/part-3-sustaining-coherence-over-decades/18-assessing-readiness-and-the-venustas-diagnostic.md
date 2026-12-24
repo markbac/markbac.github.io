@@ -108,6 +108,8 @@ The **Venustas Craft and Coherence Diagnostic** evaluates twenty-five observable
 
 [[CAPTION:Table]] Progressive four-stage Venustas adoption roadmap matched to diagnostic score.
 
+The same bands, on the 50-point scale:
+
 ```segments
 title: Venustas diagnostic score, out of 50
 17 | 0 to 16 | Freezing. Stage 1 | red

@@ -37,6 +37,8 @@ Pair that commit count against structural weight (lines of code, `#ifdef` count,
 
 [[CAPTION:Table]] Twelve-month Git hotspot, temporal-coupling, and bus-factor triage distinguishing active rehabilitation targets from stable legacy code.
 
+Plotting the same files shows where to start.
+
 ```plot type=scatter labels=yes title="Churn against size, SignalCore-V3" xtitle="Commits in 12 months" ytitle="Lines of code" width=520 height=300
 motor_sampler.c (14) | 64 | 940 | | Active hotspot
 heater_ctrl.c (9) | 51 | 680 | | Active hotspot

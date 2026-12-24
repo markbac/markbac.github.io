@@ -110,6 +110,8 @@ Do not score Question 26. Write down the answer privately before leading any Uti
 
 [[CAPTION:Table]] Progressive four-stage Utilitas adoption roadmap matched to diagnostic readiness score.
 
+The same bands, on the 50-point scale:
+
 ```segments
 title: Utilitas diagnostic score, out of 50
 17 | 0 to 16 | Value-blind. Stage 1 | red

@@ -43,6 +43,8 @@ That accounting partition creates perverse local optimisation on almost every ha
 
 [[CAPTION:Table]] How departmental budget silos trade small upfront savings for large lifecycle losses.
 
+The chart sets each saving against the bill that followed it.
+
 ```chart type=bar title="Saved now against paid later, £k" unit="k" colours=green,red
 series: Saved now, Paid later
 Factory test jig | 45 | 320
