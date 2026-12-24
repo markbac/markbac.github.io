@@ -27,6 +27,25 @@ Compare how a purely single-system technologist and a dual-systems technical lea
 
 A dual-systems leader sees every recurring technical defect as a **signal about the surrounding environment** - unclear interfaces, missing host testability, overloaded cognitive boundaries, or skewed schedule incentives - and reshapes both halves together.
 
+```mermaid
+flowchart LR
+    B["The same I2C bug<br>escapes again"] --> F["Fix the bug"]
+    F --> X["Single-system lens:<br>blame and move on"]
+    X --> B
+    F --> W["Dual-systems lens:<br>why did three engineers<br>hit the same trap?"]
+    W --> T["Technical system:<br>non-blocking helper<br>and fast host test"]
+    W --> O["Working system:<br>a CI rule that<br>stops a repeat"]
+    T & O --> N["The bug class<br>is gone"]
+
+    style B fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style X fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style W fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style T fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style O fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style N fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```
+[[CAPTION:Figure]] One lens repeats the bug. The other removes the reason for it.
+
 ---
 
 ## Coaching judgement rather than shouting from the touchline

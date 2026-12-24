@@ -70,6 +70,14 @@ Translate the exact same reality into a **one-page Risk-Adjusted Cash-Flow Propo
 
 Presented with honest status-quo bleed, bounded cost ranges, four-month payback, and a measurable operational test, good finance directors become engineering's strongest allies in the room.
 
+```chart type=waterfall title="The yearly cost of doing nothing, £k" unit="k" height=300
+Slow releases | +252 | red
+Manual triage | +135 | red
+Outage risk | +75 | red
+Every year | =462
+```
+[[CAPTION:Figure]] Step 1 of the proposal as a picture. Doing nothing has a price.
+
 ---
 
 ## Institutionalising the 18-month business-case retro

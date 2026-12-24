@@ -65,6 +65,46 @@ During Phase 1, the cross-disciplinary leads established testable specifications
   2. **Edge Analytics Processor (`SIL 0` / Balanced profile):** Computes spectral trend diagnostics, manages bulk ring-buffer storage, and handles non-safety fleet telemetry.
 - **Consequence:** `SIL 2` audit scope shrinks to `9,400` lines of deterministic C firmware with zero dynamic allocation, cutting certification schedule tail by 10 weeks while allowing Krakow's analytics team to iterate freely behind `ICD-002`.
 
+```archt
+title "TrackWatch-R2 partition (ADR-004)"
+option direction right
+
+boundary TrackWatch-R2 wayside unit
+  component "Accelerometer and\nthreshold comparators" @sensor
+  system Safety Watchdog MCU, SIL 2 @safe [fill: green-1]
+    component "Threshold and\nwatchdog logic" @logic
+    component "Alarm relay and\nframe signing" @alarm
+    @logic -> @alarm
+  system Edge Analytics Processor, SIL 0 @edge [fill: blue-1]
+    component "Spectral\ndiagnostics" @dsp
+    datastore "Ring buffer" @buf
+    @dsp -> @buf
+  @sensor -> @logic
+  @sensor -> @dsp
+  @safe <-> @edge: "ICD-002\nisolated serial, CRC"
+
+system "Wayside signalling\ningestion" @sig
+system "Cloud fleet\ningestion" @cloud
+@alarm -> @sig: "Signed alarm\nwithin 2.5 s"
+@edge -> @cloud: "Health summary\nevery 15 min"
+```
+[[CAPTION:Figure]] TrackWatch-R2 after `ADR-004`. The critical alarm path stays inside the `SIL 2` partition and does not depend on the analytics processor.
+
+The same partition gives the safety argument its shape. This extract covers `SYS-SAF-02` only:
+
+```gsn
+goal G1: SYS-SAF-02: alarm reaches signalling within 2.5 s
+  context C1: Configured critical alarm envelope
+  strategy S1: Argue over independence and correct behaviour
+    goal G2: Analytics faults cannot block the alarm path
+      solution Sn1: ADR-004 review
+      solution Sn2: HIL fault injection
+    goal G3: Watchdog firmware meets its requirements
+      solution Sn3: Unit test coverage
+      solution Sn4: MISRA record
+```
+[[CAPTION:Figure]] Goal Structuring Notation (GSN) extract for the TrackWatch-R2 alarm requirement: each claim ends in evidence the programme already produces.
+
 ### Artefact 3: Conditional three-point estimate (`EST-2026-001`)
 
 | Workstream | Optimistic (`O`) | Most Likely (`M`) | Pessimistic (`P`) | Primary Pessimistic Tail Driver |

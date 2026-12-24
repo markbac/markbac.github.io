@@ -108,6 +108,15 @@ The **Venustas Craft and Coherence Diagnostic** evaluates twenty-five observable
 
 [[CAPTION:Table]] Progressive four-stage Venustas adoption roadmap matched to diagnostic score.
 
+```segments
+title: Venustas diagnostic score, out of 50
+17 | 0 to 16 | Freezing. Stage 1 | red
+9 | 17 to 25 | Local craft pockets. Stage 2 | amber
+8 | 26 to 33 | Living guardrails. Stage 3 | blue
+17 | 34 to 50 | Enduring Venustas. Stage 4 | green
+```
+[[CAPTION:Figure]] The four score bands and the stage to start with.
+
 ---
 
 ## Carving out an insulated 90-day Venustas pilot

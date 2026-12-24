@@ -43,6 +43,15 @@ That accounting partition creates perverse local optimisation on almost every ha
 
 [[CAPTION:Table]] How departmental budget silos trade small upfront savings for large lifecycle losses.
 
+```chart type=bar title="Saved now against paid later, £k" unit="k" colours=green,red
+series: Saved now, Paid later
+Factory test jig | 45 | 320
+Memory headroom | 96 | 450
+Legacy protocol stack | 110 | 580
+Field diagnostics | 30 | 750
+```
+[[CAPTION:Figure]] The four silo decisions in the table above, drawn to one scale.
+
 Because no single lifecycle owner holds the whole ten-year equation, the company congratulates itself on saving `£281k` while quietly signing up for `£2.1m` of avoidable downstream expense.
 
 ### 3. Sunk-cost momentum and the absence of kill criteria

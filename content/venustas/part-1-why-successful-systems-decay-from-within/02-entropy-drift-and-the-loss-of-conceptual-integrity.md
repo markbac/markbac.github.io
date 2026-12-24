@@ -55,3 +55,26 @@ Almost always, beneath twenty-five apparent customer special cases sit **three o
 3. **Backhaul transport cadence & framing** (configured via policy table).
 
 When nobody pauses to extract those underlying symmetries, linear growth in commercial customers produces exponential growth in build permutations and verification cost. Spotting and extracting the minimal orthogonal primitives underneath apparent surface variety is the heart of architectural simplicity.
+
+```mermaid
+flowchart LR
+    subgraph Z["What the organisation sees"]
+        A["CUST_UK"]
+        B["CUST_DE"]
+        C["CUST_FR"]
+        D["22 more<br>special cases"]
+    end
+    subgraph P["What is really there"]
+        S["Sampling and<br>threshold profile"]
+        H["Sensor<br>front-end driver"]
+        T["Backhaul cadence<br>and framing"]
+    end
+    Z -->|Extract the symmetry| P
+    P --> O["One binary,<br>configured by data"]
+
+    style S fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style H fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style T fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style O fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```
+[[CAPTION:Figure]] Twenty-five special cases, three dimensions. Each customer is one choice in each dimension.

@@ -58,6 +58,15 @@ The window to change the outcome had been at week three. Not at month six when t
 
 ---
 
+```timeline
+Month 0 | Contract signed | 14 months, engineering not asked | grey
+Week 3 | Three red risks | Noted, date unchanged | red
+Month 4 | Rework begins | Firmware wrong in three places | amber
+Month 6 | Delay announced | Eight months over | red
+Month 7 | Test rig ready | Integration starts late | amber
+```
+[[CAPTION:Figure]] The window to change the outcome was at week three. The people who set the date found out at month six.
+
 After the delay was announced, a lessons-learned exercise was commissioned.
 
 It concluded that the programme had suffered from insufficient risk management, inadequate requirements definition, and a failure to escalate issues in a timely manner.

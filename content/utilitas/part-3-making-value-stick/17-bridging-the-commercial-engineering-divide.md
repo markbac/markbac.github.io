@@ -69,3 +69,11 @@ Good principles only stick when leaders and engineers know what plain language s
 - **When sales wants to strip your fixed-price EMV risk reserve the night before tender submission:** *"We can lower the headline bid price by £90,000 if you want to compete aggressively, provided we pair that discount with one of two explicit changes: either move the custom ERP adapter into priced Option B on the Boundary Schedule, or record the £90,000 as an executive-approved strategic margin investment rather than pretending the technical risk vanished."*
 - **When an engineering lead pushes for four extra weeks of perfection past the ceiling:** *"Our verified outcome band says commissioning under 45 seconds hits the commercial goal and anything below 30 seconds saves zero crew time because electrical isolation takes 25 minutes anyway. Let's bank the clean 35-second NFC workflow now and put those four weeks onto the predictive fault algorithm that actually drives renewal margin."*
 - **When procurement rejects a `+£1.70` IP68 connector to protect a unit BOM target:** *"That £1.70 connector cuts field installation by eleven minutes and drops moisture-ingress call-outs from 3 percent to 0.2 percent, saving £15.24 per unit across warranty and operator cost. Let's raise the BOM line by £1.70 in ADR-012 and record the £5.04/unit warranty reduction against the service budget so nobody gets penalised for saving the company money."*
+
+```chart type=waterfall title="The sealed connector: net gain per unit, £" unit="£" height=300
+Connector | -1.70
+Faster installation | +11.90
+Fewer call-outs | +5.04
+Net gain | =15.24
+```
+[[CAPTION:Figure]] The picture to bring to that last conversation. The buyer's target sees only the first bar.

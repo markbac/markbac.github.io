@@ -37,6 +37,23 @@ Executives and programme sponsors do not need decades of embedded coding or PCB 
 3. **Ask the inversion question at gates.** Never judge a gate by how polished the slide pack looks. Ask: *"what would have to prove false over the next six weeks for passing this gate today to be a mistake, and what evidence have we actually run on the bench to test that?"*
 4. **Separate ceremony completion from system health.** Holding a risk review is an activity; retiring a red blocker through an executive decision is an outcome. Never confuse the two.
 
+```mermaid
+sequenceDiagram
+    participant E as Engineer
+    participant L as Leader
+    E->>L: Week 3: we have found a hazard
+    alt "Why wasn't this caught sooner?"
+        L-->>E: Blame
+        Note over E: Keeps the next hazard quiet
+        E->>L: Month 6: it is too late to fix
+    else "Thank you. What do you need this week?"
+        L-->>E: A decision, while options remain
+        Note over E: Raises the next hazard early
+        E->>L: Week 5: here is another one
+    end
+```
+[[CAPTION:Figure]] One reply from a leader sets when the next warning arrives.
+
 ---
 
 ## Counting the personal and political cost of changing

@@ -52,6 +52,15 @@ Consequently, every pull request, every customer support escalation, every facto
 
 Four weeks before the new European operator's tender arrived, Tomas accepted a quiet principal role elsewhere. Two weeks later, Claire requested a transfer off SignalCore-V3, telling her director plainly: *"Every change feels like defusing an unmapped minefield blindfolded. I am exhausted."*
 
+```timeline
+Year 1 | 5 weeks | A typical adaptation | green
+Year 2 | First #ifdef | One operator, one Friday | blue
+Year 3 | Leaky seams | A pin moves, three repositories couple | amber
+Year 3.5 | Shelfware | Four-hour queues for a rig | amber
+Year 4 | 30 weeks | 29 flags, 22 binaries, two people who know | red
+```
+[[CAPTION:Figure]] How SignalCore-V3 froze. The first and last cards are the same size of change.
+
 ---
 
 ## Why solid governance and strong margins did not prevent the freeze

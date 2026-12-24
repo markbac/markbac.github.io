@@ -24,16 +24,29 @@ Information degrades every time it crosses an organisational boundary with diffe
 4. **Internal product or programme management** distils the won contract into feature backlogs and milestone gates.
 5. **Engineers and architects** receive the resulting backlog items stripped of physical context, operational consequences, and economic weight.
 
-```mermaid
-flowchart LR
-    U["Operational User<br>Lives day-1 & day-2<br>field reality"] -->|Filtered into<br>tender clauses| CP["Customer Procurement<br>Optimises price &<br>contractual transfer"]
-    CP -->|Negotiated for<br>deal signature| SB["Supplier Sales / Bid<br>Optimises win rate &<br>headline margin"]
-    SB -->|Sliced into<br>feature tickets| PM["Internal Proxy<br>Optimises scope &<br>milestone dates"]
-    PM -->|Context-stripped<br>requirements| ENG["Engineering Team<br>Makes daily design &<br>trade-off choices"]
+```bpmnt
+pool Customer organisation
+  lanes Operational user, Procurement
+  lane Operational user
+  start Field problem
+  task Describe friction on site
+  lane Procurement
+  task Rewrite needs as tender clauses
+  send Issue tender ~> Receive tender
+  end Tender issued
 
-    style U fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style ENG fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+pool Supplier organisation
+  lanes Sales and bid, Product or programme management, Engineering
+  lane Sales and bid
+  receive Receive tender
+  task Interpret clauses to win the deal
+  lane Product or programme management
+  task Slice contract into feature tickets
+  lane Engineering
+  task Design from the ticket alone
+  end Product built
 ```
+[[CAPTION:Figure]] Commercial mediation as a process. The user's need changes hands four times before engineering sees it, and no step leads back to the user.
 
 Nothing in that chain requires bad faith. Every link performs the job its incentives reward. Yet by the time a requirement reaches the engineer choosing a connector, timeout strategy, or user-interface flow, ninety percent of the operational signal has been filtered out.
 

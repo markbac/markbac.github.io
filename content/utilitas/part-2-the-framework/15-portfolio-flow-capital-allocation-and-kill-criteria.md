@@ -19,6 +19,18 @@ Launching more concurrent initiatives than bottleneck engineering domains can ab
 1. **Delayed cash inflows across every project simultaneously.** Suppose two independent initiatives each require `6 months` of dedicated effort from a core embedded team and each generate `£40,000/month` in net cash flow once launched.
    - **Sequenced (`WIP = 1`):** Project 1 ships at Month 6 (earning `6 x £40k = £240k` during Months 7–12); Project 2 ships at Month 12. Year-1 cash generated: **`£240,000`**.
    - **Run concurrently (`WIP = 2` with realistic `20%` multitasking context-switching loss):** Neither ships at Month 6; *both* slip to Month 14.4. Year-1 cash generated: **`£0`**, plus extra Year-2 delay loss (`-£192,000` combined). Starting Project 2 six months "earlier" cost the business over four hundred thousand pounds and delivered **nothing** sooner.
+
+```chart type=line title="Cumulative net cash, £k" axis="£k" colours=green,red values=last
+series: One at a time, Both at once
+Month 0 | 0 | 0
+Month 3 | 0 | 0
+Month 6 | 0 | 0
+Month 9 | 120 | 0
+Month 12 | 240 | 0
+Month 15 | 480 | 48
+Month 18 | 720 | 288
+```
+[[CAPTION:Figure]] The same two projects and the same team. By month 18 the gap is £432k.
 2. **Unresolved cross-programme and regulatory dependencies.** When Platform Team A is split across five initiatives, its API or safety-evidence deliverable for Programme B slips silently past its trigger date, idling twenty downstream engineers.
 3. **Starvation of strategic slack.** Hundred-percent portfolio loading leaves zero reserve to respond to an urgent customer opportunity, semiconductor obsolescence notice, or high-CD3 field defect without blowing up three other committed dates.
 

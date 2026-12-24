@@ -16,18 +16,12 @@ In *Venustas*, testability is not a quality-assurance phase bolted on at the end
 
 Fast, trustworthy feedback across hardware, firmware, and cloud software relies on putting each class of defect into the fastest tier capable of catching it deterministically:
 
-```mermaid
-flowchart TD
-    T3["Tier 3: Automated Hardware-in-the-Loop (HIL) & Fault Injection (5%)<br>Real PCBs + programmable PSU brown-out, bus noise & RF attenuation<br>(Nightly / Gate merges: minutes)"]
-    T2["Tier 2: Virtualised Target & Contract Emulators (15%)<br>QEMU / Renode + executable ICD sensor/cloud simulators<br>(Every PR: < 60 seconds)"]
-    T1["Tier 1: Native Off-Target Host Simulation & Fuzzing (80%)<br>Portable C/Rust domain, FSM, DSP & framing compiled natively w/ ASan/UBSan<br>(Every save on laptop: < 3 seconds)"]
-
-    T1 --> T2 --> T3
-
-    style T1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style T2 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style T3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+```pyramid
+Tier 3: HIL | 5% | Real boards, injected faults. Nightly and at gate merges | #534AB7
+Tier 2: Virtual target | 15% | QEMU or Renode, ICD simulators. Every pull request, under 60 s | #185FA5
+Tier 1: Native host | 80% | Domain logic with sanitisers. Every save, under 3 s | #0F6E56
 ```
+[[CAPTION:Figure]] The three-tier verification pyramid: each class of defect goes to the fastest tier that can catch it.
 
 ### Tier 1: Sub-second off-target host execution (`~80%` of checks)
 

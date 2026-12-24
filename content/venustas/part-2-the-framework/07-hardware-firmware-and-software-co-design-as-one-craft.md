@@ -63,6 +63,26 @@ static const link_rule_t k_link_table[] = {
 };
 ```
 
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "SLEEP (modem off)" as Sleep
+    state "ATTACH (modem on)" as Attach
+    state "TX_WAIT (modem on)" as TxWait
+    state "BACKOFF (modem off)" as Backoff
+    [*] --> Sleep
+    Sleep --> Attach: WAKE
+    Attach --> TxWait: MODEM_UP
+    TxWait --> Sleep: TX_OK
+    Attach --> Backoff: TIMEOUT
+    TxWait --> Backoff: TX_FAIL or TIMEOUT
+    Backoff --> Attach: RETRY_DUE
+    Attach --> Sleep: LOW_BATT
+    TxWait --> Sleep: LOW_BATT
+    Backoff --> Sleep: LOW_BATT
+```
+[[CAPTION:Figure]] The same transition table as a state diagram. `LOW_BATT` in `SLEEP` only defers the next wake, so it is not drawn.
+
 Every state has a way out, and both powered states (`ST_ATTACH` and `ST_TX_WAIT`) also exit on timeout and low battery, so a lost event cannot leave the modem powered overnight. Any unexpected `(state, event)` pair falls through to a single logged fault counter. Check both properties in the host test: no state without an exit, and no powered state without a timeout.
 
 ### 3. Enforce deterministic memory and concurrency rules

@@ -19,6 +19,14 @@ Relying on end-stage testing to find defects is an expensive assurance strategy 
 - **System timing fault discovered during formal pre-release validation:** Costs weeks of diagnosis, regression re-runs, and broken certification slots.
 - **Latent fault escaping into a deployed field estate:** Costs emergency patches, truck rolls, regulatory scrutiny, and customer trust.
 
+```steps cols=4
+Joint review | Twenty minutes of conversation | green
+Automated bench | Hours, while context is fresh | blue
+Formal validation | Weeks of diagnosis and re-runs | amber
+Deployed field estate | Patches, truck rolls and lost trust | red
+```
+[[CAPTION:Figure]] The later a defect surfaces, the more it can disturb.
+
 Be wary of the popular rule that each phase multiplies the cost of a fix by ten. A study of 171 software projects found no consistent rise in the effort to resolve issues found later (Menzies et al., 2017). All of those projects used one disciplined process, and the study measured software effort only. The case for early detection here rests on physical rework, certification, and field access, so estimate those costs for your own product.
 
 Testing remains indispensable, yet its primary purpose shifts from late-stage policing to **shortening detection lead time** so upstream prevention continuously improves.

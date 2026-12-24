@@ -66,6 +66,13 @@ Management by exception (Chapter 10) connects the layers cleanly:
 - **Programme forums and in-team ARBs** govern cross-team interfaces, trigger-breaching risks, active issues, and Phase Gates 1–3.
 - **Executive and portfolio forums** govern cross-programme dependencies, capital allocation, contractual trade-offs, and strategic risk appetite.
 
+```pyramid
+Executive | | Few decisions: capital, contracts, risk appetite | #534AB7
+Programme and ARB | | Some decisions: interfaces, triggers, gates | blue
+Teams | | Most decisions: daily work inside guardrails | green
+```
+[[CAPTION:Figure]] Most decisions stay with teams. Only exceptions travel upwards.
+
 ---
 
 ## Spotting and dismantling governance theatre

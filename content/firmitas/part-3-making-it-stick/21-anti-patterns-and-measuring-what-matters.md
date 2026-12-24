@@ -38,6 +38,15 @@ Nowhere is this clearer than in **burndown, velocity, and green milestone theatr
 - **Crude defect counts and coverage quotas** penalise rigorous testing: bug counts drop when people stop logging inconvenient edge cases, and line coverage climbs through assertion-free tests that never catch field failures.
 - **Individual engineer productivity rankings** (commits, pull requests, tickets closed) punish the senior engineer who spends two days clarifying an ambiguous interface or mentoring a colleague - preventing three weeks of downstream rework while looking "unproductive" on a commit graph.
 
+```cycle
+Number as target | Velocity, coverage, green milestones | navy
+People game it | Split tickets, defer hard bugs | amber
+Chart looks good | Leadership is reassured | green
+Risk builds | Integration problems wait | red
+Pressure rises | The number matters even more | #534AB7
+```
+[[CAPTION:Figure]] How a local measure turns into theatre once it becomes a target.
+
 Firmitas **explicitly rejects** individual output rankings, sprint velocity as a commitment stick, resource utilisation targets above ~80 percent, and diagnostic maturity scores used as team KPIs.
 
 ---

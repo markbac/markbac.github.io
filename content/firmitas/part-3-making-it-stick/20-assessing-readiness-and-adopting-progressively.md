@@ -151,6 +151,16 @@ Easy self-assessments flatter everyone and fix nothing. Every question below dem
 - **14–23:** Delivery currently relies on personal heroics rather than sustainable systems; burnout and surprise slips are likely.
 - **0–13:** Classic Chapter 1 conditions across most systems; intervene on one bounded pilot programme first.
 
+```segments
+title: Firmitas diagnostic score, out of 50
+14 | 0 to 13 | Chapter 1 conditions. Stage 1 | red
+10 | 14 to 23 | Heroics. Stage 1 | #993C1D
+10 | 24 to 33 | Calmer than reality. Stage 2 | amber
+10 | 34 to 43 | Capable, local risks. Stage 3 | blue
+7 | 44 to 50 | Strong. Stage 4 | green
+```
+[[CAPTION:Figure]] The five score bands and the adoption stage each one points to.
+
 Pay close attention to **where low scores cluster**:
 
 - **Dimensions 1 + 2 together:** Unvalidated dates paired with ambiguous specifications - the primary engine of predictable programme failure.
@@ -188,6 +198,25 @@ Each volume of the trilogy carries its own standalone 26-question diagnostic (ea
 1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured or heroic range (`0–23 / 50`), run **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85 percent slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct engineer field visibility, weekly Cost of Delay, and a 5-point ambiguity gap audit on the next bid) on one insulated pilot.
 2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: `3-hour` daily no-meeting maker blocks, Git hotspot forensics, and extracting the `#1` high-churn hotspot behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
 3. **Days 181+ (Compound all three pillars):** Advance *Firmitas* (`Stages 3–4`), *Utilitas* (`Stages 3–4`), and *Venustas* (`Stages 2–4`) together so governance honesty, lifecycle economics, and architectural craft compound into one operating habit (*Venustas*, Chapter 20).
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Day %-j
+    tickInterval 3month
+    section Firmitas
+    Stage 1 :f1, 2025-01-01, 90d
+    Stage 2 :f2, after f1, 90d
+    Stages 3 and 4 :f3, after f2, 90d
+    section Utilitas
+    Stage 1 :u1, 2025-01-01, 90d
+    Stage 2 :u2, after u1, 90d
+    Stages 3 and 4 :u3, after u2, 90d
+    section Venustas
+    Stage 1 :v1, after f1, 90d
+    Stages 2 to 4 :v2, after v1, 90d
+```
+[[CAPTION:Figure]] The 90-day sequence across the trilogy. The last loop continues for as long as it is needed.
 
 ---
 

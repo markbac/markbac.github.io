@@ -37,6 +37,16 @@ Pair that commit count against structural weight (lines of code, `#ifdef` count,
 
 [[CAPTION:Table]] Twelve-month Git hotspot, temporal-coupling, and bus-factor triage distinguishing active rehabilitation targets from stable legacy code.
 
+```plot type=scatter labels=yes title="Churn against size, SignalCore-V3" xtitle="Commits in 12 months" ytitle="Lines of code" width=520 height=300
+motor_sampler.c (14) | 64 | 940 | | Active hotspot
+heater_ctrl.c (9) | 51 | 680 | | Active hotspot
+telemetry_pack.c (8) | 47 | 720 | | Active hotspot
+frame_ingest.py (11) | 44 | 810 | | Active hotspot
+crypto_boot.c (0) | 0 | 1180 | | Leave alone
+crc32_table.c (0) | 0 | 210 | | Leave alone
+```
+[[CAPTION:Figure]] The table above as a map. The number after each name is its escaped defects. The biggest file is not a hotspot, because nobody has needed to change it.
+
 Defects tend to cluster: **a small share of files usually accounts for most of the faults.** In one study of large industrial systems, the `20%` of files that a prediction model ranked as riskiest contained `83%` of the faults on average (Ostrand, Weyuker and Bell, 2004). The exact share depends on the system and on how defects are counted, so measure your own repository rather than assuming a ratio.
 
 Why does a file become a chronic hotspot? Because it violates single-responsibility and deep-module hiding (`Chapter 6`): every new customer variant, every new telemetry field, and every power-state tweak forces engineers back into the exact same central file (`telemetry_task.c` or `device_controller.py`), raising merge conflicts and cognitive risk on every release.
