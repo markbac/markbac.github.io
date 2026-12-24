@@ -193,7 +193,7 @@ A production IoT edge topology isolates sensitive infrastructure, segregates unt
 
 ```mermaid
 flowchart TD
-    WAN[Internet / Cloud Ingestion Platform] <--> RT[Gateway Router & AP: 10.0.11.29]
+    WAN[Internet / Cloud Ingestion Platform] <--> RT[Gateway Router & AP]
     
     subgraph Zones["Segregated Local Network Zones"]
         NI["Network Infra (Zone 1)
