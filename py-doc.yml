@@ -488,6 +488,21 @@ documents:
     outputs: {docx: {}, pdf: {}}
 
 
+poster:                       # settings the trilogy posters share; each poster's colours are in its front matter
+  paper: a1
+  columns: 2
+  fill: spread
+  embed_fonts: [latin]
+  pdf: true
+
+posters:                      # one A1 poster for each book of the Vitruvian Trilogy
+  firmitas-poster:
+    source: content/posters/firmitas.md
+  utilitas-poster:
+    source: content/posters/utilitas.md
+  venustas-poster:
+    source: content/posters/venustas.md
+
 lint:
   exclude: [build, site/build, site/build-tarf]
   acronyms:
@@ -503,6 +518,7 @@ site:
   # merges; until then its placeholder page stays off both sites.
   documents: [guidelines, standards, templates, firmitas, utilitas, venustas, ai-playbook, primers, guides, handbook, glossary, radar, bibliography]
   downloads: [pdf, docx]
+  posters: [firmitas-poster, utilitas-poster, venustas-poster]
   targets:
     github: mkdocs.yml        # https://markbac.github.io/, personal home page
     tarf: mkdocs.tarf.yml     # https://tarf.co.uk/, the tarf home page
