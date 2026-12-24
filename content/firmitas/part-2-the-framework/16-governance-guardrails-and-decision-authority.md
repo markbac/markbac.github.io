@@ -33,7 +33,7 @@ Firmitas establishes explicit guardrails across four dimensions:
 - **Architectural guardrails:** Subsystem boundaries, versioned ICDs, resource budgets (power, memory, latency), and baseline ADRs. Inside those seams, teams design freely; crossing or revising a seam triggers lightweight architectural review.
 - **Quality guardrails:** Non-negotiable Definitions of Done, automated verification thresholds, static analysis rules, and peer review standards that do not bend quietly as release dates approach.
 - **Commercial and scope guardrails:** Clear thresholds separating minor implementation trade-offs from contractual scope, unit-cost, or schedule changes requiring sponsor sign-off.
-- **Regulatory guardrails:** Explicit identification of safety-classified modules or assurance artefacts requiring independent verification under standards such as IEC 61508, IEC 62304, ISO 26262, BS EN 50128 / 50129, or DO-178C.
+- **Regulatory guardrails:** Explicit identification of safety-classified modules or assurance artefacts requiring independent verification under standards such as IEC 61508, IEC 62304, ISO 26262, BS EN 50716 / 50129, or DO-178C.
 
 Where mandatory regulatory gates apply, continuous engineering traceability (Chapters 14 and 15) produces the required evidence steadily during build so the formal gate verifies living proof rather than triggering a six-week document-assembly scramble.
 

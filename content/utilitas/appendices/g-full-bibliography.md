@@ -62,8 +62,8 @@ This bibliography lists all books, seminal papers, and international engineering
 ## 3. Engineering, lifecycle, security, and requirements standards
 
 - **ATEX Directive 2014/34/EU** - *Equipment and Protective Systems Intended for Use in Potentially Explosive Atmospheres*. Brussels: European Parliament and Council.
-- **BS EN 50128:2011+A2:2020** - *Railway Applications: Communication, Signalling and Processing Systems - Software for Railway Control and Protection Systems*. London: British Standards Institution (BSI) / CENELEC.
 - **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC.
+- **BS EN 50716:2023** - *Railway Applications: Requirements for Software Development*. London: BSI / CENELEC. Replaces BS EN 50128:2011+A2:2020 and BS EN 50657:2017+A1:2023.
 - **EU Cyber Resilience Act (CRA) - Regulation (EU) 2024/2847** - *Horizontal Cybersecurity Requirements for Products with Digital Elements*. Brussels: European Parliament and Council.
 - **IEC 60300-3-3:2017** - *Dependability Management - Part 3-3: Application Guide - Life Cycle Costing*. Geneva: International Electrotechnical Commission (IEC).
 - **IEC 62304:2006+AMD1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC.

@@ -13,7 +13,7 @@ This appendix traces a comparable multi-disciplinary programme run deliberately 
 ## Programme context: TrackWatch-R2 wayside rail telemetry unit
 
 - **Product system:** Ruggedised trackside acoustic and triaxial vibration monitoring unit mounted adjacent to freight and passenger rail corridors to detect early wheelset bearing degradation and track-bed impact anomalies.
-- **Disciplines:** Ruggedised electronics and solar/battery power hardware (wayside `BS EN 50121-4` EMC and `BS EN 50125-3` environmental envelope, with client-specified `BS EN 50155` thermal/vibration clauses), `SIL 2` partitioned safety-threshold watchdog firmware (`BS EN 50128`), edge digital signal processing (DSP) Linux/RTOS analytics, and cloud fleet ingestion software (`BS EN 50129` safety case).
+- **Disciplines:** Ruggedised electronics and solar/battery power hardware (wayside `BS EN 50121-4` EMC and `BS EN 50125-3` environmental envelope, with thermal and vibration clauses borrowed from `BS EN 50155` at the client's request), `SIL 2` partitioned safety-threshold watchdog firmware (`BS EN 50716`), edge digital signal processing (DSP) Linux/RTOS analytics, and cloud fleet ingestion software (`BS EN 50129` safety case).
 - **Team size:** 24 engineers across two sites (hardware, mechanical, and safety firmware in Manchester; edge analytics and cloud ingestion in Krakow, structured with full domain ownership per Chapter 17).
 
 ---
@@ -59,7 +59,7 @@ During Phase 1, the cross-disciplinary leads established testable specifications
 
 ### Artefact 2: Key Architecture Decision Record (`ADR-004`)
 
-- **Context:** Running `BS EN 50128 SIL 2` certification across the entire edge Linux analytics stack and cellular TLS stack would triple verification cost and freeze diagnostic algorithm updates.
+- **Context:** Running `BS EN 50716 SIL 2` certification across the entire edge Linux analytics stack and cellular TLS stack would triple verification cost and freeze diagnostic algorithm updates.
 - **Decision (`ADR-004`):** Partition hardware into two physically isolated compute domains connected via a galvanic-isolated, CRC-protected serial contract (`ICD-002`):
   1. **Safety Watchdog MCU (`STM32` bare-metal, `MISRA C:2025`, `SIL 2`):** Samples primary accelerometer threshold comparators, enforces power-rail watchdogs, and owns hardware alarm relay/authenticated alarm frame signing.
   2. **Edge Analytics Processor (`SIL 0` / Balanced profile):** Computes spectral trend diagnostics, manages bulk ring-buffer storage, and handles non-safety fleet telemetry.
@@ -69,7 +69,7 @@ During Phase 1, the cross-disciplinary leads established testable specifications
 
 | Workstream | Optimistic (`O`) | Most Likely (`M`) | Pessimistic (`P`) | Primary Pessimistic Tail Driver |
 | :--- | :--- | :--- | :--- | :--- |
-| Ruggedised PCB & Enclosure (`BS EN 50155`) | 18 wks | 22 wks | 30 wks | Radiated EMC / surge re-spin on Rev B |
+| Ruggedised PCB & Enclosure (`BS EN 50125-3`) | 18 wks | 22 wks | 30 wks | Radiated EMC / surge re-spin on Rev B |
 | `SIL 2` Watchdog Firmware & Unit V&V | 16 wks | 20 wks | 26 wks | Independent safety assessor finding turnaround |
 | Edge DSP & Krakow Cloud Ingestion | 14 wks | 18 wks | 23 wks | Customer legacy signalling gateway simulator delay |
 | Accredited Lab Validation & Safety Case | 8 wks | 10 wks | 14 wks | External test house chamber booking contention |
@@ -84,7 +84,7 @@ Team loading was capped at **80% scheduled task allocation**, protecting **20% o
 | Risk ID | Risk Event & Consequence | Likelihood / Impact | Owner | Concrete Mitigation | Trigger Date | Contingency Action |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **RSK-01** | Piezoelectric rail sensor lead time extends beyond 14 weeks, stalling Rev B HIL calibration. | Med / +5 wks, £22k | H. Patel (HW Lead) | Place bonded stock order for 60 sensors immediately upon Gate 1; qualify secondary MEMS footprint on Rev A PCB. | **Week 10** | Switch pilot batch to pre-qualified secondary sensor footprint (`ADR-006`). |
-| **RSK-02** | Switching buck-boost solar charger fails `BS EN 50155` radiated emissions near `160 MHz` rail VHF band at formal Phase 3 lab test. | Med / +6 wks, £35k | M. Nowak (EMC Lead) | Book 2-day pre-compliance near-field & chamber scan on Rev A boards during Phase 2. | **Week 16** | Execute immediate Rev B filter/layout spin inside Phase 2 slack before tooling lock. |
+| **RSK-02** | Switching buck-boost solar charger fails `BS EN 50121-4` radiated emissions near `160 MHz` rail VHF band at formal Phase 3 lab test. | Med / +6 wks, £35k | M. Nowak (EMC Lead) | Book 2-day pre-compliance near-field & chamber scan on Rev A boards during Phase 2. | **Week 16** | Execute immediate Rev B filter/layout spin inside Phase 2 slack before tooling lock. |
 | **RSK-03** | Customer fails to deliver wayside ingestion test endpoint by Week 8, blocking Krakow integration tests. | High / +4 wks | K. Zielinski (SW Lead) | Build internal contract emulator from `ICD-005` during Weeks 3–5; price assumption `ASM-03` in contract. | **Week 8** | Verify against signed `ICD-005` emulator and invoke contractual milestone relief if customer endpoint absent at Week 24. |
 
 [[CAPTION:Table]] TrackWatch-R2 Phase 1 actionable risk register extract.
@@ -123,9 +123,9 @@ Rev B hardware passed pre-compliance thermal (`-40 degC` to `+70 degC`), solar c
 
 ## Phase 3: Rigorous Validation, Gate 3, and outcome (Weeks 35 to 46)
 
-Because requirements, ADRs, ICDs, hazard mitigations, and automated HIL verification runs had been maintained in Git throughout Phases 1 and 2, generating the `BS EN 50128 / 50129` Safety Case submission package took four days of script-assisted assembly rather than four months of forensic archaeology.
+Because requirements, ADRs, ICDs, hazard mitigations, and automated HIL verification runs had been maintained in Git throughout Phases 1 and 2, generating the `BS EN 50716 / 50129` Safety Case submission package took four days of script-assisted assembly rather than four months of forensic archaeology.
 
-- **Accredited `BS EN 50155` EMC & environmental type testing:** Passed first time in Week 41.
+- **Accredited `BS EN 50121-4` EMC and `BS EN 50125-3` environmental type testing:** Passed first time in Week 41.
 - **Independent Safety Assessor (`ISA`) audit:** Raised two minor clarification observations on watchdog brown-out timing documentation, resolved in three days using recorded HIL oscilloscope captures.
 - **Gate 3 & Pilot Deployment:** Signed off at **Week 46** - squarely inside the **44 to 48 week** conditional commitment established before contract signature, within budget, with zero weekend death marches and zero attrition across Manchester or Krakow.
 

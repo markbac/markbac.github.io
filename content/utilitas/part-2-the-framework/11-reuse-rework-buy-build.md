@@ -49,7 +49,7 @@ Forced shoehorning is one of the most expensive illusions in engineering managem
 
 - **Inverted non-functional assumptions:** Reusing mains-powered daemon code on a primary lithium cell, enterprise cloud libraries on `256 KB` RAM, or benign-office enclosures in corrosive trackside environments.
 - **Adapter NRE exceeding clean implementation:** Writing three brittle translation layers, polling wrappers, and timing workarounds costing `£140,000` to preserve a "free" legacy module that would have cost `£95,000` to replace cleanly.
-- **Safety or regulatory contamination:** Dragging `80,000` lines of unverified legacy C into a `BS EN 50128 SIL 2` or `IEC 62304 Class C` partition where retrospective static analysis and structural test coverage cost five times more than writing a compact `6,000`-line clean module.
+- **Safety or regulatory contamination:** Dragging `80,000` lines of unverified legacy C into a `BS EN 50716 SIL 2` or `IEC 62304 Class C` partition where retrospective static analysis and structural test coverage cost five times more than writing a compact `6,000`-line clean module.
 - **Coupled roadmap gridlock:** Tying a nimble new product's release cadence to a monolithic legacy platform owned by an overloaded team with twelve months of competing commitments.
 
 If a one-week Phase 1 technical spike reveals any of those four conditions, **Reuse/Rework fails the fitness gate immediately**, and evaluation moves cleanly to **Buy** or **Build**.

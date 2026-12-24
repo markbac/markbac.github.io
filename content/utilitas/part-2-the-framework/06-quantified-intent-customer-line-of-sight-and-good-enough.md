@@ -50,7 +50,7 @@ Drawing on Tom Gilb's quantified specification discipline and extending it with 
 Look at how that single four-column table transforms both blind spots from Chapter 3 at once:
 
 - **It protects operational usefulness** by making a six-step `4-minute` touchscreen ritual fail the `<= 90 second` gloved depot floor on day one, and by tying battery life directly to the operator's `60-month` mechanical bogie overhaul cycle.
-- **It stops engineering perfectionism cold** by proving visibly that building a ten-million-node custom time-series database or ten-year exotic battery pack buys **zero** extra operational value once the `250,000`-node and `72-month` ceilings are cleared.
+- **It stops engineering perfectionism cold** by proving visibly that building a ten-million-node custom time-series database or ten-year exotic battery pack buys **zero** extra operational value once the `250,000`-node and `84-month` ceilings are cleared.
 
 ---
 

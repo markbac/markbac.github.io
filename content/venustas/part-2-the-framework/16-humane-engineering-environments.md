@@ -6,7 +6,7 @@ title: "Chapter 16: Humane Engineering Environments"
 
 You cannot extract calm, lucid, maintainable engineering out of frantic, chronically interrupted people.
 
-Across decades since DeMarco and Lister published *Peopleware*, empirical evidence on cognitive work has pointed in one direction without exception: **clarity of design requires sustained, unfragmented human attention and psychological safety paired with high professional standards.** Yet walk through modern offices and Slack/Teams channels, and engineers spend their days dodging notification pings every four minutes between back-to-back status calls.
+DeMarco and Lister argued in *Peopleware* that quiet, uninterrupted time is a precondition for good engineering work. *Venustas* takes the same position: **clarity of design requires sustained, unfragmented human attention and psychological safety paired with high professional standards.** Yet walk through modern offices and Slack/Teams channels, and engineers spend their days dodging notification pings every four minutes between back-to-back status calls.
 
 In *Venustas*, designing a humane engineering environment is not a soft human-resources perk. It is hard **quality and maintainability infrastructure.**
 

@@ -75,6 +75,6 @@ Once a component is visibly behind schedule, it is an **issue**, not a risk. Rep
 
 ## Assurance and regulated environments
 
-In sectors governed by formal quality and functional safety standards - including ISO 9001, IEC 61508, IEC 62304, ISO 26262, and BS EN 50126 / 50128 / 50129 - auditors require traceable evidence of hazard and risk identification, mitigation, verification, and closure.
+In sectors governed by formal quality and functional safety standards - including ISO 9001, IEC 61508, IEC 62304, ISO 26262, and BS EN 50126 / 50716 / 50129 - auditors require traceable evidence of hazard and risk identification, mitigation, verification, and closure.
 
 A live decision-oriented register satisfies regulatory assurance far better than retrospective compliance binders. Because every entry carries a bounded description, rationale, estimate link, owner, dated action plan, trigger window, and recorded review outcome, the audit trail emerges naturally as a by-product of genuine risk management. Compliance follows function; it never substitutes for it.

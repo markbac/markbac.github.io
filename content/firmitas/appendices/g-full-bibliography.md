@@ -109,6 +109,7 @@ This bibliography records the books, seminal papers, and international engineeri
 - **Goodhart, C.A.E.** (1975) 'Problems of Monetary Management: The U.K. Experience', *Papers in Monetary Economics*, Vol. I. Sydney: Reserve Bank of Australia.
 - **Kingman, J.F.C.** (1961) 'The Single Server Queue in Heavy Traffic', *Mathematical Proceedings of the Cambridge Philosophical Society*, 57(4), pp. 902–904.
 - **Little, J.D.C.** (1961) 'A Proof for the Queuing Formula: L = lambda W', *Operations Research*, 9(3), pp. 383–387.
+- **Menzies, T., Nichols, W., Shull, F. and Layman, L.** (2017) 'Are Delayed Issues Harder to Resolve? Revisiting Cost-to-Fix of Defects throughout the Lifecycle', *Empirical Software Engineering*, 22(4), pp. 1903–1935.
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November.
 - **Parnas, D.L.** (1972) 'On the Criteria To Be Used in Decomposing Systems into Modules', *Communications of the ACM*, 15(12), pp. 1053–1058.
 - **Royce, W.W.** (1970) 'Managing the Development of Large Software Systems', *Proceedings of IEEE WESCON*, 26, pp. 1–9.
@@ -120,13 +121,13 @@ This bibliography records the books, seminal papers, and international engineeri
 - **BS EN 50121-4:2016+A1:2019** - *Railway Applications: Electromagnetic Compatibility - Emission and Immunity of the Signalling and Telecommunications Apparatus*. London: British Standards Institution (BSI) / CENELEC.
 - **BS EN 50125-3:2003** - *Railway Applications: Environmental Conditions for Equipment - Equipment for Signalling and Telecommunications*. London: BSI / CENELEC.
 - **BS EN 50126-1:2017** - *Railway Applications: The Specification and Demonstration of Reliability, Availability, Maintainability and Safety (RAMS)*. London: British Standards Institution (BSI) / CENELEC.
-- **BS EN 50128:2011+A2:2020** - *Railway Applications: Communication, Signalling and Processing Systems - Software for Railway Control and Protection Systems*. London: BSI / CENELEC.
 - **BS EN 50129:2018** - *Railway Applications: Communication, Signalling and Processing Systems - Safety Related Electronic Systems for Signalling*. London: BSI / CENELEC.
 - **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC.
+- **BS EN 50716:2023** - *Railway Applications: Requirements for Software Development*. London: BSI / CENELEC. Replaces BS EN 50128:2011+A2:2020 and BS EN 50657:2017+A1:2023.
 - **IEC 61508:2010** - *Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems* (Parts 1–7). Geneva: International Electrotechnical Commission (IEC).
 - **IEC 62304:2006+AMD1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC.
 - **IEC 62443** (Series) - *Industrial Communication Networks - Network and System Security* (including Part 4-1: *Secure Product Development Lifecycle Requirements*). Geneva: IEC / ISA.
-- **ISO 9001:2015** - *Quality Management Systems - Requirements*. Geneva: International Organization for Standardization (ISO).
+- **ISO 9001:2026** - *Quality Management Systems - Requirements*. Geneva: International Organization for Standardization (ISO).
 - **ISO 14971:2019** - *Medical Devices - Application of Risk Management to Medical Devices*. Geneva: ISO.
 - **ISO 26262:2018** - *Road Vehicles - Functional Safety*, 2nd edn. Geneva: ISO.
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE.

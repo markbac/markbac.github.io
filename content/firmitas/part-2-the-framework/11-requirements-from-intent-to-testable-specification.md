@@ -6,7 +6,7 @@ title: "Chapter 11: Requirements: From Intent to Testable Specification"
 
 Few sources of hidden programme risk cost more than the gap between what an operational environment actually requires and what an engineering team believes it has been asked to build.
 
-Requirements failures rarely announce themselves on day one. They accumulate quietly inside plausible assumptions made by different engineers reading the same vague sentence, inside test cases written against a different mental model from the code, and inside hardware-firmware seams whose timing bounds were left implied. Fixing a specification gap during system integration costs an order of magnitude more than resolving it before build; fixing it after field deployment costs an order of magnitude more again.
+Requirements failures rarely announce themselves on day one. They accumulate quietly inside plausible assumptions made by different engineers reading the same vague sentence, inside test cases written against a different mental model from the code, and inside hardware-firmware seams whose timing bounds were left implied. A specification gap found during system integration often means reworking boards, firmware, and tests that were built on the wrong assumption. Found after field deployment, it can also mean site visits, recalls, and recertification.
 
 Done with rigour matched to product consequence, requirements engineering is the highest-return risk reduction investment in delivery. (Upstream market discovery, product strategy, and portfolio economics are examined in depth in *Utilitas*; this chapter establishes the specification discipline every programme needs to build on solid ground.)
 
@@ -61,7 +61,7 @@ Multi-discipline programmes cannot govern hundreds of obligations as a flat back
 
 ```mermaid
 flowchart TD
-    L1["Level 1 - Contractual / Operational<br>Stakeholder or regulatory obligation<br>Example: Comply with BS EN 50155 / EN 50129 wayside safety profile"]
+    L1["Level 1 - Contractual / Operational<br>Stakeholder or regulatory obligation<br>Example: Comply with BS EN 50125-3 / EN 50129 wayside safety profile"]
     L2["Level 2 - System<br>End-to-end system behaviour<br>Example: Detect axle-bearing thermal threshold breach within 500 ms"]
     L3["Level 3 - Subsystem / Discipline<br>Hardware, firmware or cloud allocation<br>Example: Sensor node samples dual thermistors at 20 Hz with CRC-16"]
     L4["Level 4 - Derived<br>Constraints from architectural choices<br>Example: Watchdog forces failsafe relay drop within 50 ms on bus stall"]
