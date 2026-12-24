@@ -37,7 +37,7 @@ Use the four operating and longevity profiles below to calibrate Venustas instru
 
 ## Profile 3: High-integrity, long-life infrastructure (`10–25+ years` service life)
 
-*Typical context:* Rail wayside and rolling-stock monitoring (`BS EN 50128 / 50155`), clean-water and grid protection (`IEC 61508`, `IEC 62443`), medical devices (`IEC 62304`), and harsh-environment assets where a truck roll or recall exceeds unit hardware cost tenfold.
+*Typical context:* Rail wayside and rolling-stock monitoring (`BS EN 50716 / 50155`), clean-water and grid protection (`IEC 61508`, `IEC 62443`), medical devices (`IEC 62304`), and harsh-environment assets where a truck roll or recall exceeds unit hardware cost tenfold.
 
 - **Module boundaries & determinism (`Ch 6 & 7`):** Strictly partitioned fault-containment bulkheads (hardware memory protection units [`MPUs`] or separate safety/comms microcontrollers), zero post-init dynamic heap allocation, table-driven finite-state machines, and CI-enforced static stack and worst-case execution time (`WCET`) bounds.
 - **Physical-digital longevity (`Ch 7 & 8`):** Multi-source silicon footprints or daughterboard seams for high-obsolescence parts (cellular modems, flash), `>= 40%` day-one flash/RAM headroom for twenty years of cryptographic and protocol evolution (`IEC 62443`), early power-fail brown-out interrupts, conformal coating, and gloved 10-minute *poka-yoke* field replacement.

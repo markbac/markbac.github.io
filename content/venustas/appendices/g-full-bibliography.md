@@ -110,13 +110,14 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50.
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076.
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November.
+- **Ostrand, T.J., Weyuker, E.J. and Bell, R.M.** (2004) 'Where the Bugs Are', *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2004)*.
 - **Parnas, D.L.** (1972) 'On the Criteria To Be Used in Decomposing Systems into Modules', *Communications of the ACM*, 15(12), pp. 1053–1058.
 
 ---
 
 ## 3. Architecture, embedded, and high-integrity assurance standards
 
-- **BS EN 50126 / EN 50128 / EN 50129** - *Railway Applications: Reliability, Availability, Maintainability and Safety (RAMS)*; *Software for Railway Control and Protection Systems*; *Safety Related Electronic Systems for Signalling*. London: British Standards Institution (BSI) / CENELEC.
+- **BS EN 50126 / EN 50716 / EN 50129** - *Railway Applications: Reliability, Availability, Maintainability and Safety (RAMS)*; *Requirements for Software Development*; *Safety Related Electronic Systems for Signalling*. London: British Standards Institution (BSI) / CENELEC.
 - **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC.
 - **IEC 61508:2010** - *Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems* (Parts 1–7). Geneva: International Electrotechnical Commission (IEC).
 - **IEC 62304:2006+A1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC.

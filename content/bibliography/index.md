@@ -198,7 +198,9 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50. `[III]`
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076. `[III]`
 - **Little, J.D.C.** (1961) 'A Proof for the Queuing Formula: L = lambda W', *Operations Research*, 9(3), pp. 383–387. `[I, II]`
+- **Menzies, T., Nichols, W., Shull, F. and Layman, L.** (2017) 'Are Delayed Issues Harder to Resolve? Revisiting Cost-to-Fix of Defects throughout the Lifecycle', *Empirical Software Engineering*, 22(4), pp. 1903–1935. `[I]`
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November. `[I, III]`
+- **Ostrand, T.J., Weyuker, E.J. and Bell, R.M.** (2004) 'Where the Bugs Are', *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2004)*. `[III]`
 - **Parnas, D.L.** (1972) 'On the Criteria To Be Used in Decomposing Systems into Modules', *Communications of the ACM*, 15(12), pp. 1053–1058. `[III]`
 - **Royce, W.W.** (1970) 'Managing the Development of Large Software Systems', *Proceedings of IEEE WESCON*, 26, pp. 1–9. `[I]`
 
@@ -208,14 +210,14 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 
 - **ATEX Directive 2014/34/EU** - *Equipment and Protective Systems Intended for Use in Potentially Explosive Atmospheres*. Brussels: European Parliament and Council. `[II]`
 - **BS EN 50121-4:2016+A1:2019 / BS EN 50125-3:2003** - *Railway Applications: EMC and Environmental Conditions for Signalling and Telecommunications Apparatus*. London: British Standards Institution (BSI) / CENELEC. `[I]`
-- **BS EN 50126 / EN 50128 / EN 50129** - *Railway Applications: The Specification and Demonstration of Reliability, Availability, Maintainability and Safety (RAMS)*; *Software for Railway Control and Protection Systems*; *Safety Related Electronic Systems for Signalling*. London: British Standards Institution (BSI) / CENELEC. `[I, II, III]`
+- **BS EN 50126 / EN 50716 / EN 50129** - *Railway Applications: The Specification and Demonstration of Reliability, Availability, Maintainability and Safety (RAMS)*; *Requirements for Software Development* (2023, replacing EN 50128 and EN 50657); *Safety Related Electronic Systems for Signalling*. London: British Standards Institution (BSI) / CENELEC. `[I, II, III]`
 - **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC. `[I, II, III]`
 - **EU Cyber Resilience Act (CRA) - Regulation (EU) 2024/2847** - *Horizontal Cybersecurity Requirements for Products with Digital Elements*. Brussels: European Parliament and Council. `[II]`
 - **IEC 60300-3-3:2017** - *Dependability Management - Part 3-3: Application Guide - Life Cycle Costing*. Geneva: International Electrotechnical Commission (IEC). `[II]`
 - **IEC 61508:2010** - *Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems* (Parts 1–7). Geneva: IEC. `[I, III]`
 - **IEC 62304:2006+A1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC. `[I, II, III]`
 - **IEC 62443** (Series) - *Industrial Communication Networks - Network and System Security*. Geneva: IEC / ISA. `[I, II, III]`
-- **ISO 9001:2015** - *Quality Management Systems - Requirements*. Geneva: International Organization for Standardization (ISO). `[I]`
+- **ISO 9001:2026** - *Quality Management Systems - Requirements*. Geneva: International Organization for Standardization (ISO). `[I]`
 - **ISO 14971:2019** - *Medical Devices - Application of Risk Management to Medical Devices*. Geneva: ISO. `[I]`
 - **ISO/IEC 27001:2022** - *Information Security, Cybersecurity and Privacy Protection - Information Security Management Systems*. Geneva: ISO / IEC. `[II]`
 - **ISO 26262:2018** - *Road Vehicles - Functional Safety*, 2nd edn. Geneva: ISO. `[I, III]`

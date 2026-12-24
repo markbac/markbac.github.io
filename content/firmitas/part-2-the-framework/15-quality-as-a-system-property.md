@@ -12,12 +12,14 @@ Principle 9 states that quality is a system property, not an inspection activity
 
 ## Built-in quality versus end-stage inspection
 
-Relying on end-stage testing to find defects is the most expensive assurance strategy in engineering. Every phase boundary a defect crosses undetected multiplies its remediation cost roughly tenfold:
+Relying on end-stage testing to find defects is an expensive assurance strategy for physical-digital products. The later a defect surfaces, the more hardware, evidence, and deployed equipment its fix can disturb:
 
 - **Specification ambiguity caught in joint review:** Fixed in twenty minutes of conversation.
 - **Interface mismatch caught on an automated hardware-in-the-loop bench during build:** Fixed in hours while context is fresh.
 - **System timing fault discovered during formal pre-release validation:** Costs weeks of diagnosis, regression re-runs, and broken certification slots.
 - **Latent fault escaping into a deployed field estate:** Costs emergency patches, truck rolls, regulatory scrutiny, and customer trust.
+
+Be wary of the popular rule that each phase multiplies the cost of a fix by ten. A study of 171 software projects found no consistent rise in the effort to resolve issues found later (Menzies et al., 2017). All of those projects used one disciplined process, and the study measured software effort only. The case for early detection here rests on physical rework, certification, and field access, so estimate those costs for your own product.
 
 Testing remains indispensable, yet its primary purpose shifts from late-stage policing to **shortening detection lead time** so upstream prevention continuously improves.
 
@@ -58,7 +60,7 @@ A product can pass 100 percent of internal verification suites and fail validati
 
 ## Assurance in regulated environments as a natural output
 
-Under standards such as ISO 9001, IEC 61508, IEC 62304, ISO 26262, BS EN 50126 / 50128 / 50129, and DO-178C, quality obligations carry formal legal and certification weight.
+Under standards such as ISO 9001, IEC 61508, IEC 62304, ISO 26262, BS EN 50126 / 50716 / 50129, and DO-178C, quality obligations carry formal legal and certification weight.
 
 Trouble arises when organisations treat "engineering the product" and "producing compliance evidence" as two separate workstreams. Assembling traceability matrices, hazard logs, and design justifications retrospectively before an audit burns months of senior engineering capacity and invites audit findings.
 

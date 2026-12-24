@@ -56,15 +56,17 @@ The summary below shows how Firmitas instruments align by engineering intent wit
 
 - **Core statutory intent:** Consistent delivery of products meeting customer and regulatory requirements through leadership accountability, process control, risk-based thinking, documented evidence, and continual improvement.
 - **Firmitas alignment:** Leadership system ownership (Chapter 7), customer-intent RBS (Chapter 11), trigger-dated risk and issue management (Chapter 10), phase gate evidence records (Chapter 14), and systemic root-cause learning (Chapters 5, 19, and 21) satisfy ISO 9001's operational clauses without creating a parallel bureaucracy.
+- **Edition note:** `ISO 9001:2026` replaced `ISO 9001:2015` in September 2026. Existing 2015 certificates run through a transition period, so agree the changeover date with your certification body.
 
 ### IEC 61508 (Functional safety of E/E/PE safety-related systems)
 
 - **Core statutory intent:** Lifecycle management of systematic and random hardware/software failures across Safety Integrity Levels (`SIL 1` to `SIL 4`), combining V-model specification/verification rigour with quantified hardware fault tolerance.
 - **Firmitas alignment:** Phase 1 (Structured Foundations) establishes the safety concept, hazard allocation, and partitioned architecture; Phase 2 executes iterative V-cycles on every increment with continuous HIL verification; Phase 3 executes formal system safety validation prior to release (Chapters 14 and 15).
 
-### BS EN 50126, EN 50128, and EN 50129 (Railway RAMS, software, and signalling safety)
+### BS EN 50126, EN 50716, and EN 50129 (Railway RAMS, software, and signalling safety)
 
-- **Core statutory intent:** Demonstration of Reliability, Availability, Maintainability, and Safety (RAMS) (`EN 50126`), integrity-graded embedded software development (`EN 50128`), and structured Safety Case evidence (`EN 50129`) alongside harsh rolling-stock and wayside environmental standards (`BS EN 50155`).
+- **Core statutory intent:** Demonstration of Reliability, Availability, Maintainability, and Safety (RAMS) (`EN 50126`), integrity-graded software development (`EN 50716`, which replaced `EN 50128` and `EN 50657` in 2023), and structured Safety Case evidence (`EN 50129`) alongside the environmental and EMC standards for the location: `BS EN 50125-3` and `BS EN 50121-4` for wayside signalling and telecommunications equipment, and `BS EN 50155` for electronics on rolling stock.
+- **Edition note:** Software already developed under `EN 50128` or `EN 50657` keeps its standing under `EN 50716`'s transition clause. Confirm the edition with your assessor before baselining the safety plan.
 - **Firmitas alignment:** Versioned RBS, MISRA-compliant static analysis gates in CI, strict role independence at higher SIL bands within peer/independent verification workflows, and continuous Safety Case evidence assembly across Gates 1–3 (illustrated end-to-end in Appendix E).
 
 ### ISO 26262 (Road vehicles - functional safety)
