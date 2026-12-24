@@ -91,6 +91,30 @@ Firmitas routes three classes of change through proportionate governance:
 - **Scope change** (adding, altering, or removing contracted or baselined capability): Never absorb scope changes silently. Evaluate every request against four explicit checks before acceptance: *impact on three-point estimate, impact on risk register, impact on baselined architecture, and commercial or contractual adjustment*.
 - **Architectural change** (altering cross-team boundaries, shared protocols, power/memory budgets, or safety partitioning): Requires consultation with every affected discipline lead, an updated ADR and ICD, and baseline impact sign-off.
 
+```mermaid
+flowchart LR
+    C{"What kind of<br>change is it?"} -->|"We learned something"| L["Update the requirement<br>ADR if structural"]
+    C -->|"Scope moves"| S["Check estimate, risk,<br>architecture and contract"]
+    C -->|"A boundary moves"| A["Consult every discipline<br>Update ADR and ICD"]
+    L --> Q{"Does local slack<br>absorb it?"}
+    Q -->|Yes| D["Carry on"]
+    Q -->|No| I["Open an issue"]
+    S --> N{"Worth its cost<br>in this release?"}
+    N -->|Yes| B["Re-baseline and accept"]
+    N -->|No| R["Offer Release 1.1"]
+    A --> B
+
+    style C fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style L fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style S fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style A fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style D fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style B fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style R fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style I fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+```
+[[CAPTION:Figure]] Three classes of change and the route each one takes.
+
 ### The discipline of saying no
 
 Healthy change governance includes declining changes whose coordination and regression cost exceeds their operational value - especially late in validation. A governance layer that cannot say *not in this release* to non-essential stakeholder requests forces its delivery teams into perpetual thrash. Saying *yes, in Release 1.1 under a clean baseline* protects both the current commitment and the integrity of the product.

@@ -48,4 +48,20 @@ Finally, *Venustas* cannot take root where senior individuals prize personal irr
 
 Where a veteran actively resists writing down invariants, blocks peer review on "their" subsystem, or ridicules questions in design critiques, the obstacle is no longer technical complexity - it is a leadership accountability issue requiring direct, respectful correction (`Chapter 16`). Until management sets the clear expectation that undocumented brilliance is a bus-factor liability rather than a promotion criterion, no template or refactoring sprint will unlock shared ownership. Simplicity is a team sport; lone-genius fiefdoms always end in fragility.
 
+```mermaid
+flowchart LR
+    M1["No Firmitas:<br>zero slack"] --> R1["Shortcuts become<br>survival reflexes"]
+    M2["No Utilitas:<br>nobody needs it"] --> R2["Expensive<br>sculpture"]
+    M3["Disposable<br>headcount"] --> R3["Memory leaves<br>the building"]
+    M4["Obscurity as<br>job security"] --> R4["Nobody else<br>can maintain it"]
+    R1 & R2 & R3 & R4 --> L["Craft alone<br>cannot fix this"]
+
+    style M1 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style M2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style M3 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style M4 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style L fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+```
+[[CAPTION:Figure]] Four problems that need a different remedy.
+
 With the limits of all three individual disciplines clear, Chapter 20 steps back to unite *Firmitas*, *Utilitas*, and *Venustas* into one complete philosophy of engineering leadership.

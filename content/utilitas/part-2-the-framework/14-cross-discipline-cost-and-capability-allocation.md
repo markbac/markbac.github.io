@@ -33,6 +33,14 @@ Adding `£1.15` of external `NOR` flash and DSP headroom on the PCB so firmware 
 
 Spending `£1.15` on silicon saves `£3.40` on day-one battery BOM **and** `£16.20` in lifecycle op-ex - a net gain of **`+£18.45` per unit** invisible to any siloed BOM review.
 
+```chart type=waterfall title="Edge computing: net gain per unit, £" unit="£" height=300
+Flash and DSP | -1.15
+Smaller battery | +3.40
+Airtime and cloud | +16.20
+Net gain | =18.45
+```
+[[CAPTION:Figure]] A hardware review sees only the first bar.
+
 ### 3. Enclosure and connector mechanics versus depot installation and ingress RMA
 
 Mechanical cost reductions that complicate installation or environmental sealing fail field economics almost immediately.

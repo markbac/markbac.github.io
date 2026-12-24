@@ -44,6 +44,26 @@ Once a risk materialises - or an unanticipated blocker strikes - it closes on th
 4. **Committed resolution sequence** with concrete steps, named owners, and completion dates.
 5. **Immediate impact on the programme baseline.** Schedule, budget, or scope consequences reflected immediately in the live plan rather than held back until month-end reporting.
 
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Open risk" as Open
+    state "Escalated to governance" as Escalated
+    state "Active issue" as Issue
+    state "Risk closed" as Closed
+    state "Issue resolved" as Resolved
+    [*] --> Open: Six fields complete
+    Open --> Closed: Mitigated before the trigger date
+    Open --> Escalated: Trigger date reached
+    Open --> Issue: Risk materialises
+    Escalated --> Open: Decision made, new trigger date
+    Escalated --> Issue: Risk materialises
+    Issue --> Resolved: Resolution verified, baseline updated
+    Closed --> [*]
+    Resolved --> [*]
+```
+[[CAPTION:Figure]] The life of a register entry: a risk is closed, escalated on its trigger date, or promoted to an issue. It never sits still.
+
 ---
 
 ## Governing by exception through the register

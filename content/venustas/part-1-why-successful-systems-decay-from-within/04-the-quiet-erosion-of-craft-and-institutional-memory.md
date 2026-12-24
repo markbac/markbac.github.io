@@ -20,6 +20,15 @@ Meetings do not fix coupled architectures; they **subsidise** coupled architectu
 
 Slice an engineer's Tuesday into six thirty-minute alignment calls separated by forty-five-minute fragments, and deep design becomes neurologically impossible. Engineers survive fragmented days by writing shallow, tactical patches during the forty-five-minute gaps - creating *more* cross-team regressions next month, which management answers with *two more* weekly sync meetings.
 
+```cycle
+A change breaks | Another team is surprised | red
+More sync meetings | To coordinate by hand | amber
+Fragmented days | No two-hour block is left | navy
+Shallow patches | Written in 45-minute gaps | #534AB7
+More coupling | Ready to break next month | red
+```
+[[CAPTION:Figure]] Why meetings subsidise coupling instead of fixing it.
+
 ---
 
 ## 2. High-friction shelfware standards and disconnected documentation

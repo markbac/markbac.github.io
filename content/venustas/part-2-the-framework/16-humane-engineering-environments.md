@@ -16,6 +16,12 @@ In *Venustas*, designing a humane engineering environment is not a soft human-re
 
 Software, firmware, electronics, and mechanical design operate on what Paul Graham termed the **maker's schedule**: a single twenty-minute interruption in the middle of tracing a subtle concurrency invariant or thermal-margin calculation does not cost twenty minutes; it collapses the working-memory model in the engineer's head and costs ninety minutes of re-immersion.
 
+```chart type=bar title="What one interruption costs, in minutes" unit=" min" colours=#534AB7
+The interruption itself | 20
+Getting back into the problem | 90
+```
+[[CAPTION:Figure]] The meeting is the smaller part of the bill.
+
 Management's primary daily stewardship duty here is ruthless **barrier removal against calendar and notification fragmentation**:
 
 1. **Protected maker blocks every day:** Keep at least three to four contiguous hours each day (or two full mornings/days per week) completely free of routine internal meetings across engineering teams.

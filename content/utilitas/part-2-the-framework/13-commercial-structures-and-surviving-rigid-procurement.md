@@ -25,6 +25,28 @@ Four primary commercial structures govern bespoke and platform engineering work.
 
 [[CAPTION:Table]] Aligning commercial contract structures to engineering uncertainty and lifecycle incentives.
 
+A few questions lead to the right row of that table.
+
+```mermaid
+flowchart LR
+    A{"Is the scope clear<br>and proven?"} -->|Yes| F["Fixed price"]
+    A -->|No| B{"Is it exploratory research<br>or specialist advice?"}
+    B -->|Yes| T["Time and materials"]
+    B -->|No| C{"Can the buyer accept<br>a paid discovery stage?"}
+    C -->|Yes| D["Two-stage,<br>discovery-gated"]
+    C -->|No| S["Fixed-price tender:<br>use the five disciplines<br>below, or no-bid"]
+    F -.-> O{"Long-lived fleet and<br>working capital?"}
+    D -.-> O
+    O -.->|Yes| H["Consider an<br>availability service"]
+
+    style F fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style T fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style D fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style S fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style H fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+```
+[[CAPTION:Figure]] Choosing a contract structure from the uncertainty in the work.
+
 Notice the power of **Model 3 (Two-Stage Discovery-Gated with Target-Cost Pain/Gain Share)** and **Model 4 (Fleet Availability)** whenever commercial counterparts are open to rational negotiation:
 
 - Under **Two-Stage Target-Cost**, if Stage 1 establishes a conditional target cost of `£1.20m` and joint collaboration delivers cleanly for `£1.04m`, customer and supplier split the `£160k` saving `50/50` (`£80k` rebate to buyer, `+£80k` bonus margin to supplier). Suddenly both sides have a direct financial incentive to eliminate gold-plating, unblock dependencies in hours, and close ambiguity early.
@@ -54,6 +76,21 @@ Where tender clauses contain asymmetric ambiguity gaps (*"integrate with enterpr
 In a fixed-price contract, the customer is paying you an insurance premium to absorb delivery variance. If your conditional engineering estimate is `Optimistic = £850k`, `Most Likely = £1,000k`, `Pessimistic = £1,450k`, bidding `£1,000k` plus standard overhead **guarantees expected margin loss** because asymmetric tail risks pull mean cost toward `~£1,075k–£1,150k`.
 
 Price a quantified **Risk Contingency Reserve** derived directly from the pre-bid risk register (`Sum of Probability x Cost Impact` across named technical and supply-chain risks), held visibly by programme governance (never stripped away by last-minute sales discounting without simultaneously cutting scope or tightening contractual assumptions).
+
+```threshold
+span: Below the floor | Red line: no-bid | red | 150
+pin: Optimistic: £850k | amber
+span: Hopeful | Needs everything to go well | amber | 150
+pin: Most likely: £1,000k | red
+span: Still short | Loses money on average | amber | 75
+pin: From £1,075k | green
+span: Expected cost | Price at least here, plus margin | green | 75
+pin: To £1,150k | green
+span: Tail risk | Hold a visible reserve | grey | 300
+pin: Pessimistic: £1,450k | grey
+span: Beyond | Not priced | grey | 110
+```
+[[CAPTION:Figure]] Why a bid at the most likely cost loses money on average: the long tail pulls the expected cost above it.
 
 ### 4. Flow down external dependency trigger dates into customer obligations
 

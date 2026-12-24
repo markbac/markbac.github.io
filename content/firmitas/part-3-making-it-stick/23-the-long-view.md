@@ -31,6 +31,13 @@ Left unattended, four assets decay quietly between budget cycles:
 - **Technical debt compounds non-linearly.** Year one's unlogged shortcuts slow year two slightly; by year five, seventy percent of engineering effort goes into tiptoeing around fragile legacy coupling rather than delivering customer value.
 - **Institutional memory walks out one quiet resignation at a time.** Capable engineers rarely storm out over a single bad week; they leave after concluding that evidence no longer shapes decisions and technical mastery carries no voice. Every unrecorded constraint in their heads becomes an invisible wall the next team hits at speed.
 
+```chart type=column title="Waiting time as loading creeps up" axis="Multiples of task time" colours=blue height=260
+78% loaded | 3.5
+88% loaded | 7.3
+96% loaded | 24
+```
+[[CAPTION:Figure]] Why slack erosion looks painless and then is not. Waiting time follows load / (1 - load), the simplest single-queue model; real teams vary, but the curve bends the same way.
+
 ---
 
 ## How doing it right compounds just as powerfully

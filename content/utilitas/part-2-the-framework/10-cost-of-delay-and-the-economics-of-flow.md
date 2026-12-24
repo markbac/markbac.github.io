@@ -69,4 +69,11 @@ Compare total delay cost incurred across the eighteen weeks:
 - **Running `A -> B -> C` (highest CD3 first):** Delay cost sums to `(2 x £32k) + (14 x £48k) + (18 x £4k) = £64k + £672k + £72k = £808,000` - **saving `£408,000` of pure cash value** with the exact same four engineers, zero overtime, and zero multitasking.
 - **Running all three in parallel (`33%` split with `20%` context-switching penalty):** Every single item finishes late, pushing total delay cost past `£1,450,000`.
 
+```chart type=bar title="Total delay cost by sequence" unit="k" colours=blue
+A, B, C (highest CD3 first) | 808
+B, C, A (biggest first) | 1216
+All three in parallel (at least) | 1450
+```
+[[CAPTION:Figure]] The same three packages and the same four engineers, in £k of delay cost. Only the order changes.
+
 Limiting active work in progress and sequencing by CD3 is one of the highest-return financial levers available to engineering leadership.

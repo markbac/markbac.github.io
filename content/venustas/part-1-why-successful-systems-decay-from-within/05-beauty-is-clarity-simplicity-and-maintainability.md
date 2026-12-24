@@ -20,6 +20,14 @@ Apply one blunt litmus test to any schematic, firmware module, distributed servi
 
 > *Can a competent mid-level engineer who did not write this component open it at 09:00 on Monday, understand what it guarantees and what it hides by 09:45, verify a local change safely on their machine by 10:30, and leave the boundary cleaner than they found it?*
 
+```steps cols=4
+09:00 | Open a component you did not write | blue
+09:45 | Know what it guarantees and what it hides | blue
+10:30 | Verify a local change on your machine | green
+Then | Leave the boundary cleaner than you found it | #534AB7
+```
+[[CAPTION:Figure]] The Monday-morning test for a component.
+
 - If **yes**, the design possesses *venustas* - regardless of how plain or unremarkable the code looks.
 - If **no** - if modifying it requires summoning the one guru who wrote it in 2022, deciphering nested macros, flashing three hardware variants manually, and praying nothing breaks in cloud ingestion - the design lacks *venustas*, no matter how "clever" its abstractions appear at a conference talk.
 

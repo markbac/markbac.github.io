@@ -40,6 +40,19 @@ Single-point dates strip away the uncertainty governance most needs to understan
 
 Because the estimate and the risk register describe the same reality, **accepting an estimate requires accepting its attached risk register and funding the decisions needed to hold the conditions**. Extracting the number while filing the conditions invalidates the baseline on day one.
 
+```threshold
+span: Not credible | Faster than the best case | grey | 12
+pin: Best: 12 | green
+span: Best case | Conditions need owners | amber | 2
+pin: Target: 14 | red
+span: The gap | A board decision | red | 3
+pin: Likely: 17 | blue
+span: Priced named risks | What it costs if they happen | amber | 5
+pin: Worst: 22 | grey
+span: Not priced | Re-estimate | grey | 3
+```
+[[CAPTION:Figure]] Chapter 1's estimate against its contract date, in months. The three months between the target and the baseline are a decision for the board.
+
 ---
 
 ## Building plans forward, not backward
@@ -68,6 +81,32 @@ When handed a pre-signed commercial date, Firmitas mandates a strict five-step p
    - *Explicit risk acceptance:* If executive leadership chooses to hold the external date while retiring risks toward best case, record that choice formally in the gate log with clear trigger dates at which rebaselining or client notification becomes automatic.
 4. **Protect verification and non-functional integrity.** Refuse to close schedule gaps by quietly deleting integration time, hardware-in-the-loop qualification, or design reviews. Any reduction in verification scope must be signed off explicitly by the executive risk owner.
 5. **Rebaseline on trigger breach.** When an enabling condition misses its trigger window (for instance, client specification sign-off slips past week five), update the forecast immediately rather than hoping late-stage heroics will recover lost months.
+
+```bpmnt
+pool Programme with a pre-signed date
+  lanes Delivery team, Governance board
+  lane Delivery team
+  start Signed date inherited
+  task Run a two to four week discovery baseline
+  task Record target and baseline separately
+  xor Is there a gap?
+    yes:
+      task Log the gap as a red risk
+      task Present costed options
+      lane Governance board
+      task Choose and record an option
+    no:
+      task Confirm the baseline
+  lane Delivery team
+  task Deliver with verification protected
+  xor Trigger missed?
+    yes:
+      task Rebaseline at once
+      -> Present costed options
+    no:
+      end Outcome delivered
+```
+[[CAPTION:Figure]] The five-step protocol for a date that was signed before engineering was asked.
 
 ---
 

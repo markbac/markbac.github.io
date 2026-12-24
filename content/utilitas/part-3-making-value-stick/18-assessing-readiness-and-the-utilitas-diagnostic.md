@@ -110,6 +110,17 @@ Do not score Question 26. Write down the answer privately before leading any Uti
 
 [[CAPTION:Table]] Progressive four-stage Utilitas adoption roadmap matched to diagnostic readiness score.
 
+The same bands, on the 50-point scale:
+
+```segments
+title: Utilitas diagnostic score, out of 50
+17 | 0 to 16 | Value-blind. Stage 1 | red
+9 | 17 to 25 | Emerging numeracy. Stage 2 | amber
+12 | 26 to 37 | Portfolio discipline. Stage 3 | blue
+13 | 38 to 50 | Economically coherent. Stage 4 | green
+```
+[[CAPTION:Figure]] The four score bands and the stage to start with.
+
 ---
 
 ## Carving out an insulated 90-day Utilitas pilot

@@ -14,6 +14,15 @@ At Gate 1, the cross-discipline **8-bucket Lifecycle TCO review** (`Chapters 9 a
 
 Twelve months after launch, `98.6%` of deployed units report actionable health telemetry, depot crews trust the alerts, warranty call-outs sit below `0.3%`, and the `40,000`-wagon follow-on contract signs without tender competition.
 
+```compare
+| Chapter 1 | Run deliberately
+Units reporting usable data | About a third | 98.6%
+Pairing in the yard | Six tablet steps | Redesigned after watching the crew
+Battery | Potted, dead from month ten | Replaceable, matched to a 60-month overhaul
+Follow-on order, 40,000 wagons | Frozen | Signed without competition
+```
+[[CAPTION:Figure]] FreightSense-M4, twice.
+
 Same twenty-four engineers. Same market. Completely different outcome - because technical judgement and economic context sat in the same room before irreversible choices were made.
 
 ---

@@ -63,4 +63,20 @@ In that state, every small feature request that *should* cost `£15,000` and thr
 
 Before expanding economic worksheets across an organisation, re-check the **trilogy symptom triage** in the Introduction (`How to read this book`): if commitments fail predictably and risks sit passive, intervene in *Firmitas* first; if delivery holds yet products miss field reality or lifecycle margin, stay in *Utilitas*; if profitable, well-governed lines are freezing under `#ifdef` forks and complexity, move into *Venustas*. Chapter 18's cross-trilogy 90-day sequencing rule shows how to pair those interventions without overloading teams.
 
+```mermaid
+flowchart LR
+    A{"Do commitments fail<br>predictably?"} -->|Yes| F["Firmitas first"]
+    A -->|No| B{"Does the product miss<br>field reality or margin?"}
+    B -->|Yes| U["Utilitas"]
+    B -->|No| C{"Is each change getting<br>slower and riskier?"}
+    C -->|Yes| V["Venustas"]
+    C -->|No| K["Keep measuring"]
+
+    style F fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style U fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style V fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style K fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+```
+[[CAPTION:Figure]] Which book does this problem belong to?
+
 Chapter 20 closes *Utilitas* by stepping back to view customer trust, economic literacy, and engineering agency across the full multi-year arc of an engineering organisation.

@@ -43,6 +43,18 @@ Look at what the second interface achieves in ten lines:
 - **Unambiguous integer SI units (`milliamps`):** No floating-point rounding surprises, no raw `16-bit` counts escaping into cloud payloads, and no confusion over scaling factors.
 - **Deterministic fault states:** Callers handle four meaningful physical conditions (`OK`, `OPEN`, `SATURATED`, `HW_FAULT`) rather than guessing what `0xFFFF` or a hung bus means.
 
+```iceberg waterline="motor_current_read_ma()"
+above: Channel in
+above: Milliamps out
+above: Four clear results
+below: SPI or DMA transfers
+below: Which ADC is fitted
+below: Calibration and gain
+below: Board revision
+below: Bus retries
+```
+[[CAPTION:Figure]] The deep version of the module. Everything below the line can change without touching a caller.
+
 ---
 
 ## Pull complexity downward, never push it onto callers

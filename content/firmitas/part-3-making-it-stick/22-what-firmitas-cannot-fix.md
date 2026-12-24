@@ -38,6 +38,25 @@ Risk registers and clean interfaces cannot conjure deep specialist competence ou
 
 In classified defence or security programmes where need-to-know rules legally prohibit sharing end-user operational context or architectural rationale across subsystem teams, Firmitas's open context and living-ADR assumptions do not hold cleanly. Practitioners in compartmentalised settings must adapt local ownership and risk triggers while logging every restricted interface explicitly as an integration risk held by the cleared systems authority.
 
+```mermaid
+flowchart LR
+    A{"Several disciplines, long lead times<br>or regulated evidence?"} -->|No| P["Use the twelve principles<br>Skip the formal instruments"]
+    A -->|Yes| B{"Will the client allow discovery<br>or an assumption schedule?"}
+    B -->|"No, with punitive damages"| N["No-bid"]
+    B -->|Yes| C{"Do incentives reward<br>honest delivery?"}
+    C -->|No| I["Insulated pilot first"]
+    C -->|Yes| D{"Critical skills<br>available in time?"}
+    D -->|No| S["Bring in specialists<br>or change the commitment"]
+    D -->|Yes| F["Full Firmitas"]
+
+    style P fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style N fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style I fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style S fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style F fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```
+[[CAPTION:Figure]] Is full Firmitas the right instrument? Four checks before you start.
+
 ---
 
 ## Conditions that limit Firmitas even in receptive organisations

@@ -25,6 +25,13 @@ Like *Firmitas*, *Utilitas* separates three governance layers so organisations d
 
 Philosophy constrains framework; framework constrains process. Filling in a TCO worksheet with single-point guesses adjusted backwards to satisfy a sales target violates the philosophy and reproduces Chapter 4's precision theatre.
 
+```target
+Philosophy | Twelve principles. Not negotiable | navy
+Framework | Ranges, TCO, Cost of Delay, gates | blue
+Process | How each team works, week to week | green
+```
+[[CAPTION:Figure]] Philosophy constrains framework, and framework constrains process.
+
 ---
 
 ## The twelve principles of Utilitas

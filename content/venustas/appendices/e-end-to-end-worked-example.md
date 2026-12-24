@@ -76,8 +76,33 @@ flowchart LR
     P1 --> P2["Months 4-9: Rev D Co-Design<br/>HW_REV Straps & DMA HAL<br/>1 Unified Binary | 9.5-Wk Win"]
     P2 --> P3["Months 10-18: Living Guardrails<br/>Automated MISRA & HIL Faults<br/>Score: 42/50 | Bus Factor: 6"]
 ```
-
 [[CAPTION:Figure]] Eighteen-month progressive mainline rehabilitation from frozen SignalCore-V3 to coherent SignalCore-V4.
+
+The change is easiest to see in the architecture, before and after.
+
+```archt
+title "SignalCore before and after"
+option direction right
+
+boundary "V3: 22 firmware binaries" @v3
+  component "Customer rules\nin 29 ifdef flags" @flags [fill: red-1]
+  component "motor_sampler.c\npolls I2C in a 1 ms ISR" @poll [fill: red-1]
+  component "telemetry_pack.c\nno quality flag" @pack3 [fill: red-1]
+  component "frame_ingest.py\nversion-string filter" @ing3 [fill: red-1]
+  @flags -> @poll
+  @poll -> @pack3
+  @pack3 -> @ing3: "Unmarked samples"
+
+boundary "V4: 1 firmware binary" @v4
+  datastore "Signed policy\ndata" @policy [fill: green-1]
+  component "motor_current_hal.h\nbinds driver per board" @hal [fill: green-1]
+  component "telemetry_codec.h\nversioned CBOR" @pack4 [fill: green-1]
+  component "frame_ingest.py\nreads quality flags" @ing4 [fill: green-1]
+  @policy -> @hal
+  @hal -> @pack4
+  @pack4 -> @ing4: "Flagged samples"
+```
+[[CAPTION:Figure]] What the rehabilitation changed. Customer differences moved from compile-time flags into signed data, and the cloud stopped guessing which samples to trust.
 
 ---
 

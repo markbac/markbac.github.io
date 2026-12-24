@@ -67,6 +67,22 @@ Because engineering duration, fleet sales volume, and field fault rates are unce
 
 [[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre (exact `12%` discounting, rounded to nearest `£1k`; full eight-bucket breakdown in Appendix C).
 
+The Base Case breaks down as follows.
+
+```chart type=waterfall title="Base case: from revenue to NPV (present value at 12%)" unit="k" height=360
+Revenue | =2794
+NRE | -580
+Tooling and cert | -120
+BOM and assembly | -1027
+Factory test | -14
+Comms and cloud | -162
+Field support | -90
+Sustaining | -162
+Disposal | -31
+NPV | =608
+```
+[[CAPTION:Figure]] Where the Base Case money goes, in £k of present value (rows from Appendix C). Bill of materials costs more than everything spent before launch.
+
 **These columns are scenarios, not percentiles.** The downside column sets every input to its pessimistic value at once, and the upside column does the reverse. Suppose each input is a one-in-ten bad outcome and the inputs are independent. Three of them landing together is then a one-in-a-thousand event, so calling the combined result a `P10` NPV would badly overstate its likelihood. Real inputs are partly correlated, so the true odds lie somewhere in between. Use the scenarios to see how far the outcome can move and why. If the committee needs a genuine `P10 / P50 / P90` NPV, run a Monte Carlo simulation over the input ranges and state the correlations you assumed.
 
 To verify the Base Case line by hand, lay out the annual net cash flows across Years `0` through `5`: each year ships `7,600` units at `£64` net margin (`+£486.4k`) minus `£115.0k` annual Op-Ex = **`+£371.4k/year`**, with `-£55.0k` disposal in Year `5` (`+£316.4k`):
@@ -83,7 +99,7 @@ To verify the Base Case line by hand, lay out the annual net cash flows across Y
 Read what that compact pair of tables tells an investment committee in sixty seconds that a single cell reading `NPV = £607,614.28` completely conceals:
 
 - **The base case is solidly profitable (`+£608k`),** clearing the `12%` hurdle rate comfortably and reaching discounted payback in **Year 2.3**.
-- **Downside exposure is severe (`-£657k` if everything goes wrong together),** driven primarily by two variables: whether 5-year volume drops below the **Base Case breakeven threshold of `~24,800` units**, and whether annual field fault rate creeps from `0.8%` to `2.5%`.
+- **Downside exposure is severe (`-£657k` if everything goes wrong together),** driven primarily by whether 5-year volume drops below the **Base Case breakeven threshold of `~24,800` units**. Unit margin and upfront NRE matter next. The direct cost of a `2.5%` fault rate is only about `£72k` of NPV, but a product that fails in the field also loses orders, which is how reliability reaches the number that matters.
 - **Governance action becomes crystal clear:** Before committing `£700k`, spend `£25k` validating customer pilot orders above `25,000` units and protecting environmental/battery reliability in Phase 1 so the `2.5%` fault tail is engineered out early.
 
 ---
@@ -91,5 +107,147 @@ Read what that compact pair of tables tells an investment committee in sixty sec
 ## Sensitivity ordering: find the two numbers that matter
 
 Never waste days arguing over a `±15%` uncertainty in cloud storage fees if cloud storage represents two percent of lifecycle cash flow. Run a quick **one-at-a-time sensitivity swing** across your four or five uncertain inputs (swinging each from its `P10` to `P90` bound while holding others at `P50`).
+
+```vega-lite
+{
+ "width": 520,
+ "height": 190,
+ "data": {
+  "values": [
+   {
+    "input": "Shipped volume (18,000 to 65,000)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": -315
+   },
+   {
+    "input": "Shipped volume (18,000 to 65,000)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 1853
+   },
+   {
+    "input": "Net unit margin (£56 to £68)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": 388
+   },
+   {
+    "input": "Net unit margin (£56 to £68)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 717
+   },
+   {
+    "input": "Upfront NRE (£880k to £620k)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": 428
+   },
+   {
+    "input": "Upfront NRE (£880k to £620k)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 688
+   },
+   {
+    "input": "Annual op-ex (£135k to £115k)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": 536
+   },
+   {
+    "input": "Annual op-ex (£135k to £115k)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 608
+   }
+  ]
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "height": 26
+   },
+   "encoding": {
+    "y": {
+     "field": "input",
+     "type": "nominal",
+     "sort": [
+      "Shipped volume (18,000 to 65,000)",
+      "Net unit margin (£56 to £68)",
+      "Upfront NRE (£880k to £620k)",
+      "Annual op-ex (£135k to £115k)"
+     ],
+     "title": null,
+     "axis": {
+      "labelLimit": 320
+     }
+    },
+    "x": {
+     "field": "from",
+     "type": "quantitative",
+     "title": "NPV (£k), all other inputs at Base Case",
+     "scale": {
+      "domain": [
+       -500,
+       2000
+      ]
+     }
+    },
+    "x2": {
+     "field": "to"
+    },
+    "color": {
+     "field": "side",
+     "type": "nominal",
+     "title": null,
+     "scale": {
+      "domain": [
+       "Pessimistic",
+       "Optimistic"
+      ],
+      "range": [
+       "#BA7517",
+       "#0F6E56"
+      ]
+     },
+     "legend": {
+      "orient": "top"
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "datum": 608
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "strokeDash": [
+     5,
+     4
+    ],
+    "color": "#A32D2D"
+   },
+   "encoding": {
+    "x": {
+     "datum": 0
+    }
+   }
+  }
+ ]
+}
+```
+[[CAPTION:Figure]] One-at-a-time sensitivity for the proposal above. The solid line is the Base Case NPV (`+£608k`) and the dashed line is zero. Volume is the only single input that takes the NPV below zero.
 
 In almost every physical-digital engineering decision, two variables dominate ninety percent of the NPV swing - typically **time to market / adoption volume** and **field failure / unit margin**, not minor variations in developer tool licences. Directing early engineering spikes and management attention onto those top two sensitivity drivers is the essence of capital discipline.

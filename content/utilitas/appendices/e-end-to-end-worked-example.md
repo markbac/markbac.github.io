@@ -40,6 +40,32 @@ Three field facts emerged on the first afternoon:
 
 Dropping the `7-inch` chamber touchscreen (`-£68` BOM per pump = **`£1.90m` saved across `28,000` pumps**) and splitting the hardware into a sealed `IP68` stainless `M12` sensor puck wired over `RS-485` to a ground-level kiosk gateway solved the underground RF dead-spot problem cleanly on day three.
 
+```archt
+title "PumpGuard-X3"
+option direction right
+
+boundary Underground pump chamber
+  component "Sensor puck\nIP68, MEMS or piezo" @puck
+  component "Status strobe\ngreen, amber, red" @strobe
+
+boundary Ground-level starter kiosk
+  system Kiosk gateway, 4 channels @gw
+    component "Spectral envelope\nfirmware" @dsp
+    component "Zephyr RTOS and\nsecure transport" @rtos
+    @dsp -> @rtos
+
+system "OPC-UA / REST\nbridge" @bridge
+datastore "Utility\nhistorian" @hist
+actor Maintenance planner @planner
+
+@puck -> @dsp: "RS-485\n12 to 30 m"
+@gw -> @strobe
+@rtos -> @bridge: "LTE-M / NB-IoT"
+@bridge -> @hist
+@hist -> @planner: "Seizure warning"
+```
+[[CAPTION:Figure]] PumpGuard-X3 after the site visits. Sensing stays in the chamber, and the radio moves to ground level where there is power and signal.
+
 ---
 
 ## Step 2: Value-of-Information spike and two-stage contract (Weeks 3 to 6)

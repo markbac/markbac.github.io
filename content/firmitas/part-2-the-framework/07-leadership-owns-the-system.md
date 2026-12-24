@@ -36,6 +36,29 @@ Those doing the engineering work solve the engineering problems. Management exis
 
 In Chapter 1, a control-oriented response to week three's risk register would have demanded weekly progress trackers on firmware tasks and extra status meetings. None of that could resolve the client interface ambiguity, fund independent supplier verification, or release capital for the test rig. A steward asks a sharper question: *which barriers sit above the team's authority, who owns clearing each one, and what must happen this week so the team can build on solid ground?*
 
+```mermaid
+flowchart LR
+    R["Week three:<br>three red risks"] --> C["Control:<br>weekly trackers and<br>extra status meetings"]
+    R --> S["Stewardship:<br>who owns clearing<br>each barrier?"]
+    C --> B["Barriers stay in place"]
+    B --> L["Rework and<br>a late surprise"]
+    S --> S1["Client interface resolved"]
+    S --> S2["Supplier check funded"]
+    S --> S3["Test rig capital released"]
+    S1 & S2 & S3 --> G["Team builds on<br>solid ground"]
+
+    style R fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style C fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style B fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style L fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style S fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style S1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style S2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style S3 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style G fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```
+[[CAPTION:Figure]] The same three risks under control and under stewardship.
+
 ---
 
 ## Five non-delegable responsibilities

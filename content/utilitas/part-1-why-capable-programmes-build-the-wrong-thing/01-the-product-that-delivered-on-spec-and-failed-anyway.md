@@ -69,6 +69,12 @@ Ironically, while battery economics and depot commissioning went unexamined, the
 
 Total fleet size across the entire addressable UK and European rail freight niche would never exceed `150,000` sensors reporting four times an hour. An off-the-shelf managed PostgreSQL instance with TimescaleDB at `£400` a month met every requirement with two orders of magnitude to spare. Capable engineers, insulated from unit economics and acting as if they had unlimited runway, poured scarce talent into technical elegance where "good enough" had been passed months earlier.
 
+```chart type=bar title="FreightSense-M4: one saving and its consequence, £k" unit="k" colours=blue
+Saved on firmware NRE | 90
+Unbudgeted battery replacement | 2200
+```
+[[CAPTION:Figure]] The R&D budget kept the saving. The warranty budget paid for it two financial years later.
+
 ---
 
 ## Why delivery governance alone did not catch it

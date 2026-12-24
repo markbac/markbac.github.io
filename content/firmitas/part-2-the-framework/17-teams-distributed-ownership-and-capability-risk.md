@@ -70,6 +70,27 @@ During Structured Foundations, leadership assesses required capabilities honestl
 3. **Does calendar runway plus cognitive slack exist to grow the skill internally before the trigger date?**
 4. **What is the programme impact if the gap stays open?**
 
+```mermaid
+flowchart LR
+    G["Capability gap<br>on the risk register"] --> P{"Is the need<br>permanent?"}
+    P -->|Yes| H["Recruit, with three to six<br>months in the baseline"]
+    P -->|No, bounded| C{"Critical path or<br>safety-bearing?"}
+    H -.->|"Until they arrive"| C
+    C -->|Yes| S["Specialist or partner,<br>with paired shadowing"]
+    C -->|No| R{"Runway, slack<br>and a mentor?"}
+    R -->|Yes| U["Supported<br>internal upskilling"]
+    R -->|No| S
+
+    style G fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style P fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style C fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style R fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style H fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style S fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style U fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```
+[[CAPTION:Figure]] A route from a capability gap to an honest response. Add targeted formal training ahead of need on any branch.
+
 Match the intervention honestly to those answers:
 
 - **Supported internal upskilling** works only when the gap is moderate, slack is protected, and an experienced mentor pairs actively on the work.

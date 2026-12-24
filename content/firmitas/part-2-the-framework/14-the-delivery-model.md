@@ -154,6 +154,37 @@ Phase 3 compiles four deliverables for **Gate 3 (Release Readiness)**:
 
 A phase gate that passes 100 percent of submissions on calendar schedule is theatre. Gates 1, 2, and 3 exist to verify evidence before burning irreversible capital - such as PCB tooling, certification test-house slots, or fleet rollout. When evidence falls short, pausing or staging scope at the gate is governance succeeding, not failing.
 
+The process is the same at all three gates. Every "not yet" leads to a named decision rather than a quiet pass:
+
+```bpmnt
+pool Gate review
+  lanes Delivery team, Gate board, Executive sponsor
+  lane Delivery team
+  start Phase work complete
+  task Assemble gate evidence
+  lane Gate board
+  task Check evidence against exit criteria
+  xor Criteria met?
+    yes:
+      task Record decision and residual risks
+    not yet:
+      lane Executive sponsor
+      xor What does the gap need?
+        more evidence:
+          task Pause and fund the missing work
+          -> Assemble gate evidence
+        less scope:
+          task Stage the scope and re-baseline
+          -> Record decision and residual risks
+        no viable path:
+          task Stop and release the capacity
+          end Programme stopped
+  lane Executive sponsor
+  task Release funds for the next phase
+  end Next phase starts
+```
+[[CAPTION:Figure]] A phase gate that can say pause: who checks, who decides, and where each answer leads.
+
 ---
 
 ## The continuous traceability spine
