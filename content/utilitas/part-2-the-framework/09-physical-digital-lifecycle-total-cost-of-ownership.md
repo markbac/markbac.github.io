@@ -29,6 +29,8 @@ Most people count the first three costs below and forget the other five. The nam
 
 [[CAPTION:Table]] Eight costs that belong on every estimate.
 
+Most people see only the first few.
+
 ```iceberg waterline="The price on the label"
 above: Designing it
 above: Getting ready

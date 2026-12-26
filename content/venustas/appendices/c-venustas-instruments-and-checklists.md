@@ -188,7 +188,7 @@ Score strictly from observed repositories, schematics, CI logs, field returns, a
 | **Q23** | Shared platforms (`TVP`) earn voluntary adoption via speed and low friction | | |
 | **Q24** | Seniors mentor via collaborative critiques & rotating `ADRs` (`Bus Factor >= 3`) | | |
 | **Q25** | Engineers have `3–4 h` daily meeting-free maker blocks on real calendars | | |
-| **Total** | **Band (`0–16` Freezing \| `17–33` Patchwork \| `34–50` Enduring Venustas)** | **`/ 50`** | |
+| **Total** | **Band (`0–16` Freezing \| `17–25` Good in places \| `26–33` Holding together \| `34–50` Built to last)** | **`/ 50`** | |
 | **Q26** | *(Unscored Mirror)* Did my last module/standard leave Year-5 maintainers a plainer, simpler boundary? | — | |
 
 [[CAPTION:Table]] Standalone twenty-five-question Venustas Diagnostic scorecard.

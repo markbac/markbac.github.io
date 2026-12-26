@@ -4,81 +4,118 @@ title: "Chapter 1: The System That Slowly Froze"
 
 # Chapter 1: The System That Slowly Froze
 
-SignalCore-V3 was the most profitable product line in the division.
+SignalCore-V3 was the most successful product in the division.
 
-Launched four years earlier to monitor wayside point-machine motor current, heater health, and cabinet intrusion across regional rail networks, it had passed every delivery gate cleanly and hit its lifecycle business case ahead of plan. Over `45,000` units operated reliably across five infrastructure operators in Britain and northern Europe. Gross margins stood above fifty percent, and sales had a healthy pipeline of three new European rail operators ready to sign.
+It is a small box that sits beside a railway line. It watches the motor that moves the points, checks that the heater works in winter, and raises an alarm if somebody opens the cabinet. After four years there were 45,000 of them, used by five railway operators. It had launched on time. It made a good profit. Three more operators were ready to buy.
 
-Then, in Year 4, a prospective operator asked for what looked on paper like a routine adaptation: adding a dual-channel DC clamp sensor for older electromechanical point machines plus authenticated syslog forwarding to their security operations centre.
+Then one of the three asked for a small addition: a second type of sensor, for older motors, and a secure copy of the alarms sent to their security team.
 
-In Year 1, an adaptation of that size had taken three engineers five weeks.
+In Year 1, a change of that size had taken three engineers five weeks.
 
-When the current engineering team sized the change honestly using conditional three-point estimates, the numbers came back at **`22` weeks (`Optimistic`), `30` weeks (`Most Likely`), and `44` weeks (`Pessimistic`)** - requiring eleven engineers across hardware, firmware, cloud ingestion, and test, plus re-verification across nine existing customer firmware branches.
+This time the team worked it out carefully, and gave an honest range. It would take **22 weeks if all went well, 30 weeks most likely, and 44 weeks if it went badly**. It would need eleven people.
 
-The commercial director stared at the page in disbelief. Nobody was padding the estimate. Nobody was hiding risk. The delivery governance was completely honest - and what it honestly reported was that SignalCore-V3 had quietly frozen solid.
+The commercial director read the page twice. Nobody was exaggerating, and nobody was hiding anything. The product had frozen solid, and this was the first time that anybody had written it down.
 
 ---
 
-## How twenty-nine reasonable Fridays created a prison
+## Nobody did anything stupid
 
-No single reckless shortcut had ruined SignalCore-V3. Every step on the road from five-week agility to thirty-week paralysis had looked pragmatic on the Friday afternoon it was merged.
+It would be easier if there had been one bad decision. There was not. Each step looked sensible on the Friday afternoon when somebody took it.
 
-### Year 2: The variant zoo of `#ifdef` flags
+### Year 2: one small exception
 
-Operator Two needed French-standard heater duty-cycle thresholds and a slightly different cellular heartbeat interval. Rather than factoring operator policy out into a clean capability configuration schema, an engineer under a tight tender window wrapped seventeen lines of C in `#ifdef CUST_OP2_HEATER`. It passed tests and shipped on Friday.
+The second operator wanted the heater to come on at a different temperature. There was a tidy way to do this, which was to make the temperature a setting. It would have taken a few days. The bid was due, so an engineer added a special case: *if this is Operator Two, do this instead.* It worked, and it shipped on Friday.
 
-Over the next twenty-eight months, three PCB component substitutions (driven by ADC and power-supervisor lead times) and eleven regional network deployments across those operators added twenty-eight more conditional compilation flags (`#if defined(HW_REV_C) && !defined(CUST_NORDIC_LP) || defined(LEGACY_MODEM_V2)`).
+It is like a family recipe with a note in the margin: "less salt when Gran visits". One note is no trouble.
 
-Mathematically, twenty-nine boolean compile flags define over half a billion possible source combinations; operationally, twenty-two distinct firmware binaries were actively shipped to factories and field fleets. Fixing a single buffer-framing edge case in the telemetry serialiser now broke compilation on four regional variants nobody had loaded onto a bench in eight months.
+Over the next two years came twenty-eight more. Some were for customers, some for countries, and some for parts that had been swapped when the usual ones ran out. By then there were twenty-two different versions of the software in use. A repair to one of them would break four others, and nobody had looked at those four for eight months.
 
-### Year 3: Leaky seams across hardware, firmware, and cloud
+### Year 3: a wire moves
 
-On hardware Revision C, an electronics engineer moved an over-current fault pin from an interrupt-capable GPIO port onto an `I2C` port-expander chip to free up a UART trace, updating the schematic PDF in a shared network folder without an executable Interface Control Document (`ICD`) check.
+An electronics engineer needed space on the board, and moved one connection. The drawing was updated and saved in a shared folder. Nobody told the software team, because there was no agreed way to do it.
 
-Firmware worked around the lost hardware interrupt by polling the `I2C` bus inside a high-priority `1 ms` motor-current sampling timer. That `I2C` bus happened to share pins with the board temperature sensor. Under `-20 degC` clock stretching, `I2C` transactions occasionally stalled for `1.8 ms`, dropping motor-current samples and skewing the cloud anomaly detector's Fast Fourier Transform (`FFT`) window.
+The software engineers noticed that something had changed, and found a way round it. Their way round made the box lose a few readings in very cold weather. The team that ran the central system noticed odd readings from some boxes. They added a filter to hide them.
 
-Rather than fixing the hardware-firmware seam, the cloud team patched a heuristic spike-filter into the Python ingestion service tied specifically to firmware version strings `3.4.2` through `3.6.1`. Now three separate repositories across electronics, embedded C, and cloud Python were secretly coupled through undocumented timing accidents. Nobody dared touch the motor sampling loop, the `I2C` bus, or the cloud parser without assembling six veterans in a two-hour war-room call.
+Now three teams were joined by a secret that none of them had written down. If one of them changed anything nearby, something broke in another building. Every change needed six people on a call.
 
-### Year 3.5: Shelfware standards and manual regression paralysis
+### Later in Year 3: rules that nobody reads
 
-On paper, the department had a ninety-page Word coding standard and a Mandatory Architecture Design Document template. Neither lived in Git, neither ran automated checks in continuous integration (`CI`), and the design document still showed Revision A's GPIO interrupt pin from three years earlier. Engineers treated both documents as gate-week tax: copy, paste, tick the box, and return to debugging.
+The department had a ninety-page standard and a design document. Both were in a folder. Neither had been opened for months, and the design still showed where the wire used to be.
 
-Meanwhile, because hardware peripheral registers were called directly inside domain calculation files, **zero** motor-diagnostic logic could compile or run on a developer's host laptop. Testing a three-line threshold change required flashing physical hardware on one of two shared lab rigs, waiting four hours in a queue behind twenty-one other variant builds.
+There was no quick way to test a change, either. You had to load it onto a real box, and there were two in the laboratory. The wait was about four hours. So people stopped making small improvements, because each one cost an afternoon.
 
-### Year 4: Cognitive overload and the quiet exit of institutional memory
+### Year 4: two people hold it all
 
-Only two people in the company - Principal Firmware Engineer Claire and Systems Architect Tomas - held the full mental map of which `#ifdef` flags interacted with Revision C's `I2C` bus timing and the cloud version-string filter.
+By now only two people understood the whole thing: Claire, who led the software, and Tomas, who had designed the system.
 
-Consequently, every pull request, every customer support escalation, every factory test failure, and every bid estimate landed on Claire's and Tomas's desks. Their calendars filled with twenty-six hours a week of fragmented thirty-minute "quick alignment calls". Neither had written uninterrupted design work in nine months.
+Every question went to them. So did every fault, every bid and every new starter. They spent twenty-six hours a week on short calls. Neither had done any real design work for nine months.
 
-Four weeks before the new European operator's tender arrived, Tomas accepted a quiet principal role elsewhere. Two weeks later, Claire requested a transfer off SignalCore-V3, telling her director plainly: *"Every change feels like defusing an unmapped minefield blindfolded. I am exhausted."*
+Four weeks before the new customer's request arrived, Tomas quietly took a job elsewhere. Two weeks after that, Claire asked to move to another product. "Every change feels like walking through a minefield without a map," she told her director. "I am exhausted."
 
 ```timeline
-Year 1 | 5 weeks | A typical adaptation | green
-Year 2 | First #ifdef | One operator, one Friday | blue
-Year 3 | Leaky seams | A pin moves, three repositories couple | amber
-Year 3.5 | Shelfware | Four-hour queues for a rig | amber
-Year 4 | 30 weeks | 29 flags, 22 binaries, two people who know | red
+Year 1 | 5 weeks | A normal change | green
+Year 2 | First exception | One customer, one Friday | blue
+Year 3 | A wire moves | Three teams share a secret | amber
+Year 3.5 | Rules unread | Four hours to test anything | amber
+Year 4 | 30 weeks | 29 exceptions, 22 versions, two people who know | red
 ```
 [[CAPTION:Figure]] How SignalCore-V3 froze. The first and last cards are the same size of change.
 
 ---
 
-## Why solid governance and strong margins did not prevent the freeze
+## The warning was there all along
 
-Notice carefully what SignalCore-V3 *already had*:
+The numbers would have told the story, if anybody had plotted them. This is roughly what the same small change would have taken in each year.
 
-- **It had the commitment half of *Firmitas*:** Honest conditional estimates, transparent risk registers, and psychological safety to report the `30-week` reality rather than faking a `6-week` promise.
-- **It had *Utilitas*:** Genuine operational customer worth, strong unit margins, and real market demand.
+```chart type=line title="Weeks to make the same small change" axis="weeks" colours=red values=last
+series: Weeks
+Year 1 | 5
+Year 2 | 8
+Year 3 | 16
+Year 4 | 30
+```
+[[CAPTION:Figure]] Nobody measured it, so nobody saw it. The two middle figures are the team's estimates, made afterwards.
 
-The other half of *Firmitas* had slipped. Book I asks teams to record each shortcut as a debt with a date for repaying it (Chapter 13), and to act when only two people understand a system (Chapter 17). Nobody did either. Both would have raised the alarm years earlier.
+People had felt it. They said things like "that area is a bit tricky", and "ask Claire first". Each remark was a small reading from an instrument that nobody was watching.
 
-But an alarm is not a cure. A debt register can say that twenty-nine flags are a problem. It cannot say what a clean design would look like, or how to get there while still serving customers.
+---
 
-That is the work of ***Venustas***, and SignalCore-V3 lacked it:
+## Why the first two books were not enough
 
-- Its modules were **shallow and leaky** rather than hiding hardware, variant, and protocol secrets behind narrow, timeless interfaces.
-- Its variants grew as an **ad-hoc zoo of preprocessor patches** rather than composable capability primitives.
-- Its standards and documentation **added ceremony friction** instead of living cleanly in code and catching drift automatically.
-- Its socio-technical environment **consumed its best minds as human lookup tables** instead of protecting low cognitive load and shared understanding across the whole team.
+SignalCore had a good deal going for it.
 
-Left untreated, decay turns yesterday's flagship asset into tomorrow's existential liability. Chapters 2 to 4 examine the exact forces that drive that decay, before Chapter 5 sets out the twelve principles that reverse it.
+- **It kept its promises.** The team gave honest estimates, and felt safe to do so. That is *Firmitas*. (Not all of it. Book I also asks you to write down every shortcut, and to act when only two people understand something. Doing either would have sounded the alarm years earlier.)
+- **It was worth having.** Customers wanted it, and it made money. That is *Utilitas*.
+
+But an alarm is not a cure. You can have a perfect list of twenty-nine exceptions and still not know what to do about them. You need to know what a simple version would look like, and how to get there while customers are still using the old one.
+
+That is what this book is about, and what SignalCore lacked:
+
+| What went wrong | What was missing | Where to find it |
+| :--- | :--- | :--- |
+| Every part knew the secrets of the others | Parts that keep their workings to themselves | Chapter 6 |
+| Every customer had a special case | Settings and building blocks in place of exceptions | Chapter 9 |
+| The standards sat in a folder | Guidance that helps while you work | Chapter 13 |
+| Two people carried everything | Shared understanding, and time to think | Chapters 14 to 16 |
+
+[[CAPTION:Table]] Four things that SignalCore lacked, and where this book covers them.
+
+---
+
+## It is not only software
+
+A school adds one exception to its timetable for one good reason, and after ten years nobody can change a lesson. A tax form grows a box each spring. A family business has a filing system that only one aunt understands.
+
+In each case nobody was careless. Each step was small, and each had a reason. Success itself makes this worse, because the more people rely on something, the more they ask of it.
+
+---
+
+## Try it on your own work
+
+1. Pick a small change that you make often. How long did it take three years ago, and how long now?
+2. How many "except when" rules do you have? Who knows them all?
+3. Is there somebody you always have to ask first? What happens when they are on holiday?
+4. Which written rules does nobody read?
+5. When did somebody last make something *simpler*?
+
+Appendix E tells the rest of the story, and how the team put it right. First, Chapters 2 to 4 look at what causes the freezing, and Chapter 5 sets out the twelve principles that prevent it.

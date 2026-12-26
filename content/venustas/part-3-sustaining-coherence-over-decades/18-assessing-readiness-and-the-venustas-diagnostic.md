@@ -4,138 +4,152 @@ title: "Chapter 18: Assessing Readiness and the Venustas Diagnostic"
 
 # Chapter 18: Assessing Readiness and the Venustas Diagnostic
 
-Every engineering team likes to believe its architecture is modular and its standards are sound. Living repositories, lab queues, and engineer calendars tell a more honest story.
+Everybody thinks that their kitchen is tidy, until somebody else tries to find the scissors.
 
-The **Venustas Craft and Coherence Diagnostic** evaluates twenty-five observable properties across five domains (plus an unscored twenty-sixth personal mirror). Score each question strictly from real repositories, schematics, CI logs, and calendars over the **past ninety days**:
-
-- **`2` (Yes - Systemic):** True across active mainlines and protected during schedule pressure.
-- **`1` (Partial - Pockets):** Present in newer components or defended heroically by one or two leads, but absent elsewhere.
-- **`0` (No - Absent or Decaying):** Routine tactical drift, manual queues, or shelfware ceremony dominate.
-
-*(A compact single-table scorecard appears in Appendix C.)*
+It is hard to judge your own work from the inside. You know where everything is, so it all seems simple. This chapter gives you a way to look at it as a stranger would. It has twenty-five questions, in five groups, and one more that you answer in private.
 
 ---
 
-## Domain 1: Deep modules, conceptual integrity, and variants (`Q1–Q5`)
+## How to score it
 
-- **Q1.** Can a newly joined mid-level engineer read the living overview of a core subsystem, open its module header, and explain its invariants and ownership within one hour without summoning its original author?
-  *Evidence check:* Ask your most recent joiner to walk through the last module they modified.
-- **Q2.** Do internal interfaces hide silicon, database, and protocol secrets behind narrow, SI-unit-explicit contracts rather than leaking raw register counts or chatty setup sequences?
-  *Evidence check:* Sample three core headers/interfaces for leaked vendor types or unscaled raw integers.
-- **Q3.** Are customer, regional, and PCB variations driven through clean HAL bindings and validated policy data rather than `#ifdef` customer/board forks scattered across domain code (`0` domain `#ifdef` forks)?
-  *Evidence check:* Count `#ifdef` / `#if defined` directives inside `src/domain` or application directories.
-- **Q4.** Is architectural coherence stewarded by active, bought-in **in-team ARB** practitioners rather than either local anarchy or detached external tribunals?
-  *Evidence check:* Check whether ARB reviewers actively ship/steward code and hardware inside the product stream.
-- **Q5.** Are new languages, frameworks, or major dependencies gated by empirical proof that they solve a real active problem and lower multi-year development + maintenance cost?
-  *Evidence check:* Inspect the ADR for the last major technology addition.
+Look at the **last ninety days**, and at real things: the work itself, the diary, the queue for the test room.
 
----
+| Score | What it means |
+| :-------: | :------------------------------------------------------ |
+| **2** | This is true nearly everywhere, even when we are busy |
+| **1** | It is true in some places, or because one or two people insist on it |
+| **0** | It is rarely true, or it is only true on paper |
 
-## Domain 2: Cross-discipline co-design and physical interfaces (`Q6–Q10`)
+[[CAPTION:Table]] How to score each question.
 
-- **Q6.** Do electronics, mechanical, firmware, and manufacturing leads co-sign pin muxing, interrupt/DMA budgets, thermal paths, and RF keep-outs *before* PCB layout and enclosure CAD freeze?
-  *Evidence check:* Review Gate 1 / Rev A schematic sign-off participants and pin-allocation records.
-- **Q7.** Do production PCBs include firmware-readable hardware revision straps, software-controllable peripheral reset switches, early brown-out interrupts, and accessible `SWO/UART` trace pads?
-  *Evidence check:* Inspect your latest production schematic against those four provisions.
-- **Q8.** Are embedded concurrency and memory deterministic (explicit table-driven state machines, static/pool allocation, non-blocking ISRs, CI-enforced flash/RAM/stack budgets)?
-  *Evidence check:* Check CI build gates for stack/flash budget enforcement and grep for ad-hoc dynamic allocation.
-- **Q9.** Are firmware-to-cloud and inter-MCU wire contracts versioned, schema-generated (`e.g. CBOR / Protobuf`), and backward-compatible across multi-year fleet coexistence?
-  *Evidence check:* Verify whether cloud and firmware can deploy out of lockstep without version-string hacks.
-- **Q10.** Are Design for Manufacture and Test (`DFM / DFT`, `< 45s` factory test) and gloved `< 10m` field serviceability (keyed *poka-yoke* connectors, single-side pogo pads, captive fasteners) engineered in from Phase 1?
-  *Evidence check:* Time an end-of-line factory test and a simulated wet-glove field unit swap.
+Each question says where to look. Ask the newest person on the team to score it as well. Theirs is often the most accurate, because they have not got used to things yet.
+
+The questions suit any team that makes something and has to keep it going. If your work has no physical parts, read "the thing" as your service or your software. Appendix C has the same twenty-five on one sheet, worded for engineers.
 
 ---
 
-## Domain 3: Forensics, tiered verification, and self-explaining diagnostics (`Q11–Q15`)
+## Group 1: Is it simple enough to understand?
 
-- **Q11.** Does the team run periodic `Git` hotspot, temporal-coupling, and author bus-factor forensics to target refactoring where churn meets complexity?
-  *Evidence check:* Name your top three verified change hotspots and any `Bus Factor <= 1` critical modules today.
-- **Q12.** Does `>= 75%` of domain, state-machine, and protocol logic compile and run off-target on a developer laptop in **under five seconds** (`with sanitisers/fuzzing`)?
-  *Evidence check:* Run the local host test command on a fresh clone with target hardware unplugged.
-- **Q13.** Do pull requests execute automated virtual-target / executable `ICD` contract emulators before merge, backed by nightly automated **Hardware-in-the-Loop (`HIL`) physical fault injection**?
-  *Evidence check:* Check when brown-out power ramping and sensor-open fault injection last ran automatically.
-- **Q14.** Are unit/module tests written against public behavioural contracts using stateful fakes rather than brittle internal call-sequence mocks that break during refactoring?
-  *Evidence check:* Inspect five test files for internal private-helper mocking.
-- **Q15.** Do deployed units record persistent post-mortem **Crash Tombstones** (`reset cause, PC/LR, commit SHA, rail mV, last 16 FSM transitions`) and monotonic boundary health counters that eliminate "No Fault Found" guesswork?
-  *Evidence check:* Pull the diagnostic payload from the last three field returns.
+| | Question | Where to look |
+| :------: | :------------------------------------ | :---------------------------- |
+| **Q1** | Can a new person understand one main part within an hour, without asking whoever made it? | Ask your newest colleague to explain one |
+| **Q2** | Does each part do a lot for you while asking you to know very little? | Three joins between parts. What do you need to know to use each one? |
+| **Q3** | Are differences between customers handled by settings, and not by special cases? | Count the "except when" rules |
+| **Q4** | Is the overall design looked after by people who also do the work? | Who reviews it, and what they made last month |
+| **Q5** | Before we adopt something new, do we prove that it solves a problem we have? | The reason written down for the last new tool |
 
----
-
-## Domain 4: Living models, friction-free standards, and AI readability (`Q16–Q20`)
-
-- **Q16.** Do concise C4 Context/Container/Component diagrams-as-code, `arc42` summaries, and `ADRs` live in Git alongside source code, reviewed in PRs and built automatically in CI?
-  *Evidence check:* Compare `/docs` architecture diagrams against current production topology for drift.
-- **Q17.** Are `100%` of code formatting and mechanical static-analysis checks (`clang-format, MISRA/clang-tidy, ruff`) automated pre-review so human PR reviews focus strictly on design clarity and invariants?
-  *Evidence check:* Sample twenty recent PR review threads for manual style/formatting nitpicks.
-- **Q18.** Do engineers genuinely value the organisation's engineering standards because they **reduce daily friction** rather than treating them as audit-week shelfware?
-  *Evidence check:* Ask three working engineers privately when a standard or template last saved them time.
-- **Q19.** Is AI-generated code held to strict line-count austerity, module depth, and human comprehension ownership (every submitting engineer able to explain every invariant)?
-  *Evidence check:* Review recent AI-assisted PRs for verbose pass-through bloat.
-- **Q20.** Are legacy improvements executed via progressive seam + characterisation-test strangler steps on mainline rather than multi-quarter feature-freezing "Big Rewrites"?
-  *Evidence check:* Check how active technical debt/hotspot retirement is being delivered today.
+[[CAPTION:Table]] Group 1. Chapters 6 and 9 cover these.
 
 ---
 
-## Domain 5: Cognitive load, dual systems leadership, and humane focus (`Q21–Q25`)
+## Group 2: Were the parts shaped together?
 
-- **Q21.** Are stream, complicated-subsystem, and platform team boundaries aligned to modular seams so each team's scope fits comfortably inside human working memory?
-  *Evidence check:* Count how many separate repositories/teams must coordinate to ship a typical feature.
-- **Q22.** Across multi-site or distributed locations, do teams hold peer-to-peer end-to-end subsystem ownership rather than ticket-handoff hierarchies?
-  *Evidence check:* Inspect cross-site PRs and `ICD` ownership splits.
-- **Q23.** Do internal developer platforms and HIL tools earn voluntary adoption by being the fastest, lowest-friction path rather than relying on management mandates?
-  *Evidence check:* Ask stream leads whether shared platform tools speed them up or slow them down.
-- **Q24.** Are senior/principal engineers actively mentoring via collaborative boundary critiques and rotating `ADR` authorship (`dual systems thinking`, maintaining `Bus Factor >= 3` on critical subsystems) rather than acting as lone heroic bottleneck fixers?
-  *Evidence check:* Check bus-factor trends and who authored the last five `ADRs`.
-- **Q25.** Do engineers have at least **three to four uninterrupted hours of meeting-free deep work daily**, free from status-readout call sprawl?
-  *Evidence check:* Open the actual calendars of four senior/mid engineers from last week.
+| | Question | Where to look |
+| :------: | :------------------------------------ | :---------------------------- |
+| **Q6** | Do all the people affected agree the hard-to-change choices before they are fixed? | Who was in the room for the last one |
+| **Q7** | Does the thing help you when it goes wrong, with a way to look inside and to restart part of it? | Try it on the latest version |
+| **Q8** | Does it behave in the same way every time, and stay within known limits? | Whether anything checks those limits for you |
+| **Q9** | Can one side of a join change without the other having to change on the same day? | The last time one side was updated alone |
+| **Q10** | Was it designed to be easy to make, fit and repair? | Time somebody doing it, in real conditions |
 
----
-
-## Question 26 (Unscored): The personal mirror
-
-> **Q26.** *Look at the last module, hardware interface, or engineering standard you personally wrote or approved: did you leave behind something plain, clear, and simpler for a stranger to maintain in Year 5 - or did you indulge cleverness, skip host testability, or add ceremony friction?*
+[[CAPTION:Table]] Group 2. Chapters 7 and 8 cover these.
 
 ---
 
-## Progressive rehabilitation and adoption stages
+## Group 3: Can we find problems quickly?
 
-| Diagnostic Score | System Reality | Immediate 90-Day Focus |
-| :--- | :--- | :--- |
-| **`0–16` (Freezing / High Friction)** | `#ifdef` forks, lab bottlenecks, fragmented calendars, departing veterans. | **Stage 1 (Breathing Room):** Carve `3h` daily no-meeting maker blocks; run Git hotspot + bus-factor forensics; extract the `#1` hotspot behind a host-compilable seam (`< 3s` test loop). |
-| **`17–25` (Local Craft Pockets)** | Strong individual modules undermined by leaky cross-discipline seams and manual testing. | **Stage 2 (Co-Design & Seams):** Enforce cross-discipline co-design freezes (PCB/FW/Mech or API/SLO/CI), persistent Crash Tombstones or structured traces, and automated virtual-target / contract tests. |
-| **`26–33` (Living Guardrails)** | Core seams hold, yet variant forks, shelfware standards, or bus-factor concentration remain. | **Stage 3 (Living Spine):** Automate formatting and static analysis (`MISRA`/SAST) in CI, move C4/`arc42`/ADRs into Git, retire `#ifdef` forks into signed policy data, and pair to lift `Bus Factor >= 3`. |
-| **`34–50` (Enduring Venustas)** | Deep modules, fast host tests, automated fault injection, thriving stewards. | **Stage 4 (Multi-Generation Mastery):** Grow next-wave dual-systems principals, audit platform friction quarterly, and compound reusable capability primitives across product generations. |
+| | Question | Where to look |
+| :------: | :------------------------------------ | :---------------------------- |
+| **Q11** | Do we know which few parts cause most of the trouble, from records and not from opinion? | Name the top three, and show how you know |
+| **Q12** | Can one person check most changes at their own desk, in seconds? | Watch somebody do it |
+| **Q13** | Do we test the joins every day, and what happens when things break? | When you last broke something on purpose |
+| **Q14** | Do our checks look at the result, and not at how it was done? | Whether a tidy-up makes them fail |
+| **Q15** | When something fails in use, does it leave enough of a record to explain why? | The last three returns or complaints |
 
-[[CAPTION:Table]] Progressive four-stage Venustas adoption roadmap matched to diagnostic score.
+[[CAPTION:Table]] Group 3. Chapters 10, 11 and 12 cover these.
 
-The same bands, on the 50-point scale:
+---
+
+## Group 4: Do our rules and records help?
+
+| | Question | Where to look |
+| :------: | :------------------------------------ | :---------------------------- |
+| **Q16** | Are the pictures and decisions kept with the work, and still true? | Compare one drawing with the real thing |
+| **Q17** | Do tools do the mechanical checking, so that people can look at what matters? | Your last few reviews. What did people comment on? |
+| **Q18** | Do people like our standards because they save time? | Ask three of them, privately |
+| **Q19** | Can the person who hands in work made with AI explain every part of it? | Ask about a recent piece |
+| **Q20** | Do we improve old things a step at a time, while still using them? | What you improved this quarter, and how |
+
+[[CAPTION:Table]] Group 4. Chapters 13 and 17 cover these.
+
+---
+
+## Group 5: Can people do their best work here?
+
+| | Question | Where to look |
+| :------: | :------------------------------------ | :---------------------------- |
+| **Q21** | Does each team look after something that it can hold in its head? | How many teams a normal change involves |
+| **Q22** | Does each place have something whole of its own to look after? | Who decides, and where they sit |
+| **Q23** | Do people choose our shared tools because they are the easiest way? | What the teams who avoid them use instead |
+| **Q24** | Do senior people help others to grow, so that at least three understand each vital part? | Who wrote the last five decisions |
+| **Q25** | Does everybody get three or four quiet hours on most days? | Open four real diaries from last week |
+
+[[CAPTION:Table]] Group 5. Chapters 14, 15 and 16 cover these.
+
+---
+
+## Question 26: for you alone
+
+> **Q26.** *Think of the last thing that I made or approved. Did I leave it simpler for a stranger to look after in five years? Or did I show off, skip the checking, or add a rule that only makes work?*
+
+Do not score this one. Answer it before you ask anybody else to change.
+
+---
+
+## What your score means
 
 ```segments
 title: Venustas diagnostic score, out of 50
 17 | 0 to 16 | Freezing. Stage 1 | red
-9 | 17 to 25 | Local craft pockets. Stage 2 | amber
-8 | 26 to 33 | Living guardrails. Stage 3 | blue
-17 | 34 to 50 | Enduring Venustas. Stage 4 | green
+9 | 17 to 25 | Good in places. Stage 2 | amber
+8 | 26 to 33 | Holding together. Stage 3 | blue
+17 | 34 to 50 | Built to last. Stage 4 | green
 ```
-[[CAPTION:Figure]] The four score bands and the stage to start with.
+[[CAPTION:Figure]] The four score bands, and the stage to start with.
+
+Find your band, and then read across.
+
+| Score | What it is like | What to do in the next 90 days |
+| :--------- | :--------------------- | :-------------------------------- |
+| **0 to 16** | Special cases everywhere, queues to test anything, and experienced people leaving | **Stage 1: make room.** Protect three quiet hours a day. Find the one part that causes the most trouble. Make that part easy to test |
+| **17 to 25** | Some parts are lovely, but the joins between them are not | **Stage 2: fix the joins.** Bring people together before choices are fixed. Test the joins automatically. Make faults explain themselves |
+| **26 to 33** | The main design holds, but the rules are ignored and a few people know too much | **Stage 3: keep it alive.** Let tools do the checking. Keep the drawings with the work. Replace special cases with settings. Share what people know |
+| **34 to 50** | Simple parts, quick checks, and people who want to stay | **Stage 4: pass it on.** Train the next leaders. Ask each quarter what gets in people's way. Reuse what works |
+
+[[CAPTION:Table]] Four stages. Start with the one that matches your score.
 
 ---
 
-## Carving out an insulated 90-day Venustas pilot
+## Try it on one thing first
 
-When broader organisational culture still equates busy calendars and massive design binders with rigour, launch **Venustas Stage 1** inside one insulated product stream before asking for division-wide policy changes:
+You do not need permission to make one thing better. Choose one, and give yourself ninety days.
 
-1. **Bound one high-churn product stream:** Pick one active revenue-generating product line where slow adaptations and lab or CI bottlenecks are already visible to management.
-2. **Shield maker blocks and `15–20%` rehabilitation capacity:** Cancel redundant status calls for the pilot team to protect `09:00–12:30` deep-work blocks, and ring-fence `15–20%` of sprint capacity (keeping total planned load below `80–85%`) strictly for mainline hotspot rehabilitation.
-3. **Prove value on the `#1` forensic hotspot only:** Leave cold legacy files untouched; carve one narrow interface seam, pin current behaviour with `< 3 s` host characterisation tests, and convert one customer `#ifdef` cluster or tangled service boundary into clean data or contracts while continuing to ship customer features.
-4. **Present Day-90 operational proof:** Show measurable drops in pull-request turnaround time, lab/CI wait queues, escaped defects, and onboarding hours — letting faster, calmer delivery sell Stage 2 across neighbouring streams.
+```steps cols=4
+Choose one thing | Something in use, where changes have become slow and people have noticed | blue
+Make some room | Quiet mornings, and about a day a week for repairs | blue
+Fix the worst part only | Leave the rest alone, and keep serving customers as you go | amber
+Show what changed | Shorter waits, fewer faults and calmer people | green
+```
+[[CAPTION:Figure]] A ninety-day trial.
+
+Measure two or three things before you start, such as how long a change takes and how long people wait to test it. Without a "before", nobody will believe your "after".
 
 ---
 
-## Synchronising diagnostics across the trilogy (90-day sequence)
+## If you are using all three books
 
-Each book's 26-question diagnostic works standalone (all three scored `0–50`), yet architectural rehabilitation stalls immediately if commitments are still fabricated and teams run at `100%` load. Sequence multi-pillar recovery along the structural dependency order:
+Do not start here if your promises are not being kept. When everybody is overloaded, tidying is the first thing to be dropped.
 
-1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured/heroic range (`0–23 / 50`), stabilise **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85% slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct customer field visibility and weekly Cost of Delay) on one insulated pilot first.
-2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: `3-hour` daily maker blocks and `#1` hotspot extraction behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
-3. **Days 181+ (Compound all three pillars):** Advance all three pillars together into Stages 2–4 so delivery honesty, economic clarity, and enduring craft compound into one unified operating habit (Chapter 21).
+Get Stage 1 of *Firmitas* working first, with Stage 1 of *Utilitas* beside it. Begin Stage 1 of this book about three months later. [Chapter 20](../../firmitas/part-3-making-it-stick/20-assessing-readiness-and-adopting-progressively.md) of *Firmitas* sets out the order, in blocks of ninety days.
+
+Chapter 19 covers the problems that none of this will solve.

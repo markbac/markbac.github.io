@@ -6,23 +6,20 @@ title: "Chapter 15: Portfolio Flow, Capital Allocation, and Kill Criteria"
 
 A cook with one oven and five dishes does not put all five in at once. Every dish would come out late, and none would come out right. The cook asks which one is needed first, and what can wait.
 
-Even a perfectly priced product business case fails if it enters an overloaded portfolio where thirty "strategic priorities" fight over the same twelve principal hardware, firmware, and platform engineers.
+Many organisations fill the oven. They look at twenty ideas, find that each one is worth doing, and start all twenty. Six months later everything is late, and everybody is tired.
 
-Most executive teams treat portfolio management as an annual budget-allocation spreadsheet: if twenty initiatives each display a positive Net Present Value (`NPV`) and fit inside total headcount salaries, all twenty get approved onto the roadmap. Six months later, every programme is late, teams are thrashing across four concurrent projects, cross-programme dependencies are missed, and actual capital return collapses.
-
-Utilitas governs the portfolio not as a static list of funded spreadsheets, but as a **capacity-constrained economic flow system**.
+Each idea was good. There were just too many for the people who had to do them. So the question for a leader is not only "Is this worth doing?" It is also "**Is this worth doing now, instead of the other things?**"
 
 ---
 
-## The hidden tax of excess portfolio work in progress (`WIP`)
+## Starting everything finishes nothing
 
-Launching more concurrent initiatives than bottleneck engineering domains can absorb without multitasking destroys portfolio return through three compounding effects:
+Suppose that one team has two projects. Each takes six months, and each will bring in £40,000 a month when it is finished.
 
-1. **Delayed cash inflows across every project simultaneously.** Suppose two independent initiatives each require `6 months` of dedicated effort from a core embedded team and each generate `£40,000/month` in net cash flow once launched.
-   - **Sequenced (`WIP = 1`):** Project 1 ships at Month 6 (earning `6 x £40k = £240k` during Months 7–12); Project 2 ships at Month 12. Year-1 cash generated: **`£240,000`**.
-   - **Run concurrently (`WIP = 2` with realistic `20%` multitasking context-switching loss):** Neither ships at Month 6; *both* slip to Month 14.4. Year-1 cash generated: **`£0`**, plus extra Year-2 delay loss (`-£192,000` combined). Starting Project 2 six months "earlier" cost the business over four hundred thousand pounds and delivered **nothing** sooner.
+- **One at a time.** The first is ready after six months and starts to earn. The second is ready after twelve.
+- **Both at once.** The team moves back and forth, and the switching adds a fifth to the work. Neither is ready until after month fourteen.
 
-```chart type=line title="Cumulative net cash, £k" axis="£k" colours=green,red values=last
+```chart type=line title="Money earned so far, £k" axis="£k" colours=green,red values=last
 series: One at a time, Both at once
 Month 0 | 0 | 0
 Month 3 | 0 | 0
@@ -33,48 +30,106 @@ Month 15 | 480 | 48
 Month 18 | 720 | 288
 ```
 [[CAPTION:Figure]] The same two projects and the same team. By month 18 the gap is £432k.
-2. **Unresolved cross-programme and regulatory dependencies.** When Platform Team A is split across five initiatives, its API or safety-evidence deliverable for Programme B slips silently past its trigger date, idling twenty downstream engineers.
-3. **Starvation of strategic slack.** Hundred-percent portfolio loading leaves zero reserve to respond to an urgent customer opportunity, semiconductor obsolescence notice, or high-CD3 field defect without blowing up three other committed dates.
 
-**Hard governance rule:** Cap active portfolio WIP at the throughput capacity of your **tightest bottleneck skill group** (frequently senior systems/RF/safety/verification leads, never total generic headcount), holding **15–20% unallocated capacity** for unplanned operational friction and rapid discovery spikes.
+Look at the second project. Starting it six months earlier made it *later*. Nobody gained anything, including the person who insisted that it could not wait.
 
-### Managing a shared multi-discipline bottleneck and CapEx/OpEx walls
-
-In multi-product hardware-software divisions, the true constraint is almost never total software headcount — it is a tiny shared specialist pool, such as **two principal RF/EMC and functional-safety engineers serving four active product streams**. If portfolio leadership launches all four programmes simultaneously because each product team has available firmware coders, every hardware spin and safety-case review queues behind those same two specialists, stalling all four launches together. Sequence the shared specialist calendar explicitly by `CD3`, stagger Gate 1 hardware freezes so two PCB EMC pre-compliance runs never collide in the same month, and cross-train one enabling peer per stream to lift the bottleneck deliberately.
-
-Equally, refuse to let **accounting labels (`CapEx` vs. `OpEx`)** distort whole-lifecycle cash flow. Organisations routinely approve an inflated `£400k` capitalised external platform purchase (`CapEx`, amortised over five years on the P&L) while blocking a `£60k` sustaining-engineering cleanup or internal test-rig investment (`OpEx`, hitting this quarter's operating margin). Present portfolio choices on **incremental cash flow and multi-year NPV first** (`Chapter 8`), then let finance classify the approved cash flows cleanly into statutory accounting lines afterward.
+There are two more costs that the chart does not show. When a team is spread thinly, its promises to other teams slip, and they wait too. And when every hour is already spoken for, there is nobody to send when something urgent happens.
 
 ---
 
-## Five economic questions for every portfolio review
+## Find the narrow point
 
-Run monthly or quarterly portfolio governance by exception (focused on triggered risks, dependency dates, and capital reallocation, never passive status readouts) around five questions:
+A bridge with four lanes at each end and one in the middle is a one-lane bridge. Every organisation has a place like that. It is rarely the number of people overall. It is usually two or three people with a skill that everything needs.
 
-1. **What is the current CD3 (`Cost of Delay / Remaining Bottleneck Duration`) of active and queued bets?** Sequence bottleneck capacity so high-CD3 work finishes fast rather than starving inside multi-way splits (Chapter 10).
-2. **What does starting this new initiative today actively displace or delay?** Require every "start" proposal to name explicitly which queued or active initiative gives up capacity and price that displaced Cost of Delay honestly. If executives refuse to name what pauses, they have not prioritised; they have merely wished.
-3. **Are upstream foundations and cross-programme dependencies verified?** Starting full build before Phase 1 value hypotheses, boundary gaps, and regulatory review lead times (`for example, a 24-week wait for an independent safety review`) are cleared turns capital into rework. Manage cross-programme and statutory dependencies as first-class portfolio risks with explicit **trigger dates**.
-4. **Could we survive this one going badly?** If its worst case would break the promises of three others, record that as a risk to the whole portfolio, with a trigger date.
-5. **Has any active initiative breached its pre-agreed kill or pivot criteria?**
+It might be the only electrician, the one lawyer who knows the contracts, or the person who signs off safety. If four projects all need that person in March, then three of them will wait, however many other people you hire.
 
----
-
-## Defeating sunk-cost inertia with pre-committed kill criteria
-
-Stopping a failing programme mid-flight is the hardest emotional act in corporate governance. Without objective rules set *before* egos become attached, sunk spend (`"we already invested £1.1m"`) keeps zombie initiatives alive long after their forward-looking economics turned negative (Chapter 4).
-
-Utilitas neutralises sunk-cost bias by writing **explicit Kill / Re-evaluate Triggers** on the Gate 1 investment sheet before main build starts:
-
-- **Market / Customer Trigger:** *"If binding pilot commitments cover fewer than two of the five hospitals by Week 20, pause the build and re-evaluate."*
-- **Unit TCO / Physics Trigger:** *"If Rev A hardware + factory test + 5-year connectivity TCO exceeds £54/unit at P50 volume with no viable redesign path, halt before production tooling."*
-- **Remaining-Spend NPV Trigger:** Evaluate **forward incremental NPV** from today onward (`ignoring all sunk spend to date`). Whenever remaining cost to finish and support exceeds remaining discounted cash inflows - or yields a far lower return per bottleneck engineer-month than the top queued opportunity - **stopping or pivoting is a governance success, never a personal failure.**
-
-Celebrate teams whose early Phase 1 falsifier spikes kill a weak `£1.8m` idea for `£35,000` in Week 4. Punishing honest bad news guarantees that teams hide broken economics until `£1.8m` is gone.
+1. **Find it.** Ask who everybody is waiting for.
+2. **Count what it can handle.** Run no more work than that.
+3. **Put its work in order.** Use the cost of delay (Chapter 10).
+4. **Keep some room.** Leave 15 to 20 percent of its time free, because surprises will come.
+5. **Make it wider.** Get that person to teach someone else, starting now.
 
 ---
 
-## Matching funding models: one-time projects versus persistent value streams
+## Do not let the label choose
 
-Finally, match how you fund engineering capacity to the economic lifecycle of the asset:
+Accountants sort spending into two kinds. Some is counted as buying something that lasts, and the cost is spread over several years. Some counts as running costs, and hits this year's profit at once.
 
-- **Use bounded project funding** for genuine one-off deliverables: a contracted customer adaptation, a factory migration, or decommissioning a legacy service with a clear completion date.
-- **Use persistent product / value-stream funding** for long-lived revenue platforms and multi-generation product families. Disbanding a cross-disciplinary embedded/cloud team the day Version 1.0 ships destroys the exact domain, customer, and architectural knowledge needed to capture high-margin variants and keep operational TCO low across Years 2 to 8. Fund stable teams against multi-year customer and financial outcomes (`Chapter 16`) rather than recreating project-startup overhead every nine months.
+There are good reasons for this. But it can lead to odd choices. A £400,000 purchase goes through easily, because it is spread over five years. A £60,000 repair that would do more good is refused, because it all falls in this one.
+
+Decide first, using the real money going out and coming in (Chapter 8). Let the accountants put the label on afterwards.
+
+---
+
+## Five questions for each review
+
+Once a month or once a quarter, look at everything together. Do not go round the table asking how each one is doing. Ask these five questions instead.
+
+1. **Is the most urgent work first in the queue?** Check it against the cost of delay.
+2. **If we start this, what stops?** If nobody can name anything, you have not chosen. You have only hoped.
+3. **Is it ready to start?** Check that the big doubts have been tested, and that whoever it depends on knows about it.
+4. **Could we survive this one going badly?** If its worst case would break three other promises, treat it as a risk to everything.
+5. **Has anything reached the point where we said we would stop?**
+
+The second question is the most useful of the five, and the hardest to ask.
+
+---
+
+## Decide in advance when to stop
+
+A climber sets a time to turn round before leaving camp. If they are not at the top by two o'clock, they go down. They choose the time at breakfast, because they know they will not choose well at five to two with the summit in sight.
+
+Projects need the same thing. Once money has been spent and people's names are attached, stopping feels like failure (Chapter 4). So agree the turning point at the start, while everyone is calm. Good ones are easy to check.
+
+| What it is about | An example |
+| :--- | :--- |
+| **Do people want it?** | If fewer than two of the five hospitals have signed by week 20, we pause |
+| **Can we make it for the price?** | If each one costs more than £54 to make and run, we do not order the tools |
+| **Is the rest worth it?** | If finishing will cost more than it will bring in, we stop, whatever we have spent already |
+
+[[CAPTION:Table]] Three turning points that anybody can check.
+
+When a team reaches one, treat it as good news. A team that spends £35,000 to find out that a £1.8m idea will not work has done something valuable. Thank them where others can hear it. If you punish them, the next team will tell you at £1.8m.
+
+---
+
+## Fund the thing, or fund the team
+
+There are two ways to pay for work, and each suits something different.
+
+```compare
+| Fund a project | Fund a team
+Good for | Something that ends: a move, a repair, one contract | Something that goes on: a product, a service
+What you agree | A result and an end date | What should get better, year after year
+What happens at the end | People move on | They keep improving it
+The risk | You lose what they learned | It carries on when it should stop
+```
+[[CAPTION:Figure]] Match the money to the life of the thing.
+
+The common mistake is to pay for a long-lived product as if it were a project. The first version ships, the team breaks up, and everything that it learned leaves with it. A year later a new team starts again.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A company makes medical devices, and has six products under way. Every one of them needs a safety review, and only two people can do it. They work on all six, and each review takes about five months.
+
+The directors ask what would happen if they did fewer. They put the six in order and pause three. One of those had passed its turning point in the spring, and nobody had mentioned it. It is stopped for good.
+
+With three products to think about, a review takes seven weeks. The first launches in time for the year's largest trade show. A third engineer begins to learn the work, for one day a week.
+
+By the end of the year three products are out, and a fourth is nearly ready. The year before, with everything running at once, the company finished one.
+
+---
+
+## Try it on your own work
+
+1. How many things is your team working on? How many did it finish last month?
+2. Who is everybody waiting for?
+3. What did you stop, the last time that you started something urgent?
+4. Which of your projects has a turning point written down?
+5. What would you stop today if nobody would be blamed for it?
+
+Chapter 16 asks how you find out whether the work was worth doing.

@@ -4,87 +4,129 @@ title: "Chapter 16: Governance, Guardrails, and Decision Authority"
 
 # Chapter 16: Governance, Guardrails, and Decision Authority
 
-In most organisations, "governance" evokes either a queue of sign-off hurdles slowing engineering down or a monthly board reviewing traffic-light slides. Both confuse outward ceremony with structural purpose.
+A customer brings back a £12 kettle. The assistant can see that it is broken, and there are plenty more on the shelf. But refunds need the manager, and the manager is in a meeting. Four people are now waiting in the queue behind a kettle.
 
-Governance is **the infrastructure of decision-making**: the explicit design of who decides what, within which boundaries, against what evidence, and with what accountability for consequences. Designed well, governance keeps routine decisions fast and local while ensuring cross-cutting risks receive prompt senior action. Designed badly, it stalls teams in approval queues while leaving real programme hazards unowned.
+The word "governance" makes most people think of something like this: forms, sign-offs, and a monthly meeting about coloured slides. It is really a simple idea. **Governance is how you decide who decides.**
 
----
-
-## Four questions every governance system must answer
-
-At team, programme, and executive levels alike, coherent governance answers four questions without ambiguity:
-
-1. **Who holds decision authority?** Unclear authority splits into two dysfunctions: escalating trivial operational choices to distant boards, or letting teams improvise commercial and cross-boundary commitments locally because senior forums fail to decide.
-2. **Within which constraints?** Autonomous authority always operates inside explicit boundaries - architectural, quality, commercial, and regulatory. Clear constraints liberate speed rather than restricting it.
-3. **Against what objective evidence?** Decisions rest on verifiable engineering state, never polished narrative assertions. Saying *"integration testing is on track"* is a narrative; reporting *"23 of 31 system scenarios pass on v1.0 hardware, 6 fail with root causes logged in Issue I-012, and 2 await rig calibration"* is evidence proportionate to decision risk.
-4. **With which single named owner?** Committees can advise, review, and challenge, yet every binding decision requires one named person accountable for its outcome - including decisions made by deferral or inaction.
+Done well, it lets most choices be made quickly by the people nearest to them, and brings the few dangerous ones to somebody senior in time. Done badly, it does the opposite. Small things wait for weeks, and the big risk belongs to nobody.
 
 ---
 
-## Guardrails by default; gates only where irreversibility demands them
+## Four questions to answer
 
-A shop can handle refunds in two ways. It can call the manager for every one, while the queue grows. Or it can say that any assistant may refund up to £50, and only larger amounts need the manager. The first is a gate. The second is a guardrail.
+For any decision that matters, you should be able to answer four questions.
 
-Firmitas strongly favours **guardrails over gates** wherever risk profile allows.
+| Question | What goes wrong without an answer |
+| :--- | :--- |
+| **Who decides?** | People wait for permission that nobody can give, or two people decide differently |
+| **Within what limits?** | People guess at what is allowed. The careful ones do too little and the bold ones too much |
+| **Based on what?** | The best speaker wins |
+| **Who answers for it?** | When it goes wrong, a committee did it |
 
-- A **gate** halts forward progress until an external forum reviews a submission pack and grants permission. Gates are justified only at genuinely high-consequence, irreversible commitment boundaries - releasing PCB manufacturing tooling, entering formal certification testing, or authorising fleet deployment - or where safety regulations legally mandate independent sign-off. Overusing gates turns engineers into permission-seekers and floods boards with routine work.
-- A **guardrail** defines the safe operating envelope inside which teams act immediately without asking permission, escalating only when new evidence suggests stepping outside the envelope.
+[[CAPTION:Table]] Four questions, and the price of leaving each one open.
 
-Firmitas establishes explicit guardrails across four dimensions:
+The third question deserves care. "It's going well" is a feeling. "We have tried 31 cases, 23 work, 6 fail for reasons we know, and 2 are still to be tried" is something that you can act on. Ask for the second kind.
 
-- **Architectural guardrails:** Subsystem boundaries, versioned ICDs, resource budgets (power, memory, latency), and baseline ADRs. Inside those seams, teams design freely; crossing or revising a seam triggers lightweight architectural review.
-- **Quality guardrails:** Non-negotiable Definitions of Done, automated verification thresholds, static analysis rules, and peer review standards that do not bend quietly as release dates approach.
-- **Commercial and scope guardrails:** Clear thresholds separating minor implementation trade-offs from contractual scope, unit-cost, or schedule changes requiring sponsor sign-off.
-- **Regulatory guardrails:** Explicit identification of safety-classified modules or assurance artefacts requiring independent verification under standards such as IEC 61508, IEC 62304, ISO 26262, BS EN 50716 / 50129, or DO-178C.
-
-Where mandatory regulatory gates apply, continuous engineering traceability (Chapters 14 and 15) produces the required evidence steadily during build so the formal gate verifies living proof rather than triggering a six-week document-assembly scramble.
-
----
-
-## In-team Architecture Review Boards (ARBs) over ivory-tower tribunals
-
-As organisations grow across multiple teams, a common reflex is creating a centralised Architecture Review Board composed of Enterprise or Chief Architects removed from day-to-day delivery. Teams book a calendar slot weeks ahead, prepare bespoke slide decks for reviewers unfamiliar with the subsystem's constraints, and receive either superficial rubber stamps or detached mandates they quietly work around.
-
-Firmitas replaces external tribunals with **in-team, peer-led Architecture Review Boards**.
-
-An effective ARB operates inside the active delivery structure rather than above it:
-
-- **Composed of bought-in practitioners:** Chaired by the programme's lead or principal architect alongside the senior discipline leads (hardware, firmware, software, verification, operations) actively building and operating the system, inviting specialist peers only when a specific domain warrants outside eyes.
-- **Triggered by clear guardrails, not calendar bureaucracy:** Convened promptly - asynchronously via pull request for straightforward ADRs, or in a focused forty-five-minute technical session for cross-discipline trade-offs - whenever a decision alters a shared ICD, introduces an external dependency, shifts risk across subsystems, or incurs deliberate strategic debt.
-- **Focused on documenting *what* and *why*:** The output of an ARB is never a slide deck; it is a concise, version-controlled ADR recording the context, options weighed, trade-offs accepted, and revisit conditions so institutional memory stays intact.
-- **Coaching and alignment over policing:** Because every reviewer lives with the integration and operational consequences of the architecture, reviews sharpen technical thinking, align cross-discipline assumptions early, and spread architectural capability across the team.
-
-Leaders running four or more concurrent programmes often raise a fair objection: *without a central board, how do we prevent local groupthink or architectural divergence across sibling products?* Firmitas solves cross-programme coherence without recreating an ivory-tower tribunal through two lightweight mechanisms: **rotating one guest principal reviewer from a sibling product stream** onto major boundary ADRs, and holding a **monthly sixty-minute cross-programme principal forum** focused strictly on shared platform interfaces, common safety/security guardrails, and diverging vendor choices. Authority stays close to delivery while cross-programme learning stays sharp.
+On the fourth question, a group can advise, and should. But one named person should own each decision. Deciding to wait is a decision too, and somebody should own that as well.
 
 ---
 
-## Scaling governance without central bottlenecks
+## Use guardrails where you can, and gates where you must
 
-Beyond architecture, the same structural rule scales programme governance across large multi-stream deliveries: **replicate clear boundaries and local authority rather than centralising routine approvals**.
+The kettle shop has two ways to handle refunds. It can call the manager for every one. Or it can say that any assistant may refund up to £50, and only larger amounts need the manager.
 
-Management by exception (Chapter 10) connects the layers cleanly:
+The first is a **gate**. Everything stops until somebody says yes. The second is a **guardrail**. You are free to move, as long as you stay inside it.
 
-- **Teams** govern daily execution, local risks, and component quality inside agreed guardrails.
-- **Programme forums and in-team ARBs** govern cross-team interfaces, trigger-breaching risks, active issues, and Phase Gates 1–3.
-- **Executive and portfolio forums** govern cross-programme dependencies, capital allocation, contractual trade-offs, and strategic risk appetite.
+```compare
+| Gate | Guardrail
+What it does | Stops you until someone agrees | Lets you go, within limits
+Who decides | Somebody above you | You do
+What it costs | Waiting, every time | Thinking once, when you set the limit
+When to use it | It cannot be undone, or the law requires it | Everything else
+```
+[[CAPTION:Figure]] Two ways to stay safe. Most organisations have too many of the first.
+
+Gates are right for a few things. Ordering the steel is one, and opening the doors to the public is another. If you use them for everything, the board drowns in small matters and misses the large one. Worse, people get used to asking, and stop thinking.
+
+Guardrails need more thought at the start. They usually come in four kinds:
+
+- **Design.** Here is how the parts join. Do what you like inside your own part. Ask before you change a join.
+- **Quality.** Here is what "finished" means. It does not change when the date gets close.
+- **Money and scope.** You may decide up to this amount. Beyond it, ask the sponsor.
+- **Law and safety.** These particular items need an independent check, every time.
+
+A good guardrail can be written in a sentence, and everyone can say which side of it they are on.
+
+---
+
+## Let the people who do the work review the work
+
+Some organisations send every important design to a central panel. The team books a slot three weeks ahead and prepares slides. The panel has forty minutes to understand a year's work. It either nods, or gives an instruction that the team quietly ignores.
+
+The panel members may be very good. They are just too far away, and they will not have to live with the result.
+
+Hold the review inside the team instead. Bring together the senior person from each kind of work involved, and invite an outsider when you need special knowledge. Engineers call this an **in-team architecture review board**, or ARB. A few rules keep it useful.
+
+- **Meet when something needs deciding**, not because it is Thursday. A change to a join, a new supplier or a planned shortcut are all good reasons.
+- **Match the effort to the decision.** Many can be settled in writing. A hard one may need forty-five minutes around a table.
+- **Write down the decision and the reason** (Chapter 13). Nobody needs slides.
+- **Help, and do not police.** The aim is a better design and a team that has learned something.
+
+There is a fair objection. If every team reviews its own work, the teams may drift apart, or agree with themselves too easily. Two light habits deal with that. Invite one guest from another team to the big decisions. And bring the senior people from every team together for an hour each month, to talk only about what they share.
+
+---
+
+## Pass up the exceptions, and only those
+
+When an organisation grows, the instinct is to pull decisions towards the middle. The middle then becomes the slowest part. It works better to make the limits clear and keep the decisions where they are.
 
 ```pyramid
-Executive | | Few decisions: capital, contracts, risk appetite | #534AB7
-Programme and ARB | | Some decisions: interfaces, triggers, gates | blue
-Teams | | Most decisions: daily work inside guardrails | green
+Leaders | | A few decisions: money, contracts, how much risk to take | #534AB7
+The whole job | | Some decisions: joins between teams, large risks, gates | blue
+Teams | | Most decisions: daily work inside the guardrails | green
 ```
-[[CAPTION:Figure]] Most decisions stay with teams. Only exceptions travel upwards.
+[[CAPTION:Figure]] Most decisions stay with the teams. Only the exceptions travel up.
+
+Say in advance what counts as an exception. A date slips by more than two weeks, or a cost passes a certain figure. Then nobody has to be brave to raise it. The rule raises it for them (Chapter 10).
+
+The answer has to come back down quickly. A team that passes up a decision and waits a month will not do it again.
 
 ---
 
-## Spotting and dismantling governance theatre
+## How to spot a performance
 
-Governance theatre occurs whenever rituals survive after their decision-making function has died. Five warning signs expose it immediately:
+Sometimes the meetings and forms survive after the deciding has stopped. Everybody still turns up and plays a part. Here are five signs.
 
-1. Phase gates pass 100 percent of submissions regardless of open defects or unretired assumptions.
-2. Risk registers grow longer each month while red items rarely close through executive action.
-3. Programme board meetings end with action items solely for engineers to write more reports, and zero decisions taken by board members.
-4. External review boards mandate patterns without owning the schedule or operational cost they impose.
-5. Pre-audit preparation requires weeks of archaeological document reconstruction.
+1. Every gate says yes, whatever the evidence.
+2. The list of risks gets longer, and nothing on it is ever closed.
+3. The board meets for two hours, and the only actions are for other people to write more reports.
+4. A panel gives instructions, and never pays for what they cost.
+5. Before every audit, people spend weeks recreating records.
 
-Adding another committee never cures governance theatre. Reconnecting authority to evidence, stripping out ceremonial sign-offs, and insisting every forum produce owned decisions makes good governance almost invisible in daily flow - felt by teams simply as clear boundaries and fast unblocking when escalations arise.
+Adding a committee will not help. Take each meeting in turn and ask what it decided last month. If the answer is nothing, stop holding it, and see who notices.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A firm makes lifts. Every change to a drawing goes to a central design office, which takes twelve working days. Most changes are tiny. In one month the office approves 140, and questions three.
+
+The firm looks at those three. All of them touched the brakes or the doors. So it writes one rule: anything that affects the brakes or the doors goes to an independent engineer, every time. Everything else is decided by the site team, with a second person's name on it.
+
+Now most changes take a day. The independent engineer sees about ten a month in place of 140, and has time to read them properly. In the second month that engineer finds a fault in a door design that would probably have been missed in the pile.
+
+There is less checking than before, and the lifts are safer.
+
+---
+
+## Try it on your own work
+
+1. Name three decisions that are waiting today. Who can make each one? Do they know?
+2. Which of your approvals has never said no? What would happen if you removed it?
+3. Write one guardrail for your team in a single sentence.
+4. Ask three people separately which decisions are theirs to make. Do the answers match?
+5. What did your last board meeting decide?
+
+Good governance is quiet. People know what they may do, and help arrives quickly when they ask for it. Chapter 17 looks at the people themselves.

@@ -46,6 +46,7 @@ Ensure that no change reaches a protected branch without independent review and 
 | Change type | Reviewer focus |
 |-------------|----------------|
 | Firmware logic | Correctness against the requirement, error handling, resource use, concurrency, tests |
+| Schematic and board layout | Power sequencing, decoupling, interrupt pin choice, EMC return paths and factory test access, reviewed with firmware and manufacturing before release to fabrication |
 | Hardware access | Register use, timing, errata, isolation behind the abstraction layer |
 | Build and pipeline | Reproducibility, gate integrity, secrets, blast radius |
 | Interfaces | Compatibility, versioning, contract tests, documentation |
