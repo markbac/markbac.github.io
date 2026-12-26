@@ -42,6 +42,7 @@ flowchart LR
         D1["Firmitas<br>Load-bearing base"] --> D2["Utilitas<br>Economic worth"] --> D3["Venustas<br>Enduring form"]
     end
 ```
+[[CAPTION:Figure]] The order in which you need the three books, and the order in which they depend on each other.
 
 Where *Firmitas* owns governance, decision authority, and human accountability, and *Utilitas* owns customer worth and lifecycle economic pricing, *Venustas* goes inside the engineering craft itself: deep modules, cross-discipline co-design, variant primitives, forensics, living Docs-as-Code models, and low-cognitive-load stewardship (with consolidated AI rules in the companion [AI Engineering Playbook](../ai-playbook/index.md)).
 

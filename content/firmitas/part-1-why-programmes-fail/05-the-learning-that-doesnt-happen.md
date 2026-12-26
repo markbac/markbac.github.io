@@ -85,6 +85,7 @@ flowchart TD
     style G fill:#EEEDFE,stroke:#534AB7,color:#26215C
     style H fill:#E1F5EE,stroke:#0F6E56,color:#04342C
 ```
+[[CAPTION:Figure]] How each misdiagnosed failure makes the next one more likely.
 
 The compounding effect has a specific character that is worth understanding. It is not rapid. An organisation does not lose its engineering capability in one programme or two. The erosion is slow enough that it is not visible as a trend until it has been running for some time. Individual programmes fail for specific, identifiable reasons. The pattern connecting those reasons - the same misattribution, the same wrong lesson, the same tightening of control, the same erosion of trust - becomes visible only when someone looks across multiple programmes rather than within each one.
 

@@ -41,6 +41,7 @@ flowchart LR
         D1["Firmitas<br>Load-bearing base"] --> D2["Utilitas<br>Economic worth"] --> D3["Venustas<br>Enduring form"]
     end
 ```
+[[CAPTION:Figure]] The order in which you need the three books, and the order in which they depend on each other.
 
 *Utilitas* comes **first on the calendar** when framing a product or bid, while resting structurally on *Firmitas* (so delivery estimates hold) and handing off to *Venustas* (so multi-year maintenance cost does not erase margin). Where cross-cutting mechanics such as ADRs, ICDs, deliberate debt, or AI governance intersect with economics, this book states the interface cleanly and focuses strictly on **economic pricing and customer worth** (with consolidated AI rules in the companion [AI Engineering Playbook](../ai-playbook/index.md)).
 

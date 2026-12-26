@@ -32,6 +32,7 @@ flowchart TD
     style PL fill:#E6F1FB,stroke:#185FA5,color:#0C447C
     style EN fill:#FAEEDA,stroke:#854F0B,color:#633806
 ```
+[[CAPTION:Figure]] Four kinds of team, and how each one supports the product team.
 
 1. **Stream-aligned product or domain teams:** Cross-disciplinary teams (`typically 5 to 9 engineers`) owning an end-to-end customer or subsystem capability slice from sensing interface to operational telemetry, empowered to ship improvements without constant cross-department handoffs.
 2. **Complicated-subsystem teams:** Used *sparingly* where deep specialist mathematics, physics, or statutory rigour would overwhelm a general stream team - for instance, a dedicated `SIL 2 / DAL B` safety-kernel group, wideband acoustic DSP core, or high-voltage/RF hardware module - delivering a **deep module behind a rock-solid `ICD` and emulator** (`Chapters 6 and 11`).

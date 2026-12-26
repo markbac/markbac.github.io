@@ -50,6 +50,7 @@ flowchart LR
     style RV fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style OUT fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
 ```
+[[CAPTION:Figure]] The three phases of the delivery shell, and the gates between them.
 
 Each phase establishes the structural conditions for the next, while verification, risk retirement, and operational feedback run continuously across all three.
 
@@ -128,6 +129,7 @@ flowchart TD
     style INT3 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
     style INT fill:#FAEEDA,stroke:#BA7517,color:#412402
 ```
+[[CAPTION:Figure]] Each discipline works at its own pace, and they meet at planned integration points.
 
 - **Natural stream cadences:** Electronics progresses through schematic, layout, prototype, and engineering sample builds; firmware moves from host emulators and dev kits onto prototype silicon; software iterates rapidly against versioned APIs and emulators.
 - **Event-driven integration checkpoints:** Integration happens the week early dev kits or v0.1 boards land on the bench - testing real register maps, real power rails, and real payloads early enough to catch PCB or protocol faults before v1.0 spin.
@@ -220,5 +222,6 @@ flowchart TB
     style BC fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
     style TE fill:#EAF3DE,stroke:#3B6D11,color:#173404
 ```
+[[CAPTION:Figure]] The traceability spine, from operational need to evidence.
 
 Maintaining this spine continuously eliminates pre-audit archaeology, makes change impact immediate, and ensures every engineering team sees how its daily decisions serve the operational outcome.

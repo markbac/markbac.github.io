@@ -22,6 +22,7 @@ flowchart TD
     style U fill:#E1F5EE,stroke:#0F6E56,color:#085041
     style V fill:#EEEDFE,stroke:#534AB7,color:#3C3489
 ```
+[[CAPTION:Figure]] What each pillar gives to the others.
 
 - ***Utilitas* + *Venustas* without *Firmitas* -> Fragile Idealism:** You identify a real customer problem and sketch a clean architecture, yet miss commitments predictably through reverse-engineered dates, passive risk registers, and hundred-percent-loaded teams.
 - ***Firmitas* + *Venustas* without *Utilitas* -> Profitless Precision:** You deliver cleanly architected systems right on schedule that fail gloved operators in the rain, shoehorn the wrong economics, or polish commodity internals long past "good enough".
@@ -57,6 +58,7 @@ flowchart LR
     style L2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
     style L3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
 ```
+[[CAPTION:Figure]] Adopting the three books over the first six months and beyond.
 
 - **First 90 days:** Stabilise *Firmitas* Stage 1 alongside *Utilitas* Stage 1 on one bounded value stream. Honest conditional estimates, trigger-dated risks, protected sub-85% slack, direct field visibility, and weekly Cost of Delay stop the immediate bleeding and prove calmer predictability to leadership.
 - **Second 90 days:** Once commitments hold and slack is real, layer *Venustas* Stage 1 (*Breathing Room*: `3-hour` daily maker blocks and `#1` hotspot extraction behind fast host tests) while expanding *Firmitas* and *Utilitas* to Stage 2.

@@ -91,6 +91,8 @@
 \titleformat{\section}{\normalfont\sffamily\LARGE\bfseries\color{lgblue}}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalfont\sffamily\Large\bfseries\color{lgblue}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\normalfont\sffamily\large\bfseries\color{lgaccent}}{\thesubsubsection}{0.6em}{}
+% The chapters carry their own numbers ("Chapter 9: ..."), so LaTeX adds none
+\setcounter{secnumdepth}{0}
 \titlespacing*{\section}{0pt}{1.4em}{0.6em}
 \titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
 \titlespacing*{\subsubsection}{0pt}{0.9em}{0.4em}
@@ -160,6 +162,18 @@ $endif$
 \setlength{\parskip}{0.5em}
 \setlength{\parindent}{0pt}
 
+% The landing page has a list of links headed "Contents", for the website. The PDF has its own contents list, with
+% page numbers, so the landing page's heading and table are left out here: everything from the heading to the end of
+% the table that follows it.
+\makeatletter
+\let\booksubsection\subsection
+\def\bookcontents{Contents}
+\long\def\bookskiplist#1\endhead#2\end#3{}
+\long\def\bookheading#1{\def\booktitle{#1}%
+  \ifx\booktitle\bookcontents\expandafter\bookskiplist\else\booksubsection{#1}\fi}
+\def\subsection{\@ifnextchar\bgroup\bookheading\booksubsection}
+\makeatother
+
 \begin{document}
 
 % ---------------------------------------------------------------------------
@@ -179,6 +193,7 @@ $endif$
 \newpage
 $if(toc)$
 {\hypersetup{linkcolor=lgblue}
+\setcounter{tocdepth}{2}% parts and chapters only
 \tableofcontents}
 \newpage
 $endif$

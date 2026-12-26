@@ -92,6 +92,7 @@ flowchart TD
     style V3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style V4 fill:#FAEEDA,stroke:#BA7517,color:#633806
 ```
+[[CAPTION:Figure]] Four levels of requirement, each with the test that verifies it.
 
 - **Level 1 (Contractual / Operational):** High-level stakeholder needs and regulatory standards. Essential anchors, never directly codeable on their own.
 - **Level 2 (System):** Black-box behaviours, performance bounds, and day-two operational capabilities of the integrated system.

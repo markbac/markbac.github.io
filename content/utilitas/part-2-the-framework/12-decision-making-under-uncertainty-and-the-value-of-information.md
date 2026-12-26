@@ -57,6 +57,7 @@ flowchart LR
     style SP fill:#E6F1FB,stroke:#185FA5,color:#0C447C
     style PASS fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
+[[CAPTION:Figure]] The decision with and without the test.
 
 Calculate the expected outcome **with the spike**:
 

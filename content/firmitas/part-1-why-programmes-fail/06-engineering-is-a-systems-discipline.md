@@ -37,6 +37,7 @@ flowchart TD
     style F fill:#E6F1FB,stroke:#185FA5,color:#0C447C
     style PR fill:#EEEDFE,stroke:#534AB7,color:#3C3489
 ```
+[[CAPTION:Figure]] Three layers. Each one constrains the layer below and learns from it.
 
 The ordering is strict: philosophy constrains framework, and framework constrains process. Copying Firmitas templates while compressing three-point estimates or turning gate reviews into rubber-stamping rituals produces compliance theatre, not delivery solidity.
 
