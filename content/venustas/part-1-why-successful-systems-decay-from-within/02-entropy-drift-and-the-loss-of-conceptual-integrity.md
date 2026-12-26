@@ -59,16 +59,16 @@ It does not need a dictator. A few agreed rules are enough, if the people who do
 
 The fastest way to lose your way is to be popular.
 
-A sandwich shop starts with one sandwich. A regular wants it without butter, so the shop adds that to the menu. Another wants brown bread. Two years later there are twenty-five sandwiches on the board, each with its own name and its own instructions. New staff take a month to learn them.
+A school runs one trip a year, and has one permission form for it. The trip is popular, so there are soon more. The swimming trip needs a line about medicines, so somebody copies the form and adds one. The trip to France needs a line about passports. Two years later there are twenty-five forms in the folder, each with its own name and its own instructions. New staff take a month to learn them.
 
-Then somebody looks at the board properly.
+Then somebody looks at the folder properly.
 
 ```mermaid
 flowchart LR
-    Z["What the board says<br>25 special<br>sandwiches"] -->|"Look for what<br>really differs"| B["Which bread?"]
-    Z --> F["Which filling?"]
-    Z --> S["Which sauce?"]
-    B --> O["One simple<br>order form"]
+    Z["What is in the folder<br>25 special<br>forms"] -->|"Look for what<br>really differs"| B["Where to?"]
+    Z --> F["How long?"]
+    Z --> S["What risks?"]
+    B --> O["One simple<br>form"]
     F --> O
     S --> O
 
@@ -80,7 +80,7 @@ flowchart LR
 ```
 [[CAPTION:Figure]] Twenty-five special cases turn out to be three questions.
 
-There were never twenty-five sandwiches. There were three choices. The shop can now make sandwiches that are not on the board, and new staff learn the job in a day.
+There were never twenty-five forms. There were three questions. The school can now plan a trip that nobody has thought of yet, and new staff learn the job in a day.
 
 Most collections of special cases hide something like this. It is hard to see from the inside, because the cases arrive one at a time and each has a customer's name on it. Chapter 9 is about finding it.
 
@@ -90,9 +90,9 @@ Most collections of special cases hide something like this. It is hard to see fr
 
 SignalCore, from Chapter 1, went the same way. By Year 4 the software had twenty-nine exceptions, many of them named after a customer or a country.
 
-Underneath, there were only three things that differed: how often it took a reading, which type of sensor it had, and how it sent the results. Three settings would have covered every customer so far, and the next one too.
+Underneath, only two things differed. One was a handful of numbers, such as when to turn the heater on. The other was which version of the circuit board was inside. A few settings would have covered every customer so far, and the next one too.
 
-The team could have found that in Year 2, when there was one exception. By Year 4 it needed weeks.
+The team could have found that in Year 2, when there was one exception. By Year 4 it needed months.
 
 ---
 

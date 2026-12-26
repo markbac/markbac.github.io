@@ -46,7 +46,7 @@ It might be the only electrician, the one lawyer who knows the contracts, or the
 1. **Find it.** Ask who everybody is waiting for.
 2. **Count what it can handle.** Run no more work than that.
 3. **Put its work in order.** Use the cost of delay (Chapter 10).
-4. **Keep some room.** Leave 15 to 20 percent of its time free, because surprises will come.
+4. **Keep some room.** Leave at least a fifth of its time free, because surprises will come.
 5. **Make it wider.** Get that person to teach someone else, starting now.
 
 ---

@@ -80,7 +80,7 @@ Services need this as well. Ask how a customer puts right a wrong address, or ho
 
 A team designs a small wireless sensor for pumps. Its aerial works well in the office, where the sensor sits on a wooden desk. Then the first units are bolted to iron pump housings, and many go silent. Metal close to an aerial changes how it behaves, so the design that passed every test was tuned for a desk.
 
-The remedy was simple but late: test on a pump from the start, and keep a gap between the aerial and the metal. Nobody had lacked the skill. They had tested the product somewhere it would never be used.
+The remedy was simple but late: test on a pump from the start, and keep a gap between the aerial and the metal. The team had the skill. It had tested the product somewhere it would never be used.
 
 ---
 

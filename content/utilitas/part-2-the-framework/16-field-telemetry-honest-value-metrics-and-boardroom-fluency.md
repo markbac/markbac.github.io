@@ -36,7 +36,7 @@ Keep one other thing separate. How well the work is *going* and whether it is *w
 
 A school is judged on exam results. It quietly stops entering the weaker pupils. The results go up.
 
-Nobody was wicked. They did what the number asked. The economist Charles Goodhart noticed this pattern, and it is often put this way: **when a measure becomes a target, it stops being a good measure.**
+The school did what the number asked. The economist Charles Goodhart noticed this pattern, and it is often put this way: **when a measure becomes a target, it stops being a good measure.**
 
 You still need targets. The answer is to give each one a partner that would show the damage.
 

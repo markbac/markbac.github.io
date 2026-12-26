@@ -24,7 +24,7 @@ He has not stopped caring. When people are given impossible dates, shortcuts bec
 
 ## 2. Nobody needs it
 
-A team spends four months building a wonderful booking system for a village festival. It is elegant and easy to maintain. It will be used for one weekend. Nobody has asked whether people want to book at all, and most of them just turn up.
+A team spends four months building a wonderful app for an office move. It is elegant and easy to maintain. It will be used for one weekend. Nobody has asked whether people want it at all, and most of them just stick a label on their desk.
 
 Something can be beautifully made and still be a waste. It is easy to miss this, because making a thing well feels like doing good work.
 
@@ -34,7 +34,7 @@ Something can be beautifully made and still be a waste. It is easy to miss this,
 
 ## 3. The people keep being replaced
 
-A restaurant changes its whole kitchen staff every year to save money. It has excellent recipe cards. The food still gets worse, because the cards cannot say everything.
+A theatre replaces its whole stage crew every year to save money. It has excellent notes for every show. The scene changes still get slower, because the notes cannot say everything.
 
 Good records help a new person to learn faster. They do not replace someone who has seen the thing go wrong three times and knows what it sounds like. If an organisation treats experienced people as a cost to be cut, it is throwing away what this book tries to protect.
 

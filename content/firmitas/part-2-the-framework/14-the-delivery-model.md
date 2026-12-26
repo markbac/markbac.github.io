@@ -175,9 +175,9 @@ A company is making a water meter that sends its own readings. The case takes te
 
 In the first phase, the team worries about one thing: will the signal get out of a metal pit in the pavement? They test it in week two with a borrowed radio. It does not. They move the aerial into the lid, on paper, at almost no cost.
 
-At Gate 1 the board asks who will replace the batteries. Nobody has asked the crews. The board says "not yet", and the gate moves by two weeks. The crews explain that they wear thick gloves, and the lid design changes again.
+At Gate 1 the board asks who will replace the batteries. Nobody has asked the crews. The board says "not yet", and the gate moves by two weeks. The crews explain that the pits flood every winter. The batteries move up into the lid beside the aerial, and its design changes again.
 
-After that, the parts meet every six weeks. The last phase finds two small faults. The gate that said no cost two weeks. Finding out about the gloves after the moulds were cut would have cost ten.
+After that, the parts meet every six weeks. The last phase finds two small faults. The gate that said no cost two weeks. Finding out about the floods after the moulds were cut would have cost ten.
 
 ---
 

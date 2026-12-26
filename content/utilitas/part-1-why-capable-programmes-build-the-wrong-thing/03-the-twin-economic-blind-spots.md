@@ -50,7 +50,7 @@ Faults appear | And each side blames the other | red
 ```
 [[CAPTION:Figure]] Each side's sensible reaction confirms what the other side feared.
 
-Nobody in the circle is being foolish. The manager who refuses time for tidying remembers six months of tidying that nobody could see. The engineer who hides the tidying in another job remembers being promised time for it, three times.
+Everybody in the circle has a reason. The manager who refuses time for tidying remembers six months of tidying that nobody could see. The engineer who hides the tidying in another job remembers being promised time for it, three times.
 
 More meetings will not break the circle. Each side will only explain the other's fault again.
 

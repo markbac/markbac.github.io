@@ -82,9 +82,9 @@ Then add three lines underneath.
 - **The biggest guess:** which one could sink it?
 - **What we will do about that guess** before we spend the rest:
 
-### The working for the sensor in Chapter 8
+### The working for the scanner in Chapter 8
 
-This is the invented sensor from the end of Chapter 8, at a discount rate of 12%. The same number is sold each year for five years.
+This is the invented scanner from the end of Chapter 8, at a discount rate of 12%. The same number is sold each year for five years.
 
 | | Poor | Likely | Good |
 | :------------------------------------- | --------: | --------: | --------: |

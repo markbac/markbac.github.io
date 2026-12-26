@@ -148,7 +148,7 @@ A team is building a door-entry system for flats. The card reader comes from a n
 
 To show the client a working door in week eight, the team skips the part that handles a power cut. They write the shortcut down. It will take two weeks to put right, the date is week fourteen, and the client's project manager signs for it.
 
-In week ten the reader fails in the cold. The team swaps it for another make in six days, because only one part has to change. In week eleven the client asks for a phone app. The team prices it at seven weeks, and offers it in the next version.
+In week ten the company that makes the reader goes out of business. The team swaps it for another make in six days, because only one part has to change. In week eleven the client asks for a phone app. The team prices it at seven weeks, and offers it in the next version.
 
 In week fourteen the power-cut work is done, because the time was already set aside.
 

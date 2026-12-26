@@ -111,7 +111,7 @@ It takes two minutes, and it works well in a meeting.
 
 This example is invented.
 
-A company is about to make 40,000 sensors for food factories, where everything is washed down with strong chemicals. The case can be glued or bolted. The glued one is cheaper. The engineers think that there is a 30% chance that it will crack after a year or two, and replacing them all would cost £950,000.
+A company is about to make 40,000 light switches for food factories, where everything is washed down with strong chemicals. The case can be glued or bolted. The glued one is cheaper. The engineers think that there is a 30% chance that it will crack after a year or two, and replacing them all would cost £950,000.
 
 Bolted cases add £160,000 to the cost of the job, and a small risk brings that to £170,000. Some people want to save the money. Others want to be safe.
 

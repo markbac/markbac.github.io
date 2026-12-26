@@ -25,7 +25,7 @@ To make the figures work, finance set two limits before any engineer saw the job
 1. Design must cost no more than £620,000. The team would save money by reusing software from an older product.
 2. The parts for each sensor must cost less than £38.50.
 
-Nobody meant any harm. Both limits looked sensible for that year's budget. But nobody asked what they would do to the next ten.
+Both limits looked sensible for that year's budget. But nobody asked what they would do to the next ten.
 
 ---
 

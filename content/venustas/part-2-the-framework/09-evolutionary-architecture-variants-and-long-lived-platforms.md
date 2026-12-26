@@ -8,7 +8,7 @@ A bakery opens a second shop. The new manager takes a photocopy of the recipe bo
 
 Ten shops later there are ten recipe books. A supplier changes the flour, and all ten need correcting. Four are corrected properly, three are corrected wrongly, and nobody can find the other three.
 
-No one made a foolish decision. Copying was the quickest thing to do each time. This is how success turns into sprawl, and it happens to products, forms, contracts, spreadsheets and training courses just as easily as to bread.
+Copying was the quickest thing to do each time. This is how success turns into sprawl, and it happens to products, forms, contracts, spreadsheets and training courses just as easily as to bread.
 
 Staying simple while you grow takes three habits: keep one original with settings, let old and new live side by side, and make new technology earn its place.
 

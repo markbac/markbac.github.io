@@ -45,7 +45,7 @@ Choose a few things to count, and look at them regularly. Recording everything f
 
 ### 3. Keep the fault small
 
-A tripped fuse is annoying. It is also a good piece of design: the kettle fails, and the lights stay on.
+A large ship is divided into compartments, with watertight doors between them. A hole floods one compartment, and the ship stays afloat.
 
 Ask of each part: *if this stops, what else stops with it?* Then ask whether it needs to. A shop whose card reader is down should still be able to sell for cash. A team should be able to work when one person is ill. When the outside world is the problem, wait a while before trying again. A hundred people redialling the same engaged number only keep it engaged.
 

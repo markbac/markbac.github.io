@@ -6,7 +6,7 @@ title: "Chapter 21: Anti-Patterns and Measuring What Matters"
 
 A call centre decides that every call should last less than four minutes. Soon, every call does. The chart is a great success. The customers are ringing back twice, because the people who answer hang up at three minutes fifty.
 
-Nobody cheated. They were asked for short calls, and they provided them.
+They were asked for short calls, and they provided them.
 
 This chapter is about two ways in which good ideas go wrong. A useful habit can turn into an empty ritual. A useful number can turn into a game. They usually arrive together, because **people do what you measure**.
 
@@ -96,7 +96,7 @@ Before you add a number to any report, ask, **"If this were bad, what would we d
 
 This example is invented.
 
-A firm that makes heating controls rewards its teams for finishing the work that they planned for each fortnight. For a year, every team finishes at least 95% of it. In the same year, three products come out late.
+A firm that makes exercise bikes rewards its teams for finishing the work that they planned for each fortnight. For a year, every team finishes at least 95% of it. In the same year, three products come out late.
 
 A new manager asks to see what is not on the chart. There is a second list, called "Later", with 140 items on it. Nearly all of them are about making the parts work together. Each one had been hard to finish within a fortnight, so each one had been moved.
 

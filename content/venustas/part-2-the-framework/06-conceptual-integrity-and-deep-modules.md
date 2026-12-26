@@ -56,7 +56,7 @@ Three checks help:
 
 1. **Can I remove a question?** A tax form that already knows your address should not ask for it.
 2. **Does the outside give away the inside?** "Error 40: table locked" tells a customer about your computer. "Please try again in a minute" tells them what to do.
-3. **Can somebody use it wrongly by accident?** Do not put up a sign. Change the shape. A plug that only fits one way round needs no instructions.
+3. **Can somebody use it wrongly by accident?** Do not put up a sign. Change the shape. A diesel nozzle is too wide to go into most petrol cars, so nobody needs to read the warning.
 
 ---
 

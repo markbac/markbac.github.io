@@ -6,7 +6,7 @@ title: "Chapter 7: Co-Design: Shape Together What Must Work Together"
 
 A couple are having a bathroom refitted. The tiler finishes on Tuesday, and the work is beautiful. On Wednesday the electrician arrives and asks where the cable for the mirror light comes through the wall.
 
-Nobody did a bad job. The tiler tiled well and the electrician knows the regulations. But each planned their own part, and the wall belongs to both of them. A question that would have taken a minute on Monday now costs a day, a box of tiles and an argument.
+The tiler tiled well and the electrician knows the regulations. But each planned their own part, and the wall belongs to both of them. A question that would have taken a minute on Monday now costs a day, a box of tiles and an argument.
 
 Work goes wrong at the joins far more often than in the middle. This chapter is about designing the joins on purpose, with the people on both sides in the room.
 

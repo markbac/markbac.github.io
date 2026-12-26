@@ -55,7 +55,7 @@ On a spreadsheet, one person looks much like another. So when a project ends, th
 
 What they knew about each other, and about the work, does not move with them. It takes months to build, and it is gone in an afternoon.
 
-It also happens slowly. In Chapter 1, Claire and Tomas were the only two who understood the whole product. They were given every question and every emergency. It looked like a compliment. Both of them left.
+It also happens slowly. In Chapter 1, Claire and Tomas were the only two who understood the whole product. They were given every question and every emergency. It looked like a compliment. One of them left, and the other asked to move.
 
 The people who come next are often just as able. But they find a gate across a road, with no sign to say why it is there. They dare not remove it, so they build another road round it.
 
