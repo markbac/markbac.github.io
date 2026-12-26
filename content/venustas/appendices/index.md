@@ -4,14 +4,14 @@ title: Appendices
 
 # Appendices
 
-These seven appendices provide the standalone reference principles, normative glossary, copy-ready craft checklists, longevity profiles, worked legacy rehabilitation example, and bibliography for Venustas:
+These seven appendices are for looking things up.
 
-- **[Appendix A: The Twelve Principles of Venustas](a-the-twelve-principles-of-venustas.md)** - A quick-reference governance summary of the philosophy layer established in Chapter 5, mapped to Part Two instruments and early decay warning signs.
-- **[Appendix B: Glossary of Terms](b-glossary-of-terms.md)** - Normative definitions of architectural, embedded co-design, forensic, and socio-technical terms as used throughout this volume.
-- **[Appendix C: Venustas Instruments and Checklists](c-venustas-instruments-and-checklists.md)** - Plain-text Markdown checklists and canvases for deep-module boundary reviews, hardware-firmware-mechanical co-design sign-off, variant-to-primitive decomposition, new-technology lifecycle proof gates, legacy hotspot rehabilitation, friction-free standards curation, and the Venustas Diagnostic scorecard.
-- **[Appendix D: Lifecycle and Longevity Profiles](d-lifecycle-and-longevity-profiles.md)** - Guidance on tailoring Venustas across short-horizon exploratory builds, commercial multi-variant product lines, and high-integrity infrastructure systems designed for ten to twenty-five years of service.
+- **[Appendix A: The Twelve Principles of Venustas](a-the-twelve-principles-of-venustas.md)** - The twelve principles on two pages, with the sign that each is being broken.
+- **[Appendix B: Glossary of Terms](b-glossary-of-terms.md)** - What the special words mean, one sentence each.
+- **[Appendix C: Venustas Instruments and Checklists](c-venustas-instruments-and-checklists.md)** - Checklists to copy: joins, shared design, special cases, new tools and old tangles. It also has the twenty-six questions from Chapter 18 on one sheet.
+- **[Appendix D: Lifecycle and Longevity Profiles](d-lifecycle-and-longevity-profiles.md)** - How to adjust the advice for a quick trial, a family of products, or something that has to last for twenty-five years.
 - **[Appendix E: End-to-End Worked Example](e-end-to-end-worked-example.md)** - How Chapter 1's tangled product was put right in eighteen months while it was still being sold.
-- **[Appendix F: Further Reading: Where to Start](f-further-reading-where-to-start.md)** - An opinionated practitioner guide to the essential books on modular simplicity, embedded and physical-digital craft, legacy forensics, living architecture, and humane engineering leadership.
-- **[Appendix G: Full Bibliography](g-full-bibliography.md)** - The complete alphabetical reference list of books, seminal papers, and standards informing this volume.
+- **[Appendix F: Further Reading: Where to Start](f-further-reading-where-to-start.md)** - A short list of good books, and which to read first.
+- **[Appendix G: Full Bibliography](g-full-bibliography.md)** - Every book, paper and standard that this one draws on.
 
-Readers on the companion site can also consult the living [Templates](../../templates/index.md), [Standards](../../standards/index.md), and [Glossary](../../glossary/index.md) sections alongside this volume.
+On the website, there are also [Templates](../../templates/index.md) to copy and a longer [Glossary](../../glossary/index.md).

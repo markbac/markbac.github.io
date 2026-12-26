@@ -3,18 +3,19 @@ title: Venustas
 author: Mark Bacon
 book_title: Venustas
 series: Book III of the Vitruvian Trilogy
-cover: images/front-cover.png
+cover: images/front-cover.jpg
+rear_cover: images/rear-cover.jpg
 ---
 
 # Venustas
 
 **A Framework for Architectural Coherence and Engineering Craft: Designing Systems and Cultures That Endure**
 
-![The cover of Venustas](images/front-cover.png){ width="40%" }
+![The front cover of Venustas](images/front-cover.jpg){ width="35%" } ![The rear cover of Venustas](images/rear-cover.jpg){ width="35%" }
 
-[[CAPTION:Figure]] Venustas, by Mark Bacon.
+[[CAPTION:Figure]] Venustas, by Mark Bacon: the front and rear covers.
 
-Many engineering systems do not fail at launch; they decay from within after succeeding. Four years into operation, a well-governed, profitable product line can grind slowly to a halt under conditional-compilation forks, leaky hardware-firmware-software seams, high-friction shelfware standards, and cognitive overload that drives its strongest engineers away. Venustas is about why successful systems lose coherence and how to design architectures, interfaces, practices, and engineering environments built for understanding and maintenance across decades.
+Some things fail at the start. Others succeed, and then slowly seize up, until a small change takes half a year. Venustas is about why that happens, and how to keep things clear enough for other people to understand, change and look after.
 
 © 2025–2026 Mark Bacon. Venustas is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 

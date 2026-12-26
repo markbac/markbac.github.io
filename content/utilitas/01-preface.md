@@ -4,47 +4,49 @@ title: Preface
 
 # Preface
 
-Early in my career I believed that if an engineering team clarified its requirements, estimated honestly, managed its risks, and hit its milestones cleanly, success would follow automatically.
+Early in my career I believed that if a team understood the request, estimated honestly, dealt with its risks and hit its dates, success would follow.
 
-Then I watched well-run programmes deliver on time, pass acceptance testing without drama, and still fail.
+Then I watched well-run programmes deliver on time, pass their tests without drama, and still fail.
 
-Some failed the people using them in the field. A ruggedised unit satisfied every clause of the signed specification, yet failed within weeks of deployment because nobody on the design team had stood beside a maintenance technician wearing thick gloves in freezing rain, or priced what a single truck-roll up a remote access track actually cost the operator.
+Some failed the people who had to use them. One product met every clause of its specification, and was failing within weeks. Nobody on the design team had stood beside a technician wearing thick gloves in freezing rain. Nobody had asked what a single repair visit, up a remote track, would cost.
 
-Others failed commercially. A product hit its launch window cleanly by reusing an internal legacy platform that "saved six months of development", only to consume three times its development budget in factory test bottlenecks, cellular airtime overruns, and field support tickets over the next four years. Elsewhere, talented engineers spent months polishing an elegant custom subsystem long after "good enough" had already met every operational, quality, and maintenance need - burning through the market window that paid their salaries.
+Others failed to pay. One hit its launch date by reusing an older system that "saved six months". Over the next four years it cost three times what had been spent on developing it, in slow factory tests, phone charges and support calls. Elsewhere, talented engineers spent months polishing something that was already good enough. They missed the market that paid their salaries.
 
-Those failures were not crises of delivery discipline. They were crises of *usefulness* and *economic literacy*.
-
----
-
-The Roman architect Vitruvius argued two thousand years ago that any structure worth building requires three properties: *firmitas* (solidity under load), *utilitas* (usefulness and fitness for purpose), and *venustas* (clarity, simplicity, and enduring form).
-
-In this trilogy of standalone volumes, *Firmitas* examined the first condition: how to design delivery governance so commitments are real, risk signals trigger decisions, and teams can deliver reliably without heroics. *Venustas* examines the third: how to design architectures, interfaces, and engineering cultures that remain understandable and maintainable over decades.
-
-This volume addresses *utilitas*. It asks a blunt question that both engineers and executives dodge more often than they admit: **does what we are building genuinely solve the customer's operational problem, and does the lifecycle return justify the capital, capacity, and opportunity cost it consumes?**
+Nobody had been careless about delivery. What was missing was a different pair of questions. Is it *useful*? And is it *worth it*?
 
 ---
 
-Inside most engineering organisations, value falls into the gap between two tribes speaking incompatible languages.
+The Roman architect Vitruvius argued two thousand years ago that anything worth building needs three things. It must be solid (*firmitas*), useful (*utilitas*) and beautiful (*venustas*).
 
-On one side sit engineers and architects who care deeply about technical correctness, edge cases, and clean design, yet frequently behave as if they have forever. Without visibility into cash flows, unit margins, cost of delay, or field operating budgets, they cannot tell when an extra month of engineering buys tenfold lifecycle savings and when it merely gilds a lily nobody asked for.
+Each has a book in this trilogy, and each book stands on its own. *Firmitas* is about keeping promises. *Venustas* is about making things that other people can understand and look after for years.
 
-On the other side sit commercial, product, and finance leaders who carry revenue targets and budget ceilings, yet routinely mistake speed for cheapness and treat unrecorded technical shortcuts as free money. Worse, they often insulate engineers from real end-users, handing over high-level requirement documents whose unstated gaps the customer silently fills with *more functionality* while the business silently fills the exact same gaps with *whatever is quickest and cheapest to ship*.
-
-Neither side acts out of malice. Both act rationally inside a system that separates technical judgement from economic context.
+This one is about usefulness. It asks a blunt question that engineers and leaders both avoid more often than they admit: **does this really help the person it is for? And is it worth what it costs?**
 
 ---
 
-This book is written to close that divide from both directions.
+In most organisations, value falls into the gap between two groups of people who do not speak the same language.
 
-For working engineers, technical leads, and architects, it provides the minimum rigorous commercial and financial mechanics needed to argue your case without MBA jargon: cash flows, range-based net present value, physical-digital total cost of ownership across hardware, firmware, factory test, and cloud, cost of delay, the economics of *Reuse -> Rework -> Buy -> Build*, and how to price uncertainty before writing code or spinning boards.
+On one side are the engineers. They care about doing the work properly, and they often behave as if they have for ever. Nobody has shown them the money. So they cannot tell when another month will save ten times its cost, and when it is spent on something that nobody asked for.
 
-For executives, commercial directors, product leaders, and finance partners, it exposes why four-decimal spreadsheet business cases built on plus-or-minus forty-percent assumptions are precision theatre, why starving upfront engineering inflates ten-year operating cost, why overloaded project portfolios destroy capital return, and why the people closest to the technical and operational work hold critical economic answers management cannot invent from a boardroom.
+On the other side are the people who look after sales, products and budgets. They often mistake speed for cheapness, and treat a shortcut as free money. Worse, they tend to keep the engineers away from the customers. They hand over a document with gaps in it. The customer silently fills those gaps with *more*. The business silently fills the same gaps with *whatever is quickest*.
+
+Neither side means any harm. Both are behaving sensibly in an arrangement that keeps the work and the money apart.
 
 ---
 
-Like *Firmitas*, this book states plainly what it cannot fix. Chapter 19 addresses organisations built on extractive financial engineering, markets where basic unit physics do not close, and teams whose delivery governance is too broken to execute whatever business case they write. Economic clarity helps an honest organisation allocate effort wisely; it cannot rescue a business model founded on wishful thinking.
+This book tries to close that gap from both sides.
 
-Perfection does not exist in commercial engineering. Once a system genuinely solves the operational problem, meets its quality and safety obligations, and is built cleanly enough to maintain, "good enough" is a virtue rather than a compromise. Knowing where that line sits - with numbers honest enough to trust - is the craft of *Utilitas*.
+If you make things, it gives you just enough about money to argue your case without jargon. You will learn what something costs over its whole life, what it costs to be late, when to buy instead of build, and how to put a price on doubt.
+
+If you decide what gets paid for, it shows why very exact forecasts are so often wrong. It shows why saving at the start can cost more for years, and why doing too many things at once wastes money. It also shows why the people closest to the work hold answers that you cannot find in a boardroom.
+
+The examples come from engineering and from everyday life. There are sensors on railway wagons here, and there are birthday presents.
+
+---
+
+Like *Firmitas*, this book says plainly what it cannot fix. Chapter 19 covers that. Honest numbers help an honest organisation to choose well. They cannot rescue a business that is built on wishful thinking.
+
+Nothing we make is ever perfect. If it does the job, is safe, and can be looked after, then "good enough" is a virtue and not a compromise. Knowing where that line sits, with numbers honest enough to trust, is the craft of *Utilitas*.
 
 ---
 

@@ -4,42 +4,42 @@ title: "Appendix A: The Twelve Principles of Venustas"
 
 # Appendix A: The Twelve Principles of Venustas
 
-Chapter 5 established the twelve philosophical principles of Venustas. They are reproduced verbatim below as a single-page reference for boundary reviews, hardware-software freeze gates, standards curation, and legacy rehabilitation planning, followed by a cross-reference table linking each principle to its primary chapters, core craft instruments, and early decay warning signs.
+These are the twelve principles from Chapter 5, in the same words. Use them when you review a design, a standard or a plan to repair something old. The table at the end shows which chapters cover each one, and an early sign that it is being broken.
 
 ---
 
 ## The twelve principles
 
-1. **Beauty in engineering is ease of understanding by all, clarity of interfaces, simplicity, and maintainability.** Nothing arbitrary added; nothing essential hidden in ambush. Systems are read, diagnosed, and modified far more often than they are first written. Design optimises for the comprehension and safety of every maintainer who follows, never the ego of the original author.
-2. **Conceptual integrity requires narrow, timeless interfaces hiding deep modules.** Great modules present small, stable surface areas with explicit unit, timing, and fault invariants while encapsulating substantial implementation detail inside. Shallow pass-through layers and leaked internal secrets multiply cognitive load without buying modularity.
-3. **Hardware, mechanics, firmware, software, and manufacturing are one coupled system.** Physical and digital disciplines operate on different change-cost curves, yet deliver a single product. Co-designing boundaries, debug hooks, thermal/RF envelopes, and factory testability across disciplines early prevents late workarounds from polluting every layer.
-4. **Tame variant sprawl through orthogonal capability primitives, never ad-hoc forks.** Customer, regional, and silicon diversity will grow across any successful product's life. Express variation through clean, composable capability interfaces and validated configuration data rather than splintering source trees with conditional-compilation flags.
-5. **Adopt new technology only when it provably solves a real problem and lowers long-term lifecycle cost.** Proven, boring technology with deep team mastery beats novelty for novelty's sake. Modernisation or new languages earn adoption only when empirical evidence proves they solve an active constraint and reduce total multi-year cost to develop and maintain.
-6. **Direct refactoring with empirical forensics, not aesthetic guesswork.** Not all messy code hurts equally. Pair version-control change frequency and temporal coupling with defect evidence so rehabilitation effort targets active change hotspots rather than stable, untouched corners or risky "Big Rewrites".
-7. **Fast, deterministic verification from host simulation to hardware-in-the-loop is the backbone of fearless change.** Engineers cannot keep a system clean if every three-line edit requires hours in a shared lab queue. Decoupling domain logic for sub-second host execution, backed by deterministic emulators and automated HIL fault injection, makes continuous refactoring safe.
-8. **Systems must explain themselves under fault in the factory and the field.** Silent failures and "No Fault Found" mysteries destroy maintainability. Observability, structured crash/brown-out forensics, bounded fault containment, and clear diagnostic states are first-class architectural properties built in from day one.
-9. **Standards, living models, and tools must reduce day-to-day friction or they become shelfware.** Documentation and coding rules live in version control alongside the code they describe, enforced automatically wherever tools can check them. Every standard is judged by one test: does it make daily work easier and safer for practitioners while raising quality and delivery?
-10. **Team boundaries and toolchains must fit human cognitive load.** Conway's Law is an active design constraint. Align stream, platform, and subsystem ownership to modular architecture so teams hold end-to-end mastery within human working-memory limits, supported by internal platforms chosen for merit rather than mandate.
-11. **Technical leadership is dual systems thinking - stewarding both the system you build and the system you work in.** Moving from individual contributor to senior engineer, principal, or architect means seeing how technical interfaces, team incentives, review habits, and commercial pressures shape one another - mentoring through shared reasoning inside the team rather than edict from outside.
-12. **Enduring craft requires uninterrupted deep work, psychological safety, and barrier-removing management.** Meetings do not fix coupling; quiet thought, clear writing, and peer ownership do. Management sustains long-term coherence by protecting focus, retaining institutional memory, trusting those doing the work, and removing the organisational barriers in their path.
+1. **Beauty in engineering is ease of understanding by all, clarity of interfaces, simplicity, and maintainability.** Things are read, repaired and changed far more often than they are made. Design for the person who comes next, and not to impress. Add nothing without a reason, and do not leave nasty surprises.
+2. **Conceptual integrity requires narrow, timeless interfaces hiding deep modules.** A good part does a great deal and asks very little of you. Keep the way in small and steady, and keep the detail inside. When inner details leak out, every change spreads.
+3. **Hardware, mechanics, firmware, software, and manufacturing are one coupled system.** The customer gets one thing, however many teams made it. Bring everybody together before the choices that are hard to change. Otherwise the last team has to work round what the first team decided.
+4. **Tame variant sprawl through orthogonal capability primitives, never ad-hoc forks.** Success brings customers who each want something different. Find the few ways in which they really differ, and make those into settings. Do not make a new copy for each one.
+5. **Adopt new technology only when it provably solves a real problem and lowers long-term lifecycle cost.** Something ordinary that everybody understands beats something exciting that nobody does. New tools can earn a place. Ask for evidence that they solve a problem that you have, and that they will cost less over the years.
+6. **Direct refactoring with empirical forensics, not aesthetic guesswork.** Not every mess matters. Look at the records to see what people change most often and what breaks. Tidy that, and leave the quiet corners alone.
+7. **Fast, deterministic verification from host simulation to hardware-in-the-loop is the backbone of fearless change.** People only tidy when it is safe and quick to check that nothing broke. Give them a check that takes seconds and gives the same answer every time. Keep the slow, realistic tests for the end.
+8. **Systems must explain themselves under fault in the factory and the field.** When something fails, it should say what happened. A silent failure takes days to find, and it may never be found. Design the explanation in from the start.
+9. **Standards, living models, and tools must reduce day-to-day friction or they become shelfware.** A rule or a document earns its place if it makes the work easier. Keep it next to the work, and let a machine check whatever a machine can. If nobody opens it, it is not a standard.
+10. **Team boundaries and toolchains must fit human cognitive load.** There is a limit to what a group of people can hold in their heads. Give each team something whole, and small enough to understand. The shape of your teams will become the shape of what you make.
+11. **Technical leadership is dual systems thinking - stewarding both the system you build and the system you work in.** A leader looks after two things: what is being made, and the place where it is made. Rewards, habits and pressure shape the work as much as skill does. Lead by thinking aloud with people, and not by sending orders.
+12. **Enduring craft requires uninterrupted deep work, psychological safety, and barrier-removing management.** Careful work needs quiet time, and people who can speak up safely. Meetings do not mend a muddled design. Protect the time, keep the people who know, and clear the way for them.
 
 ---
 
-## Governance and review cross-reference
+## Where to find each one, and how to spot when it is broken
 
-| Principle | Primary Chapters | Core Craft Instrument | Early Decay Warning Sign |
-| :--- | :--- | :--- | :--- |
-| **1. Clarity, simplicity & maintainability** | 1, 5, 6, 13 | Monday-morning stranger comprehension test | Only the original author dares modify a "clever" module |
-| **2. Deep modules & timeless interfaces** | 3, 6 | Deep-Module Interface & Secret-Hiding Checklist | Five-file pass-through chains; leaked register or schema types |
-| **3. Cross-discipline co-design** | 3, 7, 8 | Hardware-Firmware-Mechanical Co-Design Checklist | Firmware polling loops or cloud filters patching PCB surprises |
-| **4. Primitives over variant forks** | 1, 2, 9 | Variant-to-Primitive Architecture Canvas | Growing `#ifdef` customer or board flags in domain directories |
-| **5. Proven tech & lifecycle proof** | 3, 9, 13 | New Technology Lifecycle Proof Gate (`3 conditions`) | CV-driven framework churn; verbose AI-generated boilerplate |
-| **6. Forensic hotspot targeting** | 2, 10, 17 | Legacy Hotspot, Seam & Characterisation Plan | Calls for a feature-freezing "Big Rewrite" or cosmetic reformatting |
-| **7. Host-to-HIL verification speed** | 1, 11, 17 | Three-tier host (`< 5 s`), virtual-target, and HIL pyramid | Multi-hour lab rig queues required to test a three-line logic change |
-| **8. Self-explaining diagnostics** | 3, 12 | Persistent Crash Tombstone & boundary health counters | High "No Fault Found" return rates; six-person debug war rooms |
-| **9. Friction-reducing living standards** | 4, 13 | Docs-as-Code pipeline & Friction-Free Standard Checklist | Stale Word design specs updated only during pre-audit panic |
-| **10. Cognitive-load team alignment** | 4, 14 | Team-boundary cognitive-load audit & voluntary TVP | Seven repositories and four ticket handoffs for one small feature |
-| **11. Dual systems leadership** | 4, 15 | In-team Architecture Review Board (`ARB`) & rotating ADRs | Ivory-tower slide decks or a single principal with `Bus Factor = 1` |
-| **12. Deep work & barrier removal** | 1, 4, 16 | Protected `3–4 h` daily maker blocks & stay interviews | Fragmented calendars of 30-minute sync calls; quiet veteran exits |
+| Principle, in short | Where to read more | A sign that it is being broken |
+| :----------------------------- | :------------------------ | :---------------------------------------- |
+| **1.** Easy to understand | Chapters 1, 5, 6 and 13 | Only the person who made it dares to change it |
+| **2.** Deep parts, small doors | Chapters 3 and 6 | You have to know how it works before you can use it |
+| **3.** Design together | Chapters 3, 7 and 8 | One team keeps mending what another team decided |
+| **4.** Settings, not exceptions | Chapters 1, 2 and 9 | The list of special cases grows every month |
+| **5.** Proven before new | Chapters 3, 9 and 13 | New tools arrive faster than anyone can learn them |
+| **6.** Tidy where it hurts | Chapters 2, 10 and 17 | Somebody wants to start again from nothing |
+| **7.** Quick checks | Chapters 1, 11 and 17 | It takes an afternoon to check a five-minute change |
+| **8.** Say what went wrong | Chapters 3 and 12 | Six people are on a call to find out what broke |
+| **9.** Rules that help | Chapters 4 and 13 | The rules are updated the week before the audit |
+| **10.** Teams that can cope | Chapters 4 and 14 | One small change needs four teams |
+| **11.** Look after both systems | Chapters 4 and 15 | Slides from people who no longer do the work |
+| **12.** Time and safety | Chapters 1, 4 and 16 | No free hour in the day, and good people leaving |
 
-[[CAPTION:Table]] Governance reference mapping the twelve Venustas principles to chapters, instruments, and decay signals.
+[[CAPTION:Table]] The twelve principles, the chapters behind them, and a sign to look for.

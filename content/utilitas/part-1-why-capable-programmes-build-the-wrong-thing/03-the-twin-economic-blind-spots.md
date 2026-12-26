@@ -4,91 +4,78 @@ title: "Chapter 3: The Twin Economic Blind Spots"
 
 # Chapter 3: The Twin Economic Blind Spots
 
-Walk into a struggling technology company and ask quietly why its products fail to generate healthy returns. You will hear two incompatible morality tales, depending on which corridor you stand in.
+A couple are having their kitchen done. One of them has spent six weeks looking for the perfect tap. The other wants it finished by Saturday, and has told the plumber not to bother with a valve that nobody will ever see.
 
-Ask the executive and commercial corridor, and you will hear that engineering takes too long, gold-plates everything, resists reuse, and treats commercial deadlines as optional suggestions.
+Ask either of them what is going wrong, and they will describe the other one. They will both be right.
 
-Ask the engineering corridor, and you will hear that executives care only about this quarter's revenue, starve architecture, force ugly shortcuts, and sign contracts without understanding how anything works.
-
-Both corridors are describing real behaviour. And each corridor is largely blind to its own half of the economic damage. Across decades of building embedded, telecoms, and cloud systems, two symmetrical blind spots destroy more engineering value than incompetence ever could:
-
-1. **Engineers routinely act as if they have forever.**
-2. **Executives routinely act as if faster is cheaper, and technical debt is free.**
-
-Until an organisation confronts both blind spots honestly, each side's defensive reaction makes the other side worse.
+Most organisations contain this couple. **The people who make things often act as if time is free. The people who pay for things often act as if hurrying is free.** Each can see the other's mistake clearly, and cannot see their own.
 
 ---
 
-## Blind spot one: engineers acting as if they have forever
+## The first blind spot: "we have for ever"
 
-Capable engineers take justified pride in rigour, clean abstractions, and thoroughness. Left unanchored from commercial economics, however, that healthy instinct mutates into a quiet assumption that calendar time is free and theoretical perfection is the goal.
+People who are good at making things care about quality. That is why you want them. But care has no natural end. There is always something that could be a little better.
 
-Perfection does not exist in engineering. Every real design is a constrained trade-off across cost, power, latency, schedule, risk, and maintainability. Once an architecture and implementation genuinely satisfy operational requirements, meet quality and safety obligations, and remain clear enough for the next engineer to maintain without friction, **good enough is not a dirty word - it is the economically optimal stopping point.**
+It shows up in four ways:
 
-Pushing past "good enough" destroys value through four recurring habits:
+- **Preparing for a future that may not come.** Building a car park for a thousand when forty people visit.
+- **Making what you could have bought.** The ready-made one was not quite right, so they spent four months on their own.
+- **Polishing what nobody will notice.** Three months on the last few per cent, while a rival opens next door.
+- **Forgetting to multiply.** An extra £4 on each one sounds like nothing. On 250,000 of them, it is a million pounds.
 
-- **Solving hypothetical future scale.** Designing distributed sharding, custom binary buses, or pluggable multi-cloud abstraction layers for a product whose entire five-year addressable market fits comfortably inside a single ruggedised microcontroller or modest relational database.
-- **Reinventing commodity undifferentiated infrastructure.** Writing custom bootloaders, custom message brokers, or bespoke UI component libraries in-house because off-the-shelf or open-source options feel slightly inelegant - ignoring both immediate NRE burn and ten years of unbudgeted maintenance ownership.
-- **Endless pre-launch polishing on low-consequence edges.** Delaying market entry by twelve weeks to shave four percent off CPU utilisation on a mains-powered gateway while a competitor locks in the customer's five-year fleet rollout.
-- **Treating unit cost and time value as "commercial noise".** Adding a `£4.00` FPGA or extra flash chip casually without multiplying `£4.00 x 250,000 units = £1,000,000` of direct gross-margin erosion, or ignoring `£35,000` per week of lost contribution margin while debating an internal API style.
-
-When engineers act as if they have forever, they teach executives a dangerous lesson: that engineering estimates are padded with self-indulgent perfectionism and must therefore be squeezed hard from above.
+Perfect does not exist. When something does its job, is safe, and can be looked after by the next person, it is **good enough**. That is not an insult. It is the right place to stop.
 
 ---
 
-## Blind spot two: executives believing faster is cheaper and debt is free
+## The second blind spot: "faster is cheaper"
 
-Across the table sits the mirror-image delusion, and its financial blast radius is frequently even larger.
+People who hold the budget see salaries going out every month. So it seems obvious that finishing sooner costs less. It usually costs more, if all the work still has to be done.
 
-Under quarterly revenue targets and annual departmental budgets, commercial and executive leaders routinely behave as if **compressing calendar time reduces cost**, and as if **unrecorded technical shortcuts vanish from the company's accounts**. Neither belief survives basic arithmetic.
+- **Mistakes get fixed in place.** You order the units before anybody has measured the wall. What would have been a change on paper becomes a second kitchen.
+- **Everybody gets interrupted.** Four urgent jobs share the same people, and all four are late.
+- **The cost moves.** Skip the checks, and the team that answers complaints pays for them. The saving is in your budget. The bill is in somebody else's.
 
-### Why "faster" is routinely far more expensive
-
-Compressing a realistic forty-week multi-disciplinary engineering effort into twenty-six weeks without cutting scope never makes the work cheaper. It drives total cost sharply upward through three mechanisms:
-
-1. **Skipped foundation spikes lock in high-cost physical and architectural mistakes.** Ordering enclosure tooling or committing to an unverified legacy protocol stack in week two to "show momentum" turns a `£10,000` bench correction into a `£300,000` late re-spin and field recall.
-2. **High utilisation and concurrent portfolio WIP multiply waiting queues.** Splitting engineers across four "urgent" revenue deals simultaneously drops effective throughput via context switching while delaying every single programme's cash inflows.
-3. **Production and field costs dwarf development savings.** Shaving `£60,000` of engineering effort by skipping automated factory self-test fixtures or field diagnostic telemetry transfers `£600,000` into manufacturing test bottlenecks, "No Fault Found" hardware swaps, and senior engineers pulled off future revenue products onto permanent support duty.
-
-### Why technical debt is high-interest off-balance-sheet borrowing
-
-Because the accounts show the salaries paid today and not the slower work to come, a shortcut looks like a saving. It is closer to a loan that nobody wrote down. The next change takes longer, and so does the one after that. The people paying it back are rarely the people who took it out.
-
-*Firmitas* [Chapter 13](../../firmitas/part-2-the-framework/13-architecture-change-and-technical-debt-governance.md) explains how to take on such a debt on purpose: keep it small, price it, set a date to repay it, and have both sides sign.
+A shortcut is a loan. You get the time today, and you pay it back later with interest. Nothing in the accounts shows it, so it looks like a saving. *Firmitas* [Chapter 13](../../firmitas/part-2-the-framework/13-architecture-change-and-technical-debt-governance.md) explains how to borrow like this on purpose, and pay it back.
 
 ---
 
-## How the two blind spots lock into a destructive loop
+## How each makes the other worse
 
-Left unmanaged, these two blind spots reinforce one another in a predictable vicious cycle:
-
-```mermaid
-flowchart TD
-    E1["Engineers lack TCO &<br>Cost-of-Delay context;<br>over-engineer past 'good enough'"] --> M1["Executives conclude engineers<br>gold-plate & ignore business reality"]
-    M1 --> M2["Executives impose arbitrary<br>NRE/BOM caps, rush dates &<br>shoehorn legacy reuse"]
-    M2 --> E2["Shortcuts & field debt explode;<br>engineers pad estimates or hide<br>refactoring inside feature work"]
-    E2 --> M1
-
-    style E1 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style M1 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
-    style M2 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
-    style E2 fill:#FAEEDA,stroke:#854F0B,color:#633806
+```cycle
+Makers polish | They cannot see what a week costs | blue
+Patience runs out | "They will never finish" | red
+Limits are set | Dates and budgets, without asking | red
+Corners are cut | Quietly. The next estimate is padded | amber
+Faults appear | And each side blames the other | red
 ```
-[[CAPTION:Figure]] How the two blind spots feed each other.
+[[CAPTION:Figure]] Each side's sensible reaction confirms what the other side feared.
 
-Notice how rational each side feels inside the loop. The executive who cut a "refactoring sprint" remembers the time an engineering team spent six months rewriting a working module with zero visible customer benefit. The principal engineer who quietly slips architectural cleanup into a customer feature estimate remembers the three times management promised "we will clean it up in Phase 2" and immediately reassigned the team on launch day.
+Nobody in the circle is being foolish. The manager who refuses time for tidying remembers six months of tidying that nobody could see. The engineer who hides the tidying in another job remembers being promised time for it, three times.
 
-Both sides lose trust. Meetings multiply without resolving the underlying trade-offs. Engineers lose agency, and the business loses money.
+More meetings will not break the circle. Each side will only explain the other's fault again.
 
 ---
 
-## Breaking the loop requires shared economic reality
+## What breaks it
 
-You cannot lecture engineers out of perfectionism with commercial slogans, and you cannot lecture executives out of short-termism with appeals to "clean craftsmanship".
+Put both halves of the cost on one sheet of paper, where both sides can see them.
 
-Breaking the loop requires putting **both tribes onto a single, honest economic sheet of paper**:
+```compare
+| What they see now | What they need to see
+The people who make it | The quality of the work | What a week costs, how many will be made, and where to stop
+The people who pay for it | This year's spending | What the shortcut will cost, when, and who pays
+```
+[[CAPTION:Figure]] Neither side needs a lecture. Each needs the other's numbers.
 
-- When engineers see the real weekly Cost of Delay, unit BOM multiplier across fleet volume, and breakeven threshold, capable practitioners willingly choose "good enough" on commodity plumbing and focus their ingenuity where it moves customer and lifecycle value.
-- When executives and finance partners see deferred verification, shoehorned reuse, and skipped diagnostics priced explicitly in pounds (`£`) across factory yield, cellular op-ex, and ten-year warranty exposure, "faster and cheaper" shortcuts stop looking free.
+When people know that a week costs £35,000, most of them stop polishing without being told. And when they see that a £60,000 saving will cost £600,000 in repairs, most of them stop squeezing.
 
-Before building that shared economic language in Part Two, however, we must confront one final obstacle in Part One: why the financial business cases organisations already use fail so consistently to tell the truth.
+You would think that this sheet already exists, and that it is called the business case. Chapter 4 explains why it so often misleads.
+
+---
+
+## Try it on your own work
+
+1. Which of the two are you? What would the other one say about you?
+2. What are you still improving that is already good enough?
+3. What did you hurry this year? Did the cost go away, or did it move?
+4. Who has the other half of the numbers? When did you last sit down together?
