@@ -145,10 +145,6 @@ See also: [RDBMS](r.md#rdbms), [SQL](s.md#sql).
 ## NPE
 **Network Provider Edge.** A provider edge (PE) router, which connects customer networks or other providers' networks to a provider's core.
 
-![NPE](images/15008699.png)
-
-[[CAPTION:Figure]] NPE.
-
 See also: [CE](c.md#ce), [L3VPN](l.md#l3vpn).
 
 ## NSS

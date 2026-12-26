@@ -57,10 +57,6 @@ See also: [Unix](u.md#unix).
 ## OSA-FC
 **Optical Spectrum Access Filter Connect.** An Openreach service that gives a provider a managed fibre connection on which it runs its own optical equipment. It works like dark fibre, but Openreach monitors and repairs the link.
 
-![OSA-FC](images/15008728.png)
-
-[[CAPTION:Figure]] OSA-FC.
-
 See also: [Dark Fibre](d.md#dark-fibre), [EAD](e.md#ead).
 
 ## OSPF
