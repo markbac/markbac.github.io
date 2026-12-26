@@ -51,7 +51,7 @@ crc32_table.c (0) | 0 | 210 | | Leave alone
 
 Defects tend to cluster: **a small share of files usually accounts for most of the faults.** In one study of large industrial systems, the `20%` of files that a prediction model ranked as riskiest contained `83%` of the faults on average (Ostrand, Weyuker and Bell, 2004). The exact share depends on the system and on how defects are counted, so measure your own repository rather than assuming a ratio.
 
-Why does a file become a chronic hotspot? Because it violates single-responsibility and deep-module hiding (`Chapter 6`): every new customer variant, every new telemetry field, and every power-state tweak forces engineers back into the exact same central file (`telemetry_task.c` or `device_controller.py`), raising merge conflicts and cognitive risk on every release.
+Why does a file become a chronic hotspot? Because it violates single-responsibility and deep-module hiding (`Chapter 6`): every new customer variant, every new telemetry field, and every power-state tweak forces engineers back into the exact same central file (`motor_sampler.c` or `telemetry_pack.c` in the table above), raising merge conflicts and cognitive risk on every release.
 
 Focus refactoring budgets on the **top five verified hotspots** first. That is where each hour of cleanup is most likely to be repaid, and the next twelve months of history will show whether it was.
 

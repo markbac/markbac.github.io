@@ -101,6 +101,7 @@ This bibliography records the books, seminal papers, and international engineeri
 ## 2. Seminal papers and essays
 
 - **Beck, K. et al.** (2001) *Manifesto for Agile Software Development*. Available at: https://agilemanifesto.org.
+- **Besker, T., Martini, A. and Bosch, J.** (2018) 'Technical Debt Cripples Software Developer Productivity', *Proceedings of the 2018 International Conference on Technical Debt (TechDebt 2018)*, pp. 105–114.
 - **Boehm, B.W.** (1988) 'A Spiral Model of Software Development and Enhancement', *IEEE Computer*, 21(5), pp. 61–72.
 - **Brooks, F.P., Jr.** (1987) 'No Silver Bullet: Essence and Accidents of Software Engineering', *IEEE Computer*, 20(4), pp. 10–19.
 - **Conway, M.E.** (1968) 'How Do Committees Invent?', *Datamation*, 14(4), pp. 28–31.

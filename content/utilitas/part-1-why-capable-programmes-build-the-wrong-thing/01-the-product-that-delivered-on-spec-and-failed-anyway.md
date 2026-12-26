@@ -22,7 +22,7 @@ The delivery system had held its load cleanly. Everything upstream and downstrea
 
 Eighteen months earlier, the product director and commercial lead had presented a crisp twelve-slide investment case to the board.
 
-The spreadsheet projected a net present value (NPV) of `£2.84m` and an internal rate of return (IRR) of `29.6%` over five years across `52,000` units. To hit the target unit gross margin of `48%` at the price sales believed would beat competitors, finance had set two hard constraints before engineering saw the brief:
+The spreadsheet projected a net present value (NPV) of `£0.72m` at a `12%` discount rate, and an internal rate of return (IRR) of `55%`. It assumed `52,000` units over five years: twelve thousand in the first year and ten thousand in each of the next four. To hit the target unit gross margin of `48%` at the `£74` price that sales believed would beat competitors, finance had set two hard constraints before engineering saw the brief:
 
 1. **Cap upfront NRE at `£620,000`** by reusing the cellular modem daemon and cloud ingestion pipeline from an older stationary depot-monitoring product.
 2. **Hold unit bill of materials (BOM) below `£38.50`** at ten-thousand-unit volume.

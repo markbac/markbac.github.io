@@ -106,9 +106,11 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Beck, K. et al.** (2001) *Manifesto for Agile Software Development*. Available at: https://agilemanifesto.org.
 - **Brooks, F.P., Jr.** (1987) 'No Silver Bullet: Essence and Accidents of Software Engineering', *IEEE Computer*, 20(4), pp. 10–19.
 - **Conway, M.E.** (1968) 'How Do Committees Invent?', *Datamation*, 14(4), pp. 28–31.
+- **Cowan, N.** (2001) 'The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity', *Behavioral and Brain Sciences*, 24(1), pp. 87–114.
 - **Graham, P.** (2009) 'Maker's Schedule, Manager's Schedule', *Paul Graham Essays*, July. Available at: https://paulgraham.com/makersschedule.html.
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50.
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076.
+- **Mark, G., González, V.M. and Harris, J.** (2005) 'No Task Left Behind? Examining the Nature of Fragmented Work', *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2005)*, pp. 321–330.
 - **Mars Climate Orbiter Mishap Investigation Board** (1999) *Phase I Report*. Washington, DC: NASA, 10 November. Available at: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf.
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November.
 - **Ostrand, T.J., Weyuker, E.J. and Bell, R.M.** (2004) 'Where the Bugs Are', *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2004)*.

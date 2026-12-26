@@ -8,7 +8,7 @@ The ideas in this book are not new.
 
 That is not a disclaimer. It is the point.
 
-Frederick Brooks described the essential nature of software complexity in 1975. He showed why adding people to a late project makes it later, why there is no silver bullet, and why unexamined optimism wrecks schedules. Fifty years later, organisations still staff up late programmes, buy silver bullets, and mistake optimism for a plan.
+In *The Mythical Man-Month* (1975), Frederick Brooks showed why adding people to a late project makes it later, and why unexamined optimism wrecks schedules. In 1986 he explained why software has no silver bullet. Decades later, organisations still staff up late programmes, buy silver bullets, and mistake optimism for a plan.
 
 Tom DeMarco spent a career showing that engineering organisations fail not through incompetence, but by stripping away the conditions that make good work possible. Across *Peopleware* (with Timothy Lister), *The Deadline*, *Slack*, and *Waltzing with Bears*, he returned to the same hard truths. Schedule pressure wrecks quality. Risk is managed by naming it rather than wishing it away. Permanently urgent organisations burn through human capability while pretending to maximise it.
 
@@ -20,7 +20,7 @@ Steve McConnell provided the field's clearest treatment of estimation, planning,
 
 Johanna Rothman has written with rare candour about managing real projects and portfolios under uncertainty. Joel Spolsky's plain-spoken writing on engineering management - especially the twelve-question Joel Test - directly inspired the Firmitas Delivery Diagnostic in Chapter 20.
 
-Gerald Weinberg spent a lifetime examining the human and political reality of technical work. His observation that every organisation is perfectly designed to get the results it gets remains one of the sharpest sentences ever written about management.
+Gerald Weinberg spent a lifetime examining the human and political reality of technical work. Arthur Jones of Procter & Gamble is credited with one of the sharpest sentences ever written about management: all organisations are perfectly designed to get the results they get.
 
 Donald Reinertsen brought rigour to the economics of product development flow - queues, batch sizes, variability, and the cost of delay. *The Principles of Product Development Flow* explains mathematically why chasing hundred-percent utilisation destroys throughput. Gene Kim, Kevin Behr, and George Spafford carried those lessons to a wider leadership audience through *The Phoenix Project*.
 
