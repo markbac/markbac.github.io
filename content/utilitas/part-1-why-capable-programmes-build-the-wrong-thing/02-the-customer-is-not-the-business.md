@@ -4,90 +4,101 @@ title: "Chapter 2: The Customer Is Not the Business"
 
 # Chapter 2: The Customer Is Not the Business
 
-The most expensive misunderstanding in product and programme engineering fits into six words: **the customer is not the business.**
+A grandmother asks for "something warm" for her birthday. Her daughter tells the family that she needs a coat. Her son finds one in the sale. Everybody signs the card. It is a good coat, and she never wears it. She had been thinking of a blanket for her chair.
 
-The business commissions the programme, negotiates the contract, allocates the budget, and chairs the steering committee. In many organisations - especially business-to-business equipment suppliers, defence and infrastructure contractors, and internal enterprise platform groups - the business is the only voice engineering teams ever hear. Requirements arrive from commercial or product intermediaries. Trade-offs are adjudicated by internal sponsors. Acceptance is signed off against a contractual checklist.
+Nobody asked her. Each person passed on what they had heard, with a little of their own added.
 
-The customer is someone else entirely. The customer is the organisation and the human beings whose real-world operation the product enters: the nurse who uses the booking screen forty times a shift, the technician who fits the unit in the rain, the cleaner who has to work around it, and the person who keeps it running in year six.
-
-Even when an internal team builds tooling for its own company, the executive sponsor funding the project and the operational staff living inside the tool every day rarely share identical incentives. Whenever an engineering organisation confuses satisfying internal commercial intermediaries with solving the customer's operational problem, it builds specifications that pass factory acceptance and fail in the field.
+At work this happens with more people in between. **The person who pays you is often not the person who has to use what you make.** If you only ever talk to the first one, you will please them on the day, and disappoint everybody else for years.
 
 ---
 
-## Commercial mediation and signal loss
+## How the message gets lost
 
-Information degrades every time it crosses an organisational boundary with different incentives.
+Suppose that a nurse finds a booking screen hard to use. Follow what happens to that.
 
-1. **The operational user** experiences concrete physical and workflow friction: glare on a screen, a form that times out halfway through, twenty false alarms per shift, or a job that needs two pairs of hands on one ladder.
-2. **The customer's procurement team** translates those operational needs into tender clauses optimised for contractual leverage, vendor comparison, and fixed-price risk transfer.
-3. **The supplier's sales and bid team** interprets those tender clauses through the lens of winning the deal at an acceptable headline price before quarter-end.
-4. **Internal product or programme management** distils the won contract into feature backlogs and milestone gates.
-5. **Engineers and architects** receive the resulting backlog items stripped of physical context, operational consequences, and economic weight.
+```mermaid
+flowchart LR
+    U["User<br>The form closes when<br>I am interrupted"] --> B["Buyer<br>Must be easy<br>to use"]
+    B --> S["Sales<br>Offer new<br>screens"]
+    S --> M["Manager<br>Screens,<br>by 1 May"]
+    M --> D["Designer<br>Improve<br>booking form"]
 
-```bpmnt
-pool Customer organisation
-  lanes Operational user, Procurement
-  lane Operational user
-  start Field problem
-  task Describe friction on site
-  lane Procurement
-  task Rewrite needs as tender clauses
-  send Issue tender ~> Receive tender
-  end Tender issued
-
-pool Supplier organisation
-  lanes Sales and bid, Product or programme management, Engineering
-  lane Sales and bid
-  receive Receive tender
-  task Interpret clauses to win the deal
-  lane Product or programme management
-  task Slice contract into feature tickets
-  lane Engineering
-  task Design from the ticket alone
-  end Product built
+    style U fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style B fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style S fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style M fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style D fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
 ```
-[[CAPTION:Figure]] Commercial mediation as a process. The user's need changes hands four times before engineering sees it, and no step leads back to the user.
+[[CAPTION:Figure]] The need changes hands four times before it reaches the person who designs the answer. No step leads back to the start.
 
-Nothing in that chain requires bad faith. Every link performs the job its incentives reward. Yet by the time a requirement reaches the engineer choosing a connector, timeout strategy, or user-interface flow, ninety percent of the operational signal has been filtered out.
+Everybody in that chain did their job well.
 
-Insulating engineers from customers is often defended as "protecting engineering focus" or "keeping a single commercial voice". In practice, it deprives the people making hundreds of micro-decisions every week of the exact context required to make those trade-offs sensibly.
+1. **The user** knows exactly what is wrong. The form closes when a patient interrupts.
+2. **The buyer** writes it as a clause, in words that can be compared between suppliers.
+3. **The sales team** reads the clause, and asks what it would take to win.
+4. **The manager** splits it into tasks, with dates.
+5. **The designer** gets a task that says "improve booking form".
 
----
+By then, nobody remembers the patient. The designer will make a hundred small choices about that form, and will have to guess each time.
 
-## The asymmetric ambiguity gap
-
-High-level requirements always contain gaps and unstated assumptions. No specification short of finished code and manufacturing drawings specifies every behaviour under every edge condition. What wrecks commercial value is not that gaps exist, but **the systematically opposite directions in which different parties fill them**.
-
-Consider any high-level statement in a commercial agreement or product charter: *"The website shall be easy for staff to update"*, *"The product shall suit normal outdoor use"*, or *"The system shall work with the customer's existing tools."*
-
-The moment ink dries on that sentence without explicit operational bounds, an **asymmetric ambiguity gap** opens:
-
-- **The customer silently fills the gap upward toward maximum functionality.** To the customer's engineering and operations teams, *"easy for staff to update"* naturally means that anyone can change any page, from a phone, with a preview, an approval step and a way to undo mistakes. Why would anyone buy a website without those?
-- **The business silently fills the exact same gap downward toward minimum cost and time.** To the bid manager and finance sponsor pricing the work, the same words mean that one trained person can change the text on the news page. Anything more might push the bid above the target price.
-
-For months during development, this divergence remains invisible. Both sides read the same high-level status report - *"Website editing: green, 85% complete"* - and feel reassured, because each side pictures a completely different product behind the words. The collision waits until customer acceptance testing or live rollout, where it explodes into unbudgeted emergency engineering, commercial penalties, or damaged trust.
+People often defend this as "protecting the team from distractions". It does protect them. It also hides the only thing that could have helped them to choose.
 
 ---
 
-## The forgotten country: day-two operational reality
+## Two people, one sentence
 
-Even wider than the gap between customer expectations and commercial pricing is a third blind spot shared by both procurement buyers and bid teams: **day-two operational reality**.
+No agreement can cover everything. There are always gaps. What does the damage is that **each side fills them differently, and does not say so**.
 
-Commercial negotiations obsess over **day-one functional capability** - what the product does during a clean twenty-minute demonstration when brand new, properly configured, fully charged, and sitting on a bench with strong network signal. Almost nobody in a bid workshop asks:
+Take a simple promise: "The website will be easy for staff to update."
 
-- How are four hundred units set up in snow or darkness, when the labels are muddy and there is no signal yet?
-- How does a technician diagnose whether a silent unit has a dead battery, a sheared cable, a revoked certificate, or a mast outage without unbolting it and shipping it back to the factory ("No Fault Found" returns routinely exceed forty percent of industrial hardware warranty volume)?
-- What happens in year five, when a part is no longer made, or a service that the product relies on is switched off?
-- How is a faulty unit swapped in ten minutes so the underlying asset returns to service without re-keying historical calibration records?
+```compare
+| What the customer hears | What the supplier prices
+Who can use it | Anybody, on a phone | One person, after training
+What they can change | Every page | The news page
+If they make a mistake | They press "undo" | They ring us
+Did anybody say so? | "It was obvious" | "Nobody asked"
+```
+[[CAPTION:Figure]] Both are fair readings. One of them costs four times as much.
 
-Day-two operational friction rarely appears in tender documents because the people who write tenders rarely do the repairs. If engineers never observe the operational environment directly, day-two costs go unaddressed during design - only to surface after launch as crippling support overhead, truck-rolls, and operator abandonment.
+Neither side is cheating. The customer pictures the best version, because that is what they need. The supplier pictures the smallest, because that is what fits the price.
+
+For months, nobody notices. The report says "Website: on track", and each side smiles at a different website. They find out on the day that it is delivered.
+
+You can catch this early with a simple habit. When you agree on a sentence, ask each side to describe what they will see on the first morning. Chapter 7 shows how to do it properly.
 
 ---
 
-## Direct line of sight is an informational control, not a perk
+## The day after
 
-Letting engineers watch real users install, operate, maintain, and curse at systems in the field is sometimes treated as a morale exercise. Morale often improves, but that is a side effect. The primary effect is **informational accuracy at the point of technical trade-off**.
+There is a third gap, and both sides usually miss it.
 
-A designer who has spent one night shift on a hospital ward does not hide the most-used button behind three menus. An engineer who has watched someone fit a unit in the rain, wearing gloves, does not put the status light underneath it. Neither of them needs a clause in the specification.
+Everybody talks about the first day, when the thing is new, clean and charged, with an expert standing beside it. Hardly anybody asks about the four hundredth day.
 
-When inevitable schedule or BOM trade-offs arise mid-programme, engineers with direct customer line of sight cut ornament that users never touch while fiercely protecting the diagnostic, reliability, and workflow properties on which operational life actually depends. Without that line of sight, trade-offs are made blind - optimising local development convenience while quietly bankrupting field usefulness.
+- Who sets it up, in the rain, with no signal?
+- When it goes quiet, how will anyone know whether it is broken or only switched off?
+- What happens when a part is no longer made?
+- How long does it take to swap a faulty one?
+
+These questions seldom appear in an agreement, because the people who write agreements do not do the repairs. Ask the people who do. They will have a list ready.
+
+---
+
+## Let people see for themselves
+
+Some managers think of a visit to the customer as a treat for the team. It does cheer people up. But that is not the reason to do it.
+
+**People who have seen the work make better choices when nobody is there to ask.** A designer who has spent a night on a hospital ward does not hide the most-used button behind three menus. An engineer who has watched somebody fit a box in the rain does not put the light underneath it. No document told them. They were there.
+
+It helps most when something has to be cut. People who have seen the work know what nobody will miss, and what must not be touched. Everyone else is guessing.
+
+Chapter 6 explains how to arrange a visit so that it helps and does no harm.
+
+---
+
+## Try it on your own work
+
+1. Who pays for what you make? Who uses it? Who mends it?
+2. How many people does a complaint pass through before it reaches somebody who can fix it?
+3. Pick a promise that you have made. Ask the other side what they expect to see on the first morning.
+4. What will it be like on day four hundred?
+5. When did you last watch somebody use your work, and say nothing?

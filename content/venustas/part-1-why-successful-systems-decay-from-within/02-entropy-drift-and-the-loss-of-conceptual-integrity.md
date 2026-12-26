@@ -6,77 +6,99 @@ title: "Chapter 2: Entropy, Drift, and the Loss of Conceptual Integrity"
 
 Every kitchen has a drawer that started tidy. One day someone was in a hurry and put the tape measure in with the spoons. Nothing went wrong. A year later, nobody can find anything, and no single person made it so.
 
-Meir Lehman stated the fundamental law of living engineering systems over forty years ago: **as an operational system evolves continuously to meet changing real-world demands, its internal complexity increases monotonically unless deliberate work is done to maintain or reduce it.**
+Things that people use and change get messier, unless somebody works to keep them tidy. Meir Lehman studied large software systems and wrote this down as a law more than forty years ago. It holds for drawers, forms, timetables and rule books too.
 
-Coherence never preserves itself automatically. Left strictly to ticket-by-ticket feature delivery, even the cleanest Version 1.0 architecture drifts steadily toward disorder.
-
----
-
-## Tactical versus strategic engineering
-
-John Ousterhout gave a precise name to the everyday mechanism behind architectural drift: **tactical programming**.
-
-In a tactical mindset, the engineer's goal on Tuesday morning is to make the current ticket or hardware revision pass its immediate test with minimum local effort. Adding one boolean flag parameter to an existing function, exposing one global struct across two modules, or pasting a four-line timing workaround into an interrupt service routine takes twenty minutes and introduces no dramatic single catastrophe.
-
-The trap is that complexity is **incremental and non-linear**:
-
-- One tactical patch adds `0.5%` friction - barely noticeable.
-- Two hundred tactical patches across thirty months cross a percolation threshold where every module's behaviour depends subtly on hidden state inside five other modules.
-- At that point, no engineer can reason locally about a change anymore. Modifying Module A requires reading Modules B, C, D, and E line by line to check unspoken side effects.
-
-**Strategic engineering**, by contrast, treats working code or working silicon on Tuesday as *insufficient* if the change degraded the structural clarity of the system. Investing an extra ten to fifteen percent of design thought continuously on every change - factoring out a clean capability primitive rather than adding `#ifdef` number four - is dramatically faster by Month 9 than racing tactically into a wall of mud.
+This chapter is about how it happens, and why it is so hard to notice.
 
 ---
 
-## Conceptual integrity: one coherent mind-set, not one dictator
+## Small steps, large slope
 
-Frederick Brooks observed that **conceptual integrity** - unity of design philosophy, naming, error handling, state ownership, and boundary conventions - is the crowning property of a comprehensible system.
+There are two ways to do a job.
 
-When conceptual integrity holds, learning one subsystem teaches you how five other subsystems behave:
+```compare
+| Get it done | Get it done, and leave it clear
+You ask | What is the quickest way to make this work? | What would this look like if we had always meant to do it?
+Today | Finished by lunch | Finished by mid-afternoon
+In two years | Nobody dares to touch it | It is still easy to change
+```
+[[CAPTION:Figure]] John Ousterhout calls the first way tactical, and the second way strategic.
 
-- Every driver reports hardware faults through the same deterministic error-code contract rather than mixing return integers, global `errno` variables, silent retries, and callback panics.
-- Timeouts, engineering units (`millivolts`, `milliseconds`, `deci-degrees Celsius`), and endianness follow one unmistakable convention everywhere.
-- Data flows in one predictable direction across layers without back-channel reach-throughs.
+The first way is not laziness. On any single day it is the sensible choice. That is the trap: the cost of each step is too small to see.
 
-When conceptual integrity erodes, a system turns into an archaeological dig across the personal habits of twelve successive engineers: camelCase and bitfields in `power_mgr.c`, C++ templates or macro state machines in `comms.c`, three incompatible CRC libraries linked into the same binary, and two competing JSON timestamp formats crossing the cloud API. Nothing is technically broken in isolation, yet cognitive effort per line read triples because every file obeys private rules.
+Suppose that each quick fix makes the next job half a per cent slower. You would never notice that. But they build on each other.
 
-Crucially, preserving conceptual integrity in a multi-team organisation **never** requires an authoritarian chief architect dictating every line from an ivory tower. As Chapter 6 will show, it requires a small set of shared structural invariants stewarded collaboratively by bought-in technical leads working right inside the teams.
+```chart type=line title="How long the same job takes, if each quick fix adds half a per cent" ylabel="Times as long" unit="" height=300
+Start | 1
+50 fixes | 1.28
+100 fixes | 1.65
+150 fixes | 2.11
+200 fixes | 2.71
+```
+[[CAPTION:Figure]] The same job, measured against the first time. This is a sum and not a measurement, but many teams will know the feeling.
+
+After two hundred fixes, everything takes nearly three times as long. Nobody can point to the fix that did it.
+
+The remedy is cheap if you do it all the time. Give about a tenth of each job to leaving things clearer than you found them. It feels slow in the first week. Within a year you are ahead.
 
 ---
 
-## How "variant zoos" emerge when underlying symmetries go unseen
+## One mind, or many
 
-Product decay accelerates fastest when commercial success brings variants: multiple customer profiles, regional radio bands, sensor combinations, safety tiers, and PCB component revisions.
+Imagine a cookery book written by twelve people who never met. One uses grams, another uses cups. One lists the ingredients first, and another mentions them as they come up. One says "a hot oven", and leaves it there. Every recipe works. The book is still exhausting to use.
 
-Faced with variant three, hurried teams copy-paste a directory or add preprocessor branches (`CUST_UK`, `CUST_DE`, `CUST_FR`). By variant fifteen, the organisation is trapped managing a **variant zoo** - dozens of named special cases where customer identity is hardcoded straight into control loops, serialisers, and factory test scripts.
+Now imagine one with a single style. Once you have cooked from two pages, you know how to read all the rest.
 
-Almost always, beneath twenty-five apparent customer special cases sit **three or four simple orthogonal capability dimensions** - for example:
+Frederick Brooks called this **conceptual integrity**: the whole thing feels as if one mind had designed it. When you have learned one part, you can guess the others. When it is lost, people have to learn every part from the beginning, and they make mistakes at each change of style.
 
-1. **Sampling & threshold profile** (a pure validated data structure).
-2. **Physical sensor front-end driver** (selected behind one uniform sample interface).
-3. **Backhaul transport cadence & framing** (configured via policy table).
+It does not need a dictator. A few agreed rules are enough, if the people who do the work look after them together. Chapter 6 shows how.
 
-When nobody pauses to extract those underlying symmetries, linear growth in commercial customers produces exponential growth in build permutations and verification cost. Spotting and extracting the minimal orthogonal primitives underneath apparent surface variety is the heart of architectural simplicity.
+---
+
+## When every customer is special
+
+The fastest way to lose your way is to be popular.
+
+A sandwich shop starts with one sandwich. A regular wants it without butter, so the shop adds that to the menu. Another wants brown bread. Two years later there are twenty-five sandwiches on the board, each with its own name and its own instructions. New staff take a month to learn them.
+
+Then somebody looks at the board properly.
 
 ```mermaid
 flowchart LR
-    subgraph Z["What the organisation sees"]
-        A["CUST_UK"]
-        B["CUST_DE"]
-        C["CUST_FR"]
-        D["22 more<br>special cases"]
-    end
-    subgraph P["What is really there"]
-        S["Sampling and<br>threshold profile"]
-        H["Sensor<br>front-end driver"]
-        T["Backhaul cadence<br>and framing"]
-    end
-    Z -->|Extract the symmetry| P
-    P --> O["One binary,<br>configured by data"]
+    Z["What the board says<br>25 special<br>sandwiches"] -->|"Look for what<br>really differs"| B["Which bread?"]
+    Z --> F["Which filling?"]
+    Z --> S["Which sauce?"]
+    B --> O["One simple<br>order form"]
+    F --> O
+    S --> O
 
+    style Z fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style B fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style F fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style S fill:#EEEDFE,stroke:#534AB7,color:#3C3489
-    style H fill:#EEEDFE,stroke:#534AB7,color:#3C3489
-    style T fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style O fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
-[[CAPTION:Figure]] Twenty-five special cases, three dimensions. Each customer is one choice in each dimension.
+[[CAPTION:Figure]] Twenty-five special cases turn out to be three questions.
+
+There were never twenty-five sandwiches. There were three choices. The shop can now make sandwiches that are not on the board, and new staff learn the job in a day.
+
+Most collections of special cases hide something like this. It is hard to see from the inside, because the cases arrive one at a time and each has a customer's name on it. Chapter 9 is about finding it.
+
+---
+
+## An engineering example
+
+SignalCore, from Chapter 1, went the same way. By Year 4 the software had twenty-nine exceptions, many of them named after a customer or a country.
+
+Underneath, there were only three things that differed: how often it took a reading, which type of sensor it had, and how it sent the results. Three settings would have covered every customer so far, and the next one too.
+
+The team could have found that in Year 2, when there was one exception. By Year 4 it needed weeks.
+
+---
+
+## Try it on your own work
+
+1. Which "just this once" from last year is still there?
+2. What takes longer now than it did two years ago? Can anybody say why?
+3. Find two documents or forms that do similar jobs. Do they look as if the same people made them?
+4. List your special cases. What are the two or three ways in which they really differ?

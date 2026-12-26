@@ -148,6 +148,8 @@
 
 $if(highlighting-macros)$
 $highlighting-macros$
+% Long lines in worksheets and code continue on the next line, and do not run off the page.
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,breaksymbolleft={},breakindent=1.2em}
 $endif$
 
 \hypersetup{
@@ -201,5 +203,15 @@ $endif$
 $body$
 
 \FloatBarrier
+
+$if(rear-cover)$
+% The rear cover, on a page of its own at the very end.
+\clearpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\clip (current page.south west) rectangle (current page.north east);
+\node[inner sep=0pt] at (current page.center) {\oldincludegraphics[width=1.01\paperwidth]{$rear-cover$}};
+\end{tikzpicture}
+$endif$
 
 \end{document}

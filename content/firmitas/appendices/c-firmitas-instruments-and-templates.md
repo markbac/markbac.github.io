@@ -220,14 +220,14 @@ Unrecorded shortcuts are defects in engineering discipline, not technical debt. 
 
 *Reference: Chapter 20 (Assessing Readiness and Adopting Progressively).*
 
-**Scoring rule:** Score `Q1–Q25` as `2` (systemic), `1` (partial or heroic), or `0` (absent). Apply Chapter 20's five-minute evidence check: if you hesitate, or cannot produce concrete verifiable evidence within five minutes, score `0`. `Q26` is an unscored reality-calibration check.
+**Scoring rule:** Score `Q1–Q25` as `2` (systemic), `1` (partial or heroic), or `0` (absent). Apply the five-minute evidence checks below: if you hesitate, or cannot produce concrete verifiable evidence within five minutes, score `0`. `Q26` is an unscored reality-calibration check.
 
 **Not applicable (`N/A`):** Five questions ask about an event that a healthy programme may not have had: `Q3`, `Q5`, `Q16`, `Q24`, and `Q25`. Mark one `N/A` only if no such event has occurred in the past twenty-four months. For `Q25`, use however many challenged estimates you have; mark `N/A` only if there are none. An event that happened but left no evidence scores `0`, never `N/A`.
 
 **Total:** Add the points, multiply by 25, and divide by the number of questions scored, rounding to the nearest whole number. With no `N/A` answers this is simply the sum. The result is always out of `50`, the same scale as *Utilitas* and *Venustas*.
 
 | # | Diagnostic Question | Score (`0 / 1 / 2`; `N/A` where marked †) |
-| :--- | :--- | :---: |
+| :----- | :------------------------------------------------------------ | :------------: |
 | **1** | **Commitments and planning** | |
 | Q1 | Was your current delivery date set jointly with the people accountable for building and verifying it? | |
 | Q2 | Does your live plan include a worst-case estimate tied to the specific named risks that would cause it? | |
@@ -262,7 +262,43 @@ Unrecorded shortcuts are defects in engineering discipline, not technical debt. 
 | **6** | **Reality calibration (unscored)** | |
 | Q26 | *If you wrote down your twenty-five answers above and shared them anonymously with the engineers building the product, would they agree?* | *(Calibration)* |
 
-[[CAPTION:Table]] Standalone 26-question Firmitas Delivery Diagnostic scorecard matching Chapter 20.
+[[CAPTION:Table]] Standalone 26-question Firmitas Delivery Diagnostic scorecard. Chapter 20 asks the same questions in everyday words.
+
+### Evidence checks
+
+For an engineering programme, use these checks to decide whether an answer deserves its score. Allow five minutes for each.
+
+| # | Evidence check |
+| :--- | :------------------------------------------------------------ |
+| Q1 | Name who set the date and who owns delivery. If they differ, produce the comparison between the team's conditional three-point estimate and the signed date, plus the recorded decision on the gap. |
+| Q2 | Point to the worst-case figure, the named risk IDs pricing it, and each risk's single owner and trigger date today. |
+| Q3 | Open the programme record now. If the engineering baseline was overwritten by the target date, score `0`. |
+| Q4 | Name the programme, gate, and decision. If every historical gate passed on schedule, score `0`. |
+| Q5 | Produce the compression decision alongside the matching risk register entry. |
+| Q6 | Pick a non-trivial requirement you did not author and complete both traces within five minutes. |
+| Q7 | Test your three highest-risk requirements against that standard right now. |
+| Q8 | Run a text search across your specification; more than five occurrences per hundred requirements scores `0`. |
+| Q9 | Sample three requirements at random and verify both names. |
+| Q10 | Sample three requirements and state pass/fail bounds without interpretation or *"it depends"*. |
+| Q11 | Check the actual turnaround and any missed downstream impacts on your last significant change. |
+| Q12 | Test this directly against your ADR repository in under ten minutes. |
+| Q13 | Open the assessment and point to at least one resourcing, pairing, or schedule decision it changed. |
+| Q14 | Check your Technical Debt Register and verify all four conditions on every open entry. |
+| Q15 | List what tacit critical knowledge remains undocumented today. |
+| Q16 | Name the gap, the chosen intervention, protected slack/support provided, and the outcome. |
+| Q17 | Name the Phase 1 review they attended and one baselined diagnostic or deployment requirement they originated. |
+| Q18 | Walk those three scenarios with your operations lead now. |
+| Q19 | Name the most recent direct operational observation or joint walkthrough and one design trade-off it informed. |
+| Q20 | Locate your last three schedule workarounds in the register. |
+| Q21 | Ask three engineers separately; conflicting answers or *"it depends"* scores `0`. |
+| Q22 | Name the specific decision and how governance changed its course. |
+| Q23 | Check the minutes and agenda timings of your last board review. |
+| Q24 | Compare the root commitment/governance decision-maker against who absorbed the post-mortem blame. |
+| Q25 | Compare original conditional estimates, compressed targets, and actual completion dates. |
+
+[[CAPTION:Table]] What to look for before you score each question.
+
+Chapter 20 has a shorter version in everyday words.
 
 ### Interpreting your total score
 

@@ -344,7 +344,7 @@ Last, change one input at a time and hold the others at the Base Case.
 *Reference: Chapter 18 (`0` = No/Absent, `1` = Partial/Heroic, `2` = Systemic).*
 
 | # | Diagnostic Question | Score (`0–2`) |
-| :--- | :--- | :--- |
+| :----- | :------------------------------------------------------------ | :------------: |
 | **1** | **Customer Line of Sight & Quantified Intent** | |
 | 1 | Do working engineers directly observe real field installation, operation, and maintenance before spec sign-off? | |
 | 2 | Are key outcomes specified in four-point numeric bands (*Baseline*, *Floor*, *Target*, *"Good Enough" Ceiling*)? | |

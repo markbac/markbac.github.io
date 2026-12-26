@@ -4,71 +4,111 @@ title: "Chapter 18: Commercial Context, AI, and Human Accountability"
 
 # Chapter 18: Commercial Context, AI, and Human Accountability
 
-Part Two closes at the two outer boundaries that increasingly determine whether a well-run engineering programme succeeds or is overwhelmed from outside: the **commercial and portfolio system** that funds and constrains active programmes, and the rapid rise of **AI-assisted engineering tools** reshaping how specifications, code, and verification artefacts are produced.
+A new assistant starts on Monday. They are astonishingly quick. They never complain, and they write beautifully. They also never ask what you meant. If your instructions leave something out, they make it up, and they sound certain about it.
 
-Both domains test the same core Firmitas conviction: tools and spreadsheets can accelerate analysis, yet economic trade-offs and engineering accountability remain irreducibly human leadership responsibilities.
+You would find them very useful. You would not let them send anything out unread.
+
+That is a fair description of AI at work. This chapter is about it, and about the other thing that presses on a good team from outside: the business around it. Both come down to one idea. **You can pass on the work, but somebody still has to answer for it.**
 
 ---
 
-## The programme's commercial and portfolio boundary
+## The business around the work
 
-No programme runs in a vacuum. A disciplined team will still stall if the organisation around it starts twice as much as its people can carry.
+A team can do everything in this book and still get stuck, because the organisation around it has started twice as much as its people can carry.
 
-A programme cannot fix that alone, but it can insist on two things. Before it starts, someone must name what will wait as a result. And if its worst case would break another programme's promise, that goes on the risk register with a date.
+You cannot fix that from inside one project. But you can insist on two things:
+
+- **Before we start, what will wait?** Something always does. Ask for its name.
+- **If we go wrong, who else is hurt?** If another promise depends on yours, put that on the risk list, with a date.
 
 *Utilitas* [Chapter 15](../../utilitas/part-2-the-framework/15-portfolio-flow-capital-allocation-and-kill-criteria.md) covers the rest: how many things to run at once, which to do first, and when to stop one.
 
-### Engineering choices as lifecycle economic decisions
-
-Every significant technical choice carries economic weight across the product's full lifecycle - initial build cost, certification cost, cloud/hardware unit cost, field support cost, and future change cost.
-
-Engineers shielded from unit-cost and operational economics over-engineer in a commercial vacuum; commercial managers shielded from technical debt economics buy short-term milestone speed at ruinous five-year maintenance cost. Sound governance evaluates major trade-offs against **total lifecycle cost to develop, operate, and maintain**, matching project funding to genuine one-off contracts and stable product/value-stream funding to long-lived platforms so institutional knowledge compounds rather than disbanding at project close.
+It works the other way, too. Every choice that the team makes has a cost that lasts for years. If people never see that cost, some will spend too much on perfection and others will save in the wrong place. Show them the whole of it. *Utilitas* [Chapter 9](../../utilitas/part-2-the-framework/09-physical-digital-lifecycle-total-cost-of-ownership.md) explains how to add it up.
 
 ---
 
-## Governing AI like an external software house
+## AI is a supplier
 
-AI tools have made it much quicker to draft requirements, code, tests and reports. Drafting was rarely the hard part. As it gets cheaper, the effort moves to two other places: saying clearly what you want, and checking what you got.
+AI tools can draft a letter, a plan, a report or a piece of software in seconds. That is a real gain. But drafting was rarely the hard part.
 
-A useful way to think about AI is as **a fast outside supplier that takes everything literally**. Give it a clear brief, and it returns useful drafts. Give it a vague one, and it fills the gaps with confident guesses. Either way, you would never let an outside supplier sign off its own work, and you never do that here.
+```compare
+| Before | With AI
+Saying clearly what you want | Some of the effort | Much more of it
+Writing the draft | Most of the effort | Hardly any
+Checking that it is right | What was left over | Much more of it
+Answering for it | You | Still you
+```
+[[CAPTION:Figure]] The work does not disappear. It moves to each end.
+
+So treat AI as **a fast outside supplier that takes everything literally**. Give it a clear brief, and you get a useful draft. Give it a vague one, and it fills the gaps with confident guesses. Either way, you would never let a supplier approve its own work.
 
 ```mermaid
 flowchart LR
-    SPEC["Human Intent &<br>Precise Specification<br>(RBS, ICDs, Guardrails)"]
-    AI["AI / External Generation<br>Rapid draft code, tests,<br>docs & analysis"]
-    QA["Independent Human QA &<br>Consequence-Calibrated V&V<br>(Bench, static, adversarial)"]
-    ACC["Named Human Sign-Off<br>Recorded provenance &<br>full accountability"]
+    SPEC["A person says<br>what is wanted"]
+    AI["AI writes<br>a draft"]
+    QA["A person<br>checks it"]
+    ACC["A named person<br>signs for it"]
 
-    SPEC -->|"Clear contract"| AI
-    AI -->|"Untrusted candidate artefact"| QA
-    QA -->|"Verified evidence"| ACC
-    QA -.->|"Ambiguity or defect found"| SPEC
+    SPEC -->|"A clear brief"| AI
+    AI -->|"Not trusted yet"| QA
+    QA -->|"It holds up"| ACC
+    QA -.->|"Something is wrong"| SPEC
 
     style SPEC fill:#E1F5EE,stroke:#0F6E56,color:#085041
     style AI fill:#FFF4CC,stroke:#B38F00,color:#4D3B00
     style QA fill:#E6F1FB,stroke:#185FA5,color:#0C447C
     style ACC fill:#EEEDFE,stroke:#534AB7,color:#3C3489
 ```
-[[CAPTION:Figure]] AI writes the draft. People specify it, check it and sign for it.
+[[CAPTION:Figure]] AI writes the draft. People ask for it, check it and sign for it.
 
-### Four rules for using AI in delivery
+---
+
+## Four rules
 
 1. **Write a clearer brief.** A person who meets a vague instruction stops and asks. An AI tool usually guesses.
-2. **Check it independently.** Neat work looks correct. Do not let the tool's own tests be the only proof of the tool's own work.
-3. **Record where it was used** when the work is regulated or safety matters.
-4. **Name the person who answers for it.** A tool cannot explain a decision to an inspector or come out at midnight.
+2. **Check it independently.** Neat work looks correct. Do not let the tool's own checks be the only proof of the tool's own work.
+3. **Record where you used it** when safety or the law is involved.
+4. **Name the person who answers for it.** A tool cannot explain a decision to an inspector, or come out at midnight.
 
 The [AI Engineering Playbook](../../ai-playbook/index.md) is the full guide for all three books. It has the detailed rules, a checklist to copy, and how strict to be for different kinds of work.
 
 ---
 
-## What never changes
+## What does not change
 
-AI changes where hours are spent; it reinforces rather than relaxes the twelve Firmitas principles:
+Four of the twelve principles matter more with AI, and not less.
 
-- **Principle 3 (Owned commitments):** Tools generate drafts; humans assess integration reality and own commitments.
-- **Principle 4 (Knowledge closest to the work):** Domain and operational judgement determine whether fast generated output actually survives contact with physical hardware and real users.
-- **Principle 6 (Decisions as first-class artefacts):** Accepting generated design, code, or traceability links into a baseline is an explicit engineering decision requiring human ownership and recorded rationale.
-- **Principle 12 (Stewardship of people):** Treating AI speed as an excuse to hollow out senior engineering capability or stop developing junior engineers destroys the exact specification, systems-thinking, and risk-reasoning judgement an AI-accelerated organisation depends on to stay upright.
+| Principle | What it means here |
+| :----------------------------------- | :------------------------------------------ |
+| **3. People own their promises** | A tool can suggest a date. Only a person can promise it |
+| **4. Those closest to the work know most** | They can tell whether a tidy answer would survive in the real world |
+| **6. Decisions are worth recording** | Accepting a draft is a decision. Somebody made it, for a reason |
+| **12. People are your best investment** | If juniors never learn to do it, nobody will be able to check it |
 
-Part Two has set out the twelve structural elements of the Firmitas framework. Part Three addresses the hardest practical question remaining: what it takes for leaders and organisations to adopt these disciplines progressively and make them stick under real commercial pressure.
+[[CAPTION:Table]] Old principles, and a new tool.
+
+The last row is the quiet one. It is tempting to let AI do the simple work that beginners used to do. But that is how beginners became experts. If you remove the first step of the ladder, in ten years there will be nobody at the top who can tell a good answer from a confident one.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A team asks an AI tool to write the software that controls a pump. It takes four minutes, and it is neatly written. The tool writes the tests as well, and they all pass.
+
+An engineer reads it before it goes any further. The software stops the pump when the tank is full. The brief did not say what to do if the level sensor stops working. The tool assumed that a sensor always works, and so did its tests.
+
+The engineer adds one sentence to the brief, and the second draft is right. The team saved most of a week. They would have lost far more than that in the first flooded basement.
+
+---
+
+## Try it on your own work
+
+1. What waits because of the project that you are on? Does the person who is waiting know?
+2. Which of your choices this year will somebody still be paying for in five?
+3. Where do you use AI? Who checks the result, and against what?
+4. Whose name is on it?
+5. What are your newest colleagues no longer getting the chance to learn?
+
+This is the end of Part Two. Part Three is about making these habits last.

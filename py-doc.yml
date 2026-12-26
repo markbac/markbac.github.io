@@ -349,6 +349,12 @@ documents:
       - {file: content/radar/directory.md, page_break: true}
     outputs: {docx: {}, pdf: {}}
 
+  trilogy:
+    # A short introduction to the three books: what each one asks, and which to read first.
+    sources:
+      - content/trilogy/index.md
+    outputs: {docx: {}, pdf: {}}
+
   firmitas:
     # Firmitas (Book I of the Vitruvian Trilogy): front matter, Parts One to Three (23 chapters),
     # and Appendices A to G. Chapters and appendices sit one level below their parent landing page.
@@ -520,7 +526,7 @@ site:
   dir: site
   # Only the sections that have moved in are published. Add each section here when its pull request
   # merges; until then its placeholder page stays off both sites.
-  documents: [guidelines, standards, templates, firmitas, utilitas, venustas, ai-playbook, primers, guides, handbook, glossary, radar, bibliography]
+  documents: [guidelines, standards, templates, trilogy, firmitas, utilitas, venustas, ai-playbook, primers, guides, handbook, glossary, radar, bibliography]
   downloads: [pdf, docx]
   posters: [firmitas-poster, utilitas-poster, venustas-poster]
   targets:
@@ -528,7 +534,7 @@ site:
     tarf: mkdocs.tarf.yml     # https://tarf.co.uk/, the tarf home page
   groups:                     # the top of the navigation: headings over the sections
     Ways of working: [guidelines, standards, templates]
-    Books: [firmitas, utilitas, venustas, ai-playbook]
+    Books: [trilogy, firmitas, utilitas, venustas, ai-playbook]
     Learn: [primers, guides, handbook]
     Reference: [glossary, radar, bibliography]
   pages:                      # pages of our own, after the sections in the navigation. The radar chart and

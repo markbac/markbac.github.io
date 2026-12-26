@@ -4,65 +4,77 @@ title: "Chapter 17: Aesthetic Anti-Patterns and Progressive Legacy Rehabilitatio
 
 # Chapter 17: Aesthetic Anti-Patterns and Progressive Legacy Rehabilitation
 
-Few things discredit architectural stewardship faster in executive eyes than engineers spending six months "improving the architecture" only to leave the system slower to build, harder to hire for, and behind on customer commitments.
+A family wants a better kitchen. A builder suggests knocking the whole house down and starting again. "It will be cleaner," he says, "and much more modern." The family would have to live somewhere for two years, and pay for both houses.
 
-Before rehabilitating a legacy codebase or hardware platform, teams must recognise four **aesthetic anti-patterns** that masquerade as engineering craft while actively destroying *Venustas*.
+Most people would laugh. But when something at work is old and tangled, "let's start again" can sound like courage.
 
----
-
-## Four aesthetic anti-patterns that masquerade as craft
-
-### 1. CV-driven ("magpie") architecture
-
-Introducing distributed microservices for a modest monolith, swapping a battle-tested RTOS for an experimental async framework, or adding a fourth programming language to a repository because an architect wants experience with it on their CV violates Principle 5 directly. Every unproved technology choice multiplies toolchain friction, build failure modes, and cognitive load for years after its author moves on.
-
-### 2. Cleverness over plain readability
-
-Dense preprocessor macro metaprogramming, five-level template/trait hierarchies, implicit magic decorators, and lock-free bit-twiddling where a plain mutex or ring buffer easily meets timing budgets are **ego artefacts**, not beauty. If an experienced peer has to trace a twenty-line trick with pencil and paper to verify it has no undefined behaviour, rewrite it plainly.
-
-### 3. Polishing cold, stable code past "good enough"
-
-Reformatting or rewriting a ten-year-old CRC or sensor-linearisation module that has zero defects and zero Git commits in thirty-six months (`Chapter 10`'s *Sleeping Giant*) wastes scarce slack capacity while introducing fresh regression risk for zero operational return.
-
-### 4. "The Big Rewrite" trap
-
-When a mature system like Chapter 1's SignalCore-V3 grows painful to modify, someone inevitably proposes the seductive nuclear option: *"Freeze v3 feature work, put a clean-sheet Tiger Team in a separate repo for twelve months, and rewrite v4 from scratch cleanly!"*
-
-It is like knocking down a house to improve the kitchen, while the family is still living in it.
-
-As Joel Spolsky and decades of industrial wreckage have shown, **clean-sheet Big Rewrites of complex operational systems fail with grim regularity**:
-
-- That "messy" v3 codebase encodes hundreds of hard-won physical edge cases - cold-start modem quirks, French point-heater surge blanking, corrupted frame recovery - never written down in any specification. A scratch rewrite rediscovers every single one of those bugs in the field on customer assets.
-- Dual-maintenance splits the organisation politically: the "legacy drudges" keeping v3 revenue alive resent the "greenfield elites", while customers demand urgent v3 features that v4 must endlessly chase to reach parity.
-- Twelve-month rewrites routinely stretch past thirty months, exhausting executive patience and getting cancelled with millions lost.
+This chapter is about a slower and duller way that works. First, it looks at four kinds of tidying that do harm.
 
 ---
 
-## Progressive legacy rehabilitation: fixing the plane in flight
+## Four kinds of tidying that do harm
 
-Instead of gambling the company on a Big Rewrite, *Venustas* rehabilitates tangled legacy systems **incrementally on mainline trunk while continuing to ship customer value**, combining Michael Feathers's seam mechanics with Chapter 10's hotspot forensics.
+| What it looks like | Why it is tempting | What it leaves behind |
+| :------------------------------ | :--------------------------------- | :--------------------------------- |
+| **Shopping.** Using the newest thing because it is new | It is interesting, and it looks good on a CV | One more thing that everybody has to learn |
+| **Showing off.** A clever trick where a plain way would do | It feels like skill | A puzzle for the next person |
+| **Polishing a quiet corner.** Tidying what nobody uses | It is safe and satisfying | The same trouble as before, and less time to fix it |
+| **Starting again.** Throwing it all away | The new one has no faults yet | Two things to look after, and an unhappy customer |
 
-```mermaid
-flowchart LR
-    H["1. Forensic Triage<br>Pick #1 high-churn<br>hotspot (ignore cold code)"] --> S["2. Carve Narrow Seam<br>Define clean deep header<br>/ ICD around hotspot"]
-    S --> C["3. Characterisation Tests<br>Capture real input/output<br>vectors on host/HIL"]
-    C --> R["4. Strangler Replacement<br>Extract 1 primitive / FSM<br>at a time behind seam"]
-    R --> V["5. Delete Dead Forks<br>Retire #ifdefs & verify<br>churn/queue drop"]
+[[CAPTION:Table]] All four feel like care. None of them helps the person who has to use the thing tomorrow.
 
-    style H fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
-    style S fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style C fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style R fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style V fill:#E1F5EE,stroke:#0F6E56,color:#085041
+---
+
+## Why starting again usually fails
+
+The old one is ugly for a reason. Much of what looks like mess is something that somebody learned the hard way. There is a strange step in the form because of what happened in 2016. There is a strange line in the software because one railway's heaters behave oddly in the cold. Nobody wrote it down.
+
+Start again, and you lose all of it. You will learn each lesson a second time, and your customers will be the ones to teach you.
+
+Meanwhile, the old one still has to work. So you split your people in two. One half looks after the past and feels forgotten. The other half chases a target that keeps moving, because the old one is still being changed. What was going to take a year takes nearly three.
+
+There are times when it is right. The thing may be small, or it may be truly beyond repair. But that is rare, and it is never as cheap as it looks on the first day.
+
+---
+
+## Mend it while you use it
+
+The other way is to replace it a piece at a time, and never to stop using it.
+
+```steps cols=3
+Pick one place | The one that causes the most trouble. Leave the rest | red
+Put a wall round it | Decide what goes in and what comes out. Everyone uses that door | blue
+Record what it does | Even the odd things. Now you will notice if anything changes | blue
+Replace a little | One piece at a time, behind the wall | green
+Take away the old | If you leave it there, you have two | green
 ```
+[[CAPTION:Figure]] Five steps. Then go back to the first, and pick another place.
 
-[[CAPTION:Figure]] Five-step progressive rehabilitation loop for tangled legacy hotspots.
+**Pick one place.** Chapter 10 shows how to find it. Choose somewhere that your next few jobs will take you anyway, so that the work pays for itself.
 
-Follow five disciplined steps whenever rehabilitating an existing product:
+**Put a wall round it.** Before you change the inside, agree how the rest of the world will talk to it (Chapter 6). Once everybody uses the door, you can do what you like behind it.
 
-1. **Triage ruthlessly via Git forensics (`Chapter 10`).** Pick **only the single highest-churn, highest-coupling hotspot** intersecting your next two quarters of planned commercial features (for example, SignalCore-V3's `motor_sampler.c`). Leave ninety-five percent of the codebase untouched initially.
-2. **Carve an explicit boundary seam first (`Chapter 6`).** Before changing internal logic, introduce a clean, narrow domain header (`motor_diagnostics.h`) separating callers from the tangled implementation inside.
-3. **Pin current behaviour with fast characterisation tests (`Chapter 11`).** Legacy code lacks unit tests because hardware calls sit mixed inside calculation loops. Break just the outer hardware call via a link-time or function-table seam, feed twenty real recorded field waveforms/packets in on a host laptop, and assert the **exact current outputs** (including quirks you are not intentionally fixing yet). Now any accidental regression fails loudly in `1.5 seconds`:
+**Record what it does now.** This is the step that people skip. Do not write down what it should do. Write down what it does, including the parts that look wrong. Somebody may depend on them. If you want to change one of those, do it later, and on purpose.
+
+**Replace a little at a time.** Each piece should be small enough to finish and use. If you are called away next month, everything still works, and it is a little better than it was.
+
+**Take away the old one.** Until it is gone, you have made things worse. There are now two.
+
+---
+
+## Moving people across
+
+When you have a better way, do not move everybody on one day. Put the next new customer on it first. They have nothing to unlearn. Then move the others, two at a time, when you would have been visiting them anyway.
+
+Tell people how it is going, in terms that matter to them. Say how long a change takes now, and how long it took in the spring. Nobody outside your team cares how tidy it is.
+
+---
+
+## An engineering example
+
+SignalCore, from Chapter 1, had twenty-nine exceptions and twenty-two versions. A complete rewrite had been suggested, and it would have taken more than a year.
+
+The team chose one file instead, the one that dealt with the motors. They put a wall round it. Then they played back recordings from real railways, and wrote tests that checked for exactly what the old software did. One of those tests looks like this.
 
 ```c
 /* Seam: host build links fake_adc.c; target build links stm32_adc.c */
@@ -76,5 +88,19 @@ void test_french_heater_surge_blanking_matches_v3_recording(void) {
     ASSERT_EQ(out.duty_pct, 65);
 }
 ```
-4. **Strangle `#ifdef` branches into orthogonal primitives one release at a time (`Chapter 9`).** When a new European rail operator arrives needing a dual-channel DC clamp profile (`Chapter 1`), do **not** add another `#ifdef` flag, and do **not** pause six months to migrate all existing regional deployments at once. Build the clean signed policy-table loader behind the seam (`+2 weeks` bounded CFO-fluent investment, `Utilitas` Chapter 16), onboard the new operator cleanly onto it, and migrate two legacy customer flags per release as those operators come up for routine updates.
-5. **Measure friction drop empirically.** Track PR review turnaround, lab-bench wait time, hotspot commit churn, and onboarding days per new engineer. Within three releases, the deadliest minefield in your repository becomes a calm, host-tested deep module - without a single week of commercial feature freeze.
+
+You do not have to read the code. It says: *here is what the old software did on a winter day in France. Do the same, until we decide otherwise.* It runs in under two seconds.
+
+After that, they could change the inside without fear. When a new railway arrived, they did not add a thirtieth exception. They built a proper setting, and used it for that customer first. Then they moved two of the old ones across with each release.
+
+It never stopped working, and nobody had to wait for a new version. Appendix E tells the whole story.
+
+---
+
+## Try it on your own work
+
+1. What does somebody want to throw away and start again? What does it know that nobody has written down?
+2. Which of the four kinds of tidying are you fond of?
+3. If you could mend only one place this year, which would it be?
+4. What odd thing does it do that somebody might depend on?
+5. What did you replace, and never take away?

@@ -3,18 +3,19 @@ title: Firmitas
 author: Mark Bacon
 book_title: Firmitas
 series: Book I of the Vitruvian Trilogy
-cover: images/front-cover.png
+cover: images/front-cover.jpg
+rear_cover: images/rear-cover.jpg
 ---
 
 # Firmitas
 
 **A Framework for Sustainable Engineering Delivery: Designing the Systems That Make Delivery Possible**
 
-![The cover of Firmitas](images/front-cover.png){ width="40%" }
+![The front cover of Firmitas](images/front-cover.jpg){ width="35%" } ![The rear cover of Firmitas](images/rear-cover.jpg){ width="35%" }
 
-[[CAPTION:Figure]] Firmitas, by Mark Bacon.
+[[CAPTION:Figure]] Firmitas, by Mark Bacon: the front and rear covers.
 
-Most engineering programmes that fail do not fail suddenly. They fail slowly, visibly, and predictably, in ways the people closest to the work could see coming. Firmitas is about why that happens and what to do about it. Part One describes how programmes fail. Part Two sets out the framework that responds to those failure mechanisms. Part Three addresses what it takes to make the change stick.
+Most projects that fail do not fail suddenly. They fail slowly, and the people closest to the work can see it coming. Firmitas is about why that happens and what to do about it. Part One shows how it goes wrong. Part Two sets out better ways to promise, plan and decide. Part Three is about making the change last.
 
 © 2025–2026 Mark Bacon. Firmitas is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 

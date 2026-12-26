@@ -3,18 +3,19 @@ title: Utilitas
 author: Mark Bacon
 book_title: Utilitas
 series: Book II of the Vitruvian Trilogy
-cover: images/front-cover.png
+cover: images/front-cover.jpg
+rear_cover: images/rear-cover.jpg
 ---
 
 # Utilitas
 
 **A Framework for Engineering Value and Economics: Building What Matters and Making It Pay**
 
-![The cover of Utilitas](images/front-cover.png){ width="40%" }
+![The front cover of Utilitas](images/front-cover.jpg){ width="35%" } ![The rear cover of Utilitas](images/rear-cover.jpg){ width="35%" }
 
-[[CAPTION:Figure]] Utilitas, by Mark Bacon.
+[[CAPTION:Figure]] Utilitas, by Mark Bacon: the front and rear covers.
 
-Delivering on schedule and on specification does not guarantee that an engineering programme has succeeded. Capable organisations routinely pass every governance gate cleanly and still lose money or fail their users in the field - because customer reality was filtered through commercial intermediaries, ambiguous requirement gaps were filled in opposite directions, engineers chased perfection past "good enough", or executives mistook speed and unrecorded shortcuts for cheapness. Utilitas is about why that happens and how to connect engineering decisions directly to operational worth and honest lifecycle economics.
+You can finish on time and on budget, and still make something that nobody wants. Utilitas is about making things that are worth having. It covers how to find out what people need, what it will really cost over the years, when it is good enough, and when to stop.
 
 © 2025–2026 Mark Bacon. Utilitas is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 

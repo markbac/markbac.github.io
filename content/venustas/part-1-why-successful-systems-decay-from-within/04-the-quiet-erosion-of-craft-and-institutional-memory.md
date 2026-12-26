@@ -6,64 +6,81 @@ title: "Chapter 4: The Quiet Erosion of Craft and Institutional Memory"
 
 A bakery loses its best baker. The recipe for the bread is still on the card, but the bread is never the same. "A bit more water on a dry day" was not on the card. Nobody knew that it was missing until the baker had gone.
 
-Codebases and schematics do not decay in a vacuum. They decay inside workplaces whose daily habits quietly punish care, fragment human attention, and treat experienced engineers as interchangeable units of capacity.
-
-Understanding why successful systems freeze requires looking honestly at four organisational habits that strip engineering craft and institutional memory out of capable teams.
+Chapter 2 was about how things become tangled. This one is about how a workplace lets it happen. Nobody decides to stop caring about good work. It is squeezed out by four ordinary habits.
 
 ---
 
-## 1. The delusion that meetings fix coupling
+## 1. Answering muddle with meetings
 
-When interfaces grow leaky and cross-discipline changes start breaking unexpected neighbours, management almost always responds by adding **coordination ceremonies**: daily cross-team scrum-of-scrums, weekly release-train syncs, architecture alignment calls, and pre-merge change-control boards.
+Something breaks because two teams did not know what the other was doing. So somebody sets up a weekly meeting. That seems reasonable.
 
-This reflects one of the most pervasive superstitions in modern management: **the belief that meetings fix things.**
-
-Meetings do not fix coupled architectures; they **subsidise** coupled architectures at ruinous human cost. Deep engineering design - tracing race conditions across interrupt priorities, simplifying a noisy state machine, or verifying worst-case thermal and timing margins - requires uninterrupted blocks of two to four hours of quiet mental immersion.
-
-Slice an engineer's Tuesday into six thirty-minute alignment calls separated by forty-five-minute fragments, and deep design becomes neurologically impossible. Engineers survive fragmented days by writing shallow, tactical patches during the forty-five-minute gaps - creating *more* cross-team regressions next month, which management answers with *two more* weekly sync meetings.
+But the meeting does not separate the two things that were tangled. It only means that people now have to talk every week to stop them colliding. And it takes time from the people who could have untangled them.
 
 ```cycle
-A change breaks | Another team is surprised | red
-More sync meetings | To coordinate by hand | amber
-Fragmented days | No two-hour block is left | navy
-Shallow patches | Written in 45-minute gaps | #534AB7
-More coupling | Ready to break next month | red
+Something breaks | Another team is surprised | red
+A new meeting | To keep everybody informed | amber
+Broken-up days | No long quiet stretch is left | navy
+Quick fixes | Done in the gaps between meetings | #534AB7
+More tangles | Ready to break next month | red
 ```
-[[CAPTION:Figure]] Why meetings subsidise coupling instead of fixing it.
+[[CAPTION:Figure]] The meetings are meant to cure the problem. They feed it.
+
+Some meetings are worth having. Ask of each one whether it settles something, or whether it stands in for a mend that nobody has made.
 
 ---
 
-## 2. High-friction shelfware standards and disconnected documentation
+## 2. Rules that live in a folder
 
-Ask an engineering department whether they have coding standards, architectural templates, and design documentation, and someone will proudly point to a Confluence space or SharePoint folder containing hundreds of pages written during an audit push three years ago.
+Ask whether there is a standard, and someone will show you a folder. Ask when they last opened it.
 
-Ask a developer at their keyboard when they last opened that folder voluntarily to help solve a problem, and you will get a wry smile.
+Rules and documents die for two reasons. They are kept somewhere away from the work, so nobody sees them go out of date. Or they make the day harder, so people find a way round.
 
-Documentation and standards turn into **shelfware** the instant they violate two practical laws:
-
-1. **They live somewhere separate from the engineering work** (Word documents and wiki pages that drift out of date within weeks because no pull request or build pipeline checks them).
-2. **They add friction to the practitioner's day instead of removing it** (demanding fifty-page prose boilerplate duplicated from source headers, or mandating subjective formatting debates in code reviews that `clang-format` or `ruff` could settle silently in half a second).
-
-Once engineers learn that official standards exist for audit theatre rather than engineering clarity, cynical compliance sets in. Worse, genuine architectural rationale - *why* `I2C` polling was avoided on Bus 1, *why* watchdog timeout sits at `250 ms`, *why* flash sector zero is write-locked - never gets written down where the next engineer will actually see it.
+The real loss is what never gets written down as a result. Somewhere there is a good reason why the valve must be opened slowly. It is not in the folder. It is in somebody's head, like the water on a dry day.
 
 ---
 
-## 3. Tool-first silver bullets and unowned AI output
+## 3. Buying a tool to fix a habit
 
-Whenever legacy friction slows delivery, vendors queue up offering tool-led salvation: a heavyweight Application Lifecycle Management (`ALM`) suite, a model-driven code generator, or uncurated artificial-intelligence coding agents promised to double output overnight.
+When work is slow, there is always somebody selling a tool. A tool does more of whatever you already do. If the work is clear, you get more clear work. If it is muddled, you get more muddle, faster.
 
-Tools amplify whatever socio-technical discipline already exists. Introduce high-volume AI code generation into a repository lacking narrow module boundaries, automated host tests, and strict readability reviews, and teams generate **five thousand lines of plausible-looking accidental complexity in an afternoon** that nobody on the staff genuinely understands.
+This matters more now that AI can produce work in seconds. Ask it for a report, a contract or some software, and you will get something that looks finished. If nobody checks it and understands it, you own something that nobody can explain. Six months later it goes wrong, and everyone reads it as if for the first time.
 
-Six months later, when a subtle race condition triggers in the field, engineers stare at machine-generated glue code as strangers inside their own codebase. Preserving the team's shared mental model of the system is more precious than typing speed has ever been.
+**What your people understand about their own work is worth more than any amount of speed.**
 
 ---
 
-## 4. Interchangeable-resource thinking and the loss of stewards
+## 4. Treating people as spare parts
 
-The final blow to long-lived coherence comes from treating engineers on spreadsheets as fungible "full-time equivalents" (`FTEs`) shuffled from project to project every quarter.
+On a spreadsheet, one person looks much like another. So when a project ends, the team is split up and sent to four new ones.
 
-Deep architectural mastery of a multi-disciplinary product - knowing how low-temperature battery impedance interacts with cellular power-amplifier current spikes and RTOS brown-out recovery - takes quarters of lived stewardship to build. Disband teams at Gate 3, scatter domain veterans across five unrelated initiatives, or burn out quiet principals like Claire and Tomas in Chapter 1 by turning them into full-time fire-brigade escalations, and **institutional memory evaporates**.
+What they knew about each other, and about the work, does not move with them. It takes months to build, and it is gone in an afternoon.
 
-Left behind are capable newcomers reading undocumented `#ifdef` mazes without context, afraid to delete dead code ("Chesterton's Fence" with all signposts burned), adding defensive wrapper layers around modules nobody trusts anymore.
+It also happens slowly. In Chapter 1, Claire and Tomas were the only two who understood the whole product. They were given every question and every emergency. It looked like a compliment. Both of them left.
 
-Reversing all four forces requires anchoring technical and organisational design on a clear, unpretentious philosophy of engineering craft.
+The people who come next are often just as able. But they find a gate across a road, with no sign to say why it is there. They dare not remove it, so they build another road round it.
+
+---
+
+## How the four fit together
+
+```compare
+| What it looks like | What is lost
+More meetings | Good communication | The quiet time to fix the cause
+Rules in a folder | Good order | The reasons behind the rules
+A new tool | Progress | Knowing how your own work works
+Moving people about | Flexibility | What a team knows together
+```
+[[CAPTION:Figure]] Each habit looks like good management. That is why it lasts.
+
+None of these shows up in a report. The figures can be excellent for years, while the knowledge drains away underneath. When it does show, it looks like bad luck: a resignation, a strange fault, a job that should have been easy.
+
+---
+
+## Try it on your own work
+
+1. Which regular meeting is there because something was never mended?
+2. When did you last open a standard because it would help you?
+3. What have you received this month that nobody could fully explain?
+4. Who is your baker? What is not on the card?
+
+The next chapter gathers all this into twelve principles.

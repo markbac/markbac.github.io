@@ -4,13 +4,9 @@ title: "Appendix A: The Twelve Principles of Utilitas"
 
 # Appendix A: The Twelve Principles of Utilitas
 
-Utilitas operates across three layers (Chapter 5):
+These are the twelve principles from Chapter 5, in the same words. Use them in a meeting when you need to test a plan, a bid or a choice between projects.
 
-1. **Philosophy** defines the non-negotiable truths of customer worth, "good enough" pragmatism, uncertainty, and whole-lifecycle economics.
-2. **Framework** translates those truths into repeatable decision instruments: four-point outcome bands, boundary gap audits, range-based cash-flow and Total Cost of Ownership (TCO) models, Cost of Delay (`CD3`), fitness-gated *Reuse -> Rework -> Buy -> Build*, and portfolio kill criteria.
-3. **Process** adapts cadence and worksheet detail to match company scale, commercial model, and consequence of error (Appendix D).
-
-The twelve principles below reproduce Chapter 5 verbatim for bid reviews, Gate 1 business-case checks, and portfolio allocation sessions.
+The principles do not change. The framework in Part Two is a set of ways to apply them, and Appendix D shows how to adjust it to the size and risk of your work.
 
 ---
 
@@ -18,69 +14,69 @@ The twelve principles below reproduce Chapter 5 verbatim for bid reviews, Gate 1
 
 ### Principle 1: Engineering is an economic discipline
 
-Every architectural, hardware, firmware, verification, and schedule choice alters cash flows, risk exposure, and future options across the product's life. Ignoring economics does not keep engineering pure; it merely hands economic trade-offs to people who cannot see their technical consequences.
+Every choice about how to make something changes what it costs, how risky it is, and what you can do later. If the people who make it ignore money, somebody else will make those choices for them, without seeing what follows.
 
 ### Principle 2: The customer is not the business - value is proved only in operational use
 
-Revenue recognises what a buyer signed; value measures whether the product actually solves the user's and maintainer's problem in real operational conditions. Engineering requires a direct, unmediated line of sight to day-one and day-two field reality.
+A sale shows that somebody signed. It does not show that the thing helped. Go and see it being used, and see it being repaired as well.
 
 ### Principle 3: Unstated requirement gaps are always filled asymmetrically
 
-Where specifications leave ambiguity, customers naturally assume greater capability while the business prices minimal effort, and neither side prices day-two maintenance. Closing and pricing assumption gaps before commitment is cheaper than litigating them after launch.
+When an agreement leaves something out, the buyer assumes the generous version and the seller prices the cheap one. Find the gaps and price them before you sign. It costs far less than arguing afterwards.
 
 ### Principle 4: Perfection does not exist - once requirements, quality, and maintainability are met, "good enough" wins
 
-Time and engineering attention are finite capital. Polishing commodity infrastructure or chasing theoretical generality past verified fitness-for-purpose burns market windows and starves high-value problems of talent.
+Time and attention run out. When something does its job, is safe, and can be looked after, stop. Use the time on a problem that still needs it.
 
 ### Principle 5: Faster is rarely cheaper, and technical debt is never free
 
-Compressing realistic schedules or cutting engineering foundations transfers cost with high interest into manufacturing friction, field incidents, warranty truck-rolls, and paralysed future velocity. Off-ledger debt remains a real financial liability whether accounting spreadsheets show it or not.
+Hurrying does not remove cost. It moves it to a later year or another team, and adds interest. The debt is real, even if nothing in the accounts shows it.
 
 ### Principle 6: Total cost of ownership spans the entire physical and digital lifecycle
 
-Evaluating upfront NRE or unit BOM in isolation systematically optimises one departmental silo at the expense of the enterprise. Honest economics weighs NRE, BOM, factory test, certification, cloud/comms op-ex, support, field replacement, and decommissioning together.
+The price is only the first part of the cost. Count the designing, making, running, repairing and clearing up together. Otherwise one budget will save money by spending more of another.
 
 ### Principle 7: Honest ranges beat four-decimal fiction
 
-Economic forecasts cannot be more precise than the engineering and market assumptions feeding them. Range-based estimates, sensitivity bounds, and breakeven thresholds inform sound investment choices; four-decimal point projections manufacture false certainty.
+A forecast cannot be more exact than the guesses behind it. Show the poor result, the likely one and the good one, and say what would have to be true. One exact number only looks certain.
 
 ### Principle 8: Time has a quantifiable price - Cost of Delay governs priority
 
-Waiting in queues, splitting teams across excess portfolio work in progress (WIP), or deferring a critical test rig carries a concrete weekly financial burn. Knowing Cost of Delay turns heated opinions over schedules and expediting spend into calm arithmetic.
+Waiting costs money every week. Work out roughly how much. Then you can settle an argument about what to do first with a sum and not with a loud voice.
 
 ### Principle 9: Reuse -> Rework -> Buy -> Build - strictly gated by fitness for purpose
 
-Never reinvent commodity wheels, yet never shoehorn an ill-fitting legacy or third-party system on the unverified assumption that reuse saves money. Every option must clear fitness-for-purpose first and compete across full lifecycle TCO, in-house skill reality, and strategic horizon.
+Do not make what already exists. And do not force something old into a job that does not suit it, because it looks free. First ask whether it fits. Then compare the whole cost.
 
 ### Principle 10: Information has economic value when it reduces expensive uncertainty
 
-Before locking irreversible capital, tooling, or fixed-price contracts, spending a small, bounded sum on a technical spike, field trial, or prototype buys down massive tail risk. Discovery is risk-reduction investment, not delay.
+Before a choice that you cannot undo, spend a little to find out more. A small test is not a delay. It is the cheapest part of the project.
 
 ### Principle 11: Sunk costs are irrelevant - capital belongs to future outcomes, backed by explicit kill criteria
 
-Past spend justifies nothing on its own. Healthy portfolios cap active WIP to match real team capacity and pause or stop initiatives cleanly when invalidated assumptions push future returns below opportunity cost.
+Money that you have already spent is not a reason to go on. Agree at the start what would make you stop. Do not run more things at once than your people can carry.
 
 ### Principle 12: Those closest to the technical and operational work hold vital economic signals - align context, don't dictate
 
-Executives hold portfolio strategy and capital constraints; engineers and field staff see physical limits, integration friction, and operational failure modes first. Sustainable returns emerge when management shares transparent economic context, removes barriers, and trusts informed teams to co-design trade-offs.
+Leaders can see the money and the plan. The people doing the work can see what will break. Share the figures with them, clear their way, and make the choice together.
 
 ---
 
-## Governance cross-reference table
+## Where to find each one, and how to spot when it is broken
 
-| Principle | Primary Part Two chapters | Core Utilitas instrument | Warning sign of violation |
-| :--- | :--- | :--- | :--- |
-| **1. Economic discipline** | Chapters 8, 9, 16 | Range-based cash-flow & CFO proposal sheet | Architecture pitched in purely technical jargon |
-| **2. Customer != business** | Chapters 6, 7 | Field observation protocol & day-two workflow spec | Zero engineers have visited an operational site |
-| **3. Asymmetric gaps** | Chapters 7, 13 | 5-point Boundary & Operational Gap Audit | High-level integration clauses signed without ICD bounds |
-| **4. Pragmatic "good enough"** | Chapters 6, 14 | Four-point outcome band (*Floor* to *Ceiling*) | Custom-building commodity tools or `100x` unneeded scale |
-| **5. Debt is never free** | Chapters 9, 16 | "Do Nothing" cash-bleed baseline calculation | Skipping factory test hooks or field telemetry to hit a date |
-| **6. Whole-lifecycle TCO** | Chapters 9, 14 | Eight-bucket physical-digital TCO model | Saving £1 on BOM/NRE while adding £8 to factory/warranty cost |
-| **7. Ranges over fiction** | Chapters 8, 12 | Downside / base / upside NPV table & breakeven volume | Single-point `£2,418,612.43` spreadsheet hurdles |
-| **8. Cost of Delay** | Chapters 10, 15 | Weekly `CoD` (`£/wk`) & `CD3` ranking | Three-week procurement delay to save £500 on critical-path PCBs |
-| **9. Fitness-gated Reuse->Build** | Chapter 11 | *Reuse -> Rework -> Buy -> Build* evaluation canvas | Legacy daemon shoehorned across incompatible power/safety constraints |
-| **10. Value of information** | Chapters 12, 13 | Expected Value of Information (`EVI`) timeboxed spike | Cutting steel tooling or signing fixed price before testing top unknown |
-| **11. Sunk cost & kill gates** | Chapter 15 | Bottleneck WIP cap & pre-agreed Kill/Pivot triggers | Zombie projects funded because "we already spent £1m" |
-| **12. Shared economic context** | Chapters 14, 17 | Cross-discipline System Allocation Workshop | Secret pre-squeezed BOM/date targets handed down without context |
+| Principle, in short | Where to read more | A sign that it is being broken |
+| :----------------------------- | :------------------------ | :---------------------------------------- |
+| **1.** Engineering is about money too | Chapters 8, 9 and 16 | Plans are explained in technical words, and nobody mentions money |
+| **2.** The customer is not the business | Chapters 6 and 7 | Nobody on the team has met anyone who uses it |
+| **3.** Close the gaps | Chapters 7 and 13 | "It must work with our systems." Nobody has asked which ones |
+| **4.** Know what is good enough | Chapters 6 and 14 | You are making something that you could have bought |
+| **5.** Shortcuts are loans | Chapters 9 and 16 | A check was skipped to save a week |
+| **6.** Count the whole life | Chapters 9 and 14 | A pound saved on the parts, and eight pounds added to the repairs |
+| **7.** Use ranges | Chapters 8 and 12 | A forecast that is exact to the penny |
+| **8.** Being late has a price | Chapters 10 and 15 | Three weeks of waiting, to save £500 |
+| **9.** Reuse before you build | Chapter 11 | An old part was forced into a job that it does not suit |
+| **10.** Pay to find out | Chapters 12 and 13 | You signed first, and tested the biggest doubt later |
+| **11.** Forget what is spent | Chapter 15 | "We have spent a million already, so we can't stop now" |
+| **12.** Share the real numbers | Chapters 14 and 17 | The team is given a target, and not told why |
 
-[[CAPTION:Table]] Cross-reference of the twelve Utilitas principles to chapters, instruments, and warning signs.
+[[CAPTION:Table]] The twelve principles, the chapters behind them, and a sign to look for.

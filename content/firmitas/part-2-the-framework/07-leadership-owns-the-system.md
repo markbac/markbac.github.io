@@ -4,50 +4,42 @@ title: "Chapter 7: Leadership Owns the System"
 
 # Chapter 7: Leadership Owns the System
 
-The programme board in Chapter 1 did not invent the system that produced its eight-month overrun. It inherited a governance culture built over years in which risk registers were noted, commercial dates were treated as immovable, and status packs masked operational drift.
+Lorries keep hitting a low bridge. The manager tells the drivers to take more care, and asks for a weekly report on bridges. The lorries keep hitting it.
 
-Yet that programme board owned the system. Ownership in engineering governance does not mean having designed the status quo; it means holding the authority to change how the system behaves and choosing whether to use it.
+Another manager puts a height bar across the road, just before the turning. That is the end of the matter.
 
-Leadership responsibility neither begins when a process is installed nor ends when work is handed to a delivery team. Frameworks, templates, and tools assist judgement, never absorb accountability. For as long as leaders shape incentives, authority boundaries, and resource constraints, they own what the system produces.
-
----
-
-## What engineering leadership means
-
-Organisations routinely describe engineering leadership through vision, stakeholder influence, and technical gravitas. Those qualities help, yet they miss the structural core.
-
-Firmitas defines engineering leadership as **the non-delegable responsibility for the health, alignment, and evolution of the systems that produce engineering outcomes**.
-
-Three elements anchor that definition:
-
-- **Non-delegable accountability.** Leaders must delegate execution, yet they cannot delegate responsibility for the environment within which execution happens. Delegating schedule tracking to a programme manager does not delegate responsibility for whether escalated risks trigger board decisions. When a governance forum files red risks and moves on, that fault belongs to leadership, not to the team operating inside the forum's rules.
-- **Health, alignment, and evolution.** Health means feedback loops work, bad news travels safely, and barriers to good engineering are actively removed. Alignment means human incentives, organisational authority, delivery cadences, architecture, and commercial constraints reinforce rather than fight one another. Evolution means the organisation learns structurally from outcomes rather than repeating post-mortem theatre.
-- **Systems that produce outcomes.** Leaders accountable merely for outputs declare victory when milestones close on paper. Leaders accountable for the system ask whether the product solves the operational problem, whether total cost of development and maintenance is falling, and whether the team finishes the programme stronger than it started.
+The first manager worked harder, and was sincere. The second one looked at what the drivers were driving into. This chapter is about being the second kind.
 
 ---
 
-## Stewardship and barrier removal over control
+## What a leader owns
 
-A pervasive counterfeit of accountability is tight operational control: frequent status interrogations, granular task tracking, centralised sign-off gates, and pressure on dates. Control assumes complex engineering is wholly predictable if watched closely enough. In practice, heavy-handed control manufactures the illusion of certainty while choking off the candour and adaptation uncertain work requires.
+In Chapter 1, the board did not invent the way that the company worked. They inherited it. Risks had been noted and forgotten there for years, and dates had always come from the sales team.
 
-Lorries keep hitting a low bridge. A manager can tell the drivers to be more careful, and ask for a weekly report. Or the manager can put a height bar across the road before the turn. Only one of those needs a manager.
+They still owned it. They were the only people who could change it.
 
-Firmitas calls the second approach **stewardship**.
+That is the idea in this chapter. **If you have the power to change how things work, then you are responsible for how they work.** You can hand over the tasks. You cannot hand over that.
 
-Those doing the engineering work solve the engineering problems. Management exists to establish clear purpose and constraints, align authority with capability, and **remove barriers - never create them**.
+It does not mean that everything is your fault. It means that when good people keep struggling, you look first at what you have put them in.
 
-In Chapter 1, a control-oriented response to week three's risk register would have demanded weekly progress trackers on firmware tasks and extra status meetings. None of that could resolve the client interface ambiguity, fund independent supplier verification, or release capital for the test rig. A steward asks a sharper question: *which barriers sit above the team's authority, who owns clearing each one, and what must happen this week so the team can build on solid ground?*
+---
+
+## Control, or clearing the way
+
+When things go wrong, most of us reach for control: more reports, more meetings, more signatures. It feels responsible. But look at what it does.
+
+In week three, the team in Chapter 1 told the board about three serious risks.
 
 ```mermaid
 flowchart LR
-    R["Week three:<br>three red risks"] --> C["Control:<br>weekly trackers and<br>extra status meetings"]
-    R --> S["Stewardship:<br>who owns clearing<br>each barrier?"]
-    C --> B["Barriers stay in place"]
-    B --> L["Rework and<br>a late surprise"]
-    S --> S1["Client interface resolved"]
-    S --> S2["Supplier check funded"]
-    S --> S3["Test rig capital released"]
-    S1 & S2 & S3 --> G["Team builds on<br>solid ground"]
+    R["Week three:<br>three serious risks"] --> C["Control:<br>more reports,<br>more meetings"]
+    R --> S["Clearing the way:<br>who can remove<br>each one?"]
+    C --> B["The risks<br>are still there"]
+    B --> L["A nasty surprise<br>in month six"]
+    S --> S1["The customer<br>answers the question"]
+    S --> S2["The supplier<br>is checked"]
+    S --> S3["The test equipment<br>is ordered"]
+    S1 & S2 & S3 --> G["The team can<br>get on"]
 
     style R fill:#FAEEDA,stroke:#854F0B,color:#633806
     style C fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
@@ -59,58 +51,71 @@ flowchart LR
     style S3 fill:#E1F5EE,stroke:#0F6E56,color:#085041
     style G fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
-[[CAPTION:Figure]] The same three risks under control and under stewardship.
+[[CAPTION:Figure]] The same three risks, and two ways to answer them.
+
+No report could have ordered the test equipment. Only the board could do that.
+
+We call the second way **stewardship**. The team solves the problems in the work. The leader removes the problems that the team cannot reach. A good question to ask every week is, "What is in your way that only I can move?"
 
 ---
 
-## Five non-delegable responsibilities
+## Five things that you cannot hand over
 
-Decentralising day-to-day execution works only when leadership holds five systemic responsibilities firmly:
+Give away as much as you can. Keep these five.
 
-1. **Purpose and operational clarity.** Providing a stable, explicit statement of what problem is being solved, which constraints are fixed, and which quality attributes govern trade-offs. Without clear context, teams fall back on local defensive habits: closing tickets, avoiding escalation, and optimising team metrics at the system's expense.
-2. **System and governance design.** Shaping estimation reviews, risk triggers, architecture forums, and tooling so honest signal and sound engineering become the path of least resistance rather than acts of personal bravery.
-3. **Explicit trade-off resolution.** Owning conflicts between time, cost, scope, and quality openly. Telling a team to hold date, budget, scope, and reliability simultaneously when evidence shows they conflict does not preserve all four; it delegates an unacknowledged leadership failure downward, forcing silent quality compromises.
-4. **Active risk ownership.** Treating escalated risks as decision obligations with named executive owners and hard trigger windows, while ensuring the human environment rewards early candour over late surprise.
-5. **Long-term sustainability.** Defending deliberate slack, funding technical debt retirement when its carrying cost warrants action, and rejecting chronic overtime as a substitute for realistic planning.
+```steps cols=3
+The purpose | What problem are we solving, and what is fixed? | blue
+The way we work | Make the honest thing the easy thing to do | blue
+The hard choices | If you cannot have everything, say what gives | amber
+The big risks | Put your own name on them, with a date | amber
+The long run | Protect time, tools and people from this month's hurry | green
+```
+[[CAPTION:Figure]] If a leader does not do these, nobody else can.
+
+The third one causes the most damage when it is missed. A leader is told that the team cannot have the date, the budget and all the features. "Do your best," says the leader. It sounds encouraging. What it means is that the team must now choose in secret, and the thing that suffers will be the one that is hardest to see. That is usually quality.
 
 ---
 
 ## The empowerment trap
 
-Few governance habits corrode trust faster than pairing empowerment rhetoric with centralised override. Teams are told they own delivery, only to see their estimates compressed to fit a business case, their architectural choices reversed in closed meetings, and their escalated blockers left unanswered.
+"You are empowered," says the poster. Then the team's estimate is cut in half, and its design is changed in a meeting that nobody told it about.
 
-That contradiction rarely stems from malice; it happens when leaders adopt modern delivery vocabulary without surrendering control reflexes. Ambiguous empowerment produces defensive teams that seek permission for routine choices and spend more energy managing upward than engineering the product.
+That is worse than giving orders, because people learn that the words mean nothing. They start to ask permission for everything, and they spend their energy on looking after you.
 
-Genuine autonomy requires explicit boundaries: what the team decides unilaterally, what requires peer or stakeholder advice, and what genuinely belongs at programme or executive level. Chapter 8 examines how leaders calibrate those boundaries honestly.
-
----
-
-## Leadership as system integrator
-
-Because engineering leaders sit where organisational, commercial, and technical systems meet, their daily diagnostic work is spotting and repairing structural misalignments:
-
-- **Fast delivery cadences trapped inside slow approval bureaucracies** - teams iterating weekly while change boards require three-week sign-off cycles, breeding workarounds and cynicism.
-- **Architectures assuming stable ownership inside high-churn staffing models** - complex subsystems split across teams that are reorganised every two quarters, exhausting cognitive capacity.
-- **Individual output rewards undermining collective outcomes** - praising heroics and ticket throughput while wondering why cross-team integration, reviews, and testability suffer.
-
-Leaders rarely create all of these contradictions themselves, yet holding the authority to dismantle them makes resolving them a primary leadership duty.
+If you give people a decision, say exactly how far it goes. What can they settle alone? When should they ask for advice? What has to come to you? Then keep to it, even when you would have chosen differently. Chapter 8 is about where to draw those lines.
 
 ---
 
-## What happens when stewardship is abdicated
+## Look for the things that do not fit
 
-Because governance choices and delivery consequences are separated by months, abdicated stewardship hides behind three familiar substitutes:
+Leaders sit where the parts of an organisation meet. So they can see things that pull against each other, and nobody else is placed to fix them.
 
-- **Bureaucracy:** layering extra templates, checklists, and review boards atop a governance culture that still avoids hard trade-offs.
-- **Heroics:** relying on exhausted senior engineers to bridge structural gaps through late nights until they burn out or leave.
-- **Blame:** treating systemic overruns as individual execution failures, teaching every remaining engineer to keep uncomfortable truths quiet.
+| What you ask for | What you have set up | What you get |
+| :------------------------- | :----------------------------- | :----------------------------- |
+| Quick progress | Three weeks to approve a change | People find a way round the rules |
+| Deep knowledge | A new team every six months | Nobody understands anything for long |
+| Teamwork | Prizes for individuals | Heroes, and a queue of people waiting for help |
 
-Informal technical leaders - principal engineers, architects, and team leads - shape technical standards and model candour every day. Yet informal influence cannot compensate when formal authority refuses to act. When a principal engineer demonstrates an integration hazard for months and nothing changes, the failure sits squarely with the formal leader who heard the signal and left the barrier standing.
+[[CAPTION:Table]] You will get what you have set up, and not what you ask for.
 
 ---
 
-## The leadership test
+## Three things that look like leadership
 
-Leadership owns the system, not the intention. Good intentions do not soften an avoidable overrun, and busy governance calendars do not equal functioning governance.
+When a leader does not deal with the cause, one of these appears in its place.
 
-Observe how your organisation behaves under schedule pressure, not how its process slides describe it on a calm Tuesday. When risk reviews produce action owners and cleared barriers rather than filed minutes, leadership is doing its job.
+- **Paperwork.** Another form, on top of the last one.
+- **Heroes.** A few tired people who save the day, until they leave.
+- **Blame.** Somebody is found who was nearest at the time.
+
+If you see any of them often, ask what decision they are standing in for.
+
+---
+
+## Try it on your own work
+
+1. What do you keep telling people to be careful about? Could you put up a height bar?
+2. What is in your team's way that only you can move? If you do not know, ask today.
+3. When did you last say "do your best"? What did you leave them to decide?
+4. What do you ask for that your own rules prevent?
+5. If you are not the leader, which barrier could you describe clearly enough for them to act on?
