@@ -7,18 +7,18 @@ title: E
 ## E NodeB
 **Evolved Node B (eNodeB, eNB).** The LTE base station. Unlike a UMTS Node B, it has no separate controller: it handles radio resource management and handover itself, and connects directly to the core.
 
-![E NodeB](images/14614584.png)
+![The eNodeB joins a phone to the LTE core network](images/14614584.png)
 
-[[CAPTION:Figure]] E NodeB.
+[[CAPTION:Figure]] The eNodeB joins a phone to the LTE core network.
 
 See also: [E-UTRAN](#e-utran), [Node B](n.md#node-b), [MME](m.md#mme), [LTE (4G)](l.md#lte-4g).
 
 ## E-UTRAN
 **Evolved UMTS Terrestrial Radio Access Network.** The LTE radio access network: eNodeBs and the E-UTRA air interface, which uses OFDMA downstream and SC-FDMA upstream.
 
-![E-UTRAN](images/15008132.png)
+![eNodeBs connect to each other and to the core network](images/15008132.png)
 
-[[CAPTION:Figure]] E-UTRAN.
+[[CAPTION:Figure]] eNodeBs connect to each other and to the core network.
 
 See also: [E NodeB](#e-nodeb), [UTRAN](u.md#utran), [LTE (4G)](l.md#lte-4g).
 
@@ -35,9 +35,9 @@ See also: [EoFTTC](#eofttc), [Leased Line](l.md#leased-line), [Backhaul](b.md#ba
 ## EAP
 **Extensible Authentication Protocol.** An authentication framework, defined in RFC 3748, that carries many authentication methods, such as EAP-TLS and PEAP. IEEE 802.1X uses it for network access control on Wi-Fi and wired networks.
 
-![EAP](images/15008096.png)
+![The messages of an EAP sign-in](images/15008096.png)
 
-[[CAPTION:Figure]] EAP.
+[[CAPTION:Figure]] The messages of an EAP sign-in.
 
 See also: [PEAP](p.md#peap), [WPA2](w.md#wpa2), [Radius](r.md#radius).
 
@@ -87,9 +87,9 @@ See also: [Ethernet over twisted pair](#ethernet-over-twisted-pair), [EoFTTC](#e
 ## Egress
 Traffic leaving a network or a device, as opposed to ingress traffic coming in.
 
-![Egress](images/15008102.png)
+![Ingress traffic comes in. Egress traffic goes out](images/15008102.png)
 
-[[CAPTION:Figure]] Egress.
+[[CAPTION:Figure]] Ingress traffic comes in. Egress traffic goes out.
 
 See also: [Ingress](i.md#ingress).
 
@@ -149,9 +149,9 @@ See also: [EVPL](#evpl), [VPWS](v.md#vpws).
 ## ESB
 **Enterprise Service Bus.** Middleware in a service-oriented architecture that connects applications through a shared bus. It routes, transforms and mediates messages between them, so that each application integrates with the bus rather than with every other application.
 
-![ESB](images/15008114.png)
+![An enterprise service bus lets different kinds of software exchange messages](images/15008114.png)
 
-[[CAPTION:Figure]] ESB.
+[[CAPTION:Figure]] An enterprise service bus lets different kinds of software exchange messages.
 
 See also: [SOA](s.md#soa), [Microservice](m.md#microservice).
 
@@ -168,17 +168,26 @@ See also: [Estimate](#estimate), [Cone of Uncertainty](c.md#cone-of-uncertainty)
 ## Ethernet over twisted pair
 Ethernet physical layers that use twisted-pair copper cable. 10BASE-T, 100BASE-TX, 1000BASE-T and 10GBASE-T are the main ones. Single-pair variants, such as 10BASE-T1L, serve industrial and automotive uses.
 
-![Ethernet over twisted pair](images/15138870.png)
+| Type | Speed | Pairs | Usual cable | Furthest reach |
+| --- | --- | --- | --- | --- |
+| 10BASE-T | 10 Mbit/s | 2 | Cat 3 | 100 m |
+| 100BASE-TX | 100 Mbit/s | 2 | Cat 5 | 100 m |
+| 1000BASE-T | 1 Gbit/s | 4 | Cat 5e | 100 m |
+| 2.5GBASE-T | 2.5 Gbit/s | 4 | Cat 5e | 100 m |
+| 5GBASE-T | 5 Gbit/s | 4 | Cat 6 | 100 m |
+| 10GBASE-T | 10 Gbit/s | 4 | Cat 6A | 100 m |
+| 25GBASE-T | 25 Gbit/s | 4 | Cat 8 | 30 m |
+| 40GBASE-T | 40 Gbit/s | 4 | Cat 8 | 30 m |
+| 100BASE-T1 | 100 Mbit/s | 1 | Vehicle wiring | 15 m |
+| 10BASE-T1L | 10 Mbit/s | 1 | Industrial wiring | 1,000 m |
 
-[[CAPTION:Figure]] Ethernet over twisted pair.
+[[CAPTION:Table]] The main kinds of Ethernet over twisted pair.
 
-![Ethernet over twisted pair](images/14614590.png)
+The picture shows why the faster kinds need better cable.
 
-[[CAPTION:Figure]] Ethernet over twisted pair.
+![Lanes, bits per hertz and bandwidth together set the speed of an Ethernet link](images/14614590.png)
 
-![Ethernet over twisted pair](images/15008120.png)
-
-[[CAPTION:Figure]] Ethernet over twisted pair.
+[[CAPTION:Figure]] Lanes, bits per hertz and bandwidth together set the speed of an Ethernet link.
 
 See also: [Cat 5](c.md#cat-5), [Cat 6](c.md#cat-6), [Twisted pair](t.md#twisted-pair).
 
@@ -190,9 +199,9 @@ See also: [Pen testing](p.md#pen-testing).
 ## ETL
 **Extract, Transform, Load.** The three steps for moving data into a data warehouse: read data from source systems, convert and clean it into the target form, and write it into the target.
 
-![ETL](images/15008126.png)
+![ETL moves data from source systems into a data warehouse](images/15008126.png)
 
-[[CAPTION:Figure]] ETL.
+[[CAPTION:Figure]] ETL moves data from source systems into a data warehouse.
 
 See also: [Data Warehouse](d.md#data-warehouse).
 

@@ -34,7 +34,7 @@ Good architecture keeps both in view at once. This handbook tries to do the same
 
 [[CAPTION:Table]] The chapters of the handbook.
 
-Each chapter stands on its own. If you are new to the subject, read chapters 1 and 2 first. Otherwise, go straight to the one that you need.
+Each chapter follows the same invented product: an alarm that warns a gardener before the greenhouse freezes. You can still read any chapter on its own. If you are new to the subject, read chapters 1 and 2 first. Otherwise, go straight to the one that you need.
 
 ```mermaid
 flowchart LR
@@ -58,10 +58,8 @@ flowchart LR
 
 ## Going deeper
 
-These pages go further into topics that the handbook only introduces:
+These pages go further, and the [glossary](../glossary/index.md) explains the terms:
 
 - **Making and reviewing decisions:** [writing decision records](../guides/decision-records.md), [running an architecture review board](../guides/architecture-review-board.md) and its [checklist](../templates/architecture-review-checklist.md).
 - **Designing software:** [architecture principles](../standards/software-architecture-principles.md), [API design and errors](../standards/api-design.md), [software design specifications](../guides/software-design-specification.md) and [the C4 model for connected systems](../guides/c4-model/index.md).
 - **Keeping it healthy:** [documentation as code](../guidelines/documentation-as-code.md) and [managing defects](../guides/defect-management-and-debugging.md).
-
-The [glossary](../glossary/index.md) explains the terms.

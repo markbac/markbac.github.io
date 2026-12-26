@@ -4,145 +4,136 @@ title: Introduction to architecture
 
 # Introduction to architecture
 
-Architecture provides the structural blueprint that guides system engineering from inception through decades of operational deployment. ISO/IEC/IEEE 42010 defines architecture as the fundamental organisation of a system. It is embodied in the system's components and their relationships to each other and to the environment, and in the principles that guide its design and evolution.
+You can repaint a kitchen in a weekend. Moving the kitchen to the other side of the house is a different matter, because the pipes, the drains and the walls all have opinions about it.
 
-## 1. What is Architecture?
+Systems are the same. Some decisions are paint, and you can change them on Friday. Others are drains. **Architecture is the set of decisions that are hard to change later**, so it is worth getting them roughly right early.
 
-Martin Fowler describes architecture as "the shared understanding that developers have of the system design". It is also "the decisions that you wish you could get right early in a project because they are difficult to change later."
+This handbook uses one invented product in every chapter: **a greenhouse alarm**. A small battery sensor measures the temperature. A gateway in the house passes the readings on. A cloud service stores them, and sends the gardener a message before the tomatoes freeze.
 
-Architecture is distinguished from detailed implementation by three core characteristics:
-1. **Scope and Consequence**: Architectural decisions dictate system topology, inter-process communication protocols, security boundaries, and persistence mechanisms. Reversing an architectural decision incurs orders of magnitude higher cost than modifying an internal function.
-2. **Non-Functional Focus**: While feature engineering focuses on what the system does (functional requirements), architecture focuses on how the system behaves under stress, failure, growth, and security attacks (quality attributes or non-functional requirements).
-3. **Abstraction Management**: Architecture abstracts away algorithmic minutiae to provide clear cognitive models of how data, control, and failure domains interact across the entire estate.
+## What counts as architecture?
 
-### The Four Architectural Tiers
+The international standard for describing architecture, ISO/IEC/IEEE 42010, talks about a system's basic concepts, its parts, how they relate, and the principles that guide its design. In everyday terms, a decision is architectural when most of these are true:
 
-System engineering operates across four interconnected architectural tiers:
+- **It is costly to undo.** Choosing the radio in the greenhouse sensor fixes the battery, the range and the price.
+- **It affects more than one part.** The format of a reading matters to the sensor, the gateway and the cloud.
+- **It is about how the system behaves, and not only what it does.** "Send a warning" is a feature. "Send it within a minute, even when the broadband is down" is architecture.
 
-| Tier | Primary Focus | Typical Artefacts | Stakeholders |
+The name of a variable is not architecture. Neither is the colour of a button, however long the meeting about it.
+
+## Four levels
+
+People use the word "architect" for quite different jobs. It helps to ask which level they mean.
+
+| Level | The question it answers | In our example | Who cares most |
 | :--- | :--- | :--- | :--- |
-| **Enterprise Architecture** | Strategic business capabilities, corporate IT landscape, digital transformation, and technical debt reduction across the entire company. | Capability models, strategic roadmaps, technology standards radar. | C-suite, CTO, VP Engineering, Business Unit Leaders. |
-| **Solution Architecture** | End-to-end technical solution spanning multiple systems, clouds, edge gateways, and commercial SaaS integrations for a specific product or project. | Solution Design Documents (SDD), High-Level Designs (HLD), interface contracts. | Product Managers, Delivery Leads, Lead Architects. |
-| **Software / Application Architecture** | Internal structure of a specific application, microservice, or gateway daemon (classes, modules, threads, databases). | Low-Level Designs (LLD), Software Detailed Specifications ([Writing a software design specification](../guides/software-design-specification.md)), class/container models. | Tech Leads, Senior Software Engineers. |
-| **Embedded & Systems Architecture** | Hardware-software co-design, real-time constraints, peripheral buses (I2C, SPI, CAN), memory segmentation, and power budgets. | Hardware-Software Interface specifications, memory layout maps, RTOS task concurrency models. | Firmware Engineers, Hardware Engineers, Embedded Architects. |
+| **Enterprise** | How does technology serve the whole organisation? | Should all our garden products share one customer account? | Directors and heads of department |
+| **Solution** | How do the parts of one product work together? | Sensor, gateway, cloud and phone app | Product managers and lead engineers |
+| **Software** | How is one program built inside? | The modules of the cloud service | The team that writes it |
+| **Embedded** | How do the hardware and its software share the work? | Which chip, how much memory, how long the battery lasts | Firmware and hardware engineers |
 
-[[CAPTION:Table]] The four architectural tiers in modern engineering organisations.
+[[CAPTION:Table]] Four levels of architecture.
 
-```mermaid
-flowchart TD
-    EA[Enterprise Architecture: Strategic Business Capabilities & Standards]
-    SA[Solution Architecture: End-to-End System Integration & Data Flows]
-    AA[Application Architecture: Microservices, APIs & Data Stores]
-    ESA[Embedded Systems Architecture: Hardware/Firmware, RTOS & Sensors]
-    
-    EA --> SA
-    SA --> AA
-    SA --> ESA
-    AA <-->|Edge-to-Cloud Interfaces| ESA
-```
-[[CAPTION:Figure]] Relationships between the four architectural tiers.
-
-## 2. The Role of the Modern Architect
-
-Historically, organisations frequently succumbed to the disconnected, top-down architecture antipattern: individuals producing voluminous, theoretical specification documents without engaging with the engineering teams implementing them.
-
-Modern engineering requires pragmatic, engaged technical leadership. The modern architect functions as an enabler, mentor, and communicator who scales architectural decision-making across autonomous delivery teams.
-
-### Core Responsibilities of an Architect
-
-- **Technical Vision and Tenets**: Defining clear, unambiguous architectural principles that empower delivery teams to make decentralized, coherent decisions (the Advice Process).
-- **Managing Technical Risk and Trade-offs**: Evaluating competing priorities (for example, latency versus throughput, battery life versus reporting frequency) through structured trade-off analyses (Architecture Decision Records per [Writing ADRs and RFCs](../guides/decision-records.md)).
-- **Governance and Quality Assurance**: Chairing the Architecture Review Board ([Running an architecture review board](../guides/architecture-review-board.md)) and conducting systematic checklist reviews ([Architecture review checklist](../templates/architecture-review-checklist.md)) to maintain consistency across squads.
-- **Continuous Hands-On Calibration**: Remaining close to production code and deployment pipelines. Architects who never inspect pull requests or flash hardware lose calibration with real-world developer friction.
-
-## 3. Core Architecture Frameworks and Standards
-
-Formal architecture frameworks provide standardised vocabularies, decomposition methodologies, and documentation structures.
-
-### 3.1 TOGAF (The Open Group Architecture Framework)
-
-TOGAF is the globally recognized enterprise architecture standard. Its core engine is the **Architecture Development Method (ADM)**, an iterative cycle for creating enterprise architectures:
+The levels are connected. A choice at one level limits the next.
 
 ```mermaid
 flowchart TD
-    P[Preliminary Phase: Principles & Governance] --> A[Phase A: Architecture Vision]
-    A --> B[Phase B: Business Architecture]
-    B --> C[Phase C: Information Systems Architectures - Data & App]
-    C --> D[Phase D: Technology Architecture]
-    D --> E[Phase E: Opportunities & Solutions]
-    E --> F[Phase F: Migration Planning]
-    F --> G[Phase G: Implementation Governance]
-    G --> H[Phase H: Architecture Change Management]
-    H --> A
+    E["Enterprise<br>All our products"] --> S["Solution<br>One product"]
+    S --> A["Software<br>Inside the cloud service"]
+    S --> D["Embedded<br>Inside the sensor"]
+    D <-->|"Readings and settings"| A
 ```
-[[CAPTION:Figure]] TOGAF Architecture Development Method (ADM) iterative cycle.
+[[CAPTION:Figure]] Each level sets the limits for the one below.
 
-TOGAF provides rigor when structuring large multi-year enterprise transformation initiatives, ensuring technology roadmaps align directly with corporate business capabilities.
+## What an architect does
 
-### 3.2 The Zachman Framework
+There is an old picture of the architect: someone who writes a very long document, hands it over, and is never seen again. It doesn't work. The people who build the system find the problems, and the person who could change the design isn't there.
 
-John Zachman formulated a two-dimensional classification matrix providing an exhaustive taxonomy of enterprise architecture. It intersects six fundamental communication questions against six stakeholder perspectives:
+A good architect does four things:
 
-| Perspective \ Focus | What (Data) | How (Function) | Where (Network) | Who (People) | When (Time) | Why (Motivation) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Planner (Scope)** | List of business objects | List of business processes | List of business locations | List of organisations | List of business events | List of business goals |
-| **Owner (Business Concept)** | Conceptual data model | Business process model | Logistics network model | Organisational workflow | Business cycle model | Business plan |
-| **Designer (System Logic)** | Logical data model | System architecture model | Distributed system topology | Human interface spec | State transition model | Business rule model |
-| **Builder (Technology Physics)** | Physical data model | Software detailed design | Network architecture spec | Presentation format | Process timing schedule | Operational rule model |
-| **Integrator (Component Config)** | Data definition language | Machine instruction code | Node configuration map | Security permission table | Thread dispatch sequence | Logic condition table |
-| **User (Operational Instance)** | Database records | Executing system processes | Live operational network | Authenticated actors | Real-time events | Business operational value |
+1. **Sets a direction** that is clear enough for teams to make their own decisions. [Chapter 2](02-architecture-vision-and-principles.md) covers this.
+2. **Makes trade-offs visible.** Reporting every minute flattens the battery. Reporting every hour might miss the frost. Somebody has to say so, choose, and [write down why](../guides/decision-records.md).
+3. **Arranges reviews** that help and do not only judge. See [running an architecture review board](../guides/architecture-review-board.md).
+4. **Stays close to the work.** Read the code, watch a release, hold the device. Without that, an architect's advice slowly goes out of date.
 
-[[CAPTION:Table]] The Zachman Enterprise Architecture Framework taxonomy matrix.
+You may not have the job title. If you make these decisions, you are doing the job.
 
-While rarely implemented in its complete 36-cell form today, Zachman remains invaluable as a conceptual checklist to guarantee that no architectural perspective is neglected.
+## Frameworks you will hear about
 
-### 3.3 Kruchten's 4+1 View Model
+A framework is a ready-made list of things to think about. None of them designs the system for you. Pick the lightest one that helps.
 
-Formulated by Philippe Kruchten, the 4+1 View Model structures software architecture into five distinct viewpoints, each addressing concerns of specific stakeholders:
+| Framework | What it is | Use it when |
+| :--- | :--- | :--- |
+| **TOGAF** | A step-by-step method for changing a whole organisation's technology | The change is large, and will take years |
+| **Zachman** | A grid of questions to check that nothing is missing | You want a checklist, not a method |
+| **4+1** | Five views of one system | Different people need different pictures |
+| **arc42** | A template with twelve sections | You need to document a system |
+| **C4** | Four levels of diagram, from the whole picture to the detail | You need to draw a system |
+
+[[CAPTION:Table]] Five frameworks, and when each one helps.
+
+For most products, **arc42 for the words and C4 for the pictures** is enough.
+
+### TOGAF
+
+TOGAF comes from The Open Group. Its centre is the Architecture Development Method: agree the vision, describe the business, describe the systems and the technology, plan the move, then manage the change and go round again.
+
+```mermaid
+flowchart LR
+    V["Vision"] --> B["Business, systems<br>and technology"]
+    B --> P["Plan the move"]
+    P --> M["Oversee the work"]
+    M --> C["Manage change"]
+    C --> V
+```
+[[CAPTION:Figure]] The TOGAF method, with its eight phases grouped into five steps.
+
+It suits a bank that is replacing thirty systems. For a greenhouse alarm, it would take longer than the product.
+
+### Zachman
+
+John Zachman's grid asks six questions, **what, how, where, who, when and why**, from six points of view, from the person planning to the person using the result. That makes 36 boxes. Few people fill them all in, but the six questions are a quick test of any design. "When" is the one that is most often forgotten.
+
+### The 4+1 views
+
+Philippe Kruchten noticed that one diagram cannot serve everybody. He suggested four views, held together by a fifth.
 
 ```mermaid
 flowchart TD
-    subgraph Views["The 4+1 Architectural Views"]
-        UC[Use Case View: Scenarios & End-User Needs]
-        LV[Logical View: Domain Classes & Subsystems]
-        DV[Development View: Packages, Modules & Code Organisation]
-        PV[Process View: Concurrency, Threads & Run-Time Tasks]
-        PhV[Physical View: Hardware, Network & Deployment Topology]
-        
-        UC --> LV
-        UC --> DV
-        UC --> PV
-        UC --> PhV
-    end
+    U["Scenarios (+1)<br>'It is 2 a.m. and freezing'"]
+    U --> L["Logical<br>What are the main ideas?"]
+    U --> D["Development<br>How is the code arranged?"]
+    U --> P["Process<br>What happens at the same time?"]
+    U --> F["Physical<br>What runs where?"]
 ```
-[[CAPTION:Figure]] Kruchten's 4+1 Architectural View Model.
+[[CAPTION:Figure]] Scenarios check that the four views agree with each other.
 
-- **Logical View**: Concerned with system functionality exposed to end-users (class models, domain objects).
-- **Process View**: Addresses runtime concurrency, non-blocking tasks, inter-thread synchronization, and system availability.
-- **Development View**: Focuses on the actual software assets, source code repository organisation, packages, and build systems.
-- **Physical View**: Details hardware components, network infrastructure, edge processors, and cloud execution environments.
-- **Use Case (+1) View**: Ties the four views together by demonstrating how scenarios and operational workflows traverse the architecture.
+### arc42
 
-### 3.4 The Arc42 Architecture Template
+arc42 is a free template. Its twelve sections are:
 
-Arc42 is an open-source, pragmatic documentation template widely adopted across European and global engineering teams. It decomposes software architecture into 12 structured sections:
-1. Introduction and Goals (Business goals, requirements, stakeholders)
-2. Architecture Constraints
-3. Context and Scope (Business and technical context)
-4. Solution Strategy
-5. Building Block View (Decomposition hierarchy)
-6. Runtime View (Scenarios, state machines, sequences)
-7. Deployment View (Infrastructure, nodes, network)
-8. Cross-cutting Concepts (Security, error handling, logging, testing)
-9. Architecture Decisions (ADR records)
-10. Quality Requirements (Quality tree, scenarios)
-11. Risks and Technical Debt
+1. Introduction and goals
+2. Constraints
+3. Context and scope
+4. Solution strategy
+5. Building blocks
+6. How it runs
+7. Where it is deployed
+8. Ideas used throughout, such as security and error handling
+9. Decisions
+10. Quality requirements
+11. Risks and technical debt
 12. Glossary
 
-Arc42 maps seamlessly into the Docs-as-Code methodology ([Documentation as code and terminology](../guidelines/documentation-as-code.md)) and Markdown-based documentation repositories.
+Leave a section out if you have nothing useful to say. An empty heading helps nobody. The template works well as plain text files beside the code. See [documentation as code](../guidelines/documentation-as-code.md).
 
-## Summary
+### C4
 
-Architecture is not an isolated deliverable or an academic exercise. It is the living, evolving set of structural decisions and boundaries that enable engineering teams to move with speed, safety, and autonomy. 
+Simon Brown's C4 model draws a system at four levels: its **context**, the **containers** (programs and data stores) inside it, the **components** in each, and the **code**. Most teams need only the first two. The [C4 guide](../guides/c4-model/index.md) has examples.
 
-In the subsequent chapter, we will explore how to establish an actionable Architecture Vision, assess engineering competencies using the SFIA framework, and enforce quality attributes through governance.
+## In short
+
+- Architecture is the decisions that are hard to undo.
+- Ask which level somebody means before you argue about the answer.
+- Use a framework as a checklist, and only as much of it as you need.
+
+[Chapter 2](02-architecture-vision-and-principles.md) is about setting a direction and keeping to it.

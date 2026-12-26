@@ -17,22 +17,22 @@ See also: [JSON](#json), [Java](#java).
 ## Jitter
 Variation in the timing of a signal or in the delay of packets. In packet networks it is also called packet delay variation, and it affects real-time traffic such as voice and video.
 
-![Jitter](images/15008430.png)
+![A jitter buffer evens out the gaps between packets](images/15008430.png)
 
-[[CAPTION:Figure]] Jitter.
+[[CAPTION:Figure]] A jitter buffer evens out the gaps between packets.
 
-![Jitter](images/15008438.png)
+![Estimating jitter from sending and receiving times](images/15008438.png)
 
-[[CAPTION:Figure]] Jitter.
+[[CAPTION:Figure]] Estimating jitter from sending and receiving times.
 
 See also: [Jitter buffer](#jitter-buffer), [Latency](l.md#latency).
 
 ## Jitter buffer
 A buffer at a receiver that holds arriving voice or video packets for a short time, so they can be played out at an even rate despite jitter. Adaptive buffers change their size to match conditions, trading delay against loss.
 
-![Jitter buffer](images/15008430.png)
+![A jitter buffer evens out the gaps between packets](images/15008430.png)
 
-[[CAPTION:Figure]] Jitter buffer.
+[[CAPTION:Figure]] A jitter buffer evens out the gaps between packets.
 
 See also: [Jitter](#jitter), [RTP](r.md#rtp).
 

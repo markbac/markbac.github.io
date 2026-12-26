@@ -20,9 +20,9 @@ See also: [MDF](m.md#mdf), [OFC](#ofc).
 ## OFC
 **Optical Fibre Connector.** A connector that joins optical fibres, aligning their cores so light passes with little loss. It is quicker to connect and disconnect than a splice. Common types include LC, SC and ST.
 
-![OFC](images/15008720.png)
+![Fibre leads with LC and ST connectors](images/15008720.png)
 
-[[CAPTION:Figure]] OFC.
+[[CAPTION:Figure]] Fibre leads with LC and ST connectors.
 
 See also: [ODF](#odf).
 
@@ -67,9 +67,9 @@ See also: [IGP](i.md#igp), [RIP](r.md#rip), [BGP](b.md#bgp).
 ## OSS
 **Operations Support Systems.** The systems a telecoms operator uses to run its network, such as inventory, provisioning, configuration, fault and performance management. They work with the business support systems (BSS).
 
-![OSS](images/15008734.png)
+![BSS sends orders down to OSS, which sends faults up](images/15008734.png)
 
-[[CAPTION:Figure]] OSS.
+[[CAPTION:Figure]] BSS sends orders down to OSS, which sends faults up.
 
 See also: [BSS](b.md#bss), [Mediation](m.md#mediation).
 
@@ -81,9 +81,9 @@ See also: [SDH](s.md#sdh).
 ## Out-of-order delivery
 Packets arriving in a different order from the one in which they were sent, for example because they took different paths. TCP puts the data back in order; real-time protocols must cope with it.
 
-![Out-of-order delivery](images/15008740.png)
+![Packets that take different paths can arrive out of order](images/15008740.png)
 
-[[CAPTION:Figure]] Out-of-order delivery.
+[[CAPTION:Figure]] Packets that take different paths can arrive out of order.
 
 See also: [TCP](t.md#tcp), [Jitter buffer](j.md#jitter-buffer).
 

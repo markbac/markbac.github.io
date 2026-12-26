@@ -4,136 +4,134 @@ title: API design and management
 
 # API design and management
 
-Application Programming Interfaces (APIs) form the digital contracts connecting microservices, embedded edge appliances, mobile applications, and third-party partners. Robust API engineering demands clear protocol selection, disciplined schema governance, and systematic serialisation design.
+A plug and a socket are an agreement. The kettle doesn't know how the electricity is made, and the power station has never heard of your kettle. Either side can change, as long as the shape of the socket stays the same.
 
-## 1. Modern API Paradigms: A Comparative Analysis
+An **application programming interface** (API) is a socket for software. It says what you can ask for, how to ask, and what you will get back. Once people have plugged into it, changing its shape breaks their kettles. This chapter is about choosing the right kind, describing it clearly, and changing it without trouble.
 
-Different communication paradigms optimise for different operational trade-offs (such as latency, payload size, developer ergonomics, and streaming support):
+## Kinds of API
 
-| Paradigm | Transport | Serialisation | Schema Contract | Ideal Operational Use Cases |
-| :--- | :--- | :--- | :--- | :--- |
-| **REST** | HTTP/1.1 or HTTP/2 | JSON (RFC 8259) | OpenAPI 3.1 | Public APIs, CRUD management, browser-to-server communications. |
-| **gRPC** | HTTP/2 | Protocol Buffers | `.proto` files | High-throughput inter-service microservice RPC, polyglot back-end communications. |
-| **GraphQL** | HTTP/1.1 or HTTP/2 | JSON | GraphQL SDL | Complex front-end client queries, aggregations across multiple microservices. |
-| **AsyncAPI** | MQTT, Kafka, AMQP | JSON, Protobuf, Avro | AsyncAPI 3.0 | Event-driven telemetry, IoT pub/sub streaming, distributed background workers. |
-| **WebSocket** | TCP / WS | Binary / Text | Application-defined | Full-duplex real-time dashboards, financial tickers, live bidirectional device sessions. |
+| Kind | How it works | Good for | Described with |
+| :--- | :--- | :--- | :--- |
+| **REST** | Ask for things by address, over the web | Public services, and most ordinary needs | OpenAPI |
+| **gRPC** | Call a function on another machine, with small, fast messages | Services inside your own system | `.proto` files |
+| **GraphQL** | The caller lists exactly which fields it wants | Apps that combine many kinds of data on one screen | A GraphQL schema |
+| **Messages** | Publish and subscribe through a broker | Devices and events | AsyncAPI |
+| **WebSocket** | Keep a line open so that both sides can talk | Live screens and chat | Your own description |
 
-[[CAPTION:Table]] Comparative analysis of modern API paradigms.
+[[CAPTION:Table]] Five kinds of API.
+
+**If you aren't sure, choose REST.** Almost everyone can use it, and you can try it in a browser. Choose another when you can name the problem it solves.
+
+A product can use several. In the greenhouse alarm, the sensor data arrives as messages, and the phone app uses REST.
 
 ```mermaid
-flowchart TD
-    subgraph Clients["Consumers"]
-        WEB[Web Portal]
-        MOB[Mobile App]
-        DEV[IoT Edge Devices]
-    end
-    subgraph Gateway["API Gateway Layer"]
-        GW[Unified API Gateway & Ingress Router]
-    end
-    subgraph Backends["Backend Microservices"]
-        REST_SVC[Device Management: REST/JSON]
-        GRPC_SVC[Analytics Engine: gRPC/Protobuf]
-        EVENT_SVC[Telemetry Ingestion: AsyncAPI/MQTT]
-    end
-    WEB -->|REST / JSON| GW
-    MOB -->|GraphQL| GW
-    DEV -->|MQTT / TLS| EVENT_SVC
-    GW -->|REST| REST_SVC
-    GW -->|gRPC| GRPC_SVC
-    REST_SVC <-->|Internal gRPC| GRPC_SVC
+flowchart LR
+    G["Gateway<br>in the house"] -->|"Messages"| R["Readings service"]
+    A["Phone app"] -->|"REST"| F["API gateway"]
+    P["Partner's website"] -->|"REST"| F
+    F --> R
+    F --> D["Device service"]
 ```
-[[CAPTION:Figure]] Multi-protocol API ingress and internal microservice communication architecture.
+[[CAPTION:Figure]] Different callers, different kinds of API.
 
-## 2. Data Serialisation Formats
+## Data formats
 
-The choice of serialisation format directly impacts network bandwidth, CPU utilisation, and memory consumption. In resource-constrained embedded systems and high-throughput cloud streaming pipelines, binary formats provide decisive advantages over text-based JSON.
+The format is how a reading is written down for its journey. Text is easy for people to read. Binary formats are smaller, which matters when every byte costs battery.
 
-### Comparative Serialisation Matrix
+| Format | Kind | Needs an agreed schema? | Choose it when |
+| :--- | :--- | :--- | :--- |
+| **JSON** | Text | No, but you should have one | People need to read it, and size doesn't matter much |
+| **Protocol Buffers** | Binary | Yes | You want small messages and a strict agreement |
+| **CBOR** | Binary | No | You want something like JSON, but small, on a tiny device |
+| **MessagePack** | Binary | No | You want a smaller stand-in for JSON |
 
-| Format | Type | Schema Required? | Relative Size | CPU Overhead | Embedded Feasibility |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **JSON** | Text | Optional (JSON Schema) | 1.0x (Baseline) | High (String parsing, tokenization) | Feasible on 32-bit MCUs with >= 64 KB RAM; poor for 8/16-bit. |
-| **Protobuf** | Binary | Yes (`.proto`) | 0.25 to 0.4x | Minimal (Bit-shift decoding, varints) | Excellent via nanopb library; minimal stack/heap footprint. |
-| **CBOR** | Binary | Optional (CDDL) | 0.4 to 0.6x | Low (Type-length-value byte parsing) | Native standard for CoAP and IETF IoT specifications (RFC 8949). |
-| **MessagePack** | Binary | Optional | 0.4 to 0.6x | Low | Good general-purpose binary JSON drop-in replacement. |
+[[CAPTION:Table]] Four data formats.
 
-[[CAPTION:Table]] Serialisation format comparison across size, performance, and embedded feasibility.
+Measure with your own data before you decide. How much you save depends on what you send.
 
-### Protocol Buffers in Embedded Architecture
-
-Protocol Buffers (Protobuf) encode strongly-typed data structures into compact binary representations using variable-length integer encoding (varints) and field tags.
+A schema is an agreement that a machine can check. Here is a reading in Protocol Buffers. Notice that **the units are in the names**. That would have saved the three teams in [Chapter 2](02-architecture-vision-and-principles.md).
 
 ```protobuf
 syntax = "proto3";
 
-package iot.telemetry.v1;
+package greenhouse.v1;
 
-message SensorSample {
+message Reading {
   string device_id = 1;
-  uint64 timestamp_utc_ms = 2;
-  float temperature_celsius = 3;
-  float relative_humidity_pct = 4;
-  uint32 battery_millivolts = 5;
-  
-  enum SensorStatus {
-    STATUS_UNSPECIFIED = 0;
-    STATUS_OK = 1;
-    STATUS_CALIBRATION_NEEDED = 2;
-    STATUS_HARDWARE_FAULT = 3;
-  }
-  SensorStatus status = 6;
+  uint64 taken_at_utc_ms = 2;
+  sint32 temperature_tenths_c = 3;  // 18 means 1.8 degrees Celsius
+  uint32 battery_mv = 4;
 }
 ```
-[[CAPTION:Figure]] Protobuf v3 schema defining strongly-typed IoT sensor telemetry.
 
-Using lightweight generators like `nanopb`, this schema compiles into plain C structs with static memory allocations, allowing microcontrollers to encode and decode messages in microseconds with zero dynamic memory allocation (`malloc`).
+The numbers after the equals signs identify each field. You can add new ones, but never reuse an old one. Small devices can use a library such as nanopb, which works without asking for extra memory while it runs. See the primers on [data formats](../primers/data-formats.md) and [CBOR](../primers/cbor.md), and the standard for [small binary messages](../standards/constrained-binary-payloads.md).
 
-## 3. API Governance and Management
+## One front door
 
-As an API estate expands across dozens of squads, centralized governance ensures consistency, security, and backward compatibility.
+When a system has many services, callers shouldn't need to know them all. An **API gateway** is the reception desk. It:
 
-### 3.1 The API Gateway Pattern
+- checks who is calling
+- limits how often they may call, and answers `429 Too Many Requests` when they overdo it
+- sends each request to the right service
+- stops sending requests to a service that is failing, so that it can recover
+- adds a tracking number, so that you can follow one request through the whole system.
 
-An **API Gateway** sits between external clients and internal services, providing cross-cutting operational capabilities:
-- **Authentication & Authorisation**: Validating OAuth2 JWT tokens or mTLS client certificates before traffic reaches internal services.
-- **Traffic Shaping & Rate Limiting**: Enforcing quota policies (for example, 100 requests/minute per client IP) using token bucket algorithms, returning HTTP `429 Too Many Requests` when exceeded ([API design and error handling](../standards/api-design.md)).
-- **Protocol Translation**: Transcoding external REST/JSON HTTP requests into internal high-speed gRPC calls.
-- **Circuit Breaking and Fallbacks**: Isolating failing downstream services to prevent cascading failures.
-- **Distributed Tracing & Metrics**: Injecting W3C Trace Context headers (`traceparent`) to monitor end-to-end request latencies.
+Keep the rules of your business out of it. A reception desk that also makes decisions becomes the place where everybody waits.
 
-### 3.2 API Versioning Strategies
+## Errors are part of the design
 
-APIs MUST manage evolutionary changes without breaking existing consumer integrations:
+People see your errors more often than you would like. A good one says what went wrong and what to do next. RFC 9457 defines a standard shape:
 
-| Versioning Strategy | Syntax Example | Pros | Cons | Recommendation |
-| :--- | :--- | :--- | :--- | :--- |
-| **URI Path Versioning** | `/api/v1/devices` | Explicit, easily tested in browsers, cache-friendly. | Couples versioning to URL structure; violates pure REST resource modelling. | **Recommended** for public and partner APIs. |
-| **Header Versioning** | `Accept: application/vnd.company.v1+json` | Preserves clean URIs; semantically pure content negotiation. | Harder to test manually; proxies and caches may strip or mishandle headers. | Suitable for internal microservices. |
-| **Query Parameter** | `/devices?v=1` | Easy to append dynamically. | Can cause cache poisoning or confusion with filtering query parameters. | Discouraged. |
+```json
+{
+  "type": "https://api.example.com/problems/invalid-range",
+  "title": "The dates are the wrong way round",
+  "status": 400,
+  "detail": "'from' is 12 March, which is after 'to', 3 March."
+}
+```
 
-[[CAPTION:Table]] Comparison of API versioning strategies.
+The standard for [API design and errors](../standards/api-design.md) has the full rules.
 
-### 3.3 The API Deprecation Lifecycle
+## Changing an API without breaking it
 
-When introducing breaking changes, teams MUST adhere to the formal deprecation lifecycle:
+**Adding is safe. Removing and renaming are not.** You can add an optional field at any time. If you rename `temp` to `temperature`, every caller breaks.
+
+When you must break something, publish a new version and run both for a while.
+
+| Where the version goes | Example | Good and bad |
+| :--- | :--- | :--- |
+| **In the address** | `/v1/devices` | Easy to see, test and cache. **Best for most** |
+| **In a header** | `API-Version: 1` | Keeps addresses clean, but it is harder to test and easy to forget |
+| **In the query** | `/devices?v=1` | Easy to add, and easy to miss |
+
+[[CAPTION:Table]] Three ways to mark a version.
+
+### Retiring an old version
 
 ```mermaid
 flowchart LR
-    A[Active & Supported] -->|Announce Deprecation| B[Deprecated State]
-    B -->|Grace Period: 6-12 Months| C[Decommissioned / Retired]
+    A["In use"] -->|"Tell people,<br>and give a date"| B["Deprecated<br>It still works"]
+    B -->|"Help the last<br>callers to move"| C["Switched off"]
 ```
-[[CAPTION:Figure]] Formal API deprecation lifecycle.
+[[CAPTION:Figure]] No surprises: announce, help, then switch off.
 
-During the deprecation window:
-1. The API MUST return the standard HTTP `Sunset` and `Deprecation` response headers (RFC 8594):
-   ```http
-   Deprecation: @1790000000
-   Sunset: Wed, 20 Sep 2027 12:00:00 GMT
-   Link: <https://api.example.com/docs/v2-migration>; rel="successor-version"
-   ```
-   [[CAPTION:Figure]] RFC 8594 Deprecation and Sunset headers.
-2. The team must monitor API gateway metrics to actively identify consumers still calling deprecated endpoints and assist their migration.
+Give people enough time. Six to twelve months is common, and devices that are hard to update may need years. Say it in the answers too, with two standard headers: `Deprecation` (RFC 9745) and `Sunset` (RFC 8594).
 
-## Summary
+```http
+Deprecation: @1798761600
+Sunset: Thu, 30 Sep 2027 12:00:00 GMT
+Link: <https://api.example.com/docs/move-to-v2>; rel="deprecation"
+```
 
-Disciplined API design ensures systems remain decoupled, discoverable, and performant. In Chapter 5, we explore how cloud platforms provide the computing, streaming, and infrastructure-as-code foundation for these APIs.
+This version is out of favour from 1 January 2027, and is switched off on 30 September.
+
+Then look at who is still calling. A header won't reach a program that nobody looks after. A phone call might.
+
+## In short
+
+- An API is an agreement, and other people build on it.
+- Choose the plainest kind that does the job. Put units in the names.
+- Add freely. Remove slowly, with a date and some help.
+
+[Chapter 5](05-cloud-architecture.md) looks at where these services run.

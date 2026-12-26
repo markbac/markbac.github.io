@@ -22,9 +22,9 @@ See also: [Review](r.md#review), [Desk Check](d.md#desk-check).
 ## WAN
 **Wide Area Network.** A network that spans a large area, linking sites in different cities or countries, usually over carriers' circuits. The internet is the largest WAN.
 
-![WAN](images/15009199.png)
+![A wide area network connects distant networks](images/15009199.png)
 
-[[CAPTION:Figure]] WAN.
+[[CAPTION:Figure]] A wide area network connects distant networks.
 
 See also: [LAN](l.md#lan), [MAN](m.md#man).
 
@@ -41,9 +41,9 @@ See also: [Wi-Fi](#wi-fi), [Wireless Repeater](#wireless-repeater).
 ## Waterfall
 A sequential development model in which work flows through requirements, design, construction, testing and deployment, each finished before the next starts. Winston Royce's 1970 paper, often cited as its origin, described it as risky.
 
-![Waterfall](images/15009207.png)
+![The stages of the waterfall model](images/15009207.png)
 
-[[CAPTION:Figure]] Waterfall.
+[[CAPTION:Figure]] The stages of the waterfall model.
 
 See also: [Waterfall Lifecycle](#waterfall-lifecycle), [V Model](v.md#v-model), [Spiral Model](s.md#spiral-model).
 
@@ -55,9 +55,9 @@ See also: [Waterfall](#waterfall).
 ## WBC
 **Wholesale Broadband Connect.** BT Wholesale's broadband access product on the 21CN network. ISPs connect at regional aggregation points to collect their customers' traffic.
 
-![WBC](images/15009213.png)
+![How Wholesale Broadband Connect links exchanges to a provider](images/15009213.png)
 
-[[CAPTION:Figure]] WBC.
+[[CAPTION:Figure]] How Wholesale Broadband Connect links exchanges to a provider.
 
 See also: [WBMC](#wbmc), [BT 21CN](b.md#bt-21cn).
 
@@ -105,18 +105,18 @@ See also: [LTE (4G)](l.md#lte-4g).
 ## WIN-T
 **Warfighter Information Network-Tactical.** The US Army's mobile tactical communications network, giving units secure voice, data and video on the move without fixed infrastructure.
 
-![WIN-T](images/15009219.png)
+![WIN-T connects headquarters, vehicles and soldiers](images/15009219.png)
 
-[[CAPTION:Figure]] WIN-T.
+[[CAPTION:Figure]] WIN-T connects headquarters, vehicles and soldiers.
 
 See also: [MANET](m.md#manet).
 
 ## Wireless Mesh Network
 A wireless network in which nodes connect in a mesh and relay traffic for each other, with some nodes acting as gateways to a wired network. The nodes rarely move, so routes stay stable.
 
-![Wireless Mesh Network](images/15009225.png)
+![A wireless mesh joined to the internet](images/15009225.png)
 
-[[CAPTION:Figure]] Wireless Mesh Network.
+[[CAPTION:Figure]] A wireless mesh joined to the internet.
 
 See also: [WANET](#wanet), [MANET](m.md#manet), [Network Topologies](n.md#network-topologies).
 
@@ -128,18 +128,18 @@ See also: [WAP](#wap).
 ## Wireshark
 A free, open-source packet analyser, formerly called Ethereal, used for troubleshooting networks and developing protocols.
 
-![Wireshark](images/15009231.png)
+![Packets captured in Wireshark](images/15009231.png)
 
-[[CAPTION:Figure]] Wireshark.
+[[CAPTION:Figure]] Packets captured in Wireshark.
 
 See also: [Packet sniffing](p.md#packet-sniffing).
 
 ## WISP
 **Wireless ISP.** An internet service provider whose access network is wireless, such as fixed wireless or Wi-Fi.
 
-![WISP](images/15009237.png)
+![A wireless internet provider serves homes from one mast](images/15009237.png)
 
-[[CAPTION:Figure]] WISP.
+[[CAPTION:Figure]] A wireless internet provider serves homes from one mast.
 
 See also: [ISP](i.md#isp).
 
@@ -197,8 +197,8 @@ See also: [Construction Standard](c.md#construction-standard).
 ## WSDL
 **Web Services Description Language.** An XML language for describing a web service's interface: its operations, messages, data types and endpoints. It is mostly used with SOAP.
 
-![WSDL](images/15009243.png)
+![The parts of a WSDL file, in versions 1.1 and 2.0](images/15009243.png)
 
-[[CAPTION:Figure]] WSDL.
+[[CAPTION:Figure]] The parts of a WSDL file, in versions 1.1 and 2.0.
 
 See also: [SOAP](s.md#soap), [XML Schema](x.md#xml-schema).
