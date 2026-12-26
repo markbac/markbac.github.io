@@ -4,11 +4,13 @@ title: "Appendix G: Full Bibliography"
 
 # Appendix G: Full Bibliography
 
-This bibliography lists all books, seminal papers, and international engineering standards informing Utilitas, organised alphabetically across three sections.
+These are the books, papers and standards behind *Utilitas*. The chapters mention some of them. Others are here because they shaped how I think and work, even where no chapter names them.
+
+Each part is in alphabetical order. If you want to know which book to open first, use Appendix F.
 
 ---
 
-## 1. Books and monographs
+## 1. Books
 
 - **Ackoff, R.L.** (1999) *Re-Creating the Corporation: A Design of Organizations for the 21st Century*. New York: Oxford University Press.
 - **Anderson, D.J.** (2010) *Kanban: Successful Evolutionary Change for Your Technology Business*. Sequim, WA: Blue Hole Press.
@@ -50,16 +52,18 @@ This bibliography lists all books, seminal papers, and international engineering
 
 ---
 
-## 2. Seminal papers and essays
+## 2. Papers and essays
 
 - **Beck, K. et al.** (2001) *Manifesto for Agile Software Development*. Available at: https://agilemanifesto.org.
 - **Boehm, B.W.** (1988) 'A Spiral Model of Software Development and Enhancement', *IEEE Computer*, 21(5), pp. 61–72.
 - **Goodhart, C.A.E.** (1975) 'Problems of Monetary Management: The U.K. Experience', *Papers in Monetary Economics*, Vol. I. Sydney: Reserve Bank of Australia.
+- **Kingman, J.F.C.** (1961) 'The Single Server Queue in Heavy Traffic', *Mathematical Proceedings of the Cambridge Philosophical Society*, 57(4), pp. 902–904.
 - **Little, J.D.C.** (1961) 'A Proof for the Queuing Formula: L = lambda W', *Operations Research*, 9(3), pp. 383–387.
+- **Strathern, M.** (1997) '"Improving Ratings": Audit in the British University System', *European Review*, 5(3), pp. 305–321.
 
 ---
 
-## 3. Engineering, lifecycle, security, and requirements standards
+## 3. Standards and laws
 
 - **ATEX Directive 2014/34/EU** - *Equipment and Protective Systems Intended for Use in Potentially Explosive Atmospheres*. Brussels: European Parliament and Council.
 - **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC.
@@ -71,5 +75,5 @@ This bibliography lists all books, seminal papers, and international engineering
 - **ISO/IEC 27001:2022** - *Information Security, Cybersecurity and Privacy Protection - Information Security Management Systems*. Geneva: International Organization for Standardization (ISO) / IEC.
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE.
 - **ISO/IEC/IEEE 29148:2018** - *Systems and Software Engineering - Life Cycle Processes - Requirements Engineering*. Geneva: ISO / IEC / IEEE.
-- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
+- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Norwich: The MISRA Consortium.
 - **UK Product Security and Telecommunications Infrastructure (PSTI) Act 2022** - *Product Security Regime for Consumer Connectable Products*. London: HM Government.

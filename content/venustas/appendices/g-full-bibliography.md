@@ -4,11 +4,13 @@ title: "Appendix G: Full Bibliography"
 
 # Appendix G: Full Bibliography
 
-This bibliography lists all books, seminal papers, and international engineering standards informing Venustas, organised alphabetically across three sections.
+These are the books, papers and standards behind *Venustas*. The chapters mention some of them. Others are here because they shaped how I think and work, even where no chapter names them.
+
+Each part is in alphabetical order. If you want to know which book to open first, use Appendix F.
 
 ---
 
-## 1. Books and monographs
+## 1. Books
 
 - **Abelson, H. and Sussman, G.J.** (1996) *Structure and Interpretation of Computer Programs*, 2nd edn. Cambridge, MA: MIT Press.
 - **Ackoff, R.L.** (1999) *Re-Creating the Corporation: A Design of Organizations for the 21st Century*. New York: Oxford University Press.
@@ -23,9 +25,9 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Bourque, P. and Fairley, R.E. (eds.)** (2014) *Guide to the Software Engineering Body of Knowledge (SWEBOK)*, Version 3.0. Piscataway, NJ: IEEE Computer Society.
 - **Brooks, F.P., Jr.** (1995) *The Mythical Man-Month: Essays on Software Engineering*, Anniversary edn. Reading, MA: Addison-Wesley.
 - **Brown, S.** (2016) *Software Architecture for Developers*, Vols. 1–2. Leanpub.
-- **Brown, S.** (2022) *The C4 Model for Visualising Software Architecture*. Leanpub.
+- **Brown, S.** (2022) *The C4 Model for Visualising Software Architecture*. Leanpub. Replaced in 2026 by *The C4 Model*. Sebastopol, CA: O'Reilly Media.
 - **Clements, P., Bachmann, F., Bass, L., Garlan, D., Ivers, J., Little, R., Merson, P., Nord, R. and Stafford, J.** (2010) *Documenting Software Architectures: Views and Beyond*, 2nd edn. Upper Saddle River, NJ: Addison-Wesley.
-- **Clifton, D.** (2022–2023) *Embedded Software Design* and *Embedded Software Architecture*. Independently published.
+- **Clifton, D.** (2022–2023) *Embedded Software Design* and *Embedded Software Architecture*. Leanpub.
 - **Cohen, J. and Stewart, I.** (1994) *The Collapse of Chaos: Discovering Simplicity in a Complex World*. London: Penguin.
 - **Coplien, J.O. and Harrison, N.B.** (2004) *Organizational Patterns of Agile Software Development*. Upper Saddle River, NJ: Prentice Hall.
 - **Delligatti, L.** (2013) *SysML Distilled: A Brief Guide to the Systems Modeling Language*. Upper Saddle River, NJ: Addison-Wesley.
@@ -35,7 +37,7 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Farley, D.** (2021) *Modern Software Engineering: Doing What Works to Build Better Software Faster*. Boston, MA: Addison-Wesley.
 - **Farmelo, G. (ed.)** (2002) *It Must Be Beautiful: Great Equations of Modern Science*. London: Granta Books.
 - **Feathers, M.C.** (2004) *Working Effectively with Legacy Code*. Upper Saddle River, NJ: Prentice Hall.
-- **Feynman, R.P.** (1988) 'Appendix F: Personal Observations on the Reliability of the Shuttle', in *What Do You Care What Other People Think?*. New York: W.W. Norton.
+- **Feynman, R.P.** (1988) 'Appendix F: Personal Observations on the Reliability of the Shuttle', in *What Do You Care What Other People Think?*. New York: W.W. Norton, pp. 220–237.
 - **Fitzpatrick, B.W. and Collins-Sussman, B.** (2012) *Team Geek: A Software Developer's Guide to Working Well with Others*. Sebastopol, CA: O'Reilly Media.
 - **Ford, N., Parsons, R., Kua, P. and Sadalage, P.** (2022) *Building Evolutionary Architectures: Automated Software Governance*, 2nd edn. Sebastopol, CA: O'Reilly Media.
 - **Ford, N., Richards, M., Sadalage, P. and Dehghani, Z.** (2021) *Software Architecture: The Hard Parts: Modern Trade-Off Analyses for Distributed Architectures*. Sebastopol, CA: O'Reilly Media.
@@ -78,7 +80,7 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Ousterhout, J.** (2021) *A Philosophy of Software Design*, 2nd edn. Palo Alto, CA: Yaknyam Press.
 - **Pink, D.H.** (2009) *Drive: The Surprising Truth About What Motivates Us*. New York: Riverhead Books.
 - **Raymond, E.S.** (2003) *The Art of UNIX Programming*. Boston, MA: Addison-Wesley.
-- **Reijn, G.** (2023) *The Docs as Code Primer: A Practical Handbook*. Independently published.
+- **Reijn, G.** (2023) *The Docs as Code Primer: A Practical Handbook*. Leanpub.
 - **Richards, M. and Ford, N.** (2020) *Fundamentals of Software Architecture: An Engineering Approach*. Sebastopol, CA: O'Reilly Media.
 - **Robitaille, D.** (2004) *Root Cause Analysis: Basic Tools and Techniques*. Chico, CA: Paton Professional.
 - **Rothman, J. and Derby, E.** (2005) *Behind Closed Doors: Secrets of Great Management*. Raleigh, NC: Pragmatic Bookshelf.
@@ -101,32 +103,33 @@ This bibliography lists all books, seminal papers, and international engineering
 
 ---
 
-## 2. Seminal papers and essays
+## 2. Papers and essays
 
 - **Beck, K. et al.** (2001) *Manifesto for Agile Software Development*. Available at: https://agilemanifesto.org.
 - **Brooks, F.P., Jr.** (1987) 'No Silver Bullet: Essence and Accidents of Software Engineering', *IEEE Computer*, 20(4), pp. 10–19.
 - **Conway, M.E.** (1968) 'How Do Committees Invent?', *Datamation*, 14(4), pp. 28–31.
 - **Cowan, N.** (2001) 'The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity', *Behavioral and Brain Sciences*, 24(1), pp. 87–114.
+- **Cunningham, W.** (1992) 'The WyCash Portfolio Management System', *OOPSLA '92 Experience Report*, ACM SIGPLAN OOPS Messenger, 4(2), pp. 29–30.
 - **Graham, P.** (2009) 'Maker's Schedule, Manager's Schedule', *Paul Graham Essays*, July. Available at: https://paulgraham.com/makersschedule.html.
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50.
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076.
 - **Mark, G., González, V.M. and Harris, J.** (2005) 'No Task Left Behind? Examining the Nature of Fragmented Work', *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2005)*, pp. 321–330.
 - **Mars Climate Orbiter Mishap Investigation Board** (1999) *Phase I Report*. Washington, DC: NASA, 10 November. Available at: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf.
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November.
-- **Ostrand, T.J., Weyuker, E.J. and Bell, R.M.** (2004) 'Where the Bugs Are', *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2004)*.
+- **Ostrand, T.J., Weyuker, E.J. and Bell, R.M.** (2004) 'Where the Bugs Are', *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2004)*, pp. 86–96.
 - **Parnas, D.L.** (1972) 'On the Criteria To Be Used in Decomposing Systems into Modules', *Communications of the ACM*, 15(12), pp. 1053–1058.
 
 ---
 
-## 3. Architecture, embedded, and high-integrity assurance standards
+## 3. Standards
 
 - **BS EN 50126 / EN 50716 / EN 50129** - *Railway Applications: Reliability, Availability, Maintainability and Safety (RAMS)*; *Requirements for Software Development*; *Safety Related Electronic Systems for Signalling*. London: British Standards Institution (BSI) / CENELEC.
 - **BS EN 50155:2021** - *Railway Applications: Rolling Stock - Electronic Equipment*. London: BSI / CENELEC.
 - **IEC 61508:2010** - *Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems* (Parts 1–7). Geneva: International Electrotechnical Commission (IEC).
-- **IEC 62304:2006+A1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC.
+- **IEC 62304:2006+AMD1:2015** - *Medical Device Software - Software Life Cycle Processes*. Geneva: IEC.
 - **IEC 62443** (Series) - *Industrial Communication Networks - Network and System Security*. Geneva: IEC / ISA.
 - **ISO 26262:2018** - *Road Vehicles - Functional Safety*, 2nd edn. Geneva: International Organization for Standardization (ISO).
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE.
 - **ISO/IEC/IEEE 42010:2022** - *Software, Systems and Enterprise - Architecture Description*. Geneva: ISO / IEC / IEEE.
-- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
+- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Norwich: The MISRA Consortium.
 - **RTCA DO-178C / EUROCAE ED-12C** (2011) - *Software Considerations in Airborne Systems and Equipment Certification*. Washington, DC: RTCA.

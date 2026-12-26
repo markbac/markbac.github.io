@@ -4,7 +4,7 @@ title: "Appendix B: Glossary of Terms"
 
 # Appendix B: Glossary of Terms
 
-Most words in this book have their ordinary meaning. These are the ones that need a sentence of explanation. Some come from software, but the ideas are wider than that. The last column says where to read more.
+Most words in this book have their ordinary meaning. These are the ones that need a sentence of explanation. Some come from software, but the ideas are wider than that. The chapters often use plainer words for the same ideas, but you will meet these terms at work and in other books. The last column shows which chapter covers the idea.
 
 | Term | What it means here | Chapter |
 | :-------------------- | :------------------------------------------------ | :------ |

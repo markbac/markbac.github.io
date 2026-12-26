@@ -56,7 +56,7 @@ These go with Chapters 7, 8, 9, 11, 12 and 13.
 - ***Building Evolutionary Architectures***, by Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage (2022 edition). It shows how to let a design grow, with automatic checks that protect the parts that matter.
 - ***Fundamentals of Software Architecture***, by Mark Richards and Neal Ford (2020). It is a good first book on choosing between designs, when each of them costs you something.
 - ***The Art of Designing Embedded Systems***, by Jack Ganssle (2008 edition). It is full of hard-won advice about electronics and software that have to work together. Michael Barr's *Embedded C Coding Standard* (2018) is a short set of rules to go with it.
-- ***The C4 Model***, by Simon Brown (2022). It shows how to draw a system at four distances, like a map that you zoom into. His *Software Architecture for Developers* (2016) says more about the job.
+- ***The C4 Model***, by Simon Brown (2022, with a new edition in 2026). It shows how to draw a system at four distances, like a map that you zoom into. His *Software Architecture for Developers* (2016) says more about the job.
 - ***Docs Like Code***, by Anne Gentle (2022 edition). It shows how to keep documents beside the work, so that they stay true.
 - ***Modern Software Engineering***, by Dave Farley (2021). It is about learning quickly and keeping things simple, and how each one helps the other.
 

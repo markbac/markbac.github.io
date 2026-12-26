@@ -4,11 +4,13 @@ title: "Appendix G: Full Bibliography"
 
 # Appendix G: Full Bibliography
 
-This bibliography records the books, seminal papers, and international engineering standards informing Firmitas. It is organised alphabetically in three sections: books and monographs, seminal papers and essays, and engineering, quality, and safety assurance standards.
+These are the books, papers and standards behind *Firmitas*. The chapters mention some of them. Others are here because they shaped how I think and work, even where no chapter names them.
+
+Each part is in alphabetical order. If you want to know which book to open first, use Appendix F.
 
 ---
 
-## 1. Books and monographs
+## 1. Books
 
 - **Ackoff, R.L.** (1999) *Re-Creating the Corporation: A Design of Organizations for the 21st Century*. New York: Oxford University Press.
 - **Aiello, B. and Sachs, L.** (2010) *Configuration Management Best Practices: Practical Methods that Work in the Real World*. Upper Saddle River, NJ: Addison-Wesley.
@@ -98,7 +100,7 @@ This bibliography records the books, seminal papers, and international engineeri
 
 ---
 
-## 2. Seminal papers and essays
+## 2. Papers and essays
 
 - **Beck, K. et al.** (2001) *Manifesto for Agile Software Development*. Available at: https://agilemanifesto.org.
 - **Besker, T., Martini, A. and Bosch, J.** (2018) 'Technical Debt Cripples Software Developer Productivity', *Proceedings of the 2018 International Conference on Technical Debt (TechDebt 2018)*, pp. 105–114.
@@ -117,7 +119,7 @@ This bibliography records the books, seminal papers, and international engineeri
 
 ---
 
-## 3. Engineering, quality, and safety assurance standards
+## 3. Standards
 
 - **BS EN 50121-4:2016+A1:2019** - *Railway Applications: Electromagnetic Compatibility - Emission and Immunity of the Signalling and Telecommunications Apparatus*. London: British Standards Institution (BSI) / CENELEC.
 - **BS EN 50125-3:2003** - *Railway Applications: Environmental Conditions for Equipment - Equipment for Signalling and Telecommunications*. London: BSI / CENELEC.
@@ -133,5 +135,5 @@ This bibliography records the books, seminal papers, and international engineeri
 - **ISO 26262:2018** - *Road Vehicles - Functional Safety*, 2nd edn. Geneva: ISO.
 - **ISO/IEC/IEEE 15288:2023** - *Systems and Software Engineering - System Life Cycle Processes*. Geneva: ISO / IEC / IEEE.
 - **ISO/IEC/IEEE 29148:2018** - *Systems and Software Engineering - Life Cycle Processes - Requirements Engineering*. Geneva: ISO / IEC / IEEE.
-- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Nuneaton: HORIBA MIRA / The MISRA Consortium.
+- **MISRA Consortium** (2025) *MISRA C:2025 - Guidelines for the Use of the C Language in Critical Systems*. Norwich: The MISRA Consortium.
 - **RTCA DO-178C / EUROCAE ED-12C** (2011) - *Software Considerations in Airborne Systems and Equipment Certification*. Washington, DC: RTCA.

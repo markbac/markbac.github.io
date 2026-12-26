@@ -18,7 +18,7 @@ Firmitas is not an argument for a new methodology. There are enough of those. It
 
 The word comes from Vitruvius, the Roman architect. He argued that anything worth building needs *firmitas*, *utilitas* and *venustas*: it must be solid, useful and beautiful. This book is about the first. The other two matter just as much, but nothing useful or beautiful lasts long if it cannot stand up. Each has a book of its own, and this one stands on its own too.
 
-I have spent my working life in engineering, so many of the examples come from there. But you will also find kitchens, weddings and low bridges. The same things go wrong wherever people make something together.
+I have spent my working life in engineering, so many of the examples come from there. But you will also find kitchens, mountain walks and low bridges. The same things go wrong wherever people make something together.
 
 Before any method, process or form, you have to understand the place that you work in. Who owns what? And do the people who make the decisions have what they need to make them well?
 
