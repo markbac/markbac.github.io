@@ -24,7 +24,8 @@ PLUGIN = ROOT / "plugins/vitruvian"
 
 def run(skill: str, case: dict, without: bool, model: str) -> tuple[bool, str]:
     """Whether the skill started, and the answer."""
-    with tempfile.TemporaryDirectory(prefix="try-skill-") as folder:
+    # On Windows a finished run can hold its folder for a moment, so a failed tidy-up does not matter.
+    with tempfile.TemporaryDirectory(prefix="try-skill-", ignore_cleanup_errors=True) as folder:
         for name in case["files"]:
             shutil.copy(PLUGIN / "tests" / skill / "files" / name, folder)
         command = [shutil.which("claude") or "claude", "-p", case["prompt"], "--model", model,
