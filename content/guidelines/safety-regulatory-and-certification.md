@@ -47,6 +47,47 @@ Make compliance a by-product of the way we work: obligations known and traced, e
 | Notify | Within scope but does not change certified behaviour | Notify the regulatory lead, record in evidence pack |
 | Re-certify | Changes certified behaviour or scope | Plan re-assessment before release |
 
+## How the Firmitas records line up with common standards
+
+The summary below shows how the [forms for *Firmitas*](../templates/trilogy-firmitas.md) align by engineering intent with widely adopted international standards. It is an architectural alignment guide, not a substitute for reading the normative clauses of the applicable standard on a certified programme. The chapter numbers refer to *Firmitas*.
+
+### ISO 9001 (Quality management systems)
+
+- **Core statutory intent:** Consistent delivery of products meeting customer and regulatory requirements through leadership accountability, process control, risk-based thinking, documented evidence, and continual improvement.
+- **Firmitas alignment:** Leadership system ownership (Chapter 7), customer-intent RBS (Chapter 11), trigger-dated risk and issue management (Chapter 10), phase gate evidence records (Chapter 14), and systemic root-cause learning (Chapters 5, 19, and 21) satisfy ISO 9001's operational clauses without creating a parallel bureaucracy.
+- **Edition note:** `ISO 9001:2026` replaced `ISO 9001:2015` in September 2026. Existing 2015 certificates run through a transition period, so agree the changeover date with your certification body.
+
+### IEC 61508 (Functional safety of E/E/PE safety-related systems)
+
+- **Core statutory intent:** Lifecycle management of systematic and random hardware/software failures across Safety Integrity Levels (`SIL 1` to `SIL 4`), combining V-model specification/verification rigour with quantified hardware fault tolerance.
+- **Firmitas alignment:** Phase 1 (Structured Foundations) establishes the safety concept, hazard allocation, and partitioned architecture; Phase 2 executes iterative V-cycles on every increment with continuous HIL verification; Phase 3 executes formal system safety validation prior to release (Chapters 14 and 15).
+
+### BS EN 50126, EN 50716, and EN 50129 (Railway RAMS, software, and signalling safety)
+
+- **Core statutory intent:** Demonstration of Reliability, Availability, Maintainability, and Safety (RAMS) (`EN 50126`), integrity-graded software development (`EN 50716`, which replaced `EN 50128` and `EN 50657` in 2023), and structured Safety Case evidence (`EN 50129`) alongside the environmental and EMC standards for the location: `BS EN 50125-3` and `BS EN 50121-4` for wayside signalling and telecommunications equipment, and `BS EN 50155` for electronics on rolling stock.
+- **Edition note:** Software already developed under `EN 50128` or `EN 50657` keeps its standing under `EN 50716`'s transition clause. Confirm the edition with your assessor before baselining the safety plan.
+- **Firmitas alignment:** Versioned RBS, MISRA-compliant static analysis gates in CI, strict role independence at higher SIL bands within peer/independent verification workflows, and continuous Safety Case evidence assembly across Gates 1–3.
+
+### ISO 26262 (Road vehicles - functional safety)
+
+- **Core statutory intent:** Hazard analysis and risk assessment producing Automotive Safety Integrity Levels (`ASIL A` to `ASIL D`), freedom from interference across mixed-criticality ECUs, and rigorous hardware-software interface (HSI) specification.
+- **Firmitas alignment:** Firmitas ICDs map directly onto the ISO 26262 Hardware-Software Interface specification, while architectural guardrails and ADRs document freedom-from-interference partitioning and safety mechanisms (Chapters 11, 13, and 16).
+
+### IEC 62304 (Medical device software lifecycle processes)
+
+- **Core statutory intent:** Software safety classification (`Class A, B, C`), risk control measures integrated with `ISO 14971`, `SOUP` (Software of Unknown Provenance) and third-party component governance, configuration management, and verified problem resolution.
+- **Firmitas alignment:** Explicit supervision of third-party and AI-generated code (Chapter 18), deterministic build reproducibility, defect escape containment, and traceable change governance (Chapters 13 and 15).
+
+### RTCA DO-178C / EUROCAE ED-12C (Airborne systems software certification)
+
+- **Core statutory intent:** Objective-based assurance across Design Assurance Levels (`DAL A` to `DAL E`), requiring strict traceability from high-level requirements through low-level design to source code, executable object code, and structural coverage (`MC/DC` at `DAL A`).
+- **Firmitas alignment:** Eliminating implementation bias in requirements (Chapter 11) and enforcing continuous Docs-as-Code traceability spines ensure that requirement-based testing and structural coverage gaps surface in weekly iterations rather than failing Stage of Involvement (`SOI`) audits months later.
+
+### IEC 62443 (Industrial and connected system cybersecurity)
+
+- **Core statutory intent:** Secure-by-design development lifecycle (`IEC 62443-4-1`) and technical security levels (`SL 1` to `SL 4`) covering threat modelling, cryptographic identity, least privilege, vulnerability handling, and authenticated field updates.
+- **Firmitas alignment:** Security threat bounds and day-two fleet update mechanics are captured as first-class non-functional requirements during Phase 1 (Chapter 11), enforced as architectural guardrails (Chapter 16), and verified continuously in automated pipelines (Chapter 15).
+
 ## Compliance
 
 | Rule | Checked by |

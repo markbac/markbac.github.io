@@ -26,7 +26,7 @@ Each question says where to look. If you cannot find the evidence within a few m
 
 Ask three or four people to score it separately, and then compare. The questions where you disagree are the ones to talk about first.
 
-Appendix C has the same twenty-five questions on one sheet, worded for engineering teams.
+Appendix C has the questions on one sheet. The website has [a version worded for engineering teams](../../templates/trilogy-utilitas.md).
 
 ---
 

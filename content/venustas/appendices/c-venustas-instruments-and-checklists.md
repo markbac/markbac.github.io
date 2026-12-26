@@ -4,191 +4,185 @@ title: "Appendix C: Venustas Instruments and Checklists"
 
 # Appendix C: Venustas Instruments and Checklists
 
-All seven checklists and canvases in this appendix are designed to live as plain-text Markdown inside engineering repositories. Each instrument earns its keep only where it reduces daily ambiguity and prevents expensive cross-discipline rework; delete any field that adds ceremony without improving design clarity.
+Here are six short checklists and a score sheet. Copy the ones you need, and change the words to suit your work. If a line never catches anything, take it out.
 
-*(Companion repository templates are also maintained in the [Templates](../../templates/index.md) section of the companion site.)*
+They work best when two people go through them together: one who made the thing, and one who did not.
 
----
+The website has [longer versions for engineering teams](../../templates/trilogy-venustas.md), with the figures and technical terms, and more general [Templates](../../templates/index.md).
 
-## 1. Deep-Module Interface and Secret-Hiding Review Checklist (`Chapter 6`)
-
-Run in fifteen minutes before freezing a new subsystem header, Hardware Abstraction Layer (`HAL`), or internal service contract.
-
-```markdown
-# Boundary Review: [Module / Interface Name]
-Date: YYYY-MM-DD | Author & In-Team Steward: [Names]
-
-## 1. The Secret Hidden (Parnas Check)
-- What changeable design secret does this module hide from every caller?
-  (e.g. ADC silicon vendor, flash wear-levelling layout, CBOR wire framing, SQL schema)
-- If we swap that secret in Year 3, how many caller files must recompile or edit? [Target: 0]
-
-## 2. Depth vs Shallowness (Ousterhout Check)
-- Public function / endpoint count: [Count - challenge anything > 6-8 entry points]
-- Does any public type leak internal register structs, vendor SDK headers, or ORM entities? [ ] No
-- Are callers forced into temporal setup choreography ("call init_a before cfg_b")? [ ] No
-
-## 3. Explicit Physical & Failure Invariants
-- Physical units explicit in names/types (`_mv`, `_ma`, `_ms`, `_degc_x10`)? [ ] Yes
-- Ownership, lifetime, and concurrency/ISR-safety stated in <= 10 lines? [ ] Yes
-- Every error code maps to a distinct caller recovery action (no vague `ERR_GENERIC`)? [ ] Yes
-
-## 4. Monday-Morning Stranger Test
-- Can a mid-level engineer unfamiliar with the internals use this header safely in 30 minutes
-  without reading the `.c` / `.py` implementation file? [ ] Yes
+```timeline
+Before you share it | 1. Is this a good join? | Fifteen minutes, with somebody who has not seen it | green
+Before it sets hard | 2. Have we asked everybody? | With the people who make it, fit it and mend it | blue
+When somebody asks for more | 3. A setting or a special case, and 4. A new thing | Before you say yes | amber
+When it is old | 5. A plan for one repair | Then start again with the next place | red
 ```
+[[CAPTION:Figure]] When to use the first five. The sixth is for any day.
 
 ---
 
-## 2. Hardware-Firmware-Mechanical Co-Design and DFT Freeze Checklist (`Chapters 7 & 8`)
+## 1. Is this a good join?
 
-Co-signed jointly by Electronics, Mechanical, Firmware, and Manufacturing leads *before* Printed Circuit Board (`PCB`) layout release and enclosure tooling commit.
+*Goes with Chapters 6 and 7. Use it before other people start to rely on something you made.*
 
-```markdown
-# Cross-Discipline Co-Design Freeze: [Board / Assembly Rev]
-Date: YYYY-MM-DD | Sign-offs: EE [ ]  Mech [ ]  FW [ ]  Mfg/Test [ ]
+- [ ] We can say in one sentence what this part does for you.
+- [ ] We can say what it keeps to itself. If that changes, nobody else has to do anything.
+- [ ] It asks for as little as it can. We have tried to take one question away.
+- [ ] You cannot use it in the wrong order, or put it in the wrong way round.
+- [ ] Units, dates and blanks are spelt out.
+- [ ] When something goes wrong, it tells you what to do next.
+- [ ] **A stranger used it correctly within half an hour, without asking us.**
 
-## Pinout, Interrupts & Power-Tree Hooks
-- [ ] Pin-mux table generated from shared machine-readable source (`YAML/CSV`), not manual PDF copy.
-- [ ] Critical fault/wake signals routed to true hardware interrupt-capable pins (never polled expanders).
-- [ ] Firmware-readable 3-to-4-bit resistor revision strap (`HW_REV[3:0]`) present on spare ADC/GPIO pins.
-- [ ] Software-controllable load switches/reset lines fitted on cellular modem, external flash, and sensor buses.
-- [ ] Early power-fail comparator interrupt gives >= 10 ms hold-up before MCU brown-out reset (`BOR`).
-
-## Thermal, RF & Enclosure Reality
-- [ ] Duty-cycled firmware load profile tested against enclosure thermal dissipation and condensation path.
-- [ ] Antenna ground-plane and cable-routing keep-out zones locked in 3D MCAD/ECAD exchange.
-- [ ] Field connectors asymmetrical/keyed (*poka-yoke*); captive fasteners operable in wet gloves (< 10 min swap).
-
-## Design for Manufacture, Calibration & Debug (`DFM / DFT`)
-- [ ] All end-of-line pogo test pads on single PCB side (>= 1.0 mm diameter, >= 2.54 mm pitch) with 3 fiducials.
-- [ ] SWD/JTAG + dedicated high-speed `SWO/UART` diagnostic pads accessible on bench without unbolting heatsinks.
-- [ ] Factory self-test & sensor-calibration command frame verified < 45 seconds total fixture cycle time.
-```
+The last line matters most. Try it, and do not guess.
 
 ---
 
-## 3. Variant-to-Primitive Architecture Canvas (`Chapter 9`)
+## 2. Have we asked everybody?
 
-Use whenever sales, regional compliance, or component substitutions threaten to introduce `#ifdef` forks or customer branches.
+*Goes with Chapters 7 and 8. Use it before a choice that will be costly to undo.*
 
-```markdown
-# Variant Decomposition Canvas: [Product Family]
+Start with a name for each of these.
 
-| Requested Customer / Regional Difference | Bad Fork Temptation (`#ifdef` / Branch) | Orthogonal Capability Primitive or Policy Schema | Binding Time (Compile HAL / Factory OTP / Signed Field Policy) |
-| :--- | :--- | :--- | :--- |
-| e.g. French vs Nordic heater duty-cycle rules | `#ifdef CUST_OP2_HEATER` in `control.c` | `heater_policy_t` curve table (`cut_in_degc_x10`, `max_duty_pct`) | Signed CBOR policy profile (field-updatable) |
-| e.g. Substitute TI ADC for Microchip ADC | `#ifdef HW_REV_C_ADC` inside `motor_fft.c` | `current_sensor_hal` (`read_window_ma()`) selected via `HW_REV` strap | Boot-time driver table inside single unified binary |
-| e.g. Optional security syslog forwarding | Separate customer Git branch | `audit_sink_iface` capability plugin (`null_sink` vs `tls_syslog_sink`) | Provisioned capability manifest |
-```
+| Who | Their name | Agreed? |
+| :----------------------------------- | :----------------------- | :-----: |
+| The people on the other side of each join | | |
+| Whoever will make it, or do it every day | | |
+| Whoever will fit it, or teach it | | |
+| Whoever will mend it | | |
+| Somebody who will use it | | |
 
----
+[[CAPTION:Table]] Five people to ask. An empty box is the most useful thing on this page.
 
-## 4. New Technology Lifecycle Proof Gate (`Chapter 9`)
+Then check these together.
 
-Mandatory one-page gate attached to an Architecture Decision Record (`ADR`) before introducing any new programming language, runtime framework, database, or major third-party dependency.
-
-```markdown
-# Lifecycle Proof Gate (ADR-XXXX): [Proposed Technology]
-
-Condition 1 - Proven Active Problem:
-- Which measured production, safety, or velocity bottleneck in our current stack cannot be solved cleanly
-  with our existing proven tools? [Cite defect, memory, timing, or forensic hotspot data]
-
-Condition 2 - Bounded Production-Representative Spike:
-- Results from a 2-to-4-week spike on real target constraints (flash/RAM footprint, debugger/RTOS support,
-  deterministic build reproducibility, supply-chain licence & CVE posture): [Summary]
-
-Condition 3 - Lower Multi-Year Total Lifecycle Cost:
-- Migration, dual-stack coexistence, CI toolchain maintenance, and 5-year hiring/training cost vs status quo:
-  [Net reduction demonstrated? YES / NO - if NO, reject proposal]
-```
+- [ ] We tried a rough one in the real place, with the real weather, noise or crowd.
+- [ ] It only fits the right way.
+- [ ] There is a quick way to tell a good one from a bad one before it leaves us.
+- [ ] You can see which part has failed.
+- [ ] You can restart or replace one part without stopping the rest.
+- [ ] The part that wears out is easy to reach, with ordinary tools.
+- [ ] There is a little room to grow.
 
 ---
 
-## 5. Legacy Hotspot, Seam, and Characterisation Rehabilitation Plan (`Chapters 10 & 17`)
+## 3. A setting, or a special case?
 
-Targets refactoring strictly where empirical version-control churn meets defect pain - never via a feature-freezing "Big Rewrite".
+*Goes with Chapter 9. Use it when a customer wants something slightly different. The examples are invented.*
 
-```markdown
-# Hotspot Rehabilitation Plan: [Target File / Subsystem]
-Baseline Date: YYYY-MM-DD | Steward: [Name]
+| What they asked for | The tempting way | What the difference really is | The setting |
+| :------------------- | :------------------- | :------------------- | :------------------- |
+| The Bristol shop wants less salt | A Bristol recipe | Amount of salt | Salt: 6 g to 10 g a loaf |
+| One client wants invoices in French | A copy of the invoice | Language | Language: English or French |
+| One railway's motors start slowly | A line of code for that railway | How long a slow start may last | Start time: 0.1 to 0.5 seconds |
 
-1. Forensic Evidence (12-Month Git & Defect Log):
-   - Commits in last 12 months: [N] | Lines of code: [LOC] | Bus Factor: [Active knowledgeable authors]
-   - Temporal coupling partners (files changing in >= 30% of same commits): [Files]
-   - Escaped field/HIL defects traced here in last 12 months: [Count]
+[[CAPTION:Table]] Name the difference, and not the customer.
 
-2. Seam & Characterisation Pinning (Week 1-2):
-   - Link-time / interface seam introduced at: [Header / Boundary]
-   - Host off-target characterisation test suite capturing current behaviour (`< 2 s` execution): [Target cases]
-
-3. Strangler Extraction Steps on Mainline (15-20% Sprint Capacity):
-   - Step 1: [e.g. Extract pure state-table logic from hardware ISR calls; verify 100% characterisation match]
-   - Step 2: [e.g. Replace 9 `#ifdef` flags with validated `policy_cfg_t` struct]
-   - Step 3: [e.g. Pair mid-level engineer as co-author/reviewer to raise Bus Factor from 1 to 3]
-
-4. Exit Criteria:
-   - Host test runtime < [2 s] | `#ifdef` count = [0] | Bus Factor >= [3] | Escaped regressions = [0]
-```
+- [ ] The name of the setting does not mention a customer.
+- [ ] Something objects if the setting is impossible.
+- [ ] If this really is a separate product, we have said so, and priced it as one.
 
 ---
 
-## 6. Friction-Free Standard and AI Comprehension Litmus Checklist (`Chapter 13`)
+## 4. Is the new thing worth it?
 
-Apply before publishing any coding rule, template, or AI-assisted pull request.
+*Goes with Chapter 9. Use it before you bring in a new tool, supplier or way of working.*
 
-```markdown
-# Standard & Code Hygiene Litmus Check
+| Ask | A good answer | A poor answer |
+| :----------------------- | :----------------------- | :----------------------- |
+| **Which problem that we have today does it solve?** | "We lose a day a week to this" | "Everyone is moving to it" |
+| **Did a small trial prove it?** | "Four weeks, one team, and it met the target we had set" | "The demonstration was impressive" |
+| **Will it cost us less over its life?** | "Yes, with the training and the change-over" | "The licence is cheap" |
+| **What will we stop using?** | A name, and a date | "We'll run both for now" |
 
-## Part A - Before Adding or Keeping Any Engineering Standard / Rule:
-- [ ] Can a linter, formatter, schema validator, or CI script enforce this rule automatically in < 10 seconds?
-      (If yes, automate it and delete the prose nagging.)
-- [ ] Does this rule measurably reduce day-to-day cognitive friction for working engineers while improving
-      safety, quality, or delivery? (If no, archive it.)
-- [ ] Does the standard live in Git Markdown alongside code with a clear exception/deviation path?
-
-## Part B - AI-Assisted Pull Request Comprehension Gate:
-- [ ] Line-count austerity: no speculative wrapper classes, redundant docstrings restating variable names,
-      or copy-pasted boilerplate where a 20-line table-driven function suffices.
-- [ ] Human authorship accountability: can the submitting engineer explain every edge case, concurrency lock,
-      unit conversion, and failure mode on a blank whiteboard without prompting the model?
-```
+[[CAPTION:Table]] Four questions. One poor answer means not yet.
 
 ---
 
-## 7. Standalone Venustas Craft and Coherence Diagnostic Scorecard (`Chapter 18`)
+## 5. A plan for one repair
 
-Score strictly from observed repositories, schematics, CI logs, field returns, and calendars over the past ninety days (`2 = Systemic`, `1 = Partial pockets`, `0 = Absent/Decaying`).
+*Goes with Chapters 10 and 17. Use it on the one place that causes the most trouble.*
 
-| # | Observable Craft & Coherence Property | Score (`0/1/2`) | Concrete Evidence Cited |
-| :--- | :--- | :---: | :--- |
-| **Q1** | New mid-level engineer understands core module invariants in `<= 1 h` solo | | |
-| **Q2** | Narrow interfaces hide silicon/schema secrets with explicit `SI` units | | |
-| **Q3** | Variants driven via `HAL` + policy data (`0` domain `#ifdef` forks) | | |
-| **Q4** | Coherence stewarded by active, hands-on **in-team ARB** practitioners | | |
-| **Q5** | New tech gated by 3-condition empirical lifecycle cost proof | | |
-| **Q6** | EE, Mech, FW & Mfg co-sign pinout, thermal, and RF budgets pre-freeze | | |
-| **Q7** | PCBs carry `HW_REV` straps, peripheral power resets, early `BOR`, and `SWO` pads | | |
-| **Q8** | Deterministic embedded memory/state machines + CI flash/RAM/stack gates | | |
-| **Q9** | Versioned, backward-compatible wire schemas across multi-year fleets | | |
-| **Q10** | Keyed *poka-yoke* `DFM/DFT` (< 45s factory test; < 10m gloved swap) | | |
-| **Q11** | Periodic `Git` hotspot, temporal-coupling, and bus-factor forensics | | |
-| **Q12** | `>= 75%` domain/protocol logic runs on host laptop in `< 5 seconds` | | |
-| **Q13** | Automated virtual-target `ICD` checks on PR + nightly `HIL` fault injection | | |
-| **Q14** | Tests verify public behavioural contracts via fakes, not brittle internal mocks | | |
-| **Q15** | Persistent **Crash Tombstones** + boundary health counters (`low NFF`) | | |
-| **Q16** | C4-in-Git diagrams, concise `arc42`, and `ADRs` built & linted in CI | | |
-| **Q17** | `100%` formatting & mechanical lint automated pre-review | | |
-| **Q18** | Engineers value standards because they reduce daily friction | | |
-| **Q19** | AI-assisted code held to line austerity and full human invariant mastery | | |
-| **Q20** | Legacy rehabilitated progressively via mainline seams, never Big Rewrites | | |
-| **Q21** | Team/repo boundaries aligned to modular seams within human cognitive load | | |
-| **Q22** | Distributed sites hold peer end-to-end subsystem ownership | | |
-| **Q23** | Shared platforms (`TVP`) earn voluntary adoption via speed and low friction | | |
-| **Q24** | Seniors mentor via collaborative critiques & rotating `ADRs` (`Bus Factor >= 3`) | | |
-| **Q25** | Engineers have `3–4 h` daily meeting-free maker blocks on real calendars | | |
-| **Total** | **Band (`0–16` Freezing \| `17–25` Good in places \| `26–33` Holding together \| `34–50` Built to last)** | **`/ 50`** | |
-| **Q26** | *(Unscored Mirror)* Did my last module/standard leave Year-5 maintainers a plainer, simpler boundary? | — | |
+| Write | For example |
+| :------------------------ | :--------------------------------------------------- |
+| The place | The booking form for hall hire |
+| **How we know that it is the worst** | 40 of last year's 60 complaints began there |
+| What always changes with it | The price list, and the letter to customers |
+| Who understands it | Only Janet |
+| Where the wall goes | Everybody books through one page. What happens behind it is up to us |
+| **What it does now, including the odd things** | It gives the Scouts a discount that nobody can explain |
+| The first small piece to replace | The way that it works out the price |
+| Who will learn it as well | Two more people, working with Janet |
+| How we will know that it is done | Fewer than ten complaints a year, and the old form gone |
 
-[[CAPTION:Table]] Standalone twenty-five-question Venustas Diagnostic scorecard.
+[[CAPTION:Table]] One repair, on one page. The example is invented.
+
+Set aside about a day a week, and keep serving customers while you work.
+
+---
+
+## 6. Is this rule, or this draft, ready to share?
+
+*Goes with Chapter 13.*
+
+**Before you add a rule:**
+
+- [ ] A tool cannot check it for us. If one can, let it, and write no rule.
+- [ ] It saves people more time than it takes.
+- [ ] It is kept where the work is done.
+- [ ] It says how to ask for an exception.
+
+**Before you share something that AI helped you to make:**
+
+- [ ] I have cut everything that does not need to be there.
+- [ ] I have checked it exactly as I would check a person's work.
+- [ ] **I can explain every part of it without asking the AI.**
+
+---
+
+## 7. The questions from Chapter 18, on one sheet
+
+Score 2 if it is true nearly everywhere, 1 if it is true in places, and 0 if it is rarely true. Chapter 18 has the full questions, and says where to look for each one.
+
+| | In a few words | Score |
+| :---: | :------------------------------------------------------------ | :-----: |
+| | **Is it simple enough to understand?** | |
+| 1 | A new person can understand one main part in an hour | |
+| 2 | Each part does a lot, and asks you to know very little | |
+| 3 | Customers' differences are settings, and not special cases | |
+| 4 | The people who look after the design also do the work | |
+| 5 | Something new has to solve a problem that we have | |
+| | **Were the parts shaped together?** | |
+| 6 | Everybody affected agrees before a choice is fixed | |
+| 7 | When it goes wrong, you can look inside and restart a part | |
+| 8 | It behaves in the same way every time, within known limits | |
+| 9 | One side of a join can change without the other | |
+| 10 | It is easy to make, fit and repair | |
+| | **Can we find problems quickly?** | |
+| 11 | We know from records which parts cause the most trouble | |
+| 12 | One person can check most changes at their desk, in seconds | |
+| 13 | We test the joins every day, and what happens when things break | |
+| 14 | Our checks look at the result, and not at the method | |
+| 15 | When something fails, it leaves a record that explains why | |
+| | **Do our rules and records help?** | |
+| 16 | Pictures and decisions are kept with the work, and are true | |
+| 17 | Tools do the mechanical checking | |
+| 18 | People like our standards because they save time | |
+| 19 | People can explain every part of what AI helped them to make | |
+| 20 | We improve old things a step at a time, in use | |
+| | **Can people do their best work here?** | |
+| 21 | Each team looks after something that it can hold in its head | |
+| 22 | Each place has something whole of its own to look after | |
+| 23 | People choose our shared tools because they are the easiest way | |
+| 24 | At least three people understand each vital part | |
+| 25 | Everybody gets three or four quiet hours on most days | |
+| | **Total** | **/ 50** |
+
+[[CAPTION:Table]] The score sheet.
+
+Then find your stage. Chapter 18 explains each one.
+
+- **0 to 16:** Stage 1: make room
+- **17 to 25:** Stage 2: fix the joins
+- **26 to 33:** Stage 3: keep it alive
+- **34 to 50:** Stage 4: pass it on
+
+**Question 26, for you alone:** did I leave the last thing that I made simpler for a stranger to look after in five years?

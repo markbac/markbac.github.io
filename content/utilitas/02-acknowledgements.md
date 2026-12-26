@@ -4,20 +4,22 @@ title: Acknowledgements
 
 # Acknowledgements
 
-Engineering economics and requirements value have a rich, practical literature, yet remarkably little of it reaches working engineers and commercial leaders in the same volume. Most writers speak either to software developers or to finance committees, leaving the translation between the two to chance. Several thinkers bridged that gap long before this book was conceived, and their work underpins every chapter here.
+A great deal has been written about what engineering is worth. Most of it speaks either to engineers or to finance teams, and leaves the two to translate for each other. A few people wrote for both, long before I did. This book rests on their work.
 
-Steve Tockey's *Return on Software* demonstrated with patient clarity that every technical design choice is an investment decision governed by cash flows, time value, and lifecycle cost rather than aesthetic preference alone. Donald Reinertsen's *Managing the Design Factory* and *The Principles of Product Development Flow* transformed product development economics by proving that unquantified cost of delay, invisible queues, and batch sizes - not variance from an initial plan - govern commercial return.
+**On choices about money.** Steve Tockey showed in *Return on Software* that every technical choice is also an investment. Donald Reinertsen showed what delay costs, and how queues that nobody can see eat the profit. His books are *Managing the Design Factory* and *The Principles of Product Development Flow*.
 
-Tom Gilb insisted decades ahead of mainstream practice that vague goals such as "improved reliability" or "intuitive usability" have no place in serious engineering until expressed as testable numeric ranges with minimum acceptable and target levels. Suzanne Robertson and James Robertson (*Mastering the Requirements Process*), Karl Wiegers and Joy Beatty (*Software Requirements*), and Ian Sommerville and Pete Sawyer (*Requirements Engineering*) showed how to uncover real operational needs beneath surface feature requests.
+**On what people need.** Tom Gilb has argued for decades that words such as "improved" and "intuitive" mean nothing until you put numbers to them. Suzanne and James Robertson, Karl Wiegers and Joy Beatty, and Ian Sommerville and Pete Sawyer wrote about how to find the real need beneath a request.
 
-Douglas Hubbard (*How to Measure Anything*) dismantled two persistent falsehoods at once: the claim that customer and risk outcomes are "too intangible to measure", and the opposite delusion that point-estimate spreadsheets eliminate uncertainty. Steve McConnell (*Software Estimation*), Tom DeMarco (*Why Does Software Cost So Much?* and *Slack*), and Tom DeMarco with Timothy Lister (*Waltzing with Bears*) anchored commercial planning in probability ranges, explicit risk reserves, and human reality. Norman Fenton and James Bieman (*Software Metrics*), Robert Grady (*Practical Software Metrics*), and Matt Parker (*Humble Pi*) sharpened the discipline of honest measurement and real-world numeracy.
+**On being unsure.** Douglas Hubbard's *How to Measure Anything* took on two bad habits: saying that something cannot be measured, and pretending that one number settles it. Steve McConnell, Tom DeMarco and Timothy Lister taught people to plan with ranges, and to set something aside for risk. Norman Fenton, James Bieman, Robert Grady and Matt Parker wrote about measuring honestly, and about what happens when we do not. Barry Boehm put risk at the centre of planning, and Charles Goodhart warned us what a target does to a measure.
 
-On portfolio flow and organisational systems, Johanna Rothman (*Manage Your Project Portfolio*), Mary and Tom Poppendieck (*Lean Software Development*), David J. Anderson (*Kanban*), Russell Ackoff (*Re-Creating the Corporation*), W. Edwards Deming (*Out of the Crisis*), Donella Meadows (*Thinking in Systems*), Gerald Weinberg (*Quality Software Management*), and Simon Sinek (*The Infinite Game*) showed why local cost-cutting and overloaded roadmaps consistently impoverish the whole enterprise. Barry Boehm's spiral risk economics and Charles Goodhart's law on target distortion remain as sharp today as when first published.
-
----
-
-I am equally grateful to the engineers, hardware designers, manufacturing leads, commercial managers, and field technicians I have worked beside across connected infrastructure, telecoms, and ruggedised embedded systems. Watching a factory test jig stall an entire production line over thirty seconds of serial calibration, or seeing a pre-bid power budget save a company from signing a ruinous tender, taught me more about engineering value than any textbook could alone.
+**On the whole organisation.** Johanna Rothman, Mary and Tom Poppendieck, and David J. Anderson wrote about choosing less and finishing more. Russell Ackoff, W. Edwards Deming, Donella Meadows, Gerald Weinberg and Simon Sinek explained why saving money in one corner so often costs the whole organisation more.
 
 ---
 
-*Appendix F offers an annotated guide on where to begin in this literature depending on your role. Appendix G provides the full alphabetical bibliography of books, papers, and standards cited across this volume.*
+I am just as grateful to the people I have worked beside: engineers, hardware designers, manufacturing leads, commercial managers and field technicians.
+
+I once watched a factory test hold up a whole production line, because each unit needed thirty seconds to calibrate. I have seen a power budget, worked out before a bid, save a company from signing a ruinous contract. Days like those taught me more about value than any textbook could.
+
+---
+
+*Appendix F suggests where to start reading. Appendix G lists the books, papers and standards, with their full titles.*
