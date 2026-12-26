@@ -1,6 +1,6 @@
-"""Draw the front and rear covers of the Vitruvian Trilogy at print size.
+"""Draw the front and rear covers of the Vitruvian Trilogy, the AI Engineering Playbook and the handbook at print size.
 
-Usage: python tools/make_covers.py [folder for the working files]
+Usage: python tools/make_covers.py [folder for the working files] [book ...]
 
 Each cover is one HTML page with an SVG picture, which Chrome turns into a picture of 2400 x 3600 pixels:
 6 x 9 inches at 400 dots per inch. The files go to content/<book>/images/: front-cover.jpg and rear-cover.jpg.
@@ -56,6 +56,39 @@ BOOKS = {
                "other people can understand them, change them and look after them."],
         points=["Make things that are easy to use and easy to change", "Say yes to customers without a pile of exceptions",
                 "Tidy where it hurts, and leave the rest alone", "Build a place where people can do good work"]),
+}
+COMPANIONS = {                           # the same family, but each has a picture of its own
+    "ai-playbook": dict(
+        title=("AI ENGINEERING", "PLAYBOOK"), sub="A Companion to the Vitruvian Trilogy",
+        foot=("Let AI Do the Work.", "Keep the Responsibility."), art="steps",
+        bg=("#6b1d33", "#330d1a", "#14050b"), outer=("#8f2a45", "#3f1120"), mid="#7a2239", edge="#e58aa0",
+        line="#f0b6c3", soft="#eda3b4", ink="#7a2239",
+        hook="Who checked it?",
+        blurb=["It took ten seconds. It was clear, polite and well laid out, so it was sent. Nobody noticed the one "
+               "sentence that was not true.",
+               "AI can write the draft. It cannot answer for it. This short guide shows how to get good work from AI, "
+               "and how to stay in charge of it."],
+        points=["Choose the right jobs to hand over", "Ask clearly, and check what comes back",
+                "Decide what it may never do alone", "Copy a checklist, and use it today"],
+        head="Four steps", rows=[("Ask", "a person", "What do we need?"), ("Draft", "AI", "A first version, fast"),
+                                 ("Check", "a person", "Is it true, and is it enough?"),
+                                 ("Accept", "a person", "Whose name is on it?")],
+        end="A companion to<br>the Vitruvian Trilogy"),
+    "handbook": dict(
+        title=("ARCHITECTURE", "HANDBOOK"), sub="Systems and Software Architecture",
+        foot=("From the Smallest Chip", "to the Cloud"), art="layers",
+        bg=("#1f5a38", "#0d2b1b", "#05130b"), outer=("#2b7a4c", "#123c26"), mid="#23683f", edge="#83d0a0",
+        line="#b2e3c4", soft="#96d8af", ink="#1f5a38",
+        hook="How does it all fit together?",
+        blurb=["A sensor the size of a coin has to last for years on one battery. The service that it talks to may "
+               "have to cope with ten times as many people by next year. Somebody has to make them work as one thing.",
+               "This handbook follows a connected product all the way through, one layer at a time."],
+        points=["Set a direction, and record why you chose it", "Pick a shape that suits the problem",
+                "Agree how the parts will talk to each other", "Build in security and testing from the start"],
+        head="Inside", rows=[("Start here", "1 and 2", "Vision and principles"),
+                             ("Shape it", "3 to 6", "Patterns, APIs, cloud, devices"),
+                             ("Build it well", "7 and 8", "Security and good practice")],
+        end="Eight chapters<br>Read them in any order"),
 }
 TRILOGY = [("firmitas", "Firmitas", "solid", "Can we keep our promises?"),
            ("utilitas", "Utilitas", "useful", "Is it worth doing?"),
@@ -193,6 +226,116 @@ def emblem(p, cx=512, cy=788):
     return "\n".join(o)
 
 
+def surround(p, cx, cy):
+    """The rings and the horizon that every cover has behind its picture."""
+    return [f'<circle cx="{cx}" cy="{cy}" r="620" fill="url(#halo)"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="400" fill="none" stroke="{p["line"]}" stroke-width="1.6" stroke-dasharray="11 8" opacity=".6"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="386" fill="none" stroke="{p["line"]}" stroke-width="1" opacity=".5"/>',
+            f'<path d="M0 {cy}H1024" stroke="#fff" stroke-width="2.6" opacity=".9"/>',
+            f'<circle cx="90" cy="{cy}" r="15.5" fill="{ORANGE}"/><circle cx="934" cy="{cy}" r="17" fill="{ORANGE}"/>']
+
+
+def steps(p, cx=512, cy=788):
+    """The playbook: four steps around a person. AI's step is the one drawn as a circuit."""
+    o = surround(p, cx, cy)
+    o += [f'<circle cx="{cx}" cy="{cy + 14}" r="366" fill="#000" opacity=".5" filter="url(#blur)"/>',
+          f'<circle cx="{cx}" cy="{cy}" r="364" fill="url(#outer)" stroke="{p["edge"]}" stroke-width="3.5"/>']
+    for a, name in ((180, "ASK"), (270, "DRAFT"), (0, "CHECK"), (90, "ACCEPT")):
+        ai = name == "DRAFT"
+        o.append(f'<path d="{sector(cx, cy, 196, 344, a + 4, a + 86)}" fill="{p["bg"][2] if ai else "url(#silver)"}" '
+                 f'stroke="{ORANGE if ai else "#fff"}" stroke-width="{4 if ai else 2.5}"/>')
+        if ai:                            # tracks that run in and out of the step
+            for i, b in enumerate(range(a + 11, a + 84, 9)):
+                (x1, y1), (x2, y2) = polar(cx, cy, 208, b), polar(cx, cy, 236 if i % 2 else 222, b)
+                (x3, y3), (x4, y4) = polar(cx, cy, 332, b), polar(cx, cy, 306 if i % 2 else 318, b)
+                o.append(f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}M{x3:.1f} {y3:.1f}L{x4:.1f} {y4:.1f}" stroke="{ORANGE}" stroke-width="2.4"/>')
+                o.append(f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="4.5" fill="{ORANGE}"/><circle cx="{x4:.1f}" cy="{y4:.1f}" r="4.5" fill="{ORANGE}"/>')
+        top = a in (180, 270)             # words in the lower half run the other way, so that they stay upright
+        rad = 256 if top else 286
+        (x1, y1), (x2, y2) = polar(cx, cy, rad, a + 4 if top else a + 86), polar(cx, cy, rad, a + 86 if top else a + 4)
+        o.append(f'<path id="w{a}" d="M{x1:.1f} {y1:.1f}A{rad} {rad} 0 0 {int(top)} {x2:.1f} {y2:.1f}" fill="none"/>'
+                 f'<text font-size="47" font-weight="700" fill="{"#fff" if ai else p["ink"]}" letter-spacing="4">'
+                 f'<textPath href="#w{a}" startOffset="50%" text-anchor="middle">{name}</textPath></text>')
+    for a in (270, 0, 90, 180):           # an arrowhead between each step and the next
+        x, y = polar(cx, cy, 270, a)
+        o.append(f'<g transform="translate({x:.1f} {y:.1f}) rotate({a + 90})"><circle r="25" fill="{p["bg"][2]}" stroke="#fff" stroke-width="3"/>'
+                 f'<path d="M-6 -11L7 0L-6 11" fill="none" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    o += [f'<circle cx="{cx}" cy="{cy}" r="172" fill="{p["bg"][2]}" stroke="#fff" stroke-width="3.5"/>',
+          f'<circle cx="{cx}" cy="{cy}" r="168" fill="url(#glow)"/>',
+          f'<circle cx="{cx}" cy="{cy}" r="118" fill="url(#hot)" stroke="#ffd9a0" stroke-width="3.5"/>',
+          f'<circle cx="{cx}" cy="{cy - 42}" r="31" fill="#fff"/>',
+          f'<path d="M{cx - 62} {cy + 57}V{cy + 42}A44 44 0 0 1 {cx - 18} {cy - 2}H{cx + 18}A44 44 0 0 1 {cx + 62} {cy + 42}V{cy + 57}Z" fill="#fff"/>',
+          f'<text x="{cx}" y="{cy + 46}" font-size="35" font-weight="700" fill="#e2500a" text-anchor="middle" letter-spacing="2">YOU</text>']
+    return "\n".join(o)
+
+
+def layers(p, cx=512, cy=788):
+    """The handbook: a device, a gateway and the cloud, one above another."""
+    o = surround(p, cx, cy)
+    W, H, T = 292, 128, 52                # half the width and half the depth of a layer, and its thickness
+
+    def iso(u, v, y):                     # a point on a layer; u and v run from -1 to 1
+        return cx + (u - v) * W / 2, y + (u + v) * H / 2
+
+    def poly(pts, fill, extra=""):
+        o.append('<path d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + f'Z" fill="{fill}" {extra}/>')
+
+    def box(u1, v1, u2, v2, y, h, top, left, right, extra=""):
+        a, b, c, d = iso(u1, v1, y - h), iso(u2, v1, y - h), iso(u2, v2, y - h), iso(u1, v2, y - h)
+        down = [(q[0], q[1] + h) for q in (b, c, d)]
+        poly((d, c, down[1], down[2]), left, extra)
+        poly((c, b, down[0], down[1]), right, extra)
+        poly((a, b, c, d), top, extra)
+
+    ys = {"DEVICE": 1000, "GATEWAY": 780, "CLOUD": 560}
+    for name, y in ys.items():
+        o.append(f'<ellipse cx="{cx}" cy="{y + T + 48}" rx="{W * .8}" ry="{H * .62}" fill="#000" opacity=".45" filter="url(#blur)"/>')
+        o.append(f'<ellipse cx="{cx}" cy="{y + 8}" rx="{W * 1.02}" ry="{H * 1.02}" fill="{p["edge"]}" opacity=".10" filter="url(#blur)"/>')
+        a, b, c, d = iso(-1, -1, y), iso(1, -1, y), iso(1, 1, y), iso(-1, 1, y)
+        low = [(q[0], q[1] + T) for q in (b, c, d)]
+        edge = 'stroke="#fff" stroke-width="2.5" stroke-linejoin="round"'
+        poly((d, c, low[1], low[2]), p["mid"], edge)
+        poly((c, b, low[0], low[1]), p["bg"][1], edge)
+        poly((a, b, c, d), "url(#silver)", edge)
+        for i in range(-4, 5):            # a fine grid on top
+            (x1, y1), (x2, y2) = iso(i / 5, -1, y), iso(i / 5, 1, y)
+            (x3, y3), (x4, y4) = iso(-1, i / 5, y), iso(1, i / 5, y)
+            o.append(f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}M{x3:.1f} {y3:.1f}L{x4:.1f} {y4:.1f}" stroke="{p["ink"]}" stroke-width="1" opacity=".22"/>')
+        k = H / W                         # the slope of the front edges
+        o.append(f'<text transform="matrix(1 {k:.4f} 0 1 {cx - W / 2:.1f} {y + H / 2 + T / 2 + 11:.1f})" font-size="32" font-weight="700" '
+                 f'fill="#fff" text-anchor="middle" letter-spacing="4">{name}</text>')
+        if name == "DEVICE":              # a chip with its legs
+            for i in range(-3, 4):
+                for u1, v1, u2, v2 in ((i / 9, .34, i / 9, .56), (.34, i / 9, .56, i / 9), (i / 9, -.56, i / 9, -.34), (-.56, i / 9, -.34, i / 9)):
+                    (x1, y1), (x2, y2) = iso(u1, v1, y), iso(u2, v2, y)
+                    o.append(f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" stroke="{p["ink"]}" stroke-width="6" stroke-linecap="round"/>')
+            box(-.4, -.4, .4, .4, y, 24, "url(#hot)", "#c23f04", "#8f2c02", 'stroke="#ffd9a0" stroke-width="2.5" stroke-linejoin="round"')
+        if name == "GATEWAY":             # a box with lights and two aerials
+            for u, v in ((-.36, .1), (.1, -.36)):
+                x, y0 = iso(u, v, y - 40)
+                o.append(f'<path d="M{x:.1f} {y0:.1f}V{y0 - 62:.1f}" stroke="{p["bg"][2]}" stroke-width="8" stroke-linecap="round"/><circle cx="{x:.1f}" cy="{y0 - 66:.1f}" r="8" fill="{ORANGE}"/>')
+            box(-.42, -.42, .42, .42, y, 42, p["outer"][0], p["bg"][2], p["bg"][1], 'stroke="#fff" stroke-width="2.5" stroke-linejoin="round"')
+            for i in range(4):
+                x, y0 = iso(-.28 + i * .18, .42, y - 20)
+                o.append(f'<circle cx="{x:.1f}" cy="{y0:.1f}" r="5" fill="{ORANGE}"/>')
+        if name == "CLOUD":
+            x, y0 = cx, y - 6
+            cloud = (f"M{x - 92} {y0}a42 42 0 0 1 -6 -83a64 64 0 0 1 118 -33a50 50 0 0 1 77 39a39 39 0 0 1 -5 77Z")
+            o.append(f'<path d="{cloud}" transform="translate(0 9)" fill="#000" opacity=".35" filter="url(#blur)"/>')
+            o.append(f'<path d="{cloud}" fill="{p["mid"]}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>')
+            for i, h in enumerate((22, 40, 58)):
+                o.append(f'<rect x="{x - 40 + i * 30}" y="{y0 - 20 - h}" width="19" height="{h}" rx="3" fill="{ORANGE if i == 2 else "#fff"}"/>')
+        if name != "CLOUD":               # links up to the layer above
+            for u, v in ((-1, 1), (1, -1)):
+                x, y0 = iso(u, v, y)
+                o.append(f'<path d="M{x:.1f} {y0:.1f}V{y0 - 220 + T:.1f}" stroke="{ORANGE}" stroke-width="3" stroke-dasharray="10 8"/><circle cx="{x:.1f}" cy="{y0:.1f}" r="8" fill="{ORANGE}"/>')
+                o.append(f'<circle cx="{x:.1f}" cy="{y0 - 220 + T:.1f}" r="8" fill="{ORANGE}"/>')
+    return "\n".join(o)
+
+
+ART = {"steps": steps, "layers": layers}
+
+
 def defs(p):
     a, b, c = p["bg"]
     return f'''<defs>
@@ -233,36 +376,48 @@ svg{{position:absolute;inset:0;font-family:Bahnschrift,"DIN Alternate",sans-seri
 
 def front(p):
     size = 128
+    if isinstance(p["title"], tuple):     # a title of two lines, clear of the strip that A4 cuts off
+        heading = "".join(f'<text x="512" y="{y}" font-size="98" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="3">{t}</text>'
+                          for t, y in zip(p["title"], (168, 262)))
+        heading += (f'<rect x="110" y="286" width="804" height="3" fill="url(#rule)"/>'
+                    f'<text x="512" y="334" font-size="36" fill="{p["soft"]}" text-anchor="middle">{p["sub"]}</text>')
+    else:
+        heading = f'''<text x="512" y="203" font-size="{size}" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="3">{p["title"]}</text>
+<rect x="110" y="230" width="804" height="3" fill="url(#rule)"/>
+<text x="512" y="290" font-size="36" fill="{p["soft"]}" text-anchor="middle" textLength="790">{p["sub"]}</text>'''
     art = f'''<svg viewBox="0 0 1024 1536" width="1024" height="1536">{defs(p)}{backdrop(p)}
 <rect y="60" width="1024" height="262" fill="{p["bg"][2]}" opacity=".38" filter="url(#blur)"/>
 <rect y="1215" width="1024" height="140" fill="{p["bg"][2]}" opacity=".35" filter="url(#blur)"/>
-{emblem(p)}
-<text x="512" y="203" font-size="{size}" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="3">{p["title"]}</text>
-<rect x="110" y="230" width="804" height="3" fill="url(#rule)"/>
-<text x="512" y="290" font-size="36" fill="{p["soft"]}" text-anchor="middle" textLength="790">{p["sub"]}</text>
+{ART.get(p.get("art"), emblem)(p)}
+{heading}
 <text x="512" y="1272" font-size="41" font-weight="600" fill="#fff" text-anchor="middle">{p["foot"][0]}</text>
 <text x="512" y="1326" font-size="41" font-weight="600" fill="#fff" text-anchor="middle">{p["foot"][1]}</text></svg>'''
     return page(art)
 
 
 def rear(key, p):
+    top = 1008 - 60 * (len(p.get("rows", TRILOGY)) - 3)
     art = f'''<svg viewBox="0 0 1024 1536" width="1024" height="1536">{defs(p)}{backdrop(p)}
 <rect width="1024" height="1536" fill="{p["bg"][2]}" opacity=".5"/>
 <rect x="64" y="92" width="896" height="1352" rx="10" fill="{p["bg"][2]}" opacity=".72" stroke="{p["edge"]}" stroke-width="2" stroke-opacity=".9"/>
-<rect x="112" y="972" width="800" height="2" fill="{p["edge"]}" opacity=".5"/></svg>'''
+<rect x="112" y="{top - 36}" width="800" height="2" fill="{p["edge"]}" opacity=".5"/></svg>'''
     rows = "".join(f'<div class="row{" on" if k == key else ""}" style="border-color:{BOOKS[k]["edge"]}"><b>{n}</b><i>{m}</i><span>{q}</span></div>'
                    for k, n, m, q in TRILOGY)
+    if "rows" in p:
+        rows = "".join(f'<div class="row" style="border-color:{p["edge"]}"><b>{n}</b><i>{m}</i><span>{q}</span></div>' for n, m, q in p["rows"])
+    end = p.get("end") or f'{p.get("number")} of the Vitruvian Trilogy<br>CC BY-NC-ND 4.0'
     html = (f'<div class="back"><h1>{p["hook"]}</h1>' + "".join(f"<p>{t}</p>" for t in p["blurb"]) +
             "<ul>" + "".join(f"<li>{t}</li>" for t in p["points"]) + "</ul></div>"
-            f'<div class="set"><h2>The Vitruvian Trilogy</h2>{rows}</div>'
+            f'<div class="set" style="top:{top}px"><h2>{p.get("head", "The Vitruvian Trilogy")}</h2>{rows}</div>'
             f'<div class="end"><div><strong>Mark Bacon</strong><br>markbac.github.io</div>'
-            f'<div>{p["number"]} of the Vitruvian Trilogy<br>CC BY-NC-ND 4.0</div></div>')
+            f'<div>{end}</div></div>')
     return page(art, html)
 
 
 def main():
     work = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp()).resolve()
-    for key, p in BOOKS.items():
+    everything = BOOKS | COMPANIONS
+    for key, p in {k: everything[k] for k in sys.argv[2:] or everything}.items():
         for side, text in (("front", front(p)), ("rear", rear(key, p))):
             src = work / f"{key}-{side}.html"
             src.write_text(text, encoding="utf-8")

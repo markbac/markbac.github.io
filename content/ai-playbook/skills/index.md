@@ -10,19 +10,19 @@ They are free to use and adapt under the MIT licence. To get them, see [Install 
 
 ## Which skill, and when
 
-The playbook treats AI like an outside supplier. A person says what is needed, the AI drafts it, someone checks the draft independently, and a named person accepts it. The skill below belongs to the third step.
+The playbook treats AI like an outside supplier, and works in [four steps](../index.md#four-steps). A person asks for what is needed, the AI drafts it, someone checks the draft independently, and a named person accepts it. The skill below belongs to the third step.
 
 ```mermaid caption="Where the skill fits in the playbook's four steps"
 flowchart LR
-    SPEC["1. Specify<br>A person says what is needed"]
+    SPEC["1. Ask<br>A person says what is needed"]
     AI["2. Draft<br>AI produces a candidate"]
     CHECK["3. Check<br>Look for independent evidence"]
-    ACCEPT["4. Accept<br>A named person signs off"]
+    ACCEPT["4. Accept<br>A named person answers for it"]
     SKILL(["AI change review"])
 
     SPEC --> AI --> CHECK --> ACCEPT
     CHECK -.->|"Gaps found"| SPEC
-    SKILL --- CHECK
+    CHECK --- SKILL
 
     style SPEC fill:#E1F5EE,stroke:#0F6E56,color:#085041
     style AI fill:#FFF4CC,stroke:#B38F00,color:#4D3B00

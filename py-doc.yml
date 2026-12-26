@@ -171,7 +171,7 @@ documents:
       - {file: content/handbook/06-iot-and-embedded-systems.md, page_break: true}
       - {file: content/handbook/07-security-and-standards.md, page_break: true}
       - {file: content/handbook/08-software-development-best-practices.md, page_break: true}
-    outputs: {docx: {}, pdf: {}}
+    outputs: {docx: {}, pdf: {template: templates/book.tex}}
 
   primers:
     # Primers (the old Tech 101s): the overview, then one group per area, led by the area's page.
@@ -493,7 +493,7 @@ documents:
       - {file: content/ai-playbook/skills/index.md, page_break: true}
       - {file: content/ai-playbook/skills/install.md, heading_offset: 1}
       - {file: content/ai-playbook/skills/ai-change-review.md, heading_offset: 1}
-    outputs: {docx: {}, pdf: {}}
+    outputs: {docx: {}, pdf: {template: templates/book.tex}}
 
   bibliography:
     # Master Bibliography across all three volumes of the Vitruvian Engineering Trilogy.

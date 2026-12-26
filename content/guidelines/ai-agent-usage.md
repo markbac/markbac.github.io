@@ -54,6 +54,24 @@ Let agents raise productivity without lowering quality, security or traceability
 | History | Rewriting shared history, force-pushing |
 | Certified or regulated items | Code and data in certified baselines ([EG-023](safety-regulatory-and-certification.md)) |
 
+## How strict to be
+
+This section explains how to apply the rules. It adds none. The [AI Engineering Playbook](../ai-playbook/index.md) covers the same ground for general work.
+
+| Kind of work | Good uses for AI | What to check |
+|--------------|------------------|---------------|
+| Trials that will be thrown away | Prototypes, simple parsers, screen mock-ups | A quick test. A prototype never becomes the product without passing the checks for its real use |
+| Software and cloud services | Service scaffolding, migration scripts, test data, drafts of refactoring | Contract tests, type and security scans, dependency checks, small changes, and a named owner |
+| Connected products | Test harnesses, protocol code, build scripts, application logic with no safety role | Sanitisers and fuzzing on the host, interface tests on a virtual target, nightly tests on real hardware, and limits on flash, RAM and stack |
+| Regulated or safety-critical products | Checking requirements for gaps, drafting independent test cases, sorting static analysis results | Evidence from qualified tools and independent people, with a record of where AI was used. No unverified AI output in a safety function |
+
+[[CAPTION:Table]] Match the checks to the harm that a mistake could do
+
+- **Tests written with the code share its mistakes.** When an agent writes both from one brief, passing tests are weak evidence (AGT-11). Add boundary and failure cases from the requirement.
+- **An AI model is not a qualified tool.** Standards such as IEC 61508, IEC 62304, ISO 26262, BS EN 50716 and DO-178C ask for evidence that does not depend on it. See [EG-023](safety-regulatory-and-certification.md).
+- **Watch for quiet mistakes.** Look hardest at timing, memory lifetime, units, concurrency and what happens when something fails.
+- **Treat what an agent reads as untrusted.** Issues, web pages and dependencies can contain text that tries to instruct it. Limit what it can reach while it reads them.
+
 ## Minimum `AGENTS.md` contents
 
 ```markdown
