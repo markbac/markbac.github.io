@@ -4,84 +4,119 @@ title: "Chapter 7: Requirements as Testable Value Hypotheses"
 
 # Chapter 7: Requirements as Testable Value Hypotheses
 
-In delivery governance (*Firmitas*, Chapter 11), requirements are decomposed into a Requirement Breakdown Structure (RBS) so every clause is atomic, unambiguous, traceable, and verifiable. That discipline guarantees that engineering builds what the specification says.
+A man goes into a hardware shop and asks for a ladder. "What's it for?" asks the owner. He wants to get a ball off the roof of his shed. The owner lends him a broom.
 
-Utilitas governs the step immediately upstream: **making sure what the specification says actually creates the value the customer and business expect, with zero unpriced ambiguity sitting between them.**
+The owner lost a sale that day, and has had a loyal customer ever since.
 
-Most requirements documents fail economically because they record **premature solutions** masquerading as needs, and leave silent **assumption gaps** across commercial and operational boundaries. Treating requirements as **testable value hypotheses** corrects both flaws before heavy implementation spend begins.
+People rarely ask for what they need. They ask for the first answer that they thought of. If you simply write it down, you may do an excellent job of making the wrong thing.
 
----
-
-## Separating the value hypothesis from the assumed solution
-
-Stakeholders almost never ask for an outcome; they ask for the first technical mechanism they imagined on the train home.
-
-- *"We need a live video feed on every car park gate."*
-- *"Put a check-in touchscreen in every clinic reception."*
-- *"Build an AI assistant that answers every customer email."*
-
-Accepting those requests straight into a specification locks the highest-cost implementation path before anyone checks whether it solves the underlying economic problem. Reframing a solution request into a **testable value hypothesis** uses a simple four-part structure:
-
-1. **Operational problem.** Who suffers what loss or danger today, and how often?
-2. **Value hypothesis.** If we provide this, what will change, from what to what, and what is that worth in a year?
-3. **Cheapest falsifier.** What could we try in a week or two that might prove us wrong before we build it?
-4. **Solution envelope.** What are the possible answers, from the simplest to the most complicated?
-
-Apply that lens to *"Put a check-in touchscreen in every clinic reception"*. This example is invented. There are 200 clinics, and each screen costs £3,000, so the request is worth £600,000.
-
-- **Operational problem:** At nine in the morning, patients queue for about twelve minutes just to say that they have arrived. Some miss their slot while they are standing in the clinic.
-- **Value hypothesis:** Cutting the queue to under two minutes would give each reception about an hour a day back, and fewer patients would miss their slot.
-- **Candidate solutions compared:** A £3,000 touchscreen in each clinic, or a link in the reminder message that lets patients check in on their own phones. The link costs about £20,000 once, for all 200 clinics.
-- **Cheapest falsifier:** Try the link in two clinics for a week.
-
-Suppose that the trial brings the queue under two minutes. Patients without a phone still use the desk, which is now quiet. Nobody has to clean or repair a screen, and £580,000 is left for something else. If the touchscreen had been written into the specification on day one, every later check would have passed, and nobody would have asked.
+*Firmitas* [Chapter 11](../../firmitas/part-2-the-framework/11-requirements-from-intent-to-testable-specification.md) shows how to write a request clearly. This chapter comes just before that. **Is it the right request, and how could you find out cheaply?**
 
 ---
 
-## Closing the asymmetric ambiguity gap before commitment
+## Turn the request into a guess
 
-Chapter 2 identified the **asymmetric ambiguity gap**: wherever a high-level requirement leaves room for interpretation, the customer silently fills the gap toward *more functionality*, the supplier's business case silently fills it toward *minimum cost and time*, and both sides ignore *day-two operations*.
+A request sounds certain. "We need a touchscreen in every clinic." Underneath, there is always a guess: "If we do this, that will get better."
 
-You close that gap not by writing five-hundred-page legalistic novels, but by running a mandatory **Boundary & Operational Gap Audit** across five explicit dimensions before signing a bid or passing Gate 1:
+Say the guess aloud, and you can test it. We call it a **value hypothesis**. It takes four questions.
 
-1. **System boundary and external integration ownership:** Where data crosses into a customer ERP, SCADA, or maintenance system, who owns schema mapping, deduplication, retry buffering, authentication lifecycle, and rate-limiting? Write down both **In Scope** and **Explicitly Excluded** behaviours side by side.
-2. **Physical and environmental operating envelope:** Temperature extremes, thermal solar load, vibration spectrum, ingress protection, chemical washdown, glove/PPE constraints, and power-brownout profile.
-3. **Connectivity and degraded-mode economics:** Who pays for SIM provisioning and excess data retries? What happens locally when backhaul drops for seventy-two hours, and how much edge buffer is priced?
-4. **Day-two commissioning, diagnostics, and RMA workflow:** How is a unit installed in ninety seconds, how does first-line support distinguish hardware failure from network or configuration error remotely, and how is a unit replaced in the field without losing asset history?
-5. **Lifecycle maintenance, security updates, and end-of-life:** How many years of security patches, certificate rotations, cellular generation changes, and spare-parts availability are included in the headline price versus billed under annual support?
-
-```mermaid
-flowchart LR
-    RAW["High-Level Clause<br>'Integrate alerts & support<br>remote fleet updates'"] --> AUDIT["5-Point Boundary &<br>Day-2 Gap Audit"]
-    AUDIT --> IN["Priced In-Scope Baseline<br>(Testable bounds + NRE/TCO)"]
-    AUDIT --> EX["Explicit Exclusions &<br>Priced Option Menu"]
-    IN --> ALIGN["Symmetric Shared Contract<br>(Zero hidden expectation gap)"]
-    EX --> ALIGN
-
-    style RAW fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
-    style AUDIT fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style ALIGN fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```steps cols=4
+What is wrong now? | Who has the problem, and how often? | blue
+What would change? | From what, to what? What is that worth in a year? | blue
+What else could work? | List the answers, from the simplest upwards | amber
+How could we be wrong? | Find a test that takes a week or two | green
 ```
-[[CAPTION:Figure]] From a vague clause to a contract that both sides read in the same way.
+[[CAPTION:Figure]] Four questions that turn a request into something that you can test.
 
-Notice the commercial power of turning exclusions into a **priced option menu** rather than a blunt refusal. Telling a customer *"SAP work-order translation is out of scope"* breeds friction. Saying *"Base price £X includes signed JSON webhook delivery with 72-hour edge buffering; full SAP Plant Maintenance work-order adapter with shunting suppression is available as Option B for +£85k NRE and +6 weeks"* forces the asymmetric gap into broad daylight while the customer still owns the budget trade-off.
+Try it on the touchscreens. This example is invented. There are 200 clinics, and each screen costs £3,000. So this is a request for £600,000.
+
+1. **What is wrong now?** At nine in the morning, patients queue for about twelve minutes, just to say that they have arrived. Some miss their appointment while they are standing in the building.
+2. **What would change?** The queue would take less than two minutes. Each reception desk would save about an hour a day, and fewer people would miss their turn.
+3. **What else could work?** Patients already get a text to remind them. It could have a link in it that says "I'm here". That would cost about £20,000, once, for all 200 clinics.
+4. **How could we be wrong?** Try the link in two clinics, for a week.
+
+```compare
+| A touchscreen in every clinic | A link in the text message
+Cost | £600,000 | £20,000
+Who cleans and mends it? | Somebody, in 200 places | Nobody
+Patients without a phone | Can use the screen | Go to the desk, which is now quiet
+How to find out | Buy the screens | Try it for a week
+```
+[[CAPTION:Figure]] The same problem, and two answers to it.
+
+The screen may still turn out to be better. The point is that you can now find out, for the price of a week.
+
+If the request had said "touchscreens" from the first day, everybody would have done their job well. The screens would have passed every test. And nobody would ever have asked.
 
 ---
 
-## Prioritising requirements by economic leverage, not stakeholder volume
+## Find the gaps before you sign
 
-In traditional backlog workshops, every stakeholder labels eighty percent of their wish list *"Must Have"*. Treating "Must Have" as an uncosted badge guarantees bloated scope.
+Chapter 2 showed how two people can read one sentence in two ways. The buyer pictures more, and the seller pictures less. We call it the **ambiguity gap**.
 
-Under Utilitas, every candidate capability group is paired with two rough ranges before entering the baseline:
+You cannot close it by writing five hundred pages. Go through these five questions together, before anybody signs. Suppose that you are supplying a coffee machine to an office.
 
-- **Incremental Value Range (`£` revenue enabled, operational cost saved, or regulatory/safety loss avoided).**
-- **Incremental Lifecycle Cost Range (`£` NRE + unit BOM impact x volume + ongoing support/op-ex + schedule delay cost).**
+| Ask about | For example |
+| :--------------------------- | :---------------------------------------------- |
+| **1. Where it joins on** | Who connects the water? Does it take the staff cards that we already have? |
+| **2. Where it will live** | Is there room for it? How hot does the kitchen get? |
+| **3. What happens when something fails** | If the card system is down, can people still have coffee? |
+| **4. Who looks after it** | Who fills it, cleans it and mends it? How soon do they come? |
+| **5. How long it must last** | For how many years will there be parts? What will that cost? |
 
-Capabilities fall cleanly into four quadrants:
+[[CAPTION:Table]] Five checks. The arguments in year two nearly always come from one of these.
 
-1. **High worth, modest lifecycle cost:** Baseline core - build first and protect.
-2. **High worth, high lifecycle cost:** Run a targeted Chapter 7 spike to find a simpler mechanism (like the LED + NFC solution) or price explicitly with the customer.
-3. **Low worth, low cost:** Defer behind the "good enough" line until core flow is proven.
-4. **Low worth, high lifecycle cost:** Kill immediately, regardless of how loudly an internal proxy champions it.
+For each one, write down **what is included and what is not**. The second list feels unfriendly. It is the kinder of the two, because it is the one that prevents the surprise.
 
-To price those trade-offs confidently without relying on guesswork, engineers and leaders need fluency in cash flows, time value of money, and range-based proposals - the subject of Chapter 8.
+### Offer a menu, and not a refusal
+
+"That's not included" starts an argument. A price starts a conversation.
+
+> *The machine takes coins and bank cards. If you would like it to take your staff cards as well, that is £900 more, and two weeks longer.*
+
+Now the customer can choose, and it is their money. They may say yes. They may find that they did not want it so very much.
+
+Appendix C has a form for the five checks, with an engineering example.
+
+---
+
+## Not everything is a "must"
+
+Ask people to mark what they must have, and they will mark nearly all of it. It costs them nothing.
+
+So put two numbers beside each item: roughly **what it is worth**, and roughly **what it will cost over its whole life**. Rough is good enough. You only need to know which corner it belongs in.
+
+| | Costs little | Costs a lot |
+| :------------------- | :------------------------------- | :------------------------------- |
+| **Worth a lot** | Do it first, and protect it | Look for a simpler way, or agree a price |
+| **Worth a little** | Leave it for later | Say no, whoever is asking |
+
+[[CAPTION:Table]] Four corners, and what to do in each.
+
+The bottom right corner needs some courage. The things in it often belong to somebody important.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A chain of shops asks for a camera inside every one of its 400 freezers. The price is £240,000, and £30,000 a year to run.
+
+The supplier asks what is wrong now. Staff leave the doors open. About once a month, a freezer full of food is thrown away, and that costs roughly £1,500. So the most that the cameras could save is about £18,000 a year. They would cost more to run than they could ever save.
+
+What else could work? A switch on the door costs £6. It sounds a buzzer if the door stays open for a minute.
+
+They fit switches in five shops for a month. In that time, not one door is left open. Fitting all 400 freezers costs £9,000, and nobody mentions cameras again.
+
+---
+
+## Try it on your own work
+
+1. Take the last thing that you were asked for. What problem was it meant to solve?
+2. What is the simplest answer that might work? Why was it not suggested?
+3. What could you try in one week that might show you that you are wrong?
+4. Choose something that you have agreed to supply. Which of the five checks have you not discussed?
+5. What is in your bottom right corner? Who put it there?
+
+To put a price on each corner, you need to be comfortable with money that comes and goes over several years. Chapter 8 shows how.

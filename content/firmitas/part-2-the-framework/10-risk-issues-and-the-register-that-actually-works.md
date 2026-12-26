@@ -4,97 +4,130 @@ title: "Chapter 10: Risk, Issues, and the Register That Actually Works"
 
 # Chapter 10: Risk, Issues, and the Register That Actually Works
 
-The risk register in Chapter 1 contained accurate engineering signal: three specific red items named, priced, and presented at week three. It failed not because its contents were wrong, but because the surrounding governance forum treated it as a compliance log rather than a decision instrument.
+The boiler has been making a noise since September. It is on the list on the fridge: "Boiler – noise". Everybody in the house has seen the list. In January the boiler stops, on a Sunday, and the list was right.
 
-Across engineering organisations, the most common risk management failure is not missing risks; it is recording accurate risks inside a system that files them and moves on to task status. This chapter defines how to structure and govern separate risk and issues registers so they generate timely decisions rather than audit paperwork.
+A list of worries is not a plan. In Chapter 1 the board had a list of fourteen risks, and it was a good one. They read it every month. They never used it to decide anything.
 
----
-
-## Separating risks from issues
-
-Most programme registers blur two fundamentally different states: **risks** and **issues**.
-
-- A **risk** is an uncertain future condition that, if it occurs, alters the programme's ability to meet its baseline. It has a likelihood, a priced impact on the conditional estimate, and a finite **trigger window** within which preventive action remains cheap.
-- An **issue** is a present fact already affecting the programme. Its probability is 100 percent. Rating its likelihood or writing "mitigation plans" hides the truth that the consequence has arrived and demands an active **resolution plan** plus immediate baseline adjustment.
-
-Keeping materialised problems inside a risk register lets programmes drift silently from potential trouble into active delay without ever acknowledging the transition. Firmitas separates the two explicitly (templates for both appear in Appendix C).
+This chapter shows how to write a list that makes somebody act.
 
 ---
 
-## The six fields of an actionable risk entry
+## Has it happened yet?
 
-A Firmitas risk entry is a structured decision request, never a vague category label. Every entry requires six fields:
+Two different things often end up on the same list.
 
-1. **Specific, bounded description.** Never write *"venue risk"* or *"supplier risk"*. Say what might happen, why, and what follows. For a company conference: *"The hotel has not confirmed that its kitchen can serve 300 people. If it cannot, we need an outside caterer, which costs about £6,000 more and has to be booked eight weeks ahead."*
-2. **Likelihood with brief rationale.** High, medium, or low, backed by a one-sentence factual basis so ratings cannot be softened merely to calm a board pack.
-3. **Explicit estimate impact.** Exactly how many weeks, how much cost, or which capability threshold moves if the risk materialises - linked directly to the gap between the most-likely and worst-case estimates from Chapter 9.
-4. **Single named owner.** One accountable person - never a committee or department - responsible for driving mitigation, watching the trigger window, and escalating before the window shuts.
-5. **Concrete mitigation or decision plan.** Specific actions, owners, and dates. *"Work closely with supplier"* is wishful prose; *"Priya visits the kitchen by 12 April. If it is too small, Tom brings two caterers' quotes to the meeting on the 19th"* is an actionable plan.
-6. **Trigger date or condition.** The hard date at which the window for low-cost prevention closes. If a risk reaches its trigger date unresolved, escalation to the programme governance forum is automatic - designed into the cadence rather than left to personal courage.
+```compare
+| A risk | An issue
+What it is | Something that might happen | Something that has happened
+At home | The boiler sounds odd | There is no hot water
+The question to ask | How do we stop it, and by when? | What do we do now?
+What to write | An owner, and a last useful day | An owner, and a new plan
+```
+[[CAPTION:Figure]] The difference is whether it is still a "might".
+
+Keep them on two lists. If an issue stays on the risk list, people go on talking about "managing" it. It sounds as though there is still time. Moving it to the other list is a way to say aloud that it has happened.
 
 ---
 
-## The five fields of an issue entry
+## Six things to write about a risk
 
-Once a risk materialises - or an unanticipated blocker strikes - it closes on the risk register and opens immediately on the **issues register** with five mandatory fields:
+Suppose that you are arranging a conference.
 
-1. **Factual statement of what has occurred and its live impact.** For example: *"On 14 April the hotel confirmed that its kitchen can serve 180 people, not 300. We need an outside caterer, at about £6,000 more. The menu will be agreed two weeks late."*
-2. **Root mechanism (for learning, not blame).** Whether the issue stemmed from an unacted risk, an ambiguous requirement, an untested assumption, or an unforeseen external failure. Distinguishing unacted risks from genuine surprises tells leadership whether its governance loop is working.
-3. **Named owner with resolution authority** (or a direct executive sponsor where action crosses team or commercial boundaries).
-4. **Committed resolution sequence** with concrete steps, named owners, and completion dates.
-5. **Immediate impact on the programme baseline.** Schedule, budget, or scope consequences reflected immediately in the live plan rather than held back until month-end reporting.
+| | A weak entry | A useful one |
+| :---------------------- | :------------------- | :------------------------------------- |
+| **What might happen** | "Catering risk" | The hotel's kitchen may be too small for 300 people |
+| **How likely, and why** | "Medium" | Medium. The largest event that they can remember was 200 |
+| **What it would cost** | "Serious" | About £6,000 more, for an outside caterer |
+| **Who owns it** | "The events team" | Priya |
+| **What we will do** | "Work closely with the hotel" | Priya visits the kitchen by 12 April. If it is too small, Tom brings two quotes to the meeting on the 19th |
+| **The last useful day** | "Ongoing" | 30 April. After that, no caterer can take the booking |
+
+[[CAPTION:Table]] The same risk, written twice. Only one of them can lead to a decision.
+
+The last line is the one that people leave out, and it does most of the work. We call it the **trigger date**. When that day comes and the risk is still open, it goes to the people in charge. Nobody has to be brave enough to raise it. The date does it for them.
+
+And the owner is always one person. If a whole team owns a risk, everybody thinks that somebody else is looking after it.
+
+---
+
+## Five things to write about an issue
+
+On 14 April, Priya finds that the kitchen can serve 180. It is no longer a risk. Close it on the first list, and open it on the second.
+
+1. **What has happened.** "The kitchen can serve 180 people, and we have 300."
+2. **Why.** Did we see it coming and do nothing? Or was it a real surprise? You ask because you want to learn, and not to blame anybody.
+3. **Who will sort it out.** Again, this is one person, with the power to do it.
+4. **What they will do, and by when.** "Tom books a caterer by the 19th."
+5. **What it changes.** "£6,000 more. The menu will be agreed two weeks late." Change the plan today, and not at the end of the month.
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-    state "Open risk" as Open
-    state "Escalated to governance" as Escalated
-    state "Active issue" as Issue
-    state "Risk closed" as Closed
-    state "Issue resolved" as Resolved
-    [*] --> Open: Six fields complete
-    Open --> Closed: Mitigated before the trigger date
-    Open --> Escalated: Trigger date reached
-    Open --> Issue: Risk materialises
-    Escalated --> Open: Decision made, new trigger date
-    Escalated --> Issue: Risk materialises
-    Issue --> Resolved: Resolution verified, baseline updated
-    Closed --> [*]
-    Resolved --> [*]
+flowchart LR
+    R["Open risk"] -->|"Dealt with<br>in time"| C["Closed"]
+    R -->|"Last useful day<br>arrives"| E["The people in<br>charge decide"]
+    E -->|"New action,<br>new date"| R
+    R -->|"It happens"| I["Issue"]
+    E -->|"It happens"| I
+    I -->|"Sorted out,<br>plan changed"| D["Closed"]
+
+    style R fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style E fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style I fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style C fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style D fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
-[[CAPTION:Figure]] The life of a register entry: a risk is closed, escalated on its trigger date, or promoted to an issue. It never sits still.
+[[CAPTION:Figure]] An entry always goes somewhere. If one has not moved for three months, nobody is using the list.
+
+Appendix C has a form for each list.
 
 ---
 
-## Governing by exception through the register
+## Start the meeting with the trouble
 
-Senior leadership should govern delivery programmes primarily through the **risk and issues register**, never through granular task trackers or traffic-light summaries.
+Many project meetings spend fifty minutes on what has been done, and five minutes on the risks at the end. The first part is pleasant, and nobody can change it. The second part is why you are there.
 
-Day-to-day task completion belongs to the delivery team. Senior management's job is maintaining the conditions under which tasks can succeed: clearing cross-programme bottlenecks, approving capital, engaging client executives, and owning trade-offs beyond team authority. A board meeting that spends forty-five minutes reviewing completed milestones and five minutes noting red risks at the end of the agenda has inverted its purpose.
+Turn it round.
 
-Functional **management by exception** rests on three rules:
+```steps cols=4
+Issues first | What has gone wrong, and what do you need from us? | red
+Then late risks | Which ones have reached their last useful day? | amber
+Decide each one | Or say who will decide, and on which day | blue
+Then the rest | Progress is in the report. Read it before you come | grey
+```
+[[CAPTION:Figure]] An agenda that uses the people in the room.
 
-- **Explicit escalation thresholds.** Teams know precisely which cost, schedule, interface, or trigger-date breaches escalate automatically to the board, avoiding both defensive over-escalation and silent hoarding of trouble.
-- **Prompt decision turnaround.** An escalated blocker left unanswered for a fortnight teaches teams that escalation stalls work without solving anything.
-- **Registers first on the agenda.** Every governance review opens with escalated issues and trigger-breaching risks. The meeting does not move on until each item receives either a concrete decision or a time-boxed deferral with a named executive owner.
+Leaders do not need to see everything. Agree in advance what must come to them, such as a cost over a certain amount, or a date that will move. The team deals with the rest. This is called **managing by exception**.
 
----
-
-## Case in practice: the late software or firmware component
-
-Few events test register discipline faster than a critical software or firmware component slipping behind plan.
-
-Once a component is visibly behind schedule, it is an **issue**, not a risk. Reporting *"the payment screen is two weeks late"* gives governance nothing useful to act on except applying unhelpful pressure. Entering it properly on the issues register forces four diagnostic questions into the open:
-
-- **Why did it slip?** Ambiguous interface requirements imply sibling components may carry the same flaw; an unverified external dependency requires commercial escalation; an optimistic initial sizing suggests checking peer workstreams; chronic context-switching points to a capacity allocation fault.
-- **What specific actions restore flow?** Re-scoping non-essential diagnostics, pairing a specialist on a bottleneck, or clearing a rig queue - never blindly throwing extra people at a late module.
-- **What decision does leadership owe today?** Approving scope staging, shielding the team from competing requests, or notifying downstream integration teams.
-- **How does the live plan move today?** Updating downstream integration dates immediately so dependent teams adjust against truth rather than discovering the slip on handover day.
+It works only if the answers come quickly. If somebody asks for help and hears nothing for two weeks, they learn not to ask.
 
 ---
 
-## Assurance and regulated environments
+## An engineering example
 
-In sectors governed by formal quality and functional safety standards - including ISO 9001, IEC 61508, IEC 62304, ISO 26262, and BS EN 50126 / 50716 / 50129 - auditors require traceable evidence of hazard and risk identification, mitigation, verification, and closure.
+This example is invented.
 
-A live decision-oriented register satisfies regulatory assurance far better than retrospective compliance binders. Because every entry carries a bounded description, rationale, estimate link, owner, dated action plan, trigger window, and recorded review outcome, the audit trail emerges naturally as a by-product of genuine risk management. Compliance follows function; it never substitutes for it.
+A team is building a payment screen for a chain of car parks. It is two weeks late. The first report says, "Payment screen: two weeks late. Team working hard." Nobody can do anything with that.
+
+So the manager asks four questions.
+
+| The question | What they found |
+| :--------------------------- | :------------------------------------------------ |
+| **Why is it late?** | The bank changed its rules, and nobody told the team |
+| **What will help?** | Leave the receipt design until later. Extra people would not help |
+| **What do we need from you?** | Somebody senior to ring the bank |
+| **What else does it move?** | The trial at the first car park, from the 3rd to the 17th |
+
+[[CAPTION:Table]] Four questions that turn a late job into a decision.
+
+The director rings the bank that afternoon. The people at the first car park are told on the same day, and they move their training. The screen is still two weeks late. Nothing else is.
+
+---
+
+## Try it on your own work
+
+1. Look at your list of risks. How many have already happened?
+2. How many have one name beside them, and a last useful day?
+3. Which entry has been there the longest? What is everybody waiting for?
+4. How long did your last meeting spend on things that nobody could change?
+5. When you last asked for help, how many days did the answer take?
+
+Many of the worst risks begin with a sentence that two people read differently. Chapter 11 is about those.
