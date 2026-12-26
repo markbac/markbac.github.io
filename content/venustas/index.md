@@ -13,15 +13,13 @@ rear_cover: images/rear-cover.jpg
 
 ![The front cover of Venustas](images/front-cover.jpg){ width="35%" } ![The rear cover of Venustas](images/rear-cover.jpg){ width="35%" }
 
-[[CAPTION:Figure]] Venustas, by Mark Bacon: the front and rear covers.
-
 Some things fail at the start. Others succeed, and then slowly seize up, until a small change takes half a year. Venustas is about why that happens, and how to keep things clear enough for other people to understand, change and look after.
 
 © 2025–2026 Mark Bacon. Venustas is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
 ## Contents
 
-| Contents |
+| Part or chapter |
 | --- |
 | [Preface](01-preface.md) |
 | [Acknowledgements](02-acknowledgements.md) |

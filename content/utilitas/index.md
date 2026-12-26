@@ -13,15 +13,13 @@ rear_cover: images/rear-cover.jpg
 
 ![The front cover of Utilitas](images/front-cover.jpg){ width="35%" } ![The rear cover of Utilitas](images/rear-cover.jpg){ width="35%" }
 
-[[CAPTION:Figure]] Utilitas, by Mark Bacon: the front and rear covers.
-
 You can finish on time and on budget, and still make something that nobody wants. Utilitas is about making things that are worth having. It covers how to find out what people need, what it will really cost over the years, when it is good enough, and when to stop.
 
 © 2025–2026 Mark Bacon. Utilitas is licensed under a [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
 ## Contents
 
-| Contents |
+| Part or chapter |
 | --- |
 | [Preface](01-preface.md) |
 | [Acknowledgements](02-acknowledgements.md) |

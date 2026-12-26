@@ -4,7 +4,7 @@ title: "Appendix B: Glossary of Terms"
 
 # Appendix B: Glossary of Terms
 
-Most words in this book have their ordinary meaning. These are the ones that need a sentence of explanation. The last column says where to read more.
+Most words in this book have their ordinary meaning. These are the ones that need a sentence of explanation. The chapters often use plainer words for the same ideas, but you will meet these terms at work and in other books. The last column shows which chapter covers the idea.
 
 | Term | What it means here | Chapter |
 | :-------------------- | :------------------------------------------------ | :------ |
@@ -21,7 +21,7 @@ Most words in this book have their ordinary meaning. These are the ones that nee
 | **Guardrail metric** | A second measure that shows if you are cheating on the first | 16 |
 | **Kill criteria** | Reasons to stop, agreed before you start | 15 |
 | **Net Present Value (NPV)** | All the money in and out over the years, in today's money | 8 |
-| **No Fault Found (NFF)** | Something that was sent back as broken and works when you test it | 9 |
+| **No Fault Found (NFF)** | Something that was sent back as broken and works when you test it | *Venustas* 12 |
 | **No-bid lines** | Conditions under which you will not make an offer, agreed on a calm day | 13 |
 | **Non-recurring engineering (NRE)** | What it costs to design and prepare a thing once, however many you make | 9 |
 | **One-way door** | A decision that is very hard to undo. Take more care with these | 12 |
