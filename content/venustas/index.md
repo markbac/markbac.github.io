@@ -1,6 +1,9 @@
 ---
 title: Venustas
 author: Mark Bacon
+book_title: Venustas
+series: Book III of the Vitruvian Trilogy
+cover: images/front-cover.png
 ---
 
 # Venustas
