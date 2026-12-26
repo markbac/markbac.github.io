@@ -4,7 +4,7 @@ title: "Chapter 19: The Leader Who Has to Change"
 
 # Chapter 19: The Leader Who Has to Change
 
-Most people think that they are good listeners. Ask the people who talk to them, and you will hear a different number.
+The first time you hear a recording of your own voice, it sounds like somebody else. Everybody in the room tells you that it sounds exactly like you.
 
 This chapter is for anybody who can say yes or no to a date, a budget or a risk. It is written to the person who led the board in Chapter 1. That person approved fourteen months, when the engineers had said seventeen. They noted three serious risks and moved on. Eight months after the deadline, they concluded that the team had let them down.
 

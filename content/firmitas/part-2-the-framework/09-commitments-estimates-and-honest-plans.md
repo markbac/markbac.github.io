@@ -110,7 +110,7 @@ This is what the board in Chapter 1 could have said in week three. It would have
 
 | The risk | What the board said | What it could have said |
 | :----------------- | :------------------------ | :------------------------------------------- |
-| The description is unclear | "Please manage it" | "Priya will get an answer by week five. If she can't, we change the date" |
+| The description is unclear | "Please manage it" | "Elena will get an answer by week five. If she can't, we change the date" |
 | A part has not been checked | "The supplier says it's fine" | "Here is the money to test it. Tell us by the end of month two" |
 | There is nothing to test on | "Order it when you need it" | "Order it today" |
 | Fourteen months or seventeen? | "The date stands" | "We plan for seventeen. We tell the customer this week, and offer them a choice" |

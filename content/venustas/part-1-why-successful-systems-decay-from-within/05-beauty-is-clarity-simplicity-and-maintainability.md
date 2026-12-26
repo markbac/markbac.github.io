@@ -106,7 +106,7 @@ Each principle answers something that went wrong in the last four chapters.
 | Principle | What went wrong in Part One |
 | :---- | :---------------------------------------------------------- |
 | **1** | Clever shortcuts that only one person could follow (Chapters 1 and 2) |
-| **2** | Secrets that leaked, so that one change broke twenty files (Chapters 1 and 3) |
+| **2** | Secrets that leaked, so that one change broke things in other places (Chapters 1 and 3) |
 | **3** | A wire that moved, and nobody told the others (Chapters 1 and 3) |
 | **4** | Twenty-nine special cases that nobody could test together (Chapters 1 and 2) |
 | **5** | New tools bought to solve a problem that was not about tools (Chapters 3 and 4) |

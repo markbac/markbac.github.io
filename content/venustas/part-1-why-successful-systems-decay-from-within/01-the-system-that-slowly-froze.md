@@ -106,7 +106,7 @@ That is what this book is about, and what SignalCore lacked:
 
 A school adds one exception to its timetable for one good reason, and after ten years nobody can change a lesson. A tax form grows a box each spring. A family business has a filing system that only one aunt understands.
 
-In each case nobody was careless. Each step was small, and each had a reason. Success itself makes this worse, because the more people rely on something, the more they ask of it.
+Each step was small, and each had a reason. Success itself makes this worse, because the more people rely on something, the more they ask of it.
 
 ---
 

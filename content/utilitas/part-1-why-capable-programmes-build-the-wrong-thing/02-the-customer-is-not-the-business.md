@@ -60,7 +60,7 @@ Did anybody say so? | "It was obvious" | "Nobody asked"
 ```
 [[CAPTION:Figure]] Both are fair readings. One of them costs four times as much.
 
-Neither side is cheating. The customer pictures the best version, because that is what they need. The supplier pictures the smallest, because that is what fits the price.
+The customer pictures the best version, because that is what they need. The supplier pictures the smallest, because that is what fits the price.
 
 For months, nobody notices. The report says "Website: on track", and each side smiles at a different website. They find out on the day that it is delivered.
 

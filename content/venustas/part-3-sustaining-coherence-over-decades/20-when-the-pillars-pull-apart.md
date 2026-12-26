@@ -37,7 +37,7 @@ Solid or useful | "We cannot honestly promise that date." | "Then we will lose t
 Well made or useful | "One more month and it will be right." | "It was good enough a month ago."
 Solid or well made | "Change nothing until after the launch." | "The design is wrong, and it is cheaper to fix today."
 ```
-[[CAPTION:Figure]] Four common conflicts. Neither side is being foolish.
+[[CAPTION:Figure]] Four common conflicts. Both sides have a point.
 
 ---
 

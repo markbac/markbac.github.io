@@ -12,7 +12,7 @@ Some failed the people who had to use them. One product met every clause of its 
 
 Others failed to pay. One hit its launch date by reusing an older system that "saved six months". Over the next four years it cost three times what had been spent on developing it, in slow factory tests, phone charges and support calls. Elsewhere, talented engineers spent months polishing something that was already good enough. They missed the market that paid their salaries.
 
-Nobody had been careless about delivery. What was missing was a different pair of questions. Is it *useful*? And is it *worth it*?
+The delivery was sound. What was missing was a different pair of questions. Is it *useful*? And is it *worth it*?
 
 ---
 
@@ -30,7 +30,7 @@ On one side are the engineers. They care about doing the work properly, and they
 
 On the other side are the people who look after sales, products and budgets. They often mistake speed for cheapness, and treat a shortcut as free money. Worse, they tend to keep the engineers away from the customers. They hand over a document with gaps in it. The customer silently fills those gaps with *more*. The business silently fills the same gaps with *whatever is quickest*.
 
-Neither side means any harm. Both are behaving sensibly in an arrangement that keeps the work and the money apart.
+Both sides are behaving sensibly in an arrangement that keeps the work and the money apart.
 
 ---
 

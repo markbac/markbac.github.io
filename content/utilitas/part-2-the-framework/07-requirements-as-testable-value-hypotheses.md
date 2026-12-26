@@ -28,7 +28,7 @@ How could we be wrong? | Find a test that takes a week or two | green
 ```
 [[CAPTION:Figure]] Four questions that turn a request into something that you can test.
 
-Try it on the touchscreens. This example is invented. There are 200 clinics, and each screen costs £3,000. So this is a request for £600,000.
+Try it on the touchscreens. This example is invented. Suppose that the clinic in Chapter 6 is one of 200, and that each screen costs £3,000. So this is a request for £600,000.
 
 1. **What is wrong now?** At nine in the morning, patients queue for about twelve minutes, just to say that they have arrived. Some miss their appointment while they are standing in the building.
 2. **What would change?** The queue would take less than two minutes. Each reception desk would save about an hour a day, and fewer people would miss their turn.

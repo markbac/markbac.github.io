@@ -38,7 +38,7 @@ Months 10-18 | Keep it that way | Habits, not heroes | green
 
 **Next, memory.** Tomas had four weeks left. The obvious use of them was to fix as many faults as he could. Instead, he explained to Claire and three colleagues *why* things were as they were, and they wrote it down: five short decisions and one clear picture.
 
-**Then, evidence.** The team did not ask which code was ugliest. It looked back over a year of changes and asked where the trouble really was. Out of 184 files, **four** were behind most of the changes and 83% of the faults that had reached customers.
+**Then, evidence.** The team did not ask which code was ugliest. It looked back over a year of changes and asked where the trouble really was. Out of 184 files, **four** were behind most of the changes and about four in five of the faults that had reached customers.
 
 Another 140 files were old and unlovely, and nobody had needed to touch them for eighteen months. The team left them alone. It is hard to walk past ugly work that is doing no harm, but time spent there would have helped nobody.
 

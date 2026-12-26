@@ -59,7 +59,7 @@ Then add five lines underneath.
 | Write | For example |
 | :------------------------ | :--------------------------------------------------- |
 | What might happen | The hotel's kitchen may be too small for 300 people |
-| How likely, and why | Medium. The largest event they remember was 200 |
+| How likely, and why | Medium. The largest event they remember was 150 |
 | What it would cost | About £6,000 more |
 | **Who owns it** (one person) | Priya |
 | What we will do, and what we will do if that fails | Visit by 12 April. If it is too small, get two quotes |

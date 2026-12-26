@@ -36,7 +36,7 @@ Suppose that you are arranging a conference.
 | | A weak entry | A useful one |
 | :---------------------- | :------------------- | :------------------------------------- |
 | **What might happen** | "Catering risk" | The hotel's kitchen may be too small for 300 people |
-| **How likely, and why** | "Medium" | Medium. The largest event that they can remember was 200 |
+| **How likely, and why** | "Medium" | Medium. The largest event that they can remember was 150 |
 | **What it would cost** | "Serious" | About £6,000 more, for an outside caterer |
 | **Who owns it** | "The events team" | Priya |
 | **What we will do** | "Work closely with the hotel" | Priya visits the kitchen by 12 April. If it is too small, Tom brings two quotes to the meeting on the 19th |
@@ -52,7 +52,7 @@ And the owner is always one person. If a whole team owns a risk, everybody think
 
 ## Five things to write about an issue
 
-On 14 April, Priya finds that the kitchen can serve 180. It is no longer a risk. Close it on the first list, and open it on the second.
+On 11 April, Priya visits, and finds that the kitchen can serve 180. It is no longer a risk. Close it on the first list, and open it on the second.
 
 1. **What has happened.** "The kitchen can serve 180 people, and we have 300."
 2. **Why.** Did we see it coming and do nothing? Or was it a real surprise? You ask because you want to learn, and not to blame anybody.
@@ -105,20 +105,20 @@ It works only if the answers come quickly. If somebody asks for help and hears n
 
 This example is invented.
 
-A team is building a payment screen for a chain of car parks. It is two weeks late. The first report says, "Payment screen: two weeks late. Team working hard." Nobody can do anything with that.
+A team is building a map for a parcel-locker company, to show customers their nearest locker. It is two weeks late. The first report says, "Map: two weeks late. Team working hard." Nobody can do anything with that.
 
 So the manager asks four questions.
 
 | The question | What they found |
 | :--------------------------- | :------------------------------------------------ |
-| **Why is it late?** | The bank changed its rules, and nobody told the team |
-| **What will help?** | Leave the receipt design until later. Extra people would not help |
-| **What do we need from you?** | Somebody senior to ring the bank |
-| **What else does it move?** | The trial at the first car park, from the 3rd to the 17th |
+| **Why is it late?** | The firm that supplies the maps changed its terms, and nobody told the team |
+| **What will help?** | Leave the opening hours until later. Extra people would not help |
+| **What do we need from you?** | Somebody senior to ring the map firm |
+| **What else does it move?** | The trial in the first town, from the 3rd to the 17th |
 
 [[CAPTION:Table]] Four questions that turn a late job into a decision.
 
-The director rings the bank that afternoon. The people at the first car park are told on the same day, and they move their training. The screen is still two weeks late. Nothing else is.
+The director rings the map firm that afternoon. The people in the first town are told on the same day, and they move their training. The map is still two weeks late. Nothing else is.
 
 ---
 

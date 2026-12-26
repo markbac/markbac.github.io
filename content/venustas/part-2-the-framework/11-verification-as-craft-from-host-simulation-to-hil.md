@@ -16,9 +16,9 @@ So testing is not a stage at the end that belongs to somebody else. How easily a
 
 ## Put each check where it is cheapest
 
-Think of a restaurant kitchen. The cook tastes the sauce while it is on the stove. The head chef looks at each plate before it leaves. Now and then, someone eats the whole meal at a table, as a customer would.
+Think of a play. The actors go over their lines at home. The cast rehearses each scene together. Just before the first night there is a dress rehearsal, with the lights, the costumes and a few friends in the seats.
 
-Each check catches something the others cannot. Nobody would serve every sauce to a customer to find out whether it needs salt, and nobody would judge the restaurant by the sauce alone.
+Each check catches something the others cannot. Nobody would fill a theatre to find out whether one actor knows the words, and nobody would judge the play by the words alone.
 
 Good checking in any kind of work has the same three levels:
 

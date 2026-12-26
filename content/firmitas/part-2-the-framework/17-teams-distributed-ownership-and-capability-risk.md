@@ -4,7 +4,7 @@ title: "Chapter 17: Teams, Distributed Ownership, and Capability Risk"
 
 # Chapter 17: Teams, Distributed Ownership, and Capability Risk
 
-A restaurant takes a booking for a wedding of two hundred. The kitchen is good, and nobody in it has ever cooked for more than sixty. If someone says so in March, there is time to hire help. If nobody says so, the guests will find out in June.
+A walking club agrees to lead forty people over a mountain in February. Its guides are good, and none of them has ever led a walk on snow. If someone says so in October, there is time to hire help. If nobody says so, the walkers will find out on the day.
 
 Good plans fail because of people problems that everybody could see and nobody mentioned. This chapter is about four of them. Who looks after what? How do people keep each other informed? What happens when a skill is missing? And what does it cost to move people about?
 
@@ -42,7 +42,7 @@ Two small rules make this work. A decision that nobody wrote down **has not been
 
 ## Say it when a skill is missing
 
-Everybody in the kitchen knew that sixty was the most they had cooked for. Nobody wanted to sound negative.
+Everybody in the club knew that none of the guides had led a walk on snow. Nobody wanted to sound negative.
 
 Organisations often hide a missing skill out of politeness. It feels like a criticism of somebody. So one person is asked to "pick it up as they go", on the most important part of the job. When it goes wrong, they get the blame.
 
@@ -81,7 +81,7 @@ A spreadsheet says that you have six people. If one leaves and one arrives, it s
 
 But the one who left knew why the back door has to be locked twice. They knew which customer reads every word, and what was tried in 2019. The new person may be better, and will still need months to learn that. If you move people every quarter, you throw this away every quarter.
 
-Two habits protect it. Give experienced people time to teach. And let them be promoted without having to become managers. Otherwise your best cook will end up in an office, doing the rota.
+Two habits protect it. Give experienced people time to teach. And let them be promoted without having to become managers. Otherwise your best guide will end up in an office, doing the rota.
 
 ---
 

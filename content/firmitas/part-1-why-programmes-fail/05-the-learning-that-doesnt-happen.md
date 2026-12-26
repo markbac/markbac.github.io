@@ -4,7 +4,7 @@ title: "Chapter 5: The Learning That Doesn't Happen"
 
 # Chapter 5: The Learning That Doesn't Happen
 
-A restaurant keeps sending out cold food. The owner holds a meeting and decides that the waiters are too slow. The waiters are timed, and a supervisor is hired to watch them. The food is still cold, because the real cause is that the kitchen finishes every dish twenty minutes early. The waiters had mentioned it. They have stopped mentioning it now.
+A delivery firm keeps handing over broken parcels. The owner holds a meeting and decides that the drivers are too rough. The drivers are given new rules, and a supervisor is hired to ride with them. The parcels are still broken, because the real cause is that the warehouse packs the heavy boxes on top of the light ones. The drivers had mentioned it. They have stopped mentioning it now.
 
 Most organisations hold some kind of review after a failure. They write up the findings, agree the improvements, and start the next programme with the improvements in place. Then it fails in the same way. They are learning. They are learning the wrong thing.
 
@@ -18,7 +18,7 @@ These conclusions are easy to believe, because each one is partly true. Each one
 
 There is a simple reason for stopping early. The people who run the review usually belong to the same structure that made the decisions. They have the same bosses, the same rewards and the same habits. To go one step further, they would have to write down that the people at the top of the page had the information and did not use it. Few reviews are set up to say that, and few authors would enjoy presenting it.
 
-So the finding lands on the people who did the work. Nobody has lied. The review has seen what it was in a position to see.
+So the finding lands on the people who did the work. The review has seen what it was in a position to see.
 
 ---
 

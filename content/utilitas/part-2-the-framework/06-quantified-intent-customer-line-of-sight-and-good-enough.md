@@ -6,7 +6,7 @@ title: 'Chapter 6: Quantified Intent, Customer Line of Sight, and "Good Enough"'
 
 "I would like a quick lunch," says a visitor. You take them to a restaurant where the food comes in twenty-five minutes. They wanted a sandwich in five.
 
-Nobody lied. "Quick" is not a number, so each of you supplied your own.
+"Quick" is not a number, so each of you supplied your own.
 
 Two questions need an answer before you plan anything:
 

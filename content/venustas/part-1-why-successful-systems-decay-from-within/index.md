@@ -18,4 +18,4 @@ These five chapters explain how that happens. They begin with a product that peo
 
 [[CAPTION:Table]] The chapters in this part.
 
-Nobody in these chapters is careless. Each step makes sense to the person taking it. That is why the problem is so hard to see from the inside, and why it helps to know the signs.
+In these chapters, each step makes sense to the person taking it. That is why the problem is so hard to see from the inside, and why it helps to know the signs.

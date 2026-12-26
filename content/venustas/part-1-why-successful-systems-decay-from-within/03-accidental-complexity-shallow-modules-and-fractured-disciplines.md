@@ -41,9 +41,9 @@ The parts looked separate on the diagram. They were tied together by a secret th
 
 ## 2. Gaps that belong to nobody
 
-Four people renovate a bathroom. The tiler does lovely work, and so does the plumber. The electrician fits a beautiful light. Then the door will not open, because it hits the basin.
+Three firms work on the same street in one summer. In May the water company digs up the pavement, mends its pipe and puts everything back neatly. In June the gas company digs up the same stretch. In July the broadband company does it again.
 
-Each of them did their own job well. Nobody's job was the *bathroom*.
+Each of them did its own job well. Nobody's job was the *street*.
 
 Large pieces of work go wrong in this way all the time. Chapter 14 explains why: the way that people are divided up tends to show in what they make. Wherever two groups meet, there is a gap, and the hardest problems fall into it.
 

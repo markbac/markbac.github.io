@@ -97,7 +97,7 @@ The Introduction has a longer list of symptoms.
 
 This example is invented.
 
-A company makes sensors for greenhouses. Sales are good, and profits are falling. The managers decide that their prices are wrong, and spend two months on a new price list.
+A company makes heaters for greenhouses. Sales are good, and profits are falling. The managers decide that their prices are wrong, and spend two months on a new price list.
 
 It makes little difference. So they work through the three questions. They keep their promises. Growers like the product. But each new version takes twice as long as the one before, because there are nineteen slightly different models, and every change has to be made nineteen times.
 

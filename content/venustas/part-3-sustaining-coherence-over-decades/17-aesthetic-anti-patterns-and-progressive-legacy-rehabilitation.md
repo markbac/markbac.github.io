@@ -74,24 +74,24 @@ Tell people how it is going, in terms that matter to them. Say how long a change
 
 SignalCore, from Chapter 1, had twenty-nine exceptions and twenty-two versions. A complete rewrite had been suggested, and it would have taken more than a year.
 
-The team chose one file instead, the one that dealt with the motors. They put a wall round it. Then they played back recordings from real railways, and wrote tests that checked for exactly what the old software did. One of those tests looks like this.
+The team started with one file instead, the one that dealt with the motors. They put a wall round it. Then they played back recordings from real railways, and wrote tests that checked for exactly what the old software did. One of those tests looks like this.
 
 ```c
 /* Seam: host build links fake_adc.c; target build links stm32_adc.c */
 extern int32_t hw_adc_read_raw(uint8_t ch);
 
 /* Pins an undocumented legacy quirk before we refactor */
-void test_french_heater_surge_blanking_matches_v3_recording(void) {
-    fake_adc_load_capture("captures/op2_winter_surge_2025.csv");
-    heater_decision_t out = legacy_heater_eval_window();
-    ASSERT_EQ(out.trip_suppressed, true);  /* 180 ms inrush */
-    ASSERT_EQ(out.duty_pct, 65);
+void test_french_motor_slow_start_matches_v3_recording(void) {
+    fake_adc_load_capture("captures/op2_winter_motor_2025.csv");
+    motor_decision_t out = legacy_motor_eval_window();
+    ASSERT_EQ(out.alarm_raised, false);  /* slow, but allowed */
+    ASSERT_EQ(out.start_time_ms, 480);
 }
 ```
 
 You do not have to read the code. It says: *here is what the old software did on a winter day in France. Do the same, until we decide otherwise.* It runs in under two seconds.
 
-After that, they could change the inside without fear. When a new railway arrived, they did not add a thirtieth exception. They built a proper setting, and used it for that customer first. Then they moved two of the old ones across with each release.
+After that, they could change the inside without fear. They turned the old exceptions into settings, a few at a time. When a new railway arrived, there was no thirtieth exception. It got a settings file, like everybody else.
 
 It never stopped working, and nobody had to wait for a new version. Appendix E tells the whole story.
 

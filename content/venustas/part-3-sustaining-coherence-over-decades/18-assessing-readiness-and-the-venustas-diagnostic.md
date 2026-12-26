@@ -4,7 +4,7 @@ title: "Chapter 18: Assessing Readiness and the Venustas Diagnostic"
 
 # Chapter 18: Assessing Readiness and the Venustas Diagnostic
 
-Everybody thinks that their kitchen is tidy, until somebody else tries to find the scissors.
+Everybody thinks that their directions are clear, until a visitor gets lost.
 
 It is hard to judge your own work from the inside. You know where everything is, so it all seems simple. This chapter gives you a way to look at it as a stranger would. It has twenty-five questions, in five groups, and one more that you answer in private.
 

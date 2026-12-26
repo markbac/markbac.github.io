@@ -56,7 +56,7 @@ A tool can *describe* or it can *prompt*. A bathroom scale describes. An alarm c
 
 The delivery system is how work moves from an idea to a result. It covers the size of each piece, the handovers, and the time it takes to learn that something is wrong.
 
-A cook who tastes the soup as it simmers can fix the salt. A cook who waits until it is served can only apologise. Large pieces of work and late testing mean finding out at the table.
+A tailor who fits a jacket while it is still pinned can move a seam. A tailor who waits until it is finished can only apologise. Large pieces of work and late testing mean finding out on the wedding day.
 
 *In Chapter 1*, firmware was written against the whole specification at once, and nothing was joined together until late. A misunderstanding that would have been a small correction in week four became six weeks of rework, because so much had been built on top of it.
 

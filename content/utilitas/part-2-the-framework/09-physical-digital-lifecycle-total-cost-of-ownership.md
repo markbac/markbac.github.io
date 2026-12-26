@@ -14,7 +14,7 @@ The treasurer looked at the price, because the price was on the label. The rest 
 
 ## Eight places where cost hides
 
-Most people count the first three costs below and forget the other five. The names change from one kind of work to another, but the list hardly does.
+Most people count the first three costs below and forget the other five. The names change from one kind of work to another, but the list hardly does. Here it is for the office coffee machine in Chapter 7.
 
 | Cost | Ask | For an office coffee machine |
 | :--- | :--- | :--- |

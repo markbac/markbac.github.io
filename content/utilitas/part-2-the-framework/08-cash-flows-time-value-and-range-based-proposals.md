@@ -4,7 +4,7 @@ title: "Chapter 8: Cash Flows, Time Value, and Range-Based Proposals"
 
 # Chapter 8: Cash Flows, Time Value, and Range-Based Proposals
 
-A new boiler costs £3,000 and saves £400 a year in gas. It takes seven and a half years to pay for itself. If you plan to move house in three, that matters more than how good the boiler is.
+New windows cost £3,000 and save £400 a year in heating. They take seven and a half years to pay for themselves. If you plan to move house in three, that matters more than how good the windows are.
 
 You have just done the kind of sum that finance directors do. The proper version has only two more steps. You allow for the fact that money later is worth less than money now, and you admit that you are not sure of the numbers.
 
@@ -116,7 +116,7 @@ Two cautions. Do not call the poor result "the worst case", because something wo
 
 This example is invented.
 
-A company wants to build a sensor. It will cost £700,000 before the first one is sold. The likely result is a gain of £608,000 in today's money, over five years. The poor result is a loss of £657,000. The good one is a gain of just over £2 million.
+A company wants to build a hand-held scanner for warehouses. It will cost £700,000 before the first one is sold. The likely result is a gain of £608,000 in today's money, over five years. The poor result is a loss of £657,000. The good one is a gain of just over £2 million.
 
 A board that saw only the first figure would say yes and move on. This board sees all three, and asks what drives them. The answer is how many are sold. The likely plan has 38,000. The break-even point is about 24,800.
 
