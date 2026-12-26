@@ -4,82 +4,129 @@ title: "Chapter 10: Code and Architecture Forensics"
 
 # Chapter 10: Code and Architecture Forensics
 
-A council with a thousand potholes and money for fifty does not start with the deepest. It starts with the ones on the busiest roads. A deep hole in a lane that nobody drives down can wait. Old systems are the same: what matters is the mess that people have to drive over every day.
+A council with a thousand potholes and money for fifty does not start with the deepest. It starts with the ones on the busiest roads. A deep hole in a lane that nobody drives down can wait.
 
-Open any five-year-old repository of two hundred thousand lines and run a static complexity analyser. It will cheerfully flag four hundred functions with high cyclomatic complexity or long parameter lists.
+Old systems are the same. Every organisation has more mess than it has time to clear. **What matters is the mess that people have to drive over every day.**
 
-Hand that list to management asking for six months to clean up all four hundred functions, and you will rightly be turned down (`Utilitas`, Chapter 16). Worse, static source snapshots miss the single most important variable in maintenance engineering: **whether anyone ever needs to touch the file.**
-
-An ugly, battle-tested `900`-line legacy calibration routine that has not been modified once in four years and has zero field defects exerts **near-zero friction** on your organisation. Leave it alone behind a clean wrapper test. Meanwhile, a `600`-line `comms_manager.c` edited forty-seven times in the last six months by nine different engineers is bleeding velocity and spawning regressions every fortnight.
-
-Adapted from Adam Tornhill's behavioural code analysis, **architecture forensics** mines the version-control history (`Git`) you already own to locate true maintenance bottlenecks empirically.
+People usually choose what to tidy by how ugly it looks, or by who complains loudest. There is a better way. Most work leaves a trail, and the trail shows where the trouble is. This chapter is about reading it. We call it forensics, because you look at the evidence before you decide who did it.
 
 ---
 
-## 1. Change hotspots: where complexity collides with churn
+## Ask two questions, not one
 
-Extract a twelve-month churn ranking from any Git repository in ten seconds without installing a single commercial tool:
+"Is it a mess?" is only half of the question. The other half is "How often does anybody have to touch it?"
 
-```bash
-git log --since="12 months ago" --format=format: --name-only \
-  | grep -E '\.(c|h|py|rs|ts)$' \
-  | sort | uniq -c | sort -rn | head -n 15
+```mermaid
+flowchart LR
+    Q1{{"Do people touch<br>it often?"}} -->|"Yes"| Q2{{"Is it<br>a mess?"}}
+    Q1 -->|"No"| L["Leave it alone,<br>however ugly"]
+    Q2 -->|"Yes"| F["Start here"]
+    Q2 -->|"No"| K["Keep it<br>that way"]
+
+    style Q1 fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style Q2 fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style L fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style F fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style K fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
+[[CAPTION:Figure]] Only one of the three endings needs your time.
 
-Pair that commit count against structural weight (lines of code, `#ifdef` count, defect-fix commits, and active authors) to separate **active hotspots** from **sleeping giants**. Below is the actual forensic triage pattern observed on SignalCore-V3:
+Think of an office. There is an old cupboard in the basement that nobody has opened for four years. It is a disgrace, and it costs you nothing. The form that every new customer fills in is merely awkward. It wastes ten minutes, forty times a week.
 
-| Source File | 12m Commits | LOC | `#ifdef` Flags | Escaped Defects | Temporal Partner (`>= 30%`) | Bus Factor | Forensic Verdict |
-| :--- | :---: | :---: | :---: | :---: | :--- | :---: | :--- |
-| `fw/motor_sampler.c` | `64` | `940` | `11` | `14` | `cloud/frame_ingest.py` (`79%`) | `1` | **#1 Active Hotspot** — carve seam & extract |
-| `fw/heater_ctrl.c` | `51` | `680` | `14` | `9` | `fw/telemetry_pack.c` (`54%`) | `2` | **#2 Active Hotspot** — replace flags with policy data |
-| `fw/telemetry_pack.c` | `47` | `720` | `4` | `8` | `cloud/frame_ingest.py` (`71%`) | `1` | **#3 Active Hotspot** — extract shared CBOR schema |
-| `cloud/frame_ingest.py` | `44` | `810` | `0` | `11` | `fw/motor_sampler.c` (`79%`) | `2` | **#4 Active Hotspot** — remove version-string filter |
-| `fw/crypto_boot.c` | `0` | `1,180` | `0` | `0` | None | `1` | **Sleeping Giant** — ugly 2019 code; leave untouched |
-| `fw/crc32_table.c` | `0` | `210` | `0` | `0` | None | `3` | **Settled Utility** — zero action needed |
+Tidy the form. Shut the cupboard door.
 
-[[CAPTION:Table]] Twelve-month Git hotspot, temporal-coupling, and bus-factor triage distinguishing active rehabilitation targets from stable legacy code.
+The trouble is usually concentrated. In one study of large software systems, the fifth of the files that looked riskiest held 83% of the faults (Ostrand, Weyuker and Bell, 2004). Your share will be different. But it is common to find that a few places cause most of the pain.
 
-Plotting the same files shows where to start.
+---
 
-```plot type=scatter labels=yes title="Churn against size, SignalCore-V3" xtitle="Commits in 12 months" ytitle="Lines of code" width=520 height=300
-motor_sampler.c (14) | 64 | 940 | | Active hotspot
-heater_ctrl.c (9) | 51 | 680 | | Active hotspot
-telemetry_pack.c (8) | 47 | 720 | | Active hotspot
-frame_ingest.py (11) | 44 | 810 | | Active hotspot
-crypto_boot.c (0) | 0 | 1180 | | Leave alone
-crc32_table.c (0) | 0 | 210 | | Leave alone
+## Where to find the trail
+
+You rarely need to measure anything new. The records are already there, and they were made for another reason.
+
+| If you look after | Look at | What it tells you |
+| :----------------- | :------------------------------- | :----------------------------------- |
+| A building | Repair invoices for two years | Which room, pipe or door keeps coming back |
+| A service | Complaints and phone calls | Which step confuses people |
+| A document | The list of past versions | Which page is always being corrected |
+| A product | Returns, by cause | Which part fails, and how often |
+| Software | The history of changes | Which files are changed most, and by whom |
+
+[[CAPTION:Table]] The evidence is usually free.
+
+Count for a year if you can. A month will show you only what was annoying this month.
+
+---
+
+## Three things to look for
+
+### 1. What keeps coming back
+
+List the ten things that people changed or repaired most often. Next to each, write down how many faults it caused. The ones that are high on both lists are your **hotspots**.
+
+Then ask why. Something that is always being changed usually does too many jobs. If one form serves new customers, old customers and complaints, every new idea means changing that form.
+
+Pick one or two hotspots and fix them properly. Do not start on all ten.
+
+### 2. What always changes together
+
+Every time a café changes a price, someone has to alter the menu, the till, the website and the board outside. One of them is always forgotten.
+
+Nothing on the menu says that it is joined to the till. You can only see it by noticing that they **change together**. If two things in different places keep changing on the same day, they share something. Here, it is the price.
+
+Put the shared thing in one place. If the price lives in one list, and the other four read from it, a change takes a minute.
+
+Look hardest at pairs that belong to different teams. Those joins cause the most trouble, because each team sees only its own half.
+
+### 3. Who is the only one who knows
+
+The trail also shows who did the work. Look at each important part, and count the people who have worked on it recently.
+
+| What you see | What it means | What to do |
+| :----------------------------------- | :---------------------------- | :---------------------------------- |
+| Two or three people, sharing the work | Healthy | Nothing |
+| One person does nearly all of it | One resignation from trouble | Have a second person do the next job, with help |
+| The people who made it have all left | Nobody is sure how it works | Record what it does now, before you change it |
+
+[[CAPTION:Table]] Three patterns. The second one often looks like good service.
+
+Engineers call this the **bus factor**: the number of people who would have to be hit by a bus before the work stopped. It is a grim name for a useful number. A number of one is a risk, even when that person is excellent. It is unfair on them, too. They can never take a proper holiday.
+
+Never use these records to judge people. If you do, people will change what they record, and you will have lost both the trust and the evidence.
+
+---
+
+## An engineering example
+
+This is SignalCore, the product from Chapter 1. It is invented.
+
+The team is given time to improve the software, and everybody wants to start with the part that starts the system up. It is the biggest file, and it is famously ugly.
+
+First, they spend an hour on the history of changes.
+
+```plot type=scatter labels=yes title="Which files need attention?" xtitle="Times changed in a year" ytitle="Lines of code" width=520 height=300
+Motor (14 faults) | 64 | 940 | | Start here
+Heater (9) | 51 | 680 | | Start here
+Messages (8) | 47 | 720 | | Start here
+Cloud (11) | 44 | 810 | | Start here
+Start-up (0) | 0 | 1180 | | Leave alone
+Checksum (0) | 0 | 210 | | Leave alone
 ```
-[[CAPTION:Figure]] The table above as a map. The number after each name is its escaped defects. The biggest file is not a hotspot, because nobody has needed to change it.
+[[CAPTION:Figure]] The number after each name is its faults in a year. The biggest file is at the top left. Nobody has needed to touch it.
 
-Defects tend to cluster: **a small share of files usually accounts for most of the faults.** In one study of large industrial systems, the `20%` of files that a prediction model ranked as riskiest contained `83%` of the faults on average (Ostrand, Weyuker and Bell, 2004). The exact share depends on the system and on how defects are counted, so measure your own repository rather than assuming a ratio.
+The ugly file has not been changed all year, and has caused no faults. They leave it alone.
 
-Why does a file become a chronic hotspot? Because it violates single-responsibility and deep-module hiding (`Chapter 6`): every new customer variant, every new telemetry field, and every power-state tweak forces engineers back into the exact same central file (`motor_sampler.c` or `telemetry_pack.c` in the table above), raising merge conflicts and cognitive risk on every release.
+The history shows something else. In eleven of the last fourteen jobs, the motor file changed together with a file in the cloud system and one in the factory's test equipment. Three teams were joined by one secret, and none of them had known. They write it down in one place that all three can use.
 
-Focus refactoring budgets on the **top five verified hotspots** first. That is where each hour of cleanup is most likely to be repaid, and the next twelve months of history will show whether it was.
+It took an hour, and it saved them from spending months on the wrong file.
 
----
-
-## 2. Temporal coupling: exposing hidden seams across modules and repos
-
-Static dependency graphs only see explicit `#include` or `import` statements. They are completely blind to **implicit coupling** across serial buses, binary protocols, shared databases, or hardware pins.
-
-**Temporal coupling** asks a sharper forensic question of Git history: *When File A changes in a commit or pull request (excluding mechanical repo-wide renames), how often does File B change within the same ticket or within forty-eight hours?*
-
-- When `adc_driver.c` and `adc_driver.h` change together `80%` of the time, that is expected local cohesion inside one module.
-- When `firmware/src/motor_sampler.c` and `cloud-ingest/parsers/frame_v3.py` and `factory-rig/cal_test.cs` change together on **eleven out of fourteen tickets**, you have uncovered a **severe architectural leak across three team boundaries**.
-
-Temporal coupling makes Chapter 1's invisible `I2C`/cloud-version-filter tangle show up in hard numbers before an outage occurs. Whenever distant files exhibit >= `30%` co-change coupling across more than ten commits, extract the shared secret into a single versioned schema or deep module.
+The guideline on [defects and technical debt](../../guidelines/defects-and-technical-debt.md#worked-example-finding-the-files-that-cost-the-most) has the full table, the command that produces it, and the limits that we suggest.
 
 ---
 
-## 3. Knowledge concentration and social bus-factor maps
+## Try it on your own work
 
-Your version-control history also records the **human system** maintaining the technical system.
-
-For every critical subsystem (bootloader, safety watchdog, RF power state machine, cryptographic provisioning, cloud billing pipeline), inspect author distribution over the past eighteen months alongside active staff roster:
-
-- **Healthy shared stewardship:** Two or three active team members contribute `30–50%` each, review one another's changes, and keep living docs current.
-- **Knowledge monopoly (`Bus Factor = 1`):** One quiet principal (`92%` of commits) owns a `12,000`-line subsystem nobody else has edited in two years.
-- **Abandoned orphan (`Bus Factor = 0`):** `85%` of historical lines were written by engineers who left the company last year (`knowledge loss`), leaving current staff applying nervous three-line band-aids around logic nobody fully understands.
-
-Treat any critical-path module with `Bus Factor <= 1` or `> 70%` departed-author ownership as an explicit **architectural and capability risk**. Pair a second engineer onto the next change in that subsystem deliberately, write characterisation tests (`Chapter 11` and `Chapter 17`), and capture the hidden invariants in a concise living model (`Chapter 13`) while your domain expert is still in the building.
+1. What have you repaired, corrected or explained most often this year?
+2. What ugly thing could you leave alone, without any harm?
+3. When you change one thing, what else do you always have to remember to change?
+4. Which important job can only one person do? When is their next holiday?
+5. What record do you already have that would answer these questions?

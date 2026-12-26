@@ -108,6 +108,6 @@ flowchart LR
 ```
 [[CAPTION:Figure]] Four ways into the book.
 
-Most chapters start with an everyday example, explain one idea, and end with questions for your own work. A few are closer to engineering than others. Chapters 10 and 17 go furthest, and both can be read for the idea alone.
+Most chapters start with an everyday example, explain one idea, and end with questions for your own work. A few are closer to engineering than others. Chapter 17 goes furthest, and you can read it for the idea alone.
 
 As you read, think of something that you look after. Ask of it, "Could a stranger take this over?"

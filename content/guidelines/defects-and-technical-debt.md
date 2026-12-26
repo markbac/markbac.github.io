@@ -48,6 +48,39 @@ Handle defects and technical debt consistently: visible, classified, analysed an
 | 3 Minor | Requirement not met with a workaround, or limited impact | Incorrect diagnostic counter |
 | 4 Trivial | Cosmetic or documentation defect | Typo in a log message |
 
+## Worked example: finding the files that cost the most
+
+Debt matters most where people work most often. The version history shows where that is. This example uses SignalCore-V3, the invented product in *Venustas*.
+
+Count the changes to each file over twelve months:
+
+```bash
+git log --since="12 months ago" --format=format: --name-only \
+  | grep -E '\.(c|h|py|rs|ts)$' \
+  | sort | uniq -c | sort -rn | head -n 15
+```
+
+Then add size, defects and the number of people who know the file.
+
+| Source File | 12m Commits | LOC | `#ifdef` Flags | Escaped Defects | Temporal Partner (`>= 30%`) | Bus Factor | Forensic Verdict |
+| :--- | :---: | :---: | :---: | :---: | :--- | :---: | :--- |
+| `fw/motor_sampler.c` | `64` | `940` | `11` | `14` | `cloud/frame_ingest.py` (`79%`) | `1` | **#1 Active Hotspot** — carve seam & extract |
+| `fw/heater_ctrl.c` | `51` | `680` | `14` | `9` | `fw/telemetry_pack.c` (`54%`) | `2` | **#2 Active Hotspot** — replace flags with policy data |
+| `fw/telemetry_pack.c` | `47` | `720` | `4` | `8` | `cloud/frame_ingest.py` (`71%`) | `1` | **#3 Active Hotspot** — extract shared CBOR schema |
+| `cloud/frame_ingest.py` | `44` | `810` | `0` | `11` | `fw/motor_sampler.c` (`79%`) | `2` | **#4 Active Hotspot** — remove version-string filter |
+| `fw/crypto_boot.c` | `0` | `1,180` | `0` | `0` | None | `1` | **Sleeping Giant** — ugly 2019 code; leave untouched |
+| `fw/crc32_table.c` | `0` | `210` | `0` | `0` | None | `3` | **Settled Utility** — zero action needed |
+
+[[CAPTION:Table]] Twelve-month Git hotspot, temporal-coupling, and bus-factor triage distinguishing active rehabilitation targets from stable legacy code.
+
+Suggested limits, to adjust for your own repository:
+
+- **Files that change together.** Look for pairs in different modules or repositories that change in the same ticket, or within 48 hours, at least 30% of the time and in more than ten commits. Leave out mechanical changes, such as renames. Move what they share into one versioned schema or module.
+- **Knowledge.** Treat a critical module as a risk if only one active person knows it, or if people who have left wrote more than 70% of it. Have a second person make the next change, and write characterisation tests first.
+- **Effort.** Start with the top five at most. Leave large, quiet files alone.
+
+The method is adapted from Adam Tornhill's *Your Code as a Crime Scene*. Do not use the results to rank people (DEF-13).
+
 ## Compliance
 
 | Rule | Checked by |
