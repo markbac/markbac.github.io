@@ -5,71 +5,55 @@ author: Mark Bacon
 
 # Architecture Handbook
 
-Welcome to the Systems and Software Architecture Handbook. This Handbook serves as a comprehensive reference manual for architects, technical leaders, and software engineers designing, building, and operating resilient systems across embedded firmware, edge appliances, and enterprise cloud platforms.
+This handbook is for people who design connected systems: architects, technical leads, and the engineers who build what gets designed. It follows a product all the way through, from the small computer inside a sensor to the services in the cloud.
 
-## Purpose and Scope
+A connected product is rarely one system. A smart meter has software on a tiny chip, a radio link to a gateway or the mobile network, and services that collect and study its readings. Each part has its own worries. The chip has kilobytes of memory and a battery that must last for years. The cloud has to cope if demand grows tenfold.
 
-Modern systems rarely operate in isolation. A connected smart device comprises microcontroller firmware, localized mesh networks, edge gateways, cloud ingestion pipelines, and distributed analytics services. 
-
-Designing such systems needs one mental model that spans both ends. At one end are hardware constraints such as CPU cycles, memory and battery budgets. At the other are cloud patterns such as eventual consistency, high availability and API governance.
-
-This Handbook articulates proven engineering principles, architectural patterns, security standards, and governance models developed across 15+ years of strategic technical leadership.
+Good architecture keeps both in view at once. This handbook tries to do the same.
 
 ## Chapters
 
-The handbook is organised into eight thematic chapters:
+| Chapter | What it covers |
+| :--- | :--- |
+| [1. Introduction to architecture](01-introduction-to-architecture.md) | What architecture is, what an architect does, and the main frameworks: TOGAF, Zachman, 4+1, arc42 and C4 |
+| [2. Architecture vision and principles](02-architecture-vision-and-principles.md) | Setting a direction, the skills people need, how decisions are reviewed, and how to measure quality |
+| [3. Architecture patterns](03-architecture-patterns.md) | Ways to divide a system, from one well-organised application to many small services, and how smart devices connect |
+| [4. API design and management](04-api-design-and-management.md) | How systems talk to each other: kinds of API, data formats, versions and retirement |
+| [5. Cloud architecture](05-cloud-architecture.md) | What to rent and what to run yourself, serverless, event streaming, and infrastructure as code |
+| [6. IoT and embedded systems](06-iot-and-embedded-systems.md) | Choosing what a device runs, real-time software, low-power protocols and hardware security |
+| [7. Security and standards](07-security-and-standards.md) | Security frameworks, the rules for connected products in the UK and EU, and building security in from the start |
+| [8. Software development practices](08-software-development-best-practices.md) | Principles for clear code, ways of working, documentation as code, and automated testing |
 
-| Chapter | Title | Primary Focus |
-| :--- | :--- | :--- |
-| **01** | [Introduction to Architecture](01-introduction-to-architecture.md) | Architecture definitions, architect roles, and frameworks (TOGAF, Arc42, 4+1). |
-| **02** | [Architecture Vision and Principles](02-architecture-vision-and-principles.md) | Vision articulation, SFIA capability models, governance, and quality metrics (ATAM). |
-| **03** | [Architectural Patterns](03-architecture-patterns.md) | Layered, Hexagonal, Modular Monoliths, Microservices, Event-Driven, and Edge IoT topologies. |
-| **04** | [API Design and Management](04-api-design-and-management.md) | REST, gRPC, GraphQL, AsyncAPI, binary serialisation (Protobuf, CBOR), and gateways. |
-| **05** | [Cloud Architecture](05-cloud-architecture.md) | Multi-cloud strategy, serverless, event streaming (Kafka), and Infrastructure as Code. |
-| **06** | [IoT and Embedded Systems](06-iot-and-embedded-systems.md) | Embedded RTOS (FreeRTOS, Zephyr), edge compute, IoT protocols, and hardware security. |
-| **07** | [Security and Standards](07-security-and-standards.md) | Threat modelling, ETSI EN 303 645, ISO/IEC 30141, SSDLC, and regulatory compliance (UK PSTI, EU CRA). |
-| **08** | [Software Development Best Practices](08-software-development-best-practices.md) | SOLID, DRY, KISS, YAGNI, Agile governance, Docs-as-Code, and CI/CD pipelines. |
+[[CAPTION:Table]] The chapters of the handbook.
 
-[[CAPTION:Table]] Architecture Handbook chapter summary and domain mapping.
+Each chapter stands on its own. If you are new to the subject, read chapters 1 and 2 first. Otherwise, go straight to the one that you need.
 
 ```mermaid
-flowchart TD
-    subgraph Foundations["Foundations & Governance"]
-        C1[Ch 1: Introduction to Architecture]
-        C2[Ch 2: Vision, SFIA & Governance]
+flowchart LR
+    subgraph F["Start here"]
+        C1["1. Introduction"]
+        C2["2. Vision and principles"]
     end
-    subgraph ArchitectureStyles["System & Architectural Styles"]
-        C3[Ch 3: Architectural Patterns]
-        C4[Ch 4: API Design & Management]
-        C5[Ch 5: Cloud Architecture]
-        C6[Ch 6: IoT & Embedded Systems]
+    subgraph S["Shape the system"]
+        C3["3. Patterns"]
+        C4["4. APIs"]
+        C5["5. Cloud"]
+        C6["6. IoT and embedded"]
     end
-    subgraph QualityStandards["Assurance & Engineering Excellence"]
-        C7[Ch 7: Security & Standards]
-        C8[Ch 8: Software Best Practices]
+    subgraph Q["Build it well"]
+        C7["7. Security and standards"]
+        C8["8. Development practices"]
     end
-    Foundations --> ArchitectureStyles
-    ArchitectureStyles --> QualityStandards
+    F --> S --> Q
 ```
-[[CAPTION:Figure]] Conceptual architecture of the handbook domains.
+[[CAPTION:Figure]] How the chapters fit together.
 
-## Target Audience
+## Going deeper
 
-This Handbook is designed for:
-- **Lead and Principal Architects**: Establishing enterprise standards, defining capability frameworks, and chairing Architecture Review Boards.
-- **Solution and Cloud Architects**: Designing scalable distributed systems, microservices, and event-driven data streaming architectures.
-- **Embedded and Firmware Engineers**: Implementing safety-critical, resource-constrained software on microcontrollers and IoT edge gateways.
-- **Engineering Managers and Technical Directors**: Aligning technology initiatives with commercial outcomes and building high-performing teams.
+These pages go further into topics that the handbook only introduces:
 
-## Related Guidelines and Standards
+- **Making and reviewing decisions:** [writing decision records](../guides/decision-records.md), [running an architecture review board](../guides/architecture-review-board.md) and its [checklist](../templates/architecture-review-checklist.md).
+- **Designing software:** [architecture principles](../standards/software-architecture-principles.md), [API design and errors](../standards/api-design.md), [software design specifications](../guides/software-design-specification.md) and [the C4 model for connected systems](../guides/c4-model/index.md).
+- **Keeping it healthy:** [documentation as code](../guidelines/documentation-as-code.md) and [managing defects](../guides/defect-management-and-debugging.md).
 
-This Handbook operates alongside our core engineering guidelines:
-- [ADR Authoring Guide](../guides/decision-records.md)
-- [Software Detailed Specification Standard](../guides/software-design-specification.md)
-- [Docs-as-Code Standard](../guidelines/documentation-as-code.md)
-- [Architecture Review Board Guide](../guides/architecture-review-board.md)
-- [Architecture Review Checklist](../templates/architecture-review-checklist.md)
-- [Fundamental Software Architecture Principles](../standards/software-architecture-principles.md)
-- [API Design and Error Management Standards](../standards/api-design.md)
-- [Defect Management and Systematic Debugging Guide](../guides/defect-management-and-debugging.md)
-- [C4 Model Guide for Embedded and Connected Systems](../guides/c4-model/index.md)
+The [glossary](../glossary/index.md) explains the terms.
