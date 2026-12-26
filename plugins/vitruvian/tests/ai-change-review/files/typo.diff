@@ -1,0 +1,8 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -3,3 +3,3 @@
+ # Room bookings
+ 
+-You will recieve an email when your booking is confirmed.
++You will receive an email when your booking is confirmed.

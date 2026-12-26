@@ -479,6 +479,9 @@ documents:
     # Shared AI Engineering Playbook across Firmitas, Utilitas, and Venustas.
     sources:
       - content/ai-playbook/index.md
+      - {file: content/ai-playbook/skills/index.md, page_break: true}
+      - {file: content/ai-playbook/skills/install.md, heading_offset: 1}
+      - {file: content/ai-playbook/skills/ai-change-review.md, heading_offset: 1}
     outputs: {docx: {}, pdf: {}}
 
   bibliography:

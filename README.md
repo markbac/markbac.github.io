@@ -14,6 +14,8 @@ The source of two sites, built from the same Markdown with [techwright](https://
 | `site/mkdocs.yml` | The markbac.github.io site. techwright writes the section pages and `techwright-nav.yml`, which this file inherits |
 | `site/mkdocs.tarf.yml` | The tarf.co.uk site: inherits `mkdocs.yml` and changes the name, address and home page |
 | `site/overrides/` | Both home pages (`partials/home-personal.html`, `partials/home-tarf.html`) and their section cards |
+| `plugins/vitruvian/` | The [skills](https://markbac.github.io/ai-playbook/skills/) of the AI Engineering Playbook, as a Claude Code plugin. `.claude-plugin/marketplace.json` lists it |
+| `tools/` | `skills.py` checks the skills and makes their ZIP files, and `try_skill.py` runs their test prompts |
 | `py-doc.yml` | The sections, their Word and PDF outputs, lint settings and the two site targets |
 
 ## Build
@@ -41,4 +43,5 @@ webhook. The tarf push is off until the repository variable `TARF_DEPLOY` is `tr
 ## Copyright
 
 © Mark Bacon. Third-party material, such as the arc42 canvases in `content/templates/files/`, keeps
-its own licence, given beside it.
+its own licence, given beside it. The skills in `plugins/vitruvian/` have their own MIT licence. The
+books they draw on keep the licence stated on each book's first page.
