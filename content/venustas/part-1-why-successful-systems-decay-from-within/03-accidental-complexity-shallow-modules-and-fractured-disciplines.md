@@ -28,6 +28,7 @@ flowchart LR
     style Shallow fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
     style Deep fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
+[[CAPTION:Figure]] A shallow module and a deep one.
 
 A shallow module presents a wide, fussy interface relative to the modest work it performs inside. Callers must invoke `adc_init_clock()`, `adc_set_dma_channel()`, `adc_wait_settling_us(150)`, `adc_read_raw()`, and apply board-specific calibration offsets themselves. Worse, **information leakage** spreads a single design secret across multiple modules: both the low-level flash driver *and* three upper application files secretly assume `4,096-byte` erase sectors, or both firmware *and* cloud analytics hardcode raw `12-bit` ADC counts instead of calibrated SI engineering units (`milliamps` or `millig`).
 

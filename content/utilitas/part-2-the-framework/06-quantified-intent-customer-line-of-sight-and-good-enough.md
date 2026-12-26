@@ -38,6 +38,7 @@ Drawing on Tom Gilb's quantified specification discipline and extending it with 
 3. **Target Outcome (`Commercial Goal`):** The sweet-spot performance level where the customer captures full operational value and the business wins sustainably.
 4. **"Good Enough" Ceiling (`Zero Marginal Worth Above`):** The threshold beyond which tighter latency, higher scale, or richer functionality adds engineering cost, unit BOM, or schedule delay **without** generating commensurate customer willingness-to-pay or lifecycle savings.
 
+[[CAPTION:Figure]] The outcome band for commissioning one wagon sensor. Time falls from left to right.
 ```threshold
 span: Fails in use | Misses the 90-second shunting window | red | 60
 pin: Floor: 90 s | red
@@ -47,7 +48,6 @@ span: Worth paying for | Full operational value | green | 15
 pin: Ceiling: 30 s | grey
 span: Stop polishing | Faster saves no crew time | grey | 30
 ```
-[[CAPTION:Figure]] The outcome band for commissioning one wagon sensor. Time falls from left to right.
 
 | Value Attribute | Current Baseline | Minimum Floor (`Must-Meet`) | Target (`Goal`) | "Good Enough" Ceiling (`Stop Polishing`) |
 | :--- | :--- | :--- | :--- | :--- |

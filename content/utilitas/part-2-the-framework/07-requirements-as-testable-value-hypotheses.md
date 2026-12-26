@@ -65,6 +65,7 @@ flowchart LR
     style AUDIT fill:#E6F1FB,stroke:#185FA5,color:#0C447C
     style ALIGN fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
+[[CAPTION:Figure]] From a vague clause to a contract that both sides read in the same way.
 
 Notice the commercial power of turning exclusions into a **priced option menu** rather than a blunt refusal. Telling a customer *"SAP work-order translation is out of scope"* breeds friction. Saying *"Base price £X includes signed JSON webhook delivery with 72-hour edge buffering; full SAP Plant Maintenance work-order adapter with shunting suppression is available as Option B for +£85k NRE and +6 weeks"* forces the asymmetric gap into broad daylight while the customer still owns the budget trade-off.
 

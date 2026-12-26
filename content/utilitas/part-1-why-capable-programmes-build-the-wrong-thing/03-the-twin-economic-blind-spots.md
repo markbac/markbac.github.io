@@ -74,6 +74,7 @@ flowchart TD
     style M2 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
     style E2 fill:#FAEEDA,stroke:#854F0B,color:#633806
 ```
+[[CAPTION:Figure]] How the two blind spots feed each other.
 
 Notice how rational each side feels inside the loop. The executive who cut a "refactoring sprint" remembers the time an engineering team spent six months rewriting a working module with zero visible customer benefit. The principal engineer who quietly slips architectural cleanup into a customer feature estimate remembers the three times management promised "we will clean it up in Phase 2" and immediately reassigned the team on launch day.
 

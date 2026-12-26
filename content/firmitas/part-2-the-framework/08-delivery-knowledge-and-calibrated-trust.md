@@ -46,6 +46,7 @@ flowchart LR
     style C3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style CT fill:#FFF4CC,stroke:#B38F00,color:#4D3B00
 ```
+[[CAPTION:Figure]] The three conditions for calibrated trust.
 
 ### Competence
 

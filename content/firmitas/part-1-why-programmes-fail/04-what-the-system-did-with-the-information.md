@@ -147,6 +147,7 @@ flowchart TB
     style ES fill:#FFF4CC,stroke:#B38F00,color:#4D3B00
     style F fill:#2B2B2B,stroke:#000,color:#FFFFFF
 ```
+[[CAPTION:Figure]] Six systems, and how their interaction produced the failure in Chapter 1.
 
 None of these six systems failed alone; their interaction produced the outcome. Had honesty been safe, authority aligned with operational knowledge, the risk register built to trigger decisions, integration brought forward, third-party assumptions tested early, or governance costs attributed to governance choices, week three would have broken the trajectory.
 

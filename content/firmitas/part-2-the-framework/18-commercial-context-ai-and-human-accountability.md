@@ -66,6 +66,7 @@ flowchart LR
     style QA fill:#E6F1FB,stroke:#185FA5,color:#0C447C
     style ACC fill:#EEEDFE,stroke:#534AB7,color:#3C3489
 ```
+[[CAPTION:Figure]] AI writes the draft. People specify it, check it and sign for it.
 
 ### Four non-negotiable rules for AI-assisted delivery
 

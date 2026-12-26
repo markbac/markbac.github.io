@@ -80,6 +80,7 @@ flowchart TD
         S1["Foundation: Firmitas<br>Delivery system holds load"] --> S2["Worth: Utilitas<br>Investments generate real<br>customer & economic return"] --> S3["Endurance: Venustas<br>Architecture & craft survive<br>multi-year evolution"]
     end
 ```
+[[CAPTION:Figure]] The order in which you need the three, and the order in which they depend on each other.
 
 1. **Chronological order on a new initiative:** Questions of *utilitas* come first on the calendar. Before committing a delivery team, an organisation must verify that the problem is worth solving, the customer outcome is real, and the lifecycle economics make sense. During execution, *firmitas* governs commitments, risk decisions, and flow. Across years one to fifteen, *venustas* - clarity of interfaces, simplicity, and maintainability - governs whether the system can evolve without freezing.
 2. **Structural dependency order:** *Firmitas* comes first as the load-bearing foundation. An organisation whose commitments are fictional, whose risk registers are ignored, and whose teams operate at hundred-percent utilisation cannot reliably deliver the economic value it calculated or protect the architectural coherence it designed.
