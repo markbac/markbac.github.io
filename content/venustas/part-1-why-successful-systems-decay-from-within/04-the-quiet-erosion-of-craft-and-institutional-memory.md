@@ -4,6 +4,8 @@ title: "Chapter 4: The Quiet Erosion of Craft and Institutional Memory"
 
 # Chapter 4: The Quiet Erosion of Craft and Institutional Memory
 
+A bakery loses its best baker. The recipe for the bread is still on the card, but the bread is never the same. "A bit more water on a dry day" was not on the card. Nobody knew that it was missing until the baker had gone.
+
 Codebases and schematics do not decay in a vacuum. They decay inside workplaces whose daily habits quietly punish care, fragment human attention, and treat experienced engineers as interchangeable units of capacity.
 
 Understanding why successful systems freeze requires looking honestly at four organisational habits that strip engineering craft and institutional memory out of capable teams.

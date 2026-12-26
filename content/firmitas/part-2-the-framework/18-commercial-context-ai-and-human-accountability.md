@@ -12,20 +12,11 @@ Both domains test the same core Firmitas conviction: tools and spreadsheets can 
 
 ## The programme's commercial and portfolio boundary
 
-No programme runs in a vacuum. Even a disciplined delivery team will stall if the surrounding portfolio starts twice as many initiatives as shared specialists, test benches, and leadership attention can sustain. (*Utilitas* addresses portfolio economics, product strategy, and market value alignment in full; here we establish the boundary protections programme governance requires.)
+No programme runs in a vacuum. A disciplined team will still stall if the organisation around it starts twice as much as its people can carry.
 
-### Protecting programme flow from portfolio overload and plan inertia
+A programme cannot fix that alone, but it can insist on two things. Before it starts, someone must name what will wait as a result. And if its worst case would break another programme's promise, that goes on the risk register with a date.
 
-Excessive portfolio work in progress (WIP) inflicts the exact queueing penalty described in Chapter 12 at enterprise scale: engineers split across three "top-priority" projects lose weeks to context switching, cross-programme platform dependencies slip silently, and projects linger at "90 percent complete" for quarters.
-
-Often leadership already possesses the risk and capacity data showing the portfolio is overloaded, yet **plan inertia** keeps every initiative running because pausing or sequencing work requires confronting stakeholder expectations built around an outdated annual roadmap.
-
-At programme start, Gate reviews, and quarterly portfolio checkpoints, governance must force four explicit questions:
-
-1. **What is the concrete cost of delay?** Which commercial, regulatory, or operational value decays fastest per week of wait? Prioritise by cost of delay, never by who shouted loudest or which project started earliest.
-2. **What opportunity cost does starting this impose?** Which active team, shared HIL rig, or specialist is raided if this starts today? Starting fewer initiatives finishes more outcomes.
-3. **Are Structured Foundations actually in place?** Starting full build before requirements, interfaces, and capability risks are bounded accelerates rework, not delivery.
-4. **Can the portfolio absorb this programme's worst-case estimate?** If one programme hitting its priced worst case destabilises three sibling commitments, cross-programme dependencies must be logged and governed as first-class trigger-dated portfolio risks.
+*Utilitas* [Chapter 15](../../utilitas/part-2-the-framework/15-portfolio-flow-capital-allocation-and-kill-criteria.md) covers the rest: how many things to run at once, which to do first, and when to stop one.
 
 ### Engineering choices as lifecycle economic decisions
 
@@ -37,17 +28,9 @@ Engineers shielded from unit-cost and operational economics over-engineer in a c
 
 ## Governing AI like an external software house
 
-> **Canonical home (*Governance & Accountability*):** This section defines the delivery governance, verification, and accountability rules for AI-assisted engineering. Lifecycle economic pricing sits in *Utilitas* (Chapter 9), code-craft and `AGENTS.md` comprehension gates sit in *Venustas* (Chapter 13), and all three pillars are consolidated in the companion [AI Engineering Playbook](../../ai-playbook/index.md).
+AI tools have made it much quicker to draft requirements, code, tests and reports. Drafting was rarely the hard part. As it gets cheaper, the effort moves to two other places: saying clearly what you want, and checking what you got.
 
-Generative AI and automated engineering assistants have dramatically lowered the time required to draft requirements, generate boilerplate or protocol code, scaffold test suites, and summarise traceability links.
-
-Enthusiasts mistake cheaper artefact generation for cheaper engineering. In reality, **as generation cost drops toward zero, the engineering bottleneck shifts decisively upstream to specification clarity and downstream to rigorous verification**.
-
-The clearest operational mental model for governing AI in engineering is **treating AI tools exactly as you would govern a fast, literal-minded external software house**:
-
-- An external contractor can produce code, tests, and documents rapidly when given an unambiguous specification and clear architectural seams.
-- Left with a vague or catch-all prompt, an external contractor will fill every gap with plausible guesswork, mirror the blind spots of your specification in the tests it writes, ignore unstated operational edge cases, and hand back polished-looking deliverables whose hidden flaws remain your legal and operational problem in the field.
-- Above all, **you never outsource engineering sign-off or system accountability to a contractor**.
+A useful way to think about AI is as **a fast outside supplier that takes everything literally**. Give it a clear brief, and it returns useful drafts. Give it a vague one, and it fills the gaps with confident guesses. Either way, you would never let an outside supplier sign off its own work, and you never do that here.
 
 ```mermaid
 flowchart LR
@@ -68,12 +51,14 @@ flowchart LR
 ```
 [[CAPTION:Figure]] AI writes the draft. People specify it, check it and sign for it.
 
-### Four non-negotiable rules for AI-assisted delivery
+### Four rules for using AI in delivery
 
-1. **Tighten specification discipline as generation speeds up.** When human coding took weeks, an engineer hitting an ambiguous requirement paused and asked questions. An AI assistant silently invents a plausible assumption and emits five hundred lines of clean-looking code in seconds. Chapter 11's testable requirements and Chapter 13's explicit ICDs become more critical, not less, under AI acceleration.
-2. **Defeat automation bias through adversarial verification.** Well-formatted AI output triggers *automation bias* - lulling tired reviewers into skimming prose or code that looks authoritative. Never let AI-generated tests serve as the sole proof for AI-generated code derived from the same prompt; both share identical blind spots. Require independent failure-mode thinking, boundary-value checks, static analysis, and real bench/HIL execution calibrated strictly to failure consequence.
-3. **Record provenance and satisfy regulated tool qualification.** Under safety and quality standards (ISO 9001, IEC 61508, IEC 62304, ISO 26262, BS EN 50716, DO-178C), probabilistic generators cannot be treated as deterministic qualified compilers unless wrapped inside deterministic verification gates and human review records. Track where AI drafted safety- or compliance-relevant artefacts so review depth matches risk.
-4. **Never automate accountability away.** Models cannot carry liability, explain trade-offs to an auditor, or answer a midnight field outage. Every merged pull request, baselined requirement, ADR, and automated deployment pipeline carries a **named human engineer** accountable for its fitness. Override switches and human review gates must remain practically exercisable under schedule pressure.
+1. **Write a clearer brief.** A person who meets a vague instruction stops and asks. An AI tool usually guesses.
+2. **Check it independently.** Neat work looks correct. Do not let the tool's own tests be the only proof of the tool's own work.
+3. **Record where it was used** when the work is regulated or safety matters.
+4. **Name the person who answers for it.** A tool cannot explain a decision to an inspector or come out at midnight.
+
+The [AI Engineering Playbook](../../ai-playbook/index.md) is the full guide for all three books. It has the detailed rules, a checklist to copy, and how strict to be for different kinds of work.
 
 ---
 

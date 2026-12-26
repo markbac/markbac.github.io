@@ -4,6 +4,8 @@ title: "Chapter 13: Architecture, Change, and Technical Debt Governance"
 
 # Chapter 13: Architecture, Change, and Technical Debt Governance
 
+In a house, you can move a sofa this afternoon and a wall next month. Moving the drains means digging up the floor. A good builder knows which is which before pouring the concrete, and spends the planning time there.
+
 Many organisations treat architecture as an early project phase that hands over diagrams, technical debt as an informal engineering complaint, and change control as administrative gatekeeping. Separating those three concerns hides the fact that they govern the exact same thing: **how safely and economically a system can absorb change over time**.
 
 Architecture is delivery infrastructure. Every structural boundary, interface contract, and deferred shortcut determines how much teams must coordinate, where hidden risk accumulates, and whether a mid-programme change takes two days or six weeks. (*Venustas* explores technical elegance and cross-discipline design craft in depth; this chapter establishes the governance mechanisms programme leadership needs to keep architecture, technical debt, and change under deliberate control.)
@@ -15,7 +17,7 @@ Architecture is delivery infrastructure. Every structural boundary, interface co
 Every significant architectural choice encodes operational behaviour across the organisation building it:
 
 - **Coupling dictates coordination cost.** Tightly coupled subsystems force teams to synchronise schedules, turning local modifications into multi-team negotiations. Clean boundaries let teams move at their natural pace.
-- **Undefined interfaces breed hidden contracts.** Where a hardware-firmware or firmware-cloud seam lacks an explicit Interface Control Document (ICD), each side codes against plausible private assumptions that collide late at integration.
+- **Undefined interfaces breed hidden contracts.** The kitchen fitter assumes that the electrician will move the sockets, and the electrician assumes the opposite. Nobody finds out until the units are on the wall. In engineering, where a hardware-firmware or firmware-cloud seam lacks an explicit Interface Control Document (ICD), each side codes against plausible private assumptions that collide late at integration.
 - **Boundaries distribute or concentrate risk.** Placing a high-uncertainty third-party stack or novel sensor behind a narrow, well-defined abstraction buys programme optionality: if bench verification fails, replacement stays contained behind the interface rather than rippling across tested modules.
 
 When a team appears slow, leadership's instinct is often to question work ethic or add process. Frequently the team is simply paying the daily tax of an entangled architecture that makes every small change hazardous.

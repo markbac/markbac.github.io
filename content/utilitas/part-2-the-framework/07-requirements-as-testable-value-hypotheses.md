@@ -16,28 +16,25 @@ Most requirements documents fail economically because they record **premature so
 
 Stakeholders almost never ask for an outcome; they ask for the first technical mechanism they imagined on the train home.
 
-- *"We need a real-time 5G video feed on every remote substation gate."*
-- *"Add a local touch-panel display onto the wayside telemetry enclosure."*
-- *"Build an AI anomaly-detection pipeline across all raw motor-current waveforms."*
+- *"We need a live video feed on every car park gate."*
+- *"Put a check-in touchscreen in every clinic reception."*
+- *"Build an AI assistant that answers every customer email."*
 
 Accepting those requests straight into a specification locks the highest-cost implementation path before anyone checks whether it solves the underlying economic problem. Reframing a solution request into a **testable value hypothesis** uses a simple four-part structure:
 
-```markdown
-1. Operational Problem: [Who suffers what measurable loss or hazard today, and how often?]
-2. Value Hypothesis:    [Delivering capability X under field constraint Y will shift outcome Z
-                         from Baseline B to Target T, saving/generating £V per year.]
-3. Cheapest Falsifier:  [What 1-to-2 week spike, field log check, or mock workflow could prove
-                         this hypothesis wrong before full build?]
-4. Solution Envelope:   [Candidate technical approaches ranked from simplest to most complex.]
-```
+1. **Operational problem.** Who suffers what loss or danger today, and how often?
+2. **Value hypothesis.** If we provide this, what will change, from what to what, and what is that worth in a year?
+3. **Cheapest falsifier.** What could we try in a week or two that might prove us wrong before we build it?
+4. **Solution envelope.** What are the possible answers, from the simplest to the most complicated?
 
-Apply that lens to *"Add a local touch-panel display onto the wayside enclosure"* (`+£19.50` BOM per unit, extra IP67 gasket cutout, condensation failure risk, `£1.95m` across `100,000` units):
+Apply that lens to *"Put a check-in touchscreen in every clinic reception"*. This example is invented. There are 200 clinics, and each screen costs £3,000, so the request is worth £600,000.
 
-- **Operational problem:** Installation technicians cannot tell during commissioning whether sensor wiring polarity, cellular signal strength, and cloud registration succeeded before climbing down the gantry.
-- **Value hypothesis:** Giving technicians unmistakable pass/fault confirmation within `30 seconds` of power-up reduces repeat gantry climbs and installation errors from `18%` to `< 1%`, saving `£42` per install.
-- **Candidate solutions compared:** A `£19.50` sunlit LCD touch-panel versus three high-brightness bicolour status LEDs behind a sealed light-pipe (`£0.28` BOM) paired with an NFC tap diagnostic page on the technician's existing ruggedised phone.
+- **Operational problem:** At nine in the morning, patients queue for about twelve minutes just to say that they have arrived. Some miss their slot while they are standing in the clinic.
+- **Value hypothesis:** Cutting the queue to under two minutes would give each reception about an hour a day back, and fewer patients would miss their slot.
+- **Candidate solutions compared:** A £3,000 touchscreen in each clinic, or a link in the reminder message that lets patients check in on their own phones. The link costs about £20,000 once, for all 200 clinics.
+- **Cheapest falsifier:** Try the link in two clinics for a week.
 
-Testing the LED + NFC mock-up with four technicians in twenty minutes proves it beats the LCD in sleet, eliminates a sealing failure mode, and saves `£1.92m` in fleet BOM. Locking the LCD into Clause 3.4 on day one would have destroyed nearly two million pounds while passing every traditional traceability audit.
+Suppose that the trial brings the queue under two minutes. Patients without a phone still use the desk, which is now quiet. Nobody has to clean or repair a screen, and £580,000 is left for something else. If the touchscreen had been written into the specification on day one, every later check would have passed, and nobody would have asked.
 
 ---
 

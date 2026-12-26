@@ -50,11 +50,11 @@ Where *Firmitas* owns governance, decision authority, and human accountability, 
 
 ## Structure of the volume
 
-The book comprises twenty chapters across three parts, plus seven standalone appendices:
+The book comprises twenty-one chapters across three parts, plus seven standalone appendices:
 
 - **Part One: Why Successful Systems Decay From Within** (`Chapters 1–5`) traces a well-governed, profitable multi-disciplinary product line that slowly freezes by Year 4 (`Chapter 1`), diagnoses architectural drift and loss of conceptual integrity (`Chapter 2`), examines shallow modules, cross-discipline silos, and cognitive overload (`Chapter 3`), exposes how ceremony and high-friction standards erode craft and institutional memory (`Chapter 4`), and establishes the twelve principles of Venustas (`Chapter 5`).
 - **Part Two: The Framework** (`Chapters 6–16`) builds the multi-disciplinary craft and socio-technical toolkit: conceptual integrity and deep modules (`Chapter 6`); shaping together what must work together (`Chapter 7`); designing for the people who make, fit, and repair the product (`Chapter 8`); growing without sprawl, and proving when new technology earns its keep (`Chapter 9`); code and architecture forensics (`Chapter 10`); quick checks first and real conditions last (`Chapter 11`); systems that explain themselves (`Chapter 12`); clear writing, living documents, useful standards, and AI readability (`Chapter 13`); low-cognitive-load team topologies (`Chapter 14`); growing technical leaders via dual systems thinking (`Chapter 15`); and humane deep-work environments (`Chapter 16`).
-- **Part Three: Sustaining Coherence Over Decades** (`Chapters 17–20`) covers aesthetic anti-patterns and progressive legacy rehabilitation without "Big Rewrite" disasters (`Chapter 17`), the 26-question Venustas Craft and Coherence Diagnostic (`Chapter 18`), what Venustas cannot fix (`Chapter 19`), and the trilogy capstone uniting *Firmitas*, *Utilitas*, and *Venustas* (`Chapter 20`).
+- **Part Three: Sustaining Coherence Over Decades** (`Chapters 17–21`) covers aesthetic anti-patterns and progressive legacy rehabilitation without "Big Rewrite" disasters (`Chapter 17`), the 26-question Venustas Craft and Coherence Diagnostic (`Chapter 18`), what Venustas cannot fix (`Chapter 19`), how to choose when the three pillars disagree (`Chapter 20`), and the trilogy capstone uniting *Firmitas*, *Utilitas*, and *Venustas* (`Chapter 21`).
 - **Appendices A–G** provide a one-page principles table (`Appendix A`), normative glossary (`Appendix B`), copy-ready checklists and templates (`Appendix C`), longevity profiles (`Appendix D`), a complete legacy-rehabilitation worked example (`Appendix E`), curated reading guide (`Appendix F`), and full formal bibliography (`Appendix G`).
 
 ---
@@ -74,4 +74,4 @@ Before applying Part Two's craft instruments, verify which structural pillar is 
 Once you confirm that architectural decay, cross-discipline friction, or cognitive overload is a primary constraint, choose the reading path for your role:
 
 - **Engineers, staff/principal leads, and architects:** Read Part One to diagnose how decay accumulates, then focus on Chapters 6 to 13 and Chapter 17 for deep modules, co-design seams, forensics, host-to-HIL verification, living models, and progressive rehabilitation.
-- **Engineering managers, directors, and VPs of engineering:** Read Chapters 1, 4, and 5, then focus on Chapters 10, 14, 15, 16, 18, and 20 to align team cognitive load, protect deep work, grow dual-systems leaders, and sequence 90-day rehabilitation safely.
+- **Engineering managers, directors, and VPs of engineering:** Read Chapters 1, 4, and 5, then focus on Chapters 10, 14, 15, 16, 18, 20, and 21 to align team cognitive load, protect deep work, grow dual-systems leaders, and sequence 90-day rehabilitation safely.

@@ -4,9 +4,11 @@ title: "Chapter 12: Decision-Making Under Uncertainty and the Value of Informati
 
 # Chapter 12: Decision-Making Under Uncertainty and the Value of Information
 
+Before you paint a whole room, you try the colour on one wall. It costs a tester pot and an afternoon. You do it because repainting the room would cost far more, and because the result might change your mind. If you had already decided to use that colour whatever it looked like, the tester would be a waste of money.
+
 Executives and engineers argue constantly over early prototypes, field trials, and architectural spikes.
 
-To an anxious sponsor watching the calendar, spending three weeks and `£22,000` testing sensor mounting adhesives and cellular penetration inside a wet tunnel looks like "delaying real development". To an unanchored research engineer, "reducing technical risk" can become an open-ended excuse to spend six months tinkering in the lab without shipping anything.
+To an anxious sponsor watching the calendar, spending three weeks and `£22,000` on a small trial looks like "delaying the real work". To an unanchored research engineer, "reducing technical risk" can become an open-ended excuse to spend six months tinkering in the lab without shipping anything.
 
 Both errors disappear once you price **decisions under uncertainty** and calculate the **Expected Value of Information (`EVI`)**. Discovery is neither procrastination nor free academic curiosity; it is an economic purchase of uncertainty reduction whose maximum sensible price can be calculated in ten minutes.
 

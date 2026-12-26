@@ -25,11 +25,11 @@ Keeping materialised problems inside a risk register lets programmes drift silen
 
 A Firmitas risk entry is a structured decision request, never a vague category label. Every entry requires six fields:
 
-1. **Specific, bounded description.** Never write *"integration risk"* or *"supplier risk"*. State the exact technical or commercial condition, its mechanism, and its consequence: *"The third-party wayside telemetry library has not been verified against our deterministic failover timing profile. If bench verification fails, replacing the stack requires a four-week redesign, shifting the baseline toward worst case."*
+1. **Specific, bounded description.** Never write *"venue risk"* or *"supplier risk"*. Say what might happen, why, and what follows. For a company conference: *"The hotel has not confirmed that its kitchen can serve 300 people. If it cannot, we need an outside caterer, which costs about £6,000 more and has to be booked eight weeks ahead."*
 2. **Likelihood with brief rationale.** High, medium, or low, backed by a one-sentence factual basis so ratings cannot be softened merely to calm a board pack.
 3. **Explicit estimate impact.** Exactly how many weeks, how much cost, or which capability threshold moves if the risk materialises - linked directly to the gap between the most-likely and worst-case estimates from Chapter 9.
 4. **Single named owner.** One accountable person - never a committee or department - responsible for driving mitigation, watching the trigger window, and escalating before the window shuts.
-5. **Concrete mitigation or decision plan.** Specific actions, owners, and dates. *"Work closely with supplier"* is wishful prose; *"Technical Lead completes independent bench test against failover profile by end of week 6; if non-compliant, Architecture Lead presents fallback options at week-7 review"* is an actionable plan.
+5. **Concrete mitigation or decision plan.** Specific actions, owners, and dates. *"Work closely with supplier"* is wishful prose; *"Priya visits the kitchen by 12 April. If it is too small, Tom brings two caterers' quotes to the meeting on the 19th"* is an actionable plan.
 6. **Trigger date or condition.** The hard date at which the window for low-cost prevention closes. If a risk reaches its trigger date unresolved, escalation to the programme governance forum is automatic - designed into the cadence rather than left to personal courage.
 
 ---
@@ -38,7 +38,7 @@ A Firmitas risk entry is a structured decision request, never a vague category l
 
 Once a risk materialises - or an unanticipated blocker strikes - it closes on the risk register and opens immediately on the **issues register** with five mandatory fields:
 
-1. **Factual statement of what has occurred and its live impact.** For example: *"Wayside sensor integration testing began on day one of month five and failed three deterministic failover checks assumed from supplier datasheets, blocking firmware qualification and adding two weeks to integration."*
+1. **Factual statement of what has occurred and its live impact.** For example: *"On 14 April the hotel confirmed that its kitchen can serve 180 people, not 300. We need an outside caterer, at about £6,000 more. The menu will be agreed two weeks late."*
 2. **Root mechanism (for learning, not blame).** Whether the issue stemmed from an unacted risk, an ambiguous requirement, an untested assumption, or an unforeseen external failure. Distinguishing unacted risks from genuine surprises tells leadership whether its governance loop is working.
 3. **Named owner with resolution authority** (or a direct executive sponsor where action crosses team or commercial boundaries).
 4. **Committed resolution sequence** with concrete steps, named owners, and completion dates.
@@ -84,7 +84,7 @@ Functional **management by exception** rests on three rules:
 
 Few events test register discipline faster than a critical software or firmware component slipping behind plan.
 
-Once a component is visibly behind schedule, it is an **issue**, not a risk. Reporting *"the telemetry stack is two weeks late"* gives governance nothing useful to act on except applying unhelpful pressure. Entering it properly on the issues register forces four diagnostic questions into the open:
+Once a component is visibly behind schedule, it is an **issue**, not a risk. Reporting *"the payment screen is two weeks late"* gives governance nothing useful to act on except applying unhelpful pressure. Entering it properly on the issues register forces four diagnostic questions into the open:
 
 - **Why did it slip?** Ambiguous interface requirements imply sibling components may carry the same flaw; an unverified external dependency requires commercial escalation; an optimistic initial sizing suggests checking peer workstreams; chronic context-switching points to a capacity allocation fault.
 - **What specific actions restore flow?** Re-scoping non-essential diagnostics, pairing a specialist on a bottleneck, or clearing a rig queue - never blindly throwing extra people at a late module.

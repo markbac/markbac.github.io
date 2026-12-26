@@ -12,48 +12,30 @@ Every boundary you draw inside a system creates an interface. Draw boundaries al
 
 Combine David Parnas's rule of **information hiding** with John Ousterhout's rule of **deep modules**, and a practical design method emerges immediately:
 
-1. **List the design secrets most likely to change or cause error:** Specific silicon registers, bus timing quirks, retry back-off timers, flash erase-block sizes, cryptographic key storage mechanics, wire serialisation formats, or cloud database engines.
+1. **List the design secrets most likely to change or cause error:** A supplier, a part number, the order of steps, a file format, or what to do when something fails.
 2. **Assign each secret to exactly one module** whose internal implementation owns that secret completely.
 3. **Give that module the narrowest, clearest interface possible** expressed strictly in timeless domain concepts rather than implementation mechanics.
 
-Compare two real C interfaces for reading calibrated wayside point-machine motor current:
+Think of two restaurants. In the first, you order "the fish". In the second, you must tell the kitchen which pan to use, how hot to make the oven, and when to turn it over. The second gives you more control, and nobody would call it better. If it changed its oven, every customer would have to learn a new order.
 
-```c
-/* SHALLOW, LEAKY INTERFACE (Forces every caller to know hardware secrets) */
-void spi1_select_adc_cs(bool active);
-uint16_t ads8688_transfer_frame(uint16_t cmd_reg);
-float convert_adc_counts_rev_c(uint16_t raw, uint8_t gain_jumper, int16_t board_temp_raw);
+```iceberg waterline="The fish, please"
+above: What you want
+above: What it costs
+above: When it is ready
+below: Which supplier
+below: Which pan and oven
+below: Who is cooking tonight
+below: What happens if it burns
 ```
+[[CAPTION:Figure]] A good join. Everything below the line can change without the customer noticing.
 
-```c
-/* DEEP, TIMELESS INTERFACE (Hides SPI, chip part, calibration & retries) */
-typedef enum {
-    CURRENT_OK = 0,
-    CURRENT_ERR_SENSOR_OPEN,
-    CURRENT_ERR_SATURATED,
-    CURRENT_ERR_HW_FAULT
-} current_status_t;
+The first restaurant shows what a good join gives you:
 
-current_status_t motor_current_read_ma(uint8_t channel, int32_t *out_milliamps);
-```
+- **The inside can change.** A new oven or a new supplier needs no new menu.
+- **The words belong to the user.** The menu says "fish", and not the name of the supplier's grade.
+- **Problems arrive in a form you can act on.** "The fish is off tonight" is useful. "Burner three has failed" is not.
 
-Look at what the second interface achieves in ten lines:
-
-- **Zero hardware leakage:** Swap the `SPI` `ADS8688` converter for an internal `DMA`-driven microcontroller `ADC` or isolated sigma-delta modulator on Hardware Revision D, and **zero lines of caller code change.**
-- **Unambiguous integer SI units (`milliamps`):** No floating-point rounding surprises, no raw `16-bit` counts escaping into cloud payloads, and no confusion over scaling factors.
-- **Deterministic fault states:** Callers handle four meaningful physical conditions (`OK`, `OPEN`, `SATURATED`, `HW_FAULT`) rather than guessing what `0xFFFF` or a hung bus means.
-
-```iceberg waterline="motor_current_read_ma()"
-above: Channel in
-above: Milliamps out
-above: Four clear results
-below: SPI or DMA transfers
-below: Which ADC is fitted
-below: Calibration and gain
-below: Board revision
-below: Bus retries
-```
-[[CAPTION:Figure]] The deep version of the module. Everything below the line can change without touching a caller.
+The same test works on a tax form, a door handle or a piece of software. The guideline on [interfaces and co-design](../../guidelines/interfaces-and-co-design.md#worked-example-a-narrow-software-interface) has an engineering version, with code.
 
 ---
 
@@ -75,18 +57,22 @@ Apply three checks at every interface review:
 
 Deep modules keep individual components clean; **conceptual integrity** keeps the whole system speaking one coherent dialect across error handling, concurrency, units, logging, and security boundaries.
 
-Organisations routinely wreck conceptual integrity in one of two opposite ways:
+It is lost in two opposite ways. In the first, every team invents its own habits, and whoever comes next has to learn six of them. In the second, a distant committee sends down rules that nobody on the ground had a say in.
 
-1. **Laissez-faire local anarchy:** Every squad invents its own conventions, leaving maintainers to translate across six incompatible styles.
-2. **Ivory-tower architecture committees:** Detached enterprise architects who have not debugged a target board or merged production code in four years summon teams to monthly tribunal presentations, handing down abstract mandates without sharing delivery accountability.
+The answer sits between the two. **The people who look after the design are people who work on it.** *Firmitas* [Chapter 16](../../firmitas/part-2-the-framework/16-governance-guardrails-and-decision-authority.md) explains how to set up reviews that way. From the craft side, three habits matter:
 
-As *Firmitas* (Chapter 16) established for governance authority, **an Architecture Review Board (`ARB`) works only when it lives inside the delivery team, never outside it.**
+- **Keep the shared rules few.** Five to eight pages is plenty. Cover the things that everyone must do the same way, and let a tool check them where it can.
+- **Review the real thing.** Look at the actual drawing, form or code together, not at slides about it.
+- **Help to simplify it.** When a join turns out to be awkward, sit down with the people doing the work and make it smaller.
 
-In *Venustas*, architectural coherence is stewarded by active principal and lead engineers across hardware, firmware, and software who:
+---
 
-- **Carry direct skin in the game** for the product's operational health and maintainability.
-- **Keep shared system-wide conventions tiny and sharp** (`5` to `8` pages of non-negotiable invariants on units, timebases, error propagation, concurrency model, and security boundaries - automated in CI wherever possible).
-- **Review boundary changes peer-to-peer in working design sessions** around actual interface headers, schematics, and concise Architecture Decision Records (`ADRs`), never slideware theatre.
-- **Pair directly with engineers** when a gnarly boundary problem arises, helping cut complexity down rather than issuing unfunded edicts from the touchline.
+## Try it on your own work
+
+1. Pick something that other people use and you look after. What do they have to know about the inside?
+2. If you changed how it works tomorrow, who would notice? Should they?
+3. Which step could you take off the user and do yourself, once?
+4. Can someone use it in the wrong order? Could you make that impossible?
+5. Which five things should everyone on your team do the same way?
 
 Chapter 7 takes the same discipline to the joins between teams: how to shape together what must work together.

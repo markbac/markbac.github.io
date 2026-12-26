@@ -4,6 +4,8 @@ title: "Chapter 15: Growing Technical Leaders Through Dual Systems Thinking"
 
 # Chapter 15: Growing Technical Leaders Through Dual Systems Thinking
 
+A café runs out of milk every Friday. One manager drives to the shop, and is thanked for it. Another drives to the shop, and then asks why the Friday order is the same size as the Tuesday one. Both fixed the problem. Only one of them stopped it coming back.
+
 Ask ten organisations how an engineer grows from a capable mid-level contributor into a senior engineer, principal engineer, or systems architect, and most assume the answer is simply *accumulating deeper technical trivia*: memorising more language corners, more silicon errata, or larger cloud architectures.
 
 Deep technical command matters, yet plenty of brilliant lone coders make disastrous architects who leave behind impenetrable "clever" frameworks and demoralised teams.

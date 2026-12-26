@@ -14,7 +14,9 @@ You do not need an accounting qualification to govern engineering economics. You
 
 Accrual accounting splits expenditure into capitalised depreciation, inventory adjustments, and departmental cost centres that often obscure reality. Engineering economics starts somewhere simpler and truer: **the net cash-flow stream** - actual pounds leaving and entering the organisation in each time period as a direct consequence of a decision.
 
-Every product or architectural investment has three cash-flow phases:
+You do this at home. A new boiler costs £3,000 now and saves £400 a year in gas, so it takes seven and a half years to pay for itself. If you plan to move in three, that matters more than how good the boiler is.
+
+Every product or architectural investment has the same three phases:
 
 1. **Investment outflow (`Years 0 to 1`):** Engineering salaries/contractors (NRE), prototype spins, test jigs, enclosure tooling, and certification fees (`negative cash flow`).
 2. **Operating cash inflows and outflows (`Years 1 to N`):** Unit revenues or internal operational savings (`positive`), minus unit manufacturing BOM/test cost, cloud/cellular airtime, ongoing maintenance engineering, and field warranty replacements (`negative`).

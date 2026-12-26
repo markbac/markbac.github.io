@@ -50,7 +50,7 @@ flowchart LR
 
 ### Competence
 
-Decision latitude must match demonstrated capability in the specific technical and regulatory domain. A team with deep experience in ruggedised embedded telemetry earns broad autonomy over subsystem architecture, verification sequencing, and risk mitigation. A team tackling an unfamiliar safety standard or novel radio stack for the first time needs closer architectural pairing, earlier design reviews, and active coaching until that competence is built. Calibrating support to capability is respect, not distrust; the goal of leadership support is always to grow the team's competence so the scaffolding can be stepped back.
+Decision latitude must match demonstrated capability in the specific technical and regulatory domain. A team that has run ten office moves can be left to plan the eleventh. The same team, asked to move a hospital ward for the first time, needs an experienced partner, earlier reviews, and more coaching until it has learned the work. Calibrating support to capability is respect, not distrust; the goal of leadership support is always to grow the team's competence so the scaffolding can be stepped back.
 
 ### Context
 

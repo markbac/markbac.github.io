@@ -1,8 +1,8 @@
 ---
-title: "Chapter 20: The Vitruvian Whole: Firmitas, Utilitas, and Venustas Together"
+title: "Chapter 21: The Vitruvian Whole: Firmitas, Utilitas, and Venustas Together"
 ---
 
-# Chapter 20: The Vitruvian Whole: Firmitas, Utilitas, and Venustas Together
+# Chapter 21: The Vitruvian Whole: Firmitas, Utilitas, and Venustas Together
 
 Two thousand years ago, Marcus Vitruvius Pollio looked at aqueducts, harbours, and civic halls that had to carry real physical loads, serve real human communities, and stand cleanly across generations, and concluded that three qualities are inseparable: ***firmitas*, *utilitas*, and *venustas***.
 
@@ -30,19 +30,13 @@ flowchart TD
 
 Hold all three together across a product's life - framing the bet with *Utilitas* on day one, governing commitments and flow with *Firmitas* through execution, and stewarding deep modular simplicity and humane craft with *Venustas* across Years 1 to 15 - and engineering ceases to be a recurring cycle of crisis, commercial disappointment, and legacy paralysis.
 
-### Arbitrating live tension when two pillars pull apart
-
-In real programmes, the three pillars do not always point to the same Tuesday-afternoon action. Suppose a seasonal rail-possession window (*Utilitas* Cost of Delay = `£45,000/week`) demands shipping a customer variant in four weeks, while extracting the ideal clean capability seam (*Venustas*) takes seven weeks. The Vitruvian answer is neither blind haste nor architectural dogma:
-
-1. **Use *Utilitas* to price the real trade-off:** Compare `3 weeks x £45k` (`£135k` missed window) against the incremental carrying cost of a bounded temporary adapter (`~£18k` extra cleanup effort in the next release).
-2. **Use *Venustas* to contain the blast radius:** Isolate the tactical bridge behind one narrow header seam so it cannot leak into core state machines or other variants.
-3. **Use *Firmitas* to govern the repayment explicitly:** Log the bridge under *Firmitas* Chapter 13's four deliberate-debt conditions — bounded scope, carrying cost, hard repayment milestone in Iteration `N+1`, and joint engineering-sponsor sign-off — so a deliberate commercial decision never silently rots into permanent decay.
+When two pillars pull in different directions on the same day, Chapter 20 shows how to choose between them.
 
 ---
 
 ## Compounding the three 90-day loops into one operating habit
 
-Organisations rarely transform all three pillars in one quarter — and trying to install sixty-three chapters of practice at once guarantees ceremony fatigue. Instead, the trilogy's three 26-question diagnostics lock together as a **staged 90-day compounding loop** anchored on an insulated pilot stream:
+Organisations rarely transform all three pillars in one quarter — and trying to install sixty-four chapters of practice at once guarantees ceremony fatigue. Instead, the trilogy's three 26-question diagnostics lock together as a **staged 90-day compounding loop** anchored on an insulated pilot stream:
 
 ```mermaid
 flowchart LR
@@ -78,7 +72,7 @@ Watch how Chapter 1's SignalCore-V3 behaves when all three pillars operate as on
 
 ## One rule for Monday morning
 
-Across sixty-three chapters and three volumes, we have examined estimation ranges, risk triggers, queue mathematics, discounted cash flows, total cost of ownership, Cost of Delay, deep modules, hardware-firmware co-design, Git forensics, living documentation, and cognitive load.
+Across sixty-four chapters and three volumes, we have examined estimation ranges, risk triggers, queue mathematics, discounted cash flows, total cost of ownership, Cost of Delay, deep modules, hardware-firmware co-design, Git forensics, living documentation, and cognitive load.
 
 None of those instruments asks for superhuman heroes, fashionable methodologies, or endless steering meetings. Beneath all of them sits a single truth about technical organisations - the lesson that took me the longest to learn fully in my own career, and the one worth carrying into every room you lead on Monday morning:
 

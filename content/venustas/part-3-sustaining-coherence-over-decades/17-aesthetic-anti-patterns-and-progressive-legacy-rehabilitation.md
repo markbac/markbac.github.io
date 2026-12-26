@@ -28,6 +28,8 @@ Reformatting or rewriting a ten-year-old CRC or sensor-linearisation module that
 
 When a mature system like Chapter 1's SignalCore-V3 grows painful to modify, someone inevitably proposes the seductive nuclear option: *"Freeze v3 feature work, put a clean-sheet Tiger Team in a separate repo for twelve months, and rewrite v4 from scratch cleanly!"*
 
+It is like knocking down a house to improve the kitchen, while the family is still living in it.
+
 As Joel Spolsky and decades of industrial wreckage have shown, **clean-sheet Big Rewrites of complex operational systems fail with grim regularity**:
 
 - That "messy" v3 codebase encodes hundreds of hard-won physical edge cases - cold-start modem quirks, French point-heater surge blanking, corrupted frame recovery - never written down in any specification. A scratch rewrite rediscovers every single one of those bugs in the field on customer assets.

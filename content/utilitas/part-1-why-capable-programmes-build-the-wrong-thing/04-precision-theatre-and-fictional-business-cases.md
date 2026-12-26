@@ -4,6 +4,8 @@ title: "Chapter 4: Precision Theatre and Fictional Business Cases"
 
 # Chapter 4: Precision Theatre and Fictional Business Cases
 
+If someone told you that it will be 14.37 degrees at noon on this day next year, you would not trust them more because of the decimals. You would trust them less.
+
 Most corporate engineering investments begin with a spreadsheet that claims to know the future to two decimal places.
 
 Cell `G42` announces a five-year Net Present Value of `£3,418,620.45`, an Internal Rate of Return of `26.8%`, and payback in `22.4` months. Finance checks the discount formula, challenges travel expenses by five thousand pounds, trims engineering contingency by ten percent to push IRR over the twenty-five-percent hurdle rate, and approves the gate.

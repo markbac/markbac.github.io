@@ -112,13 +112,11 @@ pool Programme with a pre-signed date
 
 ## Bidding fixed-price tenders honestly
 
-Better still is preventing unvalidated commercial gestures before contract signature. Fixed-price procurement is routine across industrial, infrastructure, defence, and regulated sectors; winning sustainable business in those markets requires a disciplined **fixed-price tender playbook**:
+It is better not to sign such a date at all. Many clients still insist on a fixed price, so the question is how to offer one honestly.
 
-1. **Mandatory pre-bid technical spikes on novel seams.** Whenever a bid depends on an unproven third-party component, a tight power or latency budget, or an unfamiliar protocol profile, run a short time-boxed spike during the bid phase or price a paid discovery phase (*Phase 0*) before locking fixed-price build commitments.
-2. **Explicit contractual assumption schedules.** Every fixed-price bid must attach a numbered schedule of technical, dependency, and client-turnaround assumptions (for example, *"Client supplies verified emulator and signs ICD within 15 working days of kick-off; delays extend milestone dates day-for-day"*). Unstated assumptions hurt the supplier; contracted assumptions govern change control fairly.
-3. **Contingency matched to cone width.** Price commercial risk reserves explicitly from the gap between the most-likely and worst-case estimates. Stripping risk contingency out of a fixed-price bid to win on headline price while leaving technical uncertainty untouched guarantees margin destruction.
-4. **Joint engineering and commercial bid sign-off.** No tender leaves the building with a binding schedule or fixed price without formal sign-off from the engineering authority who will own delivery.
-5. **Hard no-bid criteria.** Walk away - formally and early - when three conditions coincide: scope remains materially ambiguous or unbounded, the client refuses to contract a Discovery phase or assumption schedule, and fixed-price liquidated damages or immovable dates transfer unquantifiable risk onto delivery. Winning an undeliverable contract is slower commercial suicide than losing the bid.
+Two rules belong to delivery. The person who will own the work signs the bid along with the person who sells it. And the reserve in the price comes from the gap between the most likely estimate and the worst case, so nobody can trim it to win.
+
+*Utilitas* [Chapter 13](../../utilitas/part-2-the-framework/13-commercial-structures-and-surviving-rigid-procurement.md) has the full method: what to test before you bid, which assumptions to write into the offer, how to price the risk, and when to walk away.
 
 ---
 

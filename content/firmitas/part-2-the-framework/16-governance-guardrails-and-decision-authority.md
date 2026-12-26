@@ -23,6 +23,8 @@ At team, programme, and executive levels alike, coherent governance answers four
 
 ## Guardrails by default; gates only where irreversibility demands them
 
+A shop can handle refunds in two ways. It can call the manager for every one, while the queue grows. Or it can say that any assistant may refund up to £50, and only larger amounts need the manager. The first is a gate. The second is a guardrail.
+
 Firmitas strongly favours **guardrails over gates** wherever risk profile allows.
 
 - A **gate** halts forward progress until an external forum reviews a submission pack and grants permission. Gates are justified only at genuinely high-consequence, irreversible commitment boundaries - releasing PCB manufacturing tooling, entering formal certification testing, or authorising fleet deployment - or where safety regulations legally mandate independent sign-off. Overusing gates turns engineers into permission-seekers and floods boards with routine work.

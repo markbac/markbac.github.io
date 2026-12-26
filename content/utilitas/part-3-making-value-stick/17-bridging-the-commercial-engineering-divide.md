@@ -26,7 +26,7 @@ Retire vague pleas for *"refactoring time"* or *"better test tooling"*. Before e
 
 ### 3. Treat calendar windows and unit BOM multipliers as real physical constraints
 
-Cost of Delay (`£/week`) and fleet volume multipliers (`£1 x 200,000 units`) are just as real as Ohm's Law or memory limits. An architecture that is technically neat on a benchtop but misses the autumn rail track-possession cliff or blows unit margin by forty percent is **bad engineering**, not "good engineering ruined by commerce".
+Cost of Delay (`£/week`) and fleet volume multipliers (`£1 x 200,000 units`) are just as real as Ohm's Law or memory limits. An architecture that is technically neat on a benchtop but misses the Christmas season or blows unit margin by forty percent is **bad engineering**, not "good engineering ruined by commerce".
 
 ### 4. Bring priced option menus, never flat refusals or silent heroics
 
@@ -40,7 +40,7 @@ On the leadership side of the table, bridging the divide requires dismantling th
 
 ### 1. Put working engineers directly into customer operational environments
 
-Stop treating customer access as commercial turf. Mandate that technical leads designing hardware, firmware, and workflows observe real day-one installation and day-two maintenance in the field before Gate 1 closes (Chapter 6). Two days in a wet depot or plant room prevents million-pound specification blunders that forty steering meetings will never spot.
+Stop treating customer access as commercial turf. Mandate that technical leads designing hardware, firmware, and workflows observe real day-one installation and day-two maintenance in the field before Gate 1 closes (Chapter 6). Two days on a ward, in a warehouse or on a building site prevents million-pound specification blunders that forty steering meetings will never spot.
 
 ### 2. Abolish siloed scorecard rewards that trade £1 of NRE for £10 of TCO
 

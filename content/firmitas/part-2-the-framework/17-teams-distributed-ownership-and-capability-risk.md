@@ -4,42 +4,21 @@ title: "Chapter 17: Teams, Distributed Ownership, and Capability Risk"
 
 # Chapter 17: Teams, Distributed Ownership, and Capability Risk
 
+A restaurant takes a booking for a wedding of two hundred. The kitchen is good, and nobody in it has ever cooked for more than sixty. If someone says so in March, there is time to hire help. If nobody says so, the guests will find out in June.
+
 Even a sound delivery shell and honest risk register stall if the teams executing the work are structured around historical org charts, drowned in coordination meetings, split clumsily across time zones, or handed critical-path obligations without the technical capability the domain demands.
 
 Teams are socio-technical systems. Swap individuals inside a poorly bounded, cognitively overloaded team structure and the new arrivals reproduce the exact same delays within months. Design boundaries, communication habits, multi-site ownership, and capability risk deliberately, and ordinary groups of engineers deliver extraordinary reliability.
 
 ---
 
-## Cognitive load, Conway's Law, and end-to-end ownership
+## Give each team something whole to look after
 
-Melvin Conway observed in 1968 that organisations design systems mirroring their communication structures. Rather than fighting Conway's Law, Firmitas uses it as a primary design tool: align team boundaries directly with clean architectural seams so low-coupling subsystems are built by low-dependency teams.
+A team can only keep so much in mind, and work that passes through many hands spends most of its time waiting. So the delivery rule is short. **Give each team one complete thing to look after. Make it small enough to understand, with as few handovers as you can manage.** If two teams have to agree every change, the split is wrong.
 
-The governing constraint on team scope is **cognitive load** - the total mental effort required to hold a subsystem in mind, reason safely about changes, and diagnose faults:
+This matters most when teams are in different places. An office that only receives instructions cannot make sensible decisions, and every question costs a day. Give each place a whole part of the work, with the authority to decide about it, and agree the joins in writing (Chapter 13). Bring people together early, while those joins are still being settled.
 
-- **Intrinsic load** is the inherent difficulty of the engineering domain (hard real-time interrupt budgets, RF propagation, safety-integrity proofs). Bound team scope so intrinsic complexity stays coherent.
-- **Extraneous load** is self-inflicted organisational friction: ambiguous ownership, brittle build tools, manual handoffs, and contradictory management demands. Leadership's job is stripping extraneous load away ruthlessly.
-- **Germane load** is the productive mental space needed for mastery, mentoring, and improvement - available only when intrinsic and extraneous loads leave cognitive slack intact.
-
-**End-to-end domain ownership** is the sharpest weapon against extraneous load. Slicing teams horizontally by narrow activity - one group writing specifications, another coding, a third integrating, a fourth supporting field incidents - creates cognitive amnesia at every handoff. Using Matthew Skelton and Manuel Pais's *Team Topologies* vocabulary, Firmitas organises around:
-
-- **Stream-aligned teams** owning a coherent product slice or subsystem end-to-end from specification through verification and field support;
-- **Self-service platform teams** maintaining shared CI/HIL benches, toolchains, and cloud foundations that reduce stream-team friction without becoming ticket bottlenecks;
-- **Complicated-subsystem teams** encapsulating deep specialist components (cryptographic cores, DSP pipelines, certified safety kernels) behind crisp interfaces; and
-- **Time-bounded enabling teams** coaching stream teams in new verification, security, or regulatory practices with the explicit goal of making themselves unnecessary.
-
----
-
-## Multi-site and offshore engineering: peer ownership over ticket handoffs
-
-Distributed and offshore engineering fails predictably whenever leadership treats remote sites as low-cost execution pools fed granular tickets by a "core" headquarters team.
-
-Across time zones and cultural boundaries, ticket-handoff models fail for three structural reasons: specifications never capture every tacit assumption, eight-hour time-zone gaps turn five-minute clarifications into two-day stalls, and engineers denied sight of system intent cannot make sensible local trade-offs. Quality drops, headquarters engineers spend half their week rewriting or over-specifying tickets, and total lifecycle cost exceeds single-site delivery.
-
-Multi-site and offshore delivery succeeds when structured as **peer-to-peer subsystem ownership**:
-
-1. **Coherent architectural ownership per site:** Each location owns complete subsystems or end-to-end capabilities bounded by explicit, versioned ICDs (Chapter 13), with local architectural, implementation, and verification authority.
-2. **Identical context and Definition of Done:** Remote teams see the same operational customer context, automated HIL/CI pipelines, and quality guardrails as every other site.
-3. **Time-bounded collaboration at Phase 1, independent flow at Phase 2:** Invest in high-bandwidth joint workshops during Structured Foundations while interfaces settle; once ICDs baseline, transition to decoupled x-as-a-service interaction across time zones.
+*Venustas* [Chapter 14](../../venustas/part-2-the-framework/14-designing-teams-and-boundaries-for-low-cognitive-load.md) has the full treatment: how much a team can carry, the four kinds of team, and how the shape of the teams becomes the shape of the work.
 
 ---
 

@@ -4,6 +4,8 @@ title: "Chapter 15: Quality as a System Property"
 
 # Chapter 15: Quality as a System Property
 
+A restaurant does not make good food by sending an inspector to each table. By then the plate is in front of the customer. The quality came from the ingredients, the recipe, a cook with enough time, and someone tasting the sauce while it could still be saved.
+
 Severe product defects rarely happen because engineers stopped caring about their craft. In almost every organisation that ships fragile releases, the engineers knew where tests were thin, where timing margins were tight, and where shortcuts had been forced under schedule pressure. Quality was sacrificed because the surrounding system made silent quality erosion the easiest way to survive an immovable date.
 
 Principle 9 states that quality is a system property, not an inspection activity. Leadership cannot mandate quality through slogans, delegate it to a separate test department, or inspect it into a rushed build in the final month. Changing quality outcomes requires designing upstream conditions - clear specifications, testable architecture, automated feedback loops, and protected slack - that reduce day-to-day friction for engineers while catching defects seconds or hours after introduction.

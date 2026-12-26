@@ -28,7 +28,7 @@ Where commercial executives are rewarded on signed booking value regardless of d
 
 Some external tenders combine three lethal terms: vague catch-all requirements, refusal to contract a paid discovery phase or explicit assumption schedule, and punitive fixed-price liquidated damages tied to an arbitrary calendar date.
 
-No internal governance framework can turn an undeliverable contract into a healthy programme after signature. As Chapter 9 established, when commercial terms prohibit honest risk pricing and assumption boundaries upfront, **walking away (`no-bid`) is the only sound engineering governance decision available**.
+No internal governance framework can turn an undeliverable contract into a healthy programme after signature. As [*Utilitas* Chapter 13](../../utilitas/part-2-the-framework/13-commercial-structures-and-surviving-rigid-procurement.md) sets out, when commercial terms prohibit honest risk pricing and assumption boundaries upfront, **walking away (`no-bid`) is the only sound engineering governance decision available**.
 
 ### Irreducible domain capability deficits on compressed timelines
 
@@ -56,6 +56,35 @@ flowchart LR
     style F fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
 [[CAPTION:Figure]] Is full Firmitas the right instrument? Four checks before you start.
+
+---
+
+## When it works, and still costs you
+
+The cases above are about the wrong place to use Firmitas. There is a harder kind. Sometimes you use it in the right place, use it properly, and still come off worse.
+
+Both examples below are invented, to show the pattern.
+
+**The honest date that lost the work.** Two firms bid to refit a chain of dental surgeries. The first asks the people who will do the work, and offers 34 weeks. The second promises 26 weeks, because that is what the client hoped to hear. The second firm wins. It finishes in 31 weeks, apologises, and the client is content.
+
+The first firm did everything that this book asks. It lost the job, and nothing that happened later proved it right.
+
+**The small job that was managed like a large one.** Four people have ten weeks to build a booking page for a charity's summer events. They spend three weeks on a full set of requirements, a risk register and a review board. The page is excellent, and it opens after half the events have been and gone. A list on a wall would have been enough.
+
+```compare
+| The honest date | The small job
+What it cost | A contract | Three weeks out of ten
+Was Firmitas used properly? | Yes | Yes, but far too much of it
+Could you have seen it coming? | Partly: the client wanted a date | Yes: four people and ten weeks
+What to do differently | Offer a choice, then accept the risk | Keep the principles, drop the paperwork
+```
+[[CAPTION:Figure]] Two ways to use the framework and lose by it.
+
+The second case is avoidable. Match the effort to the size of the job, and ask of every document who will read it.
+
+The first is not always avoidable. You can improve your chances. Offer the client a choice, such as "26 weeks for the first eight surgeries, and 34 for all twelve". Explain what the 34 weeks protects them from. Ask how they will compare the two offers. After all that, you may still lose to somebody who says what the client wants to hear.
+
+So be clear about what you are buying. An honest date does not win every bid. Across many jobs, it keeps you out of the ones that would have hurt you, and it makes your word worth something. That is a good trade over ten years. In any one month, it can feel like a bad one, and it is fair to say so.
 
 ---
 
