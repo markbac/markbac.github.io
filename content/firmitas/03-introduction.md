@@ -4,85 +4,117 @@ title: Introduction
 
 # Introduction
 
-This book rests on a single observation.
+A restaurant manager promises a table of thirty for Saturday. The chef hears about it on Friday. The chef knows at once that it cannot be done well: there is one oven, and two of the staff are away. On Saturday the food is late and cold. On Monday the manager asks the kitchen what went wrong.
 
-The people who hold the most accurate information about what an engineering programme requires rarely make the decisions that determine whether it succeeds. And the people who make those decisions rarely bear the full cost when they go wrong.
+The person who knew was not asked. The person who decided did not have to cook.
 
-That observation is not new. Committed dates that were never viable, risk registers reviewed and filed, governance failures misdiagnosed as execution failures - practitioners have documented this pattern for decades.
-
-What most organisations still lack is a practical governance structure that stops those conditions reasserting themselves under commercial pressure. Providing that structure is the purpose of this book.
+This book is about that gap. **The people who know most about the work are often not the people who make the promises.** When the promise fails, the blame usually lands on the people who saw it coming.
 
 ---
 
-## What this book argues
+## What this book says
 
-Engineering programmes fail for a reason organisations rarely name plainly. The people who make delivery commitments are not the people who have to keep them. When programmes fail - predictably, in ways engineers foresaw and flagged - accountability travels downward onto teams who never set the original constraints. The organisation draws the wrong lesson, adds control, reduces trust, and fails faster next time.
+Large pieces of work fail in ways that are easy to predict. The people closest to them usually did predict it, and said so. Then the organisation draws the wrong lesson. It adds more checking and trusts people less, and the next one goes wrong a little sooner.
 
-Firmitas is a philosophy-led framework for sustainable engineering delivery across software, firmware, hardware, and systems programmes. Sustainable performance requires three conditions to hold at once:
+Working harder does not fix this, and neither does another set of meetings. The cause is in how decisions are made. That can be changed, and three things have to be true at the same time:
 
-- delivery knowledge closest to the work is respected and routed into decisions
-- commitments are owned by those accountable for keeping them, backed by calibrated trust
-- management designs the surrounding system to remove barriers rather than create ceremony.
+1. **What people know reaches the people who decide**, while there is still time to use it.
+2. **Promises are made by the people who have to keep them**, or with their agreement.
+3. **Leaders clear the way.** They look after the conditions for good work, and do not add ceremony to it.
 
-Firmitas is not a methodology to install. There is no mandated sprint cadence, ceremony calendar, or scaled-framework jargon. Every methodology has useful parts and unhelpful parts; teams should choose the day-to-day practices that fit their product and delivery shape. What cannot vary are the structural positions on authority, honest estimation, risk decisions, flow, and accountability.
-
----
-
-## How the book is structured
-
-The book is organised in three parts across twenty-three chapters, followed by seven standalone appendices.
-
-**Part One: Why Programmes Fail** (`Chapters 1–6`) makes the diagnosis. Chapter 1 follows a composite hardware-firmware-software programme from a Tuesday contract signature to an eight-month overrun whose causes were visible at week three. Chapters 2 and 3 examine estimation corruption and the externally imposed commitment. Chapter 4 maps the six interacting systems that neutralised accurate risk information. Chapter 5 shows how standard post-mortems draw the wrong lesson and compound capability loss. Chapter 6 establishes the Philosophy-Framework-Process spine and the twelve principles of Firmitas.
-
-**Part Two: The Framework** (`Chapters 7–18`) presents the structural response. Each chapter answers a specific failure mechanism from Part One: leadership ownership and calibrated trust (`Chapters 7–8`), commitments, estimates, and fixed-price tender reality (`Chapter 9`), risk and issue registers as decision instruments (`Chapter 10`), testable specifications (`Chapter 11`), slack and flow (`Chapter 12`), architecture, change, and technical debt governance (`Chapter 13`), the three-phase delivery shell across hardware and software cadences (`Chapter 14`), systemic quality and in-team guardrails (`Chapters 15–16`), distributed peer ownership and capability risk (`Chapter 17`), and the commercial boundary alongside human accountability for AI (`Chapter 18`).
-
-**Part Three: Making It Stick** (`Chapters 19–23`) addresses real-world adoption. It covers the behavioural shift required of leaders (`Chapter 19`), the twenty-six-question Firmitas Delivery Diagnostic and progressive rollout (`Chapter 20`), governance anti-patterns and honest flow measurement (`Chapter 21`), what Firmitas cannot fix (`Chapter 22`), and long-term stewardship (`Chapter 23`).
-
-**Appendices A–G** make the volume self-contained: a one-page reference to the twelve principles (`Appendix A`), normative glossary (`Appendix B`), ready-to-use register, estimate, gate, and diagnostic templates (`Appendix C`), operating and regulatory assurance profiles (`Appendix D`), a full narrative worked example (`Appendix E`), a curated reading guide (`Appendix F`), and the full formal bibliography (`Appendix G`).
+*Firmitas* sets out how to make those three things normal. The name is Latin for solidity. A solid bridge is not a stiff or complicated one. It is one that carries the weight that people put on it.
 
 ---
 
-## How to read this book
+## What this book does not do
 
-Before committing to Part Two's instruments, check which structural pillar is actually failing in your organisation. Applying delivery governance to a broken business model, or architectural refactoring to a chaotic schedule commitment, treats the wrong layer:
+It does not tell you which meetings to hold, or on which day. Every method has useful parts, and you should choose what suits your work.
 
-| Observed Organisational Symptom | Primary Missing Pillar | Where to Intervene First |
-| :--- | :--- | :--- |
-| Teams miss dates predictably; red risks are noted without action; commitments are imposed top-down | ***Firmitas*** (Solidity) | Redesign authority boundaries, conditional estimates, trigger-dated risks, and slack (*Book I — this volume*) |
-| Teams hit dates and specs cleanly, yet products fail users in the field or lose lifecycle margin | ***Utilitas*** (Worth & Economics) | Establish customer line of sight, close asymmetric gaps, govern 8-bucket TCO & CD3 (*Book II*) |
-| Profitable, well-governed product lines grind slowly to a halt under `#ifdef` forks and complexity | ***Venustas*** (Clarity & Craft) | Restore deep modules, clean HW/FW/SW seams, forensics, and dual systems craft (*Book III*) |
+A few things are not optional, though: who may decide, how you estimate, what you do about risks, how much work you take on, and who answers for the result. This book covers those.
 
-[[CAPTION:Table]] Symptom triage across the Vitruvian Engineering Trilogy: diagnosing which pillar is broken before applying Part Two's instruments.
-
-Once you confirm that delivery solidity is a primary constraint, choose the reading path that matches your seat:
-
-- **If you doubt your problem is structural** - start at Chapter 1 and read Part One straight through with your last troubled programme in mind.
-- **If you already accept the diagnosis and want practical mechanics** - read Chapter 6 first for the twelve principles and layered model, then jump straight into Part Two.
-- **If you are a senior executive or commercial leader governing programmes** - focus on Chapters 3, 7, 8, 9, 10, and 19, then run the diagnostic in Chapter 20 (or score sheet in Appendix C) against a live programme.
-- **If you are an engineer, tech lead, or architect living inside these failure patterns** - Part One will validate what you see on the ground, and Part Two gives you the structural vocabulary to present options and trade-offs constructively rather than fighting unwinnable battles over dates.
+It is also not for everybody. Three people testing an idea need very little of it. Chapter 22 says where it stops being useful.
 
 ---
 
-## The Vitruvian spine: dependency order versus chronological order
+## Is this the right book?
 
-Vitruvius argued in the first century BCE that enduring architecture requires *firmitas* (solidity), *utilitas* (usefulness and worth), and *venustas* (clarity, simplicity, and grace). Every volume in this trilogy applies the same three-layer governance hierarchy: non-negotiable **Philosophy** (twelve invariant principles), repeatable **Framework** instruments (Part Two), and team-chosen local **Process** adapted to the physics of the work.
+*Firmitas* is one of three books. The other two are *Utilitas*, about usefulness, and *Venustas*, about clarity. Each stands alone. Treating the wrong problem wastes a great deal of effort, so check first.
 
-Across the three volumes, it helps to distinguish two different sequences:
+| What you notice | What is probably missing | Where to start |
+| :---------------------------------------- | :------------------------- | :--------------- |
+| Dates slip, and nobody is surprised. Risks are listed and nothing happens. Promises are made by people who will not have to keep them | **Solidity**: the work cannot hold the weight of its promises | *Firmitas* (this book) |
+| Work arrives on time and people do not use it, or it loses money. Everybody argues about cost and nobody knows the whole of it | **Usefulness**: it is not worth what it costs | *Utilitas* |
+| Each change takes longer than the last one. Only one or two people understand how it works. People are afraid to touch it | **Clarity**: it has become too tangled to look after | *Venustas* |
+
+[[CAPTION:Table]] Three kinds of trouble, and the book to start with. If you recognise more than one row, start with the highest.
+
+---
+
+## How the three books fit together
+
+About two thousand years ago the Roman architect Vitruvius wrote that a good building needs three things. It must be solid, it must be useful, and it must be beautiful. These books apply that idea to the work that we do together.
+
+There are two ways to put them in order, and both are right.
 
 ```mermaid
-flowchart TD
-    subgraph Chronological["Chronological Order on a New Initiative"]
+flowchart LR
+    subgraph B["What rests on what"]
         direction LR
-        T1["1. Utilitas (Day 1)<br>Frame customer problem,<br>value ranges & TCO bet"] --> T2["2. Firmitas (Execution)<br>Govern honest commitments,<br>risk triggers & delivery flow"] --> T3["3. Venustas (Years 1-15)<br>Sustain interface clarity,<br>simplicity & maintainability"]
+        B1["Firmitas"] --> B2["Utilitas"] --> B3["Venustas"]
     end
-    subgraph Structural["Structural Dependency Order of Capabilities"]
+    subgraph A["When you need them"]
         direction LR
-        S1["Foundation: Firmitas<br>Delivery system holds load"] --> S2["Worth: Utilitas<br>Investments generate real<br>customer & economic return"] --> S3["Endurance: Venustas<br>Architecture & craft survive<br>multi-year evolution"]
+        A1["Utilitas<br>Is it worth doing?"] --> A2["Firmitas<br>Can we do it?"] --> A3["Venustas<br>Can we keep it going?"]
     end
+    style A1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style A2 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style A3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style B1 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style B2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style B3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
 ```
-[[CAPTION:Figure]] The order in which you need the three, and the order in which they depend on each other.
+[[CAPTION:Figure]] Two orders for the same three books.
 
-1. **Chronological order on a new initiative:** Questions of *utilitas* come first on the calendar. Before committing a delivery team, an organisation must verify that the problem is worth solving, the customer outcome is real, and the lifecycle economics make sense. During execution, *firmitas* governs commitments, risk decisions, and flow. Across years one to fifteen, *venustas* - clarity of interfaces, simplicity, and maintainability - governs whether the system can evolve without freezing.
-2. **Structural dependency order:** *Firmitas* comes first as the load-bearing foundation. An organisation whose commitments are fictional, whose risk registers are ignored, and whose teams operate at hundred-percent utilisation cannot reliably deliver the economic value it calculated or protect the architectural coherence it designed.
+**When you need them.** Usefulness comes first. Before you gather a team, ask whether the thing is worth doing. Then you need solidity, to get it done. Clarity matters most in the years that follow, when you have to look after it.
 
-This book addresses *firmitas* as a complete, self-contained discipline. Where cross-cutting topics such as Architecture Decision Records (ADRs), Interface Control Documents (ICDs), deliberate technical debt, or artificial intelligence (AI) intersect with economics or craft, *Firmitas* owns the governance and accountability rules while pointing cleanly to *Utilitas*, *Venustas*, and the shared companion [AI Engineering Playbook](../ai-playbook/index.md). Structural integrity in an engineering organisation means what it means in physical engineering: not bureaucracy or rigidity, but the capacity to bear load honestly without failing predictably.
+**What rests on what.** Solidity is at the bottom. If you cannot keep a promise, it does not matter how good the plan was. If the thing is not useful, it does not matter how well it is made.
+
+All three books are built in the same way. They begin with **principles**, which do not change. They then offer a **framework**, which is a set of ways to apply them. The daily **process** is yours to choose.
+
+---
+
+## What is in this book
+
+| Part | What it covers |
+| :----------------------------- | :------------------------------------------------ |
+| **One: Why programmes fail** (Chapters 1 to 6) | A story of one failure, what caused it, and twelve principles that answer it |
+| **Two: The framework** (Chapters 7 to 18) | What to do: trust, estimates, risk, clear requests, time to think, quality, decisions, teams and AI |
+| **Three: Making it stick** (Chapters 19 to 23) | How leaders have to change, a set of questions to find out where you are, and the limits of all this |
+| **Appendices A to G** | The principles on one page, a glossary, templates, advice for different settings, a full example and a reading list |
+
+[[CAPTION:Table]] The three parts, and the appendices.
+
+---
+
+## Where to begin
+
+```mermaid
+flowchart LR
+    Q{"Which of these<br>is you?"} -->|"I am not sure we<br>have this problem"| A["Read Part One,<br>from Chapter 1"]
+    Q -->|"I know we do.<br>What do I do?"| B["Chapter 6,<br>then Part Two"]
+    Q -->|"I make the<br>big decisions"| C["Chapters 3, 19,<br>and 7 to 10"]
+    Q -->|"I do the work"| D["Part One, then<br>Chapters 9 to 11"]
+
+    style Q fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style A fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style B fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style C fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style D fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```
+[[CAPTION:Figure]] Four ways into the book.
+
+Most chapters start with an everyday example, explain one idea, and end with questions for your own work. Many include a short engineering example, because that is where these ideas come from. You can skip those and lose nothing.
+
+If you use AI at work, the companion [AI Engineering Playbook](../ai-playbook/index.md) holds the detailed rules. All three books point to it.
+
+Think of the last thing that went wrong at work. Keep it in mind as you read. The ideas are easier to judge against something real.

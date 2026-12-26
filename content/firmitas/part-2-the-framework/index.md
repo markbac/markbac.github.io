@@ -4,23 +4,31 @@ title: "Part Two: The Framework"
 
 # Part Two: The Framework
 
-Part One diagnosed how capable engineering organisations fail predictably when accurate operational information cannot generate timely governance decisions. Part Two sets out the structural response.
+Part One showed how good people end up with bad results. Part Two is about what to do instead.
 
-Every mechanism in the twelve chapters that follow answers a failure mode named in Part One. Chapter 6 established the three-layer rule that governs them: **philosophy** (the twelve principles) constrains the **framework** (the decision rights, instruments, and lifecycle structures in Part Two), which in turn constrains **process** (the local cadences, methods, and tools teams choose for their context). Information and practical feedback flow upward from delivery into the framework; structural boundaries flow downward from the principles. Installing Firmitas templates or review ceremonies while overriding honest estimates or filing red risks inverts those layers and produces compliance theatre.
+Each of these twelve chapters takes one cause from Part One and answers it. They follow a rough order. First come trust and honest promises. Then comes the work itself. Then come the people, and the world outside.
 
----
+| Chapter | The question it answers |
+| :---------------------------------------------- | :------------------------------------------------ |
+| [Chapter 7: Leadership Owns the System](07-leadership-owns-the-system.md) | What is a leader for? |
+| [Chapter 8: Delivery Knowledge and Calibrated Trust](08-delivery-knowledge-and-calibrated-trust.md) | Who knows best, and how far should you trust them? |
+| [Chapter 9: Commitments, Estimates, and Honest Plans](09-commitments-estimates-and-honest-plans.md) | How do you make a promise that you can keep? |
+| [Chapter 10: Risk, Issues, and the Register That Actually Works](10-risk-issues-and-the-register-that-actually-works.md) | What might go wrong, and who will do something about it? |
+| [Chapter 11: Requirements: From Intent to Testable Specification](11-requirements-from-intent-to-testable-specification.md) | How do you ask for something so that you get it? |
+| [Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails](12-slack-flow-and-why-efficiency-thinking-fails.md) | Why does a full diary slow everything down? |
+| [Chapter 13: Architecture, Change, and Technical Debt Governance](13-architecture-change-and-technical-debt-governance.md) | What is hard to change later, and what have you borrowed? |
+| [Chapter 14: The Delivery Model](14-the-delivery-model.md) | What should come first, and when should you stop to check? |
+| [Chapter 15: Quality as a System Property](15-quality-as-a-system-property.md) | Where does quality come from? |
+| [Chapter 16: Governance, Guardrails, and Decision Authority](16-governance-guardrails-and-decision-authority.md) | Who decides, and within what limits? |
+| [Chapter 17: Teams, Distributed Ownership, and Capability Risk](17-teams-distributed-ownership-and-capability-risk.md) | Who looks after what, and what if nobody has the skill? |
+| [Chapter 18: Commercial Context, AI, and Human Accountability](18-commercial-context-ai-and-human-accountability.md) | What should you agree with customers, and who answers for work done with AI? |
 
-## Structure of Part Two
+[[CAPTION:Table]] The chapters in this part.
 
-Part Two is organised in dependency order across twelve chapters:
+**If you are reading in order,** Chapters 7 to 12 are the base, and the rest builds on them.
 
-- **Authority, trust, and honest baselines (Chapters 7 to 10):** How leadership owns system behaviour and removes barriers (Chapter 7), how decision authority aligns with operational knowledge through calibrated trust (Chapter 8), how conditional three-point estimates, pre-signed dates, and fixed-price tenders are governed honestly (Chapter 9), and how separate risk and issues registers drive management by exception (Chapter 10).
-- **Specifications, capacity, and technical governance (Chapters 11 to 13):** Turning intent into testable specifications that close asymmetric ambiguity gaps (Chapter 11), protecting flow and deliberate slack against utilisation thinking (Chapter 12), and governing architecture, change control, and technical debt as delivery infrastructure (Chapter 13).
-- **Execution, quality, and guardrails (Chapters 14 to 16):** Running the three-phase delivery shell across hardware, firmware, and software without scaled-framework theatre (Chapter 14), building quality as a system property (Chapter 15), and operating clear guardrails with in-team architecture reviews (Chapter 16).
-- **Teams, commercial boundaries, and AI accountability (Chapters 17 and 18):** Designing low-friction teams, peer-to-peer multi-site ownership, decision records, and capability resilience (Chapter 17), and governing the commercial-portfolio interface alongside supervised AI assistance (Chapter 18).
+**If you have a problem today,** go straight to the chapter that asks your question. Each one stands on its own.
 
----
+One warning. It is easy to copy the templates and skip the ideas. A risk list that nobody acts on is only paperwork, however good the template. **Start with why, and let the forms follow.**
 
-## Using Part Two
-
-Readers working sequentially will find that Chapters 7 to 12 establish the foundations on which Chapters 13 to 18 rest. Readers addressing an immediate programme problem can turn directly to the relevant chapter, using Appendix A for the one-page Twelve Principles reference, Appendix C for ready-to-use templates, and Chapter 20 for the readiness diagnostic that identifies where to intervene first.
+Appendix A has the twelve principles on one page, and Appendix C has the templates.

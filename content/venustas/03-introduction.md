@@ -4,74 +4,110 @@ title: Introduction
 
 # Introduction
 
-Launching a successful Version 1.0 is the beginning of an engineering system's life, not the end of the work.
+Some houses are easy to live in. The light switch is where your hand goes. When a tap drips, you can find the valve. Twenty years on, a new owner can knock through a wall, because somebody left the drawings in a drawer.
 
-Across connected infrastructure, industrial equipment, rail, defence, automotive, medical devices, and enterprise platforms, successful products live in the field for eight, twelve, or twenty years. Over that span, hardware components go obsolete, semiconductor revisions shift peripheral timing, regulations tighten, customer variants multiply, cyber threats evolve, and most of the original design team may move on to new roles.
+Other houses fight you. Every repair uncovers another, and only one plumber knows where the pipes run. They may have looked just as good on the day they were finished.
 
-How a system behaves in Year 5 is governed neither by schedule management (*Firmitas*) nor by business-case spreadsheets (*Utilitas*) alone. It is governed by *Venustas*: **whether the technical architecture and the socio-technical culture maintaining it were designed for human understanding, clean boundary evolution, and low day-to-day friction.**
+Finishing something is the start of its life. Products, services and organisations go on for years after the launch. The people change, the parts change, and what everybody wants from them changes. **What decides whether they last is how easy they are to understand and to alter.**
 
----
-
-## Defining engineering Venustas without mysticism
-
-In everyday speech, *venustas* is often translated loosely from Latin as "beauty" or "grace". Left loose, the word invites subjective arguments over coding style or ornate abstractions.
-
-Throughout this book, *venustas* carries a strict four-part operational definition:
-
-1. **Ease of understanding by all:** Any competent engineer joining the team - not merely the original author - can form an accurate mental model of a component, its invariants, and its failure behaviour quickly and safely.
-2. **Clarity of interfaces:** Boundaries across software modules, firmware layers, printed circuit boards, mechanical housings, factory test fixtures, and team ownership lines are narrow, explicit, and enforced.
-3. **Structural simplicity:** Essential domain variations are expressed through a small number of orthogonal, composable building blocks rather than duplicated special cases, preprocessor forks, or speculative ceremony.
-4. **Built for maintaining:** Diagnostics, host simulation, hardware-in-the-loop verification, living documentation, and humane team cognitive load are treated as primary structural features rather than post-release chores.
-
-Under that definition, a "clever" subsystem that saves twenty lines of code at the cost of puzzling every maintenance engineer for six years is **ugly**. A plain, deterministic state machine behind a narrow three-function header with instant host-based tests is **beautiful**.
+This book is about making things like the first house.
 
 ---
 
-## Trilogy primer
+## What we mean by beauty
 
-> **How this volume fits the Vitruvian trilogy (*Firmitas*, *Utilitas*, *Venustas*):** All three volumes share the **Philosophy → Framework → Process** spine (twelve invariant principles, repeatable Part Two instruments, adaptable team processes) and stand completely on their own. The full exposition of the Vitruvian dependency model sits in *Firmitas* (Introduction); the summary below captures the two sequences at a glance.
+*Venustas* is Latin for beauty. That word makes practical people nervous, and they have a point. "Beautiful" is often used to defend something clever that nobody else can follow.
+
+In this book it has a plain meaning. Something is beautiful if it has these four qualities.
+
+```steps cols=4
+Easy to understand | A new person can see how it works without asking whoever made it | blue
+Clear at the joins | You can see where one part ends and another begins | blue
+Simple inside | A few good parts, used well, and no pile of special cases | green
+Built to look after | It can be checked, repaired and changed without fear | green
+```
+[[CAPTION:Figure]] Four qualities. You can test all of them.
+
+By this measure, a clever shortcut that puzzles everyone for six years is ugly. A plain solution that a stranger can follow is beautiful.
+
+---
+
+## What this book says
+
+Things that work well tend to get worse, and success is often the reason. More people use them, and each wants something slightly different. Every change is small and sensible. After a few years, nothing can be changed at all.
+
+This is not bad luck, and careful people are not immune. It can be prevented by habits, and most of them are cheap:
+
+- Hide what others do not need to know.
+- Bring people together before choices are fixed.
+- Find out where the trouble really is before you tidy.
+- Write things down where people will see them.
+- Give people work that they can hold in their heads, and time to think about it.
+
+The last one matters as much as the rest. You cannot get clear work from people who are tired, hurried and interrupted. So this book is about the thing that you are making and **also** about the place where you make it.
+
+---
+
+## Is this the right book?
+
+*Venustas* is one of three books. *Firmitas* is about keeping promises, and *Utilitas* is about doing things that are worth doing. Each stands alone. Check which problem you have before you start.
+
+| What you notice | What is probably missing | Where to start |
+| :---------------------------------------- | :------------------------- | :--------------- |
+| Dates slip, and nobody is surprised. Risks are listed and nothing happens. Promises are made by people who will not have to keep them | **Solidity**: the work cannot hold the weight of its promises | *Firmitas* |
+| Work arrives on time and people do not use it, or it loses money. Everybody argues about cost and nobody knows the whole of it | **Usefulness**: it is not worth what it costs | *Utilitas* |
+| Each change takes longer than the last one. Only one or two people understand how it works. People are afraid to touch it | **Clarity**: it has become too tangled to look after | *Venustas* (this book) |
+
+[[CAPTION:Table]] Three kinds of trouble, and the book to start with. If you recognise more than one row, start with the highest.
+
+---
+
+## How the three books fit together
+
+```compare
+| Firmitas | Utilitas | Venustas
+The word means | Solidity | Usefulness | Beauty
+The question | Can we keep our promises? | Is it worth doing? | Can we keep it going?
+When it matters most | While you do the work | Before you start | In the years afterwards
+```
+[[CAPTION:Figure]] Three books, and the question that each one answers.
+
+This is the last of the three, and it rests on the others. If people have no time, they cannot do careful work. If the thing is not useful, there is no point in looking after it. The [introduction to *Firmitas*](../firmitas/03-introduction.md) explains how the three support each other.
+
+The final two chapters are about all three books. Chapter 20 is about what to do when they disagree, and Chapter 21 brings them together.
+
+---
+
+## What is in this book
+
+| Part | What it covers |
+| :----------------------------- | :------------------------------------------------ |
+| **One: Why successful systems decay from within** (Chapters 1 to 5) | A story of a good product that slowly froze, what caused it, and twelve principles that answer it |
+| **Two: The framework** (Chapters 6 to 16) | What to do: simple parts, shared design, quick checks, clear writing, good teams and quiet time |
+| **Three: Sustaining coherence over decades** (Chapters 17 to 21) | How to mend something old, a set of questions to find out where you are, the limits of all this, and the three books together |
+| **Appendices A to G** | The principles on one page, a glossary, checklists, advice for different settings, a full example and a reading list |
+
+[[CAPTION:Table]] The three parts, and the appendices.
+
+---
+
+## Where to begin
 
 ```mermaid
 flowchart LR
-    subgraph Chron["New Initiative (Calendar)"]
-        direction LR
-        C1["1. Utilitas (Day 1)<br>Value & TCO bet"] --> C2["2. Firmitas (Build)<br>Commitments & flow"] --> C3["3. Venustas (Yrs 1-15)<br>Clarity & craft"]
-    end
-    subgraph Dep["Capability Dependency"]
-        direction LR
-        D1["Firmitas<br>Load-bearing base"] --> D2["Utilitas<br>Economic worth"] --> D3["Venustas<br>Enduring form"]
-    end
+    Q{"Which of these<br>is you?"} -->|"I am curious"| A["Read it<br>in order"]
+    Q -->|"I make things"| B["Part One, then<br>Chapters 6 to 13"]
+    Q -->|"I lead people"| C["Chapters 1, 4,<br>and 14 to 16"]
+    Q -->|"I have inherited<br>a mess"| D["Chapters 1, 10<br>and 17"]
+
+    style Q fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style A fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style B fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style C fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style D fill:#E6F1FB,stroke:#185FA5,color:#0C447C
 ```
-[[CAPTION:Figure]] The order in which you need the three books, and the order in which they depend on each other.
+[[CAPTION:Figure]] Four ways into the book.
 
-Where *Firmitas* owns governance, decision authority, and human accountability, and *Utilitas* owns customer worth and lifecycle economic pricing, *Venustas* goes inside the engineering craft itself: deep modules, cross-discipline co-design, variant primitives, forensics, living Docs-as-Code models, and low-cognitive-load stewardship (with consolidated AI rules in the companion [AI Engineering Playbook](../ai-playbook/index.md)).
+Most chapters start with an everyday example, explain one idea, and end with questions for your own work. A few are closer to engineering than others. Chapters 10 and 17 go furthest, and both can be read for the idea alone.
 
----
-
-## Structure of the volume
-
-The book comprises twenty-one chapters across three parts, plus seven standalone appendices:
-
-- **Part One: Why Successful Systems Decay From Within** (`Chapters 1–5`) traces a well-governed, profitable multi-disciplinary product line that slowly freezes by Year 4 (`Chapter 1`), diagnoses architectural drift and loss of conceptual integrity (`Chapter 2`), examines shallow modules, cross-discipline silos, and cognitive overload (`Chapter 3`), exposes how ceremony and high-friction standards erode craft and institutional memory (`Chapter 4`), and establishes the twelve principles of Venustas (`Chapter 5`).
-- **Part Two: The Framework** (`Chapters 6–16`) builds the multi-disciplinary craft and socio-technical toolkit: conceptual integrity and deep modules (`Chapter 6`); shaping together what must work together (`Chapter 7`); designing for the people who make, fit, and repair the product (`Chapter 8`); growing without sprawl, and proving when new technology earns its keep (`Chapter 9`); code and architecture forensics (`Chapter 10`); quick checks first and real conditions last (`Chapter 11`); systems that explain themselves (`Chapter 12`); clear writing, living documents, useful standards, and AI readability (`Chapter 13`); low-cognitive-load team topologies (`Chapter 14`); growing technical leaders via dual systems thinking (`Chapter 15`); and humane deep-work environments (`Chapter 16`).
-- **Part Three: Sustaining Coherence Over Decades** (`Chapters 17–21`) covers aesthetic anti-patterns and progressive legacy rehabilitation without "Big Rewrite" disasters (`Chapter 17`), the 26-question Venustas Craft and Coherence Diagnostic (`Chapter 18`), what Venustas cannot fix (`Chapter 19`), how to choose when the three pillars disagree (`Chapter 20`), and the trilogy capstone uniting *Firmitas*, *Utilitas*, and *Venustas* (`Chapter 21`).
-- **Appendices A–G** provide a one-page principles table (`Appendix A`), normative glossary (`Appendix B`), copy-ready checklists and templates (`Appendix C`), longevity profiles (`Appendix D`), a complete legacy-rehabilitation worked example (`Appendix E`), curated reading guide (`Appendix F`), and full formal bibliography (`Appendix G`).
-
----
-
-## How to read this book
-
-Before applying Part Two's craft instruments, verify which structural pillar is failing first:
-
-| Observed Organisational Symptom | Primary Missing Pillar | Where to Intervene First |
-| :--- | :--- | :--- |
-| Teams miss dates predictably; red risks are noted without action; commitments are imposed top-down | ***Firmitas*** (Solidity) | Redesign authority boundaries, conditional estimates, trigger-dated risks, and slack (*Book I*) |
-| Teams hit dates and specs cleanly, yet products fail users in the field or lose lifecycle margin | ***Utilitas*** (Worth & Economics) | Establish customer line of sight, close asymmetric gaps, govern 8-bucket TCO & CD3 (*Book II*) |
-| Profitable, well-governed product lines grind slowly to a halt under `#ifdef` forks and complexity | ***Venustas*** (Clarity & Craft) | Restore deep modules, clean HW/FW/SW seams, forensics, and dual systems craft (*Book III — this volume*) |
-
-[[CAPTION:Table]] Symptom triage across the Vitruvian Engineering Trilogy: diagnosing which pillar is broken before applying Part Two's instruments.
-
-Once you confirm that architectural decay, cross-discipline friction, or cognitive overload is a primary constraint, choose the reading path for your role:
-
-- **Engineers, staff/principal leads, and architects:** Read Part One to diagnose how decay accumulates, then focus on Chapters 6 to 13 and Chapter 17 for deep modules, co-design seams, forensics, host-to-HIL verification, living models, and progressive rehabilitation.
-- **Engineering managers, directors, and VPs of engineering:** Read Chapters 1, 4, and 5, then focus on Chapters 10, 14, 15, 16, 18, 20, and 21 to align team cognitive load, protect deep work, grow dual-systems leaders, and sequence 90-day rehabilitation safely.
+As you read, think of something that you look after. Ask of it, "Could a stranger take this over?"
