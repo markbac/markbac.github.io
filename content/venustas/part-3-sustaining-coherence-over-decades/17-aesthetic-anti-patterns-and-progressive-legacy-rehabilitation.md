@@ -68,11 +68,11 @@ Follow five disciplined steps whenever rehabilitating an existing product:
 /* Seam: host build links fake_adc.c; target build links stm32_adc.c */
 extern int32_t hw_adc_read_raw(uint8_t ch);
 
-/* Characterisation test pinning undocumented legacy blanking quirk before refactor */
+/* Pins an undocumented legacy quirk before we refactor */
 void test_french_heater_surge_blanking_matches_v3_recording(void) {
     fake_adc_load_capture("captures/op2_winter_surge_2025.csv");
     heater_decision_t out = legacy_heater_eval_window();
-    ASSERT_EQ(out.trip_suppressed, true);   /* Pinned quirk: 180 ms inrush blanking */
+    ASSERT_EQ(out.trip_suppressed, true);  /* 180 ms inrush */
     ASSERT_EQ(out.duty_pct, 65);
 }
 ```

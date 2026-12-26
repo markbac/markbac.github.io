@@ -4,64 +4,99 @@ title: "Chapter 19: What Venustas Cannot Fix"
 
 # Chapter 19: What Venustas Cannot Fix
 
-Clean interfaces, sub-second host tests, and humane maker schedules keep good systems adaptable for decades. They are not magic spells against commercial folly or broken governance.
+You can keep a beautiful garden, and it will not stop the council from building a road through it.
 
-Stating clearly what *Venustas* **cannot** fix protects engineers from retreating into inward-looking craftsmanship while the business or delivery system around them burns.
+This book is about making things clear, simple and easy to look after. That is worth a great deal. But care for the work can become a place to hide from larger problems. It is pleasant to tidy a shed while the house is on fire.
 
----
-
-## 1. Broken delivery commitments and zero-slack overload (missing Firmitas)
-
-Imagine an engineering team that cares deeply about deep modules, deterministic state machines, and `MISRA`-clean C.
-
-Now place that team inside an organisation lacking ***Firmitas***: sales signs unvalidated twenty-week fixed-price dates before scope is understood, management treats conditional ranges as excuses, risk registers carry no trigger dates, and engineers are allocated at `110%` across four concurrent projects.
-
-Under unrelenting schedule compression and zero slack, tactical shortcuts cease to be individual lapses; they become survival reflexes. Consider a real-world failure mode: an architecture team introduces clean HAL interfaces and host-based unit tests at Gate 1, only for leadership to commit to an unvalidated trade-show date six weeks shorter than the team's optimistic estimate while pulling two firmware engineers onto a parallel customer escalation. Within a month, the host suite stops being updated, a hasty `#ifdef DEMO_OVERRIDE` bypasses the HAL seam, and nobody has slack to clean it up afterward. Architectural craft cannot survive long inside a governance system that punishes honesty and liquidates slack. Where commitments are fictional, fix *Firmitas* at the leadership boundary (`Book I`).
+Here are four problems that good craft will not solve.
 
 ---
 
-## 2. Building the wrong product inside losing economics (missing Utilitas)
+## 1. There is no time to do it well
 
-Equally, *Venustas* cannot rescue an impeccably architected product that nobody needs or whose lifecycle economics never close.
+Take a careful joiner and give him half the time that he needs. For a week he will work late. After that he will leave out the glue where nobody can see.
 
-History is littered with beautifully modular, delightfully testable, thoughtfully documented hardware-software platforms whose creators went bankrupt because:
+He has not stopped caring. When people are given impossible dates, shortcuts become the only way to get through the day. Any good habits from this book will be gone within a month. The checks will be skipped "just this once", and nobody will have time to put it right.
 
-- Nobody watched the people who would use it before locking the workflow (`Book II`, Chapters 2 and 6).
-- Engineers spent nine extra months perfecting an elegant custom capability well past the "good enough" ceiling while competitors captured the market (`Book II`, Chapter 3).
-- Unit BOM, factory test time, and cellular airtime exceeded customer willingness-to-pay across every plausible volume scenario (`Book II`, Chapter 9).
-
-Craft in service of an unviable value proposition is merely expensive sculpture. Suppose that a team spends four months building a flexible booking engine for a festival that runs once. Nobody has asked whether visitors want to book at all. The team has optimised elegance inside a losing business equation. *Venustas* must always remain disciplined by *Utilitas*: build deep, maintainable clarity where lifecycle value warrants longevity, and stop polishing commodity edges the instant "good enough" holds.
+**What to do instead:** go to ***Firmitas***. Get the promises right, and make some room. Then come back.
 
 ---
 
-## 3. Deliberate talent churn and disposable-headcount strategy
+## 2. Nobody needs it
 
-Some organisations treat experienced engineers as an inconvenient payroll line item: laying off or driving out domain principals every downturn and replacing them six months later with rotating short-term agency contractors billed as "flexible capacity".
+A team spends four months building a wonderful booking system for a village festival. It is elegant and easy to maintain. It will be used for one weekend. Nobody has asked whether people want to book at all, and most of them just turn up.
 
-No C4 diagram, `ADR` repository, or automated test suite - however clear - fully replaces lived human understanding of physical edge cases, customer operational quirks, and multi-generation trade-offs. Living documentation accelerates how fast capable engineers absorb institutional memory; it cannot hold a complex product line together if leadership systematically flushes the human brain out of the building every eighteen months.
+Something can be beautifully made and still be a waste. It is easy to miss this, because making a thing well feels like doing good work.
+
+**What to do instead:** go to ***Utilitas***. Find out who needs it, and for how long. Build for twenty years when it will last twenty years. Stop when it is good enough.
 
 ---
 
-## 4. Ego-driven refusal to collaborate across boundaries
+## 3. The people keep being replaced
 
-Finally, *Venustas* cannot take root where senior individuals prize personal irreplaceability ("job security through obscurity") or turf rivalry between hardware, firmware, and software silos over shared clarity.
+A restaurant changes its whole kitchen staff every year to save money. It has excellent recipe cards. The food still gets worse, because the cards cannot say everything.
 
-Where a veteran actively resists writing down invariants, blocks peer review on "their" subsystem, or ridicules questions in design critiques, the obstacle is no longer technical complexity - it is a leadership accountability issue requiring direct, respectful correction (`Chapter 16`). Until management sets the clear expectation that undocumented brilliance is a bus-factor liability rather than a promotion criterion, no template or refactoring sprint will unlock shared ownership. Simplicity is a team sport; lone-genius fiefdoms always end in fragility.
+Good records help a new person to learn faster. They do not replace someone who has seen the thing go wrong three times and knows what it sounds like. If an organisation treats experienced people as a cost to be cut, it is throwing away what this book tries to protect.
+
+**What to do instead:** say what it costs, in terms that the people deciding will recognise. Show how long a new person takes to become useful, and what went wrong in the meantime (*Utilitas*, Chapter 16).
+
+---
+
+## 4. Somebody does not want to share
+
+Now and then a person makes sure that only they understand something. They do not write it down. They laugh at questions. Being needed feels safe.
+
+No template will change that, because the difficulty is not in the work. It needs a conversation, and usually it is one that a manager has been avoiding.
+
+It is worth going gently at first. Often the person is overloaded, or was once punished for a mistake, or has never been asked. But the expectation has to be clear. **Knowing something that nobody else knows is a risk, and it is not an achievement.**
+
+**What to do instead:** talk to them in private, soon. Make sharing part of the job, give them time for it, and praise it when it happens.
+
+---
+
+## Which one is it?
 
 ```mermaid
 flowchart LR
-    M1["No Firmitas:<br>zero slack"] --> R1["Shortcuts become<br>survival reflexes"]
-    M2["No Utilitas:<br>nobody needs it"] --> R2["Expensive<br>sculpture"]
-    M3["Disposable<br>headcount"] --> R3["Memory leaves<br>the building"]
-    M4["Obscurity as<br>job security"] --> R4["Nobody else<br>can maintain it"]
-    R1 & R2 & R3 & R4 --> L["Craft alone<br>cannot fix this"]
+    M1["No time"] --> R1["Shortcuts become<br>normal"] --> S1["Firmitas"]
+    M2["No need"] --> R2["Well made,<br>and unused"] --> S2["Utilitas"]
+    M3["People keep<br>leaving"] --> R3["Nobody<br>remembers why"] --> S3["Show what<br>it costs"]
+    M4["Somebody will<br>not share"] --> R4["Only one person<br>can mend it"] --> S4["Talk<br>to them"]
 
-    style M1 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style M2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style M3 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
-    style M4 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
-    style L fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style M1 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style M2 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style M3 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style M4 fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style S1 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style S2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style S3 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style S4 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
 ```
-[[CAPTION:Figure]] Four problems that need a different remedy.
+[[CAPTION:Figure]] Four problems that look like poor craft, and where to take each one.
 
-With the limits of all three individual disciplines clear, one difficult question is left. Chapter 20 looks at what to do when all three pillars are present, and they disagree.
+From a distance all four look the same: the work is getting worse. So it is tempting to give the same answer each time, which is to ask people to take more care. In all four cases, the people are not the cause.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A company makes controls for swimming pools. The software has become messy, and the team asks for three months to clean it up. The manager agrees.
+
+They do a fine job. Six months later it is as bad as before.
+
+This time somebody asks why. The sales team has been promising each new customer a special version within two weeks, and every one was squeezed in between other jobs. The mess was the result of the promises.
+
+The company changes one rule: a special version gets an honest date from the team before anybody promises it. A year later the software is still tidy. The second clean-up was never needed, because nothing was making the mess.
+
+---
+
+## Try it on your own work
+
+1. What do you keep tidying that keeps getting untidy again? What is making the mess?
+2. Have you been polishing something because the real problem is unpleasant?
+3. Who is the only person who can mend something important? Has anybody talked to them about it?
+4. How many people with five years' experience left last year? What did they know?
+
+Now suppose that all three pillars are in place. There is still one hard question left, because they can disagree with each other. Chapter 20 is about what to do then.

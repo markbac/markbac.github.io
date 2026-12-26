@@ -6,57 +6,114 @@ title: "Chapter 15: Growing Technical Leaders Through Dual Systems Thinking"
 
 A café runs out of milk every Friday. One manager drives to the shop, and is thanked for it. Another drives to the shop, and then asks why the Friday order is the same size as the Tuesday one. Both fixed the problem. Only one of them stopped it coming back.
 
-Ask ten organisations how an engineer grows from a capable mid-level contributor into a senior engineer, principal engineer, or systems architect, and most assume the answer is simply *accumulating deeper technical trivia*: memorising more language corners, more silicon errata, or larger cloud architectures.
+Ask how somebody becomes a senior person in a skilled job, and most people will say that they learn more of the skill. That is partly true. You cannot lead work that you do not understand.
 
-Deep technical command matters, yet plenty of brilliant lone coders make disastrous architects who leave behind impenetrable "clever" frameworks and demoralised teams.
+But we have all met someone who is brilliant at the work and hopeless at leading it. What they lack is a second kind of attention. They see the thing they are making. They do not see **the place it is made in**: the people, the habits, the orders and the rewards.
 
-The real step-change from coder or circuit designer to **technical leader** is mastering **dual systems thinking**: thinking systematically, from first principles, about **both the technical system you are creating and the human, organisational, and economic system you work within.**
+Good leaders look at both. The formal name is **dual systems thinking**, and it can be learned.
 
 ---
 
-## What dual systems thinking looks like on Tuesday afternoon
+## Fix it, and then ask why
 
-Compare how a purely single-system technologist and a dual-systems technical leader approach the exact same problem:
-
-| Engineering Situation | Single-System Lens (Technical Only) | Dual-Systems Lens (Technical + Organisational System) |
-| :--- | :--- | :--- |
-| **A recurring bug class keeps escaping across `I2C` peripheral drivers** | Fixes the bug in `temp_sensor.c`, leaves a sharp comment on the PR blaming the junior author, moves on. | Fixes the bug, asks *why* three engineers hit the same trap, replaces the shallow driver API with a non-blocking transaction helper, and adds a fast host test + CI lint rule so nobody can hit it again. |
-| **Two sites keep breaking each other's telemetry parser** | Calls a weekly one-hour cross-site sync meeting to coordinate field edits manually. | Recognises Conway's mirror + temporal coupling (`Ch 10`), extracts a single shared `CBOR` schema with automated PR contract checks (`Ch 7 & 11`), and **cancels** the weekly meeting. |
-| **Sales requests a custom customer variant in 6 weeks** | Either hacks `#ifdef CUST_9` tactically in silence, or flatly refuses because a clean platform redesign takes 6 months. | Extracts just the one policy/seam needed right now (`+4 days` strategic investment), prices options cleanly (`Utilitas`), and keeps mainline trunk fork-free (`Ch 9`). |
-| **Junior engineer proposes an over-complicated 4-layer abstraction** | Rewrites the PR themselves at 22:00 because "it's faster than explaining", teaching helplessness. | Sits beside the engineer for 25 minutes asking calm boundary questions (*"What secret does Layer 2 hide? Who else calls it?"*) until the engineer simplifies it down to 80 clean lines themselves. |
-
-[[CAPTION:Table]] Single-system technical reaction versus dual-systems technical leadership.
-
-A dual-systems leader sees every recurring technical defect as a **signal about the surrounding environment** - unclear interfaces, missing host testability, overloaded cognitive boundaries, or skewed schedule incentives - and reshapes both halves together.
+Whenever something goes wrong twice, there are two jobs to do.
 
 ```mermaid
 flowchart LR
-    B["The same I2C bug<br>escapes again"] --> F["Fix the bug"]
-    F --> X["Single-system lens:<br>blame and move on"]
+    B["The same problem<br>comes back"] --> F["Fix it"]
+    F --> X["Move on"]
     X --> B
-    F --> W["Dual-systems lens:<br>why did three engineers<br>hit the same trap?"]
-    W --> T["Technical system:<br>non-blocking helper<br>and fast host test"]
-    W --> O["Working system:<br>a CI rule that<br>stops a repeat"]
-    T & O --> N["The bug class<br>is gone"]
+    F --> W["Ask why<br>it keeps happening"]
+    W --> T["Change the thing"]
+    W --> O["Change how<br>we work"]
+    T & O --> N["It stops<br>coming back"]
 
     style B fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
     style X fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style F fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
     style W fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style T fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style O fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     style N fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
-[[CAPTION:Figure]] One lens repeats the bug. The other removes the reason for it.
+[[CAPTION:Figure]] One route repeats the problem. The other removes the reason for it.
+
+The first job is urgent, so everybody does it. The second is never urgent, so it is easy to skip. Here is what the difference looks like on an ordinary day.
+
+| What happens | Looking at the work only | Looking at both |
+| :--- | :--- | :--- |
+| Three people make the same mistake on a form | Correct the forms, and send a sharp email | Correct the forms, and then change the form |
+| Two teams keep undoing each other's work | Hold a weekly meeting | Agree one shared list, and then cancel the meeting |
+| A customer wants something special by Friday | Rush it through, or refuse | Do the small part that others will need too, and give a price for the rest |
+| A new person's plan is far too complicated | Rewrite it for them that evening | Sit with them for half an hour, and ask questions until they simplify it |
+
+[[CAPTION:Table]] Four ordinary moments, handled in two ways.
+
+The third column often takes longer today. It saves time every week after that.
+
+There is an idea underneath all four rows. If one person makes a mistake, it may be the person. **If three people make the same mistake, look at what they were given to work with.**
 
 ---
 
-## Coaching judgement rather than shouting from the touchline
+## Help people think, and do not think for them
 
-Organisations routinely starve their own future by treating senior principals as heroic bottleneck fixers (`Chapter 1`): throwing every hard design, critical bug, and urgent estimate onto two veterans until nobody else grows and the veterans burn out.
+Imagine learning to drive with an instructor who takes the wheel at every junction. You would arrive safely, and you would never learn to drive.
 
-A true principal engineer or architect multiplies capability across the whole team. You do not build independent engineering judgement by standing on the touchline shouting instructions during every sprint, nor by locking yourself in a room and handing down finished blueprints. You grow technical leaders by **designing daily practice so engineers learn to scan constraints and make sound design choices themselves**:
+Senior people do this without meaning to. They are quick and they are kind, so they take the difficult jobs themselves. Everybody is grateful. After three years they are exhausted, nobody else has learned anything, and the work stops when they go on holiday.
 
-1. **Collaborative boundary critiques (never ego tribunals):** Run thirty-minute whiteboard or header-file critiques before implementation begins. Have the engineer owning the feature present two candidate interfaces (`Option A` vs `Option B`), name the hidden secrets, and walk through failure modes. Senior stewards ask Socratic questions (*"What happens here when cellular drops mid-transfer at 2.6 V?"*) rather than dictating answers.
-2. **Rotating ADR and post-mortem authorship:** Do not let one architect write every `ADR` or crash-tombstone root-cause note. Pair mid-level engineers with a steward to author the `ADR` or forensic walkthrough; clear writing rapidly sharpens structured architectural reasoning (`Chapter 13`).
-3. **Cross-discipline pairing across seams:** Pair a firmware engineer with the hardware engineer during schematic bring-up on the oscilloscope, and with the cloud/factory engineer when defining `ICD` contract emulators. Seeing the physical and operational pain on the other side of your interface cures silo thinking permanently.
-4. **Rewarding simplification and deletion visibly:** In promotions and performance reviews, stop rewarding engineers who build intricate monuments to complexity and spend months heroically fighting fires they accidentally lit. Explicitly celebrate and promote the engineer who deleted `4,000` lines of tangled `#ifdef` branches, cut onboarding time from six weeks to four days, and quietly prevented ten incidents from ever occurring.
+The most useful senior person makes other people better. That happens through daily habits, and here are four that work.
+
+### Ask for two ideas
+
+Before someone starts on something important, ask them to bring two ways of doing it. Spend half an hour on the differences. Ask questions, and hold back your own answer: *What happens if the power goes off halfway through? Which one would be easier to change next year?*
+
+One idea invites a yes or a no. Two ideas invite thinking.
+
+### Let others write it down
+
+When a decision is made, or something has gone wrong, ask a less experienced person to write the explanation, with your help. You cannot explain a thing clearly until you understand it. They will find the gaps in their own thinking, and sometimes in yours.
+
+### Send people next door
+
+Let somebody spend a day with whoever receives their work. A cook who has carried plates for an evening arranges them differently afterwards. An hour of seeing the trouble that you cause does more than any training course.
+
+### Praise what did not happen
+
+Many organisations reward the person who puts out the fire. Fewer notice the person who moved the matches.
+
+Look for people who make things simpler: the one who removed a step, the one whose work never needs rescuing, the one whose trainee can now do the job. Mention them by name. If promotion only goes to people who build large, impressive, complicated things, you will get more of those.
+
+```compare
+| The hero | The gardener
+When something breaks | Fixes it alone, late at night | Fixes it with someone who is learning
+When asked a question | Gives the answer | Asks one back
+On holiday | The phone rings | Nobody calls
+After three years | Worn out, and the only one who knows | Surrounded by people who know
+```
+[[CAPTION:Figure]] Two kinds of senior person. Most organisations promote the first, and need the second.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A team makes software for a parcel-sorting machine. Every few weeks a parcel jams, because somebody has forgotten to release a small gate. Asha, the most senior engineer, can fix it in ten minutes. She has done so nine times.
+
+The tenth time, she asks a junior engineer to look back over all ten. He finds that they were caused by six different people. All six had read the instructions, which are correct, and which are on page four.
+
+Together they change the software so that the gate releases itself. He writes the page that explains why. Asha reads it and asks him two questions, and he improves it.
+
+It took three days, and not ten minutes. The parcel has not jammed since. When the next odd fault appears, people go to him.
+
+---
+
+## Try it on your own work
+
+1. What have you fixed more than three times? What would stop it for good?
+2. Think of the last mistake that annoyed you. How many different people have made it?
+3. When somebody last asked you a question, did you give an answer or ask one back?
+4. Who could do your job for a month? What would they need to learn first?
+5. Whom did you last thank for making something simpler?
+
+All of this needs one thing that is easy to lose, which is time to think. Chapter 16 is about protecting it.

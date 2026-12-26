@@ -4,76 +4,131 @@ title: "Chapter 10: Cost of Delay and the Economics of Flow"
 
 # Chapter 10: Cost of Delay and the Economics of Flow
 
-Ask five stakeholders on a £2m engineering programme a simple question: *"If this release ships one week later, while staying inside its development budget, how much money does the business lose?"*
+An ice-cream van breaks down in July. The garage can fit a second-hand part on Friday for £150, or a new one tomorrow for £400. The owner takes the new one without a second thought. Each lost day costs her £300.
 
-In nine out of ten organisations, you will get five wildly different answers - ranging from *"nothing as long as R&D stays on budget"* to *"everything is ruined"*.
+In January she would wait for Friday, and be right to.
 
-As Donald Reinertsen demonstrated, you cannot make rational trade-offs between schedule, unit cost, NRE, and scope when the economic price of time is unquantified. When nobody knows **Cost of Delay (`CoD`)** in pounds per week (`£/week`), organisations commit two opposite errors on the exact same Tuesday:
+She can answer in seconds because she knows one number: **what a day is worth**. Most organisations do not know theirs. Ask five people what it would cost if a project finished a week late, and you will get five answers, from "nothing" to "everything".
 
-- An office holds up a `£4,200` order for three weeks while it collects three quotes, to save `£600` on delivery. The product that needs the order is worth `£30,000` a week, so the saving costs `£90,000`.
-- Simultaneously, an executive forces weekend overtime on a low-urgency internal migration whose real Cost of Delay is under `£1,500` a week, burning out senior engineers for negligible financial gain.
+Without that number, people make two opposite mistakes, often on the same day.
+
+- An office takes three weeks to collect three quotes, and saves £600. The product that is waiting would have earned £30,000 a week. The saving cost £90,000.
+- A manager asks a team to work all weekend on something that could easily have waited until March.
+
+The number is called the **cost of delay**. It is what you lose for each week that something arrives late.
 
 ---
 
-## Calculating weekly Cost of Delay across four urgency shapes
+## Lateness comes in four shapes
 
-Cost of Delay estimates the **change in total lifecycle present value caused by slipping availability by one week**. It does not need four-decimal precision; an honest order-of-magnitude figure (`£3k/wk` vs `£35k/wk` vs `£250k/wk`) transforms decision quality immediately.
-
-Most engineering initiatives match one of four recognisable urgency profiles:
+You do not need to be exact. Knowing whether a week costs £3,000, £30,000 or £300,000 will settle most arguments. Start by asking which shape your delay has.
 
 ![Four Cost-of-Delay Urgency Shapes](../images/cod-urgency-profiles.png)
 
-[[CAPTION:Figure]] Four Cost-of-Delay urgency profiles showing how remaining lifecycle value decays with delay.
+[[CAPTION:Figure]] Four shapes of delay, and how the remaining value falls in each one.
 
-1. **Steady lifecycle contribution or cost-saving delay:** An internal test-automation rig or steady-market industrial upgrade generates `£75,000` per month (`~£17,300/week`) in verified net margin or factory labour savings without altering peak share. One week's slip delays (or forfeits at end-of-life) roughly `£17,000` of value.
-2. **Competitive market-window erosion:** Launching six months behind a rival allows the rival to lock key fleet accounts into five-year supply contracts, permanently lowering your peak market share by `15%`. Spread across a `£6m` lifecycle contribution pool, twenty-six weeks of delay costs `£900,000` - roughly **`£35,000/week`**, far higher than a single week's steady sales.
-3. **A date that will not move:** A toy must be in the shops before Christmas. A school building must open for the first day of term. A product must meet a new law by the day that it takes effect. Four weeks early buys modest buffer. Two weeks *past* the date can lose the whole year.
-4. **Live field bleed:** A deployed cellular retry bug (like Chapter 1's FreightSense-M4) is draining `180` wagon batteries a week at `£185` per visit (`£33,300/week` direct cash burn plus reputational damage) every week until the over-the-air fix ships.
+Each shape has its own way of working out the number.
 
----
+| Shape | Everyday example | How to work out a week |
+| :--- | :--- | :--- |
+| **Steady** | Solar panels that save £40 a month | What it would earn or save in a week. Each week late is simply lost |
+| **A closing window** | A new café, when a rival opens first | The share of customers that you will never win back, spread over the weeks |
+| **A fixed date** | Costumes for a play | Almost nothing before the date, and almost everything after it |
+| **A leak** | A dripping roof | What the damage costs each week until you fix it |
 
-## Everyday engineering trade-offs become simple arithmetic
+[[CAPTION:Table]] Four shapes of delay, and how to put a price on each.
 
-Once a programme writes its agreed weekly Cost of Delay (`say £30,000/week` on the critical path) at the top of its governance summary, arguments that normally consume three steering meetings dissolve in five minutes:
-
-- **Expedited PCB fabrication & assembly:** Paying `£5,500` extra for five-day quick-turn boards instead of waiting twenty-one days (`saving 2.2 weeks` on the critical path) buys `2.2 x £30,000 = £66,000` of time value for `£5,500` (`12:1` return). Approve on the spot.
-- **Second Hardware-in-the-Loop (`HIL`) bench or pre-compliance EMC day:** Firmware verification is queuing behind a single overloaded HIL rack, adding four weeks across Phase 2 (`£120,000` delay cost). Building a duplicate HIL bench costs `£16,000` in hardware and one engineer-week (`~£19,500` total). Approve immediately.
-- **Feature creep check:** Sales asks to add a secondary Modbus TCP adapter (`+3 weeks` critical path = `£90,000` delay cost plus `£24,000` NRE = `£114,000` total cost) for a single prospect offering `£45,000` net margin. Unless that adapter unlocks wider repeatable fleet demand, holding the main launch hostage loses `£69,000`; ship the core release first and schedule Modbus cleanly afterward.
-- **Non-critical-path discipline:** Paying `£5,000` to expedite a mechanical bracket drawing that already has *six weeks of positive float* relative to firmware integration saves **zero** days on programme delivery (`£0` return). Decline the expedite fee.
+Two of them catch people out. With a closing window, the weekly loss can be far larger than a week's sales, because the customers do not come back. With a fixed date, being early buys you very little, so spend the money on being *sure*.
 
 ---
 
-## Sequencing scarce capacity with CD3
+## Small arguments become small sums
 
-At team and portfolio boundaries, multiple valuable items always compete for the same scarce constraint - whether that constraint is the RF hardware lead, the accredited safety lab slot, or a platform team.
+Write the number at the top of the page. Suppose that it is £30,000 a week. Now look at the decisions that usually need three meetings.
 
-Sequencing strictly by **highest total NPV** fails whenever a massive eighteen-month initiative blocks three compact six-week improvements with urgent weekly burn. Sequencing strictly by **shortest job first** fails whenever trivial tasks starve major commercial commitments.
+| The question | The sum | The answer |
+| :--- | :--- | :--- |
+| Pay £5,500 to get parts two weeks sooner? | Saves £60,000 | Yes, today |
+| Buy a second test machine for £20,000, to clear a queue of four weeks? | Saves £120,000 | Yes |
+| Add a feature that takes three weeks and costs £24,000, for one customer worth £45,000? | Costs £114,000 in all | Not now. Offer it in the next version |
+| Pay £5,000 to speed up a part that has six weeks to spare? | Saves nothing | No |
 
-Reinertsen's **CD3 (`Cost of Delay Divided by Duration`)** resolves both traps cleanly when items share a bottleneck resource:
+[[CAPTION:Table]] Four decisions, at £30,000 a week.
 
-$$\text{CD3 Score} = \frac{\text{Cost of Delay (£ / week)}}{\text{Remaining Bottleneck Duration (weeks)}}$$
+The last one matters. Going faster is only worth paying for on the part that everything else is waiting for. Speed anywhere else just makes a longer queue.
 
-Consider three work packages competing for the same four-person embedded systems team:
+---
 
-| Initiative | Remaining Duration | Weekly Cost of Delay (`CoD`) | `CD3` Score (`CoD / Duration`) | Optimal Sequence |
-| :--- | :---: | :---: | :---: | :---: |
-| **A. Fleet battery-drain OTA patch** | `2 weeks` | `£32,000 / wk` | **`16,000`** | **1st** (Weeks 1–2) |
-| **B. New corridor acoustic variant** | `12 weeks` | `£48,000 / wk` | **`4,000`** | **2nd** (Weeks 3–14) |
-| **C. Internal build-server migration** | `4 weeks` | `£4,000 / wk` | **`1,000`** | **3rd** (Weeks 15–18) |
+## What to do first
 
-[[CAPTION:Table]] Sequencing competing work packages by CD3 minimises total delay loss.
+You have three jobs and one team. Which one goes first?
 
-Compare total delay cost incurred across the eighteen weeks:
+Most people pick the biggest. Others pick the quickest, to get it out of the way. Neither is quite right. A better rule comes from Donald Reinertsen: **divide what a week of delay costs by the number of weeks the job will take, and start with the highest answer**. It is known as **CD3**, for "cost of delay divided by duration".
 
-- **Running `B -> C -> A` (biggest project first):** Delay cost sums to `(12 x £48k) + (16 x £4k) + (18 x £32k) = £576k + £64k + £576k = £1,216,000`.
-- **Running `A -> B -> C` (highest CD3 first):** Delay cost sums to `(2 x £32k) + (14 x £48k) + (18 x £4k) = £64k + £672k + £72k = £808,000` - **saving `£408,000` of pure cash value** with the exact same four engineers, zero overtime, and zero multitasking.
-- **Running all three in parallel:** Suppose that the team splits its time evenly between the open packages, and loses `20%` to context switching while more than one is open. A finishes in week 7.5, C in week 12.5 and B in week 20.5. Delay cost sums to `(7.5 x £32k) + (12.5 x £4k) + (20.5 x £48k) = £240k + £50k + £984k = £1,274,000`. This is the worst of the three, and it feels the busiest.
+$$\text{CD3} = \frac{\text{Cost of one week's delay}}{\text{Weeks the job will take}}$$
 
-```chart type=bar title="Total delay cost by sequence" unit="k" colours=blue
-A, B, C (highest CD3 first) | 808
+You do this already in a hospital waiting room or at a supermarket till. Someone with one urgent, quick thing goes ahead of someone with a large, slow one, and overall everyone loses less.
+
+Here are three jobs that need the same four people.
+
+| Job | Weeks it takes | Cost of a week's delay | CD3 score | Order |
+| :--------------------------------------------- | :----------: | :-----------------: | :-----------: | :-------: |
+| **A.** Fix a fault that customers have now | 2 | £32,000 | 16,000 | 1st |
+| **B.** Build a new product | 12 | £48,000 | 4,000 | 2nd |
+| **C.** Move to a better internal tool | 4 | £4,000 | 1,000 | 3rd |
+
+[[CAPTION:Table]] The biggest job is not the one to start with.
+
+Job B is worth the most each week. But job A would have to wait twelve weeks for it, and B only has to wait two for A.
+
+```chart type=bar title="Total cost of delay by order, £k" unit="k" colours=blue
+A, B, C (highest score first) | 808
 B, C, A (biggest first) | 1216
-All three in parallel | 1274
+All three at once | 1274
 ```
-[[CAPTION:Figure]] The same three packages and the same four engineers, in £k of delay cost. Only the order changes.
+[[CAPTION:Figure]] The same three jobs and the same four people. Only the order changes.
 
-Limiting active work in progress and sequencing by CD3 is one of the highest-return financial levers available to engineering leadership.
+Look at the bottom bar. Doing all three at once is the most expensive choice, and it feels the busiest. The sum assumes that people lose a fifth of their time to switching between jobs. Every customer waits longer, because nothing gets finished.
+
+The full sums, for anyone who wants to check them:
+
+- **A, B, C:** (2 × £32k) + (14 × £48k) + (18 × £4k) = £808k.
+- **B, C, A:** (12 × £48k) + (16 × £4k) + (18 × £32k) = £1,216k.
+- **All at once:** A finishes in week 7.5, C in week 12.5 and B in week 20.5. That makes £240k + £50k + £984k = £1,274k.
+
+---
+
+## Use it with some care
+
+The cost of delay is a guess, so treat it as one.
+
+- **Agree it together.** If finance, sales and the team all had a hand in it, they will all use it.
+- **Do not use it to hurry people.** It tells you what a queue costs. It does not tell you that people are slow.
+- **Let some things jump the queue.** Safety, the law and a promise you have made do not need a score.
+- **Work it out again when something changes.** A rival's launch or a new law can change the shape overnight.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A company makes chargers for electric bikes. A new model is due in the spring, and the team thinks that each week of delay costs about £25,000.
+
+The boards need an official safety test. The usual laboratory has a slot in seven weeks. Another can start in two, for £9,000 more. The purchasing team turns it down, because the rule is to use the cheaper laboratory.
+
+The project lead writes one line: "Five weeks at £25,000 is £125,000. The faster test costs £9,000." It is approved that afternoon.
+
+The next month, someone offers to rush the printed manual for £2,000. The manual is ready three weeks before anyone needs it. The answer is no, and that takes one line as well.
+
+---
+
+## Try it on your own work
+
+1. What does one week's delay cost on your most important piece of work? Ask three people, and compare.
+2. Which of the four shapes does it have?
+3. What is waiting right now for an approval worth less than the wait?
+4. Score your next three jobs. Does the order surprise you?
+5. What are you hurrying that nobody is waiting for?
+
+Chapter 11 turns to another choice with a price: whether to make something yourself.

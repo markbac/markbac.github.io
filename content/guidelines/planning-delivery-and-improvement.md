@@ -106,6 +106,64 @@ series: Certified module, Discrete design
 ```
 [[CAPTION:Figure]] They cost the same at about 22,600 units.
 
+## Worked example: three disciplines at three speeds
+
+*Firmitas*, [Chapter 14](../firmitas/part-2-the-framework/14-the-delivery-model.md), says that each part of the work should move at its own speed, and that the parts should meet at agreed points. For a connected product, that looks like this:
+
+```mermaid
+flowchart TD
+    subgraph hw["Hardware stream - 8-12 week cycles"]
+        H1["Design spike &<br>dev kit selection"] --> H2["PCB v0.1<br>Prototype"]
+        H2 --> H3["PCB v1.0<br>Engineering sample"]
+        H3 --> H4["PCB v2.0<br>Validation build"]
+    end
+
+    subgraph fw["Firmware stream - 2-4 week cycles"]
+        F1["Spike on simulator"] --> F2["Core drivers<br>on dev kit"]
+        F2 --> F3["Feature development<br>on v0.1 HW"]
+        F3 --> F4["Full feature set<br>on v1.0 HW"]
+    end
+
+    subgraph sw["Software stream - 1-2 week cycles"]
+        S1["API design<br>and stubs"] --> S2["Core services"]
+        S2 --> S3["Integration with<br>firmware interface"]
+        S3 --> S4["Full integration"]
+    end
+
+    H1 -.->|"Interface constraints"| F1
+    H1 -->|"Dev kit"| F2
+    F2 -.->|"Stable firmware API"| S2
+    H2 -->|"v0.1 prototype HW"| F3
+    F3 -->|"Integrated firmware"| S3
+    H3 -->|"v1.0 engineering sample"| F4
+    F4 -->|"System-ready firmware"| S4
+    H4 -->|"v2.0 validation HW"| INT
+
+    F2 --> INT1["Early integration<br>Dev kit + services"]
+    F3 --> INT2["Mid integration<br>v0.1 system slice"]
+    F4 --> INT3["Late integration<br>v1.0 full system"]
+
+    S2 --> INT1
+    S3 --> INT2
+    S4 --> INT3
+
+    INT1 --> INT2 --> INT3 --> INT["System validation<br>and acceptance"]
+
+    style hw fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style fw fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style sw fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+
+    style INT1 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style INT2 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style INT3 fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style INT fill:#FAEEDA,stroke:#BA7517,color:#412402
+```
+[[CAPTION:Figure]] Each discipline works at its own pace, and they meet at planned integration points.
+
+- **Electronics** moves through layout, prototype and engineering sample builds. Firmware moves from simulators and development kits to prototype boards. Software works against versioned interfaces and stand-ins.
+- **Join up on events, not on dates.** Integrate in the week that a development kit or a first board arrives. Test real registers, real power rails and real messages while the layout can still change.
+- **"Done" crosses the join.** A driver or a cloud service is done when it works with its neighbour, and the interface document and trace links are up to date.
+
 ## Compliance
 
 | Rule | Checked by |
