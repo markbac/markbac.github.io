@@ -4,123 +4,79 @@ title: "Chapter 5: The Learning That Doesn't Happen"
 
 # Chapter 5: The Learning That Doesn't Happen
 
-Every organisation that runs the failure cycle described in the previous chapters believes it learns from it.
+A restaurant keeps sending out cold food. The owner holds a meeting and decides that the waiters are too slow. The waiters are timed, and a supervisor is hired to watch them. The food is still cold, because the real cause is that the kitchen finishes every dish twenty minutes early. The waiters had mentioned it. They have stopped mentioning it now.
 
-The lessons-learned exercise is commissioned. The post-mortem is conducted. The retrospective is held. The findings are documented. The recommendations are presented. The process improvements are agreed. The next programme begins with the improvements in place.
-
-And fails in the same way.
-
-This is not a coincidence. It is the predictable output of a learning system that is identifying the wrong cause and therefore producing the wrong lesson. The organisation is learning. It is just not learning the thing that would change the outcome.
+Most organisations hold some kind of review after a failure. They write up the findings, agree the improvements, and start the next programme with the improvements in place. Then it fails in the same way. They are learning. They are learning the wrong thing.
 
 ---
 
-## What the organisation concludes
+## True, and no use
 
-When a programme fails in the way described in Chapter 1, the organisation's diagnostic process almost always arrives at one of a small set of conclusions. The team underestimated the complexity. The risks were not escalated in time. The requirements were not well enough defined. The programme needed better project management. The engineering team did not deliver what they committed to.
+Reviews tend to reach the same few conclusions. *The team underestimated. The risks were not escalated in time. The requirements were not clear enough. The team did not deliver what it had committed to.*
 
-Each of these conclusions has enough surface validity to be credible. The requirements were not well enough defined - true, in the sense that the hardware-software interface ambiguities were never resolved. The risks were not escalated in time - true, in the sense that the three red items never generated the decisions they required. The engineering team did not deliver what they committed to - true, in the sense that the programme missed the contracted date.
+These conclusions are easy to believe, because each one is partly true. Each one also stops a step too early. The requirements were unclear, but who could have cleared them up, and why did they not? The risks came to nothing, but who was told about them, and what did they do next?
 
-But each conclusion locates the cause in the wrong place. The requirements were not well enough defined because a governance structure that had the authority and the client relationship to resolve the ambiguities did not do so. The risks were not escalated in time because the escalation mechanism - the programme board risk review - received the escalation and did not act on it. The engineering team did not deliver what they committed to because the commitment was not theirs - it was handed to them, already made, by people who were not in the room when the work was assessed.
+There is a simple reason for stopping early. The people who run the review usually belong to the same structure that made the decisions. They have the same bosses, the same rewards and the same habits. To go one step further, they would have to write down that the people at the top of the page had the information and did not use it. Few reviews are set up to say that, and few authors would enjoy presenting it.
 
-The misattribution is not dishonest. It is structural. The diagnostic process that produces these conclusions is the same governance structure that produced the failure. The people conducting the lessons-learned exercise are working within the same organisational system, with the same authority structures, the same incentives, and the same cultural norms that shaped the failure in the first place. They are looking at the programme from inside the system that produced it, and they are seeing what that system allows them to see.
-
-What the system does not allow them to see clearly is that the failure was governance failure rather than execution failure. Because seeing that would require the governance layer to conclude that the governance layer failed - and governance layers are not, in general, designed to reach that conclusion about themselves.
+So the finding lands on the people who did the work. Nobody has lied. The review has seen what it was in a position to see.
 
 ---
 
-## The wrong lesson and its consequences
+## What the wrong lesson does
 
-The wrong lesson produces a specific and predictable set of responses.
+If the lesson is *"the team did not try hard enough or report well enough"*, the remedy is more process: longer templates, stricter escalation rules, more frequent reviews. That gives more information to people who did not act on the information they had.
 
-More process is added. Risk register templates are revised. Escalation protocols are strengthened. Gate reviews are made more frequent. Status reporting is enhanced. Programme management capability is reviewed. A lessons-learned library is created so that future programmes can benefit from the experience.
+It also does harm. The next programme starts in a worse position than the last one.
 
-None of these responses address the cause. The cause was that the governance structure had the authority to act on accurate, timely information and did not. Adding more process to a governance structure that does not act on the information it receives produces more information that is not acted on. It does not change the governance behaviour. It changes the volume and format of the information while leaving the response to it unchanged.
-
-The consequences of the wrong lesson extend beyond the next programme.
-
-The first consequence is that the next programme begins under tighter control. The conclusion that the team underestimated the complexity, or did not escalate the risks, or did not deliver what they committed to, produces a response of increased oversight, more frequent reporting, and less latitude for engineering judgement. The team that failed - in the organisation's narrative - requires closer management.
-
-The second consequence is that trust in engineering estimates decreases. The programme failed. The engineering team produced the estimates. The estimates, in the organisation's narrative, were wrong - because the programme did not deliver to them. The fact that the original honest estimate of seventeen months was closer to the actual outcome than the committed date of fourteen months is not visible in this narrative, because the honest estimate was replaced by the compressed plan before the programme formally began.
-
-The third consequence is that the authority-experience gap widens. The governance layer that did not act on the risk register concludes that the risk register needs to be better, not that the governance layer's response to it needs to change. The engineering layer that produced the honest estimate and was overridden concludes - rationally - that honest estimates are not valued, and adjusts its behaviour accordingly.
-
-The fourth and most damaging consequence is that the engineers who held the accurate information and were overridden begin, gradually, to stop volunteering it. Not through obstruction or disengagement, but through the accumulated experience of having been right, and having been neither acknowledged nor heard. The engineer who flags a risk, watches it get noted and filed, watches the programme fail in exactly the way the risk predicted, and then watches the failure attributed to execution rather than governance, has learned something important about the value of flagging risks in this organisation. They will still do their jobs. They will still produce estimates. But the estimates will be less honest, the risks will be less specific, and the information the organisation most needs will be less available than it was before the cycle ran.
-
-This is how capable engineering organisations progressively lose access to the capability that would allow them to improve. Not through dramatic failures or mass departures, but through the slow erosion of the conditions that make honest information safe to surface.
-
----
-
-## The compounding cycle
-
-The failure cycle described in Chapter 3 does not simply repeat. It compounds. Each iteration produces conditions that make the next iteration more likely to fail and harder to recover from.
-
-```mermaid
-flowchart TD
-    A["Programme fails<br>predictably"] --> B["Failure misdiagnosed<br>as execution issue<br>not governance failure"]
-
-    B --> C["Governance response<br>More process<br>Tighter control<br>Less trust"]
-
-    %% Core reinforcing loop
-    C --> D["Psychological safety drops<br>Honest reporting declines"]
-    D --> E["Next programme starts<br>with distorted information"]
-    E --> F["Early commitment made<br>before understanding<br>Estimates compressed<br>Risks recorded not acted on"]
-    F --> A
-
-    %% Secondary reinforcing effects
-    C --> G["Authority–experience gap widens"]
-    G --> E
-
-    C --> H["Engineering capability erodes<br>over time"]
-    H --> E
-
-    %% Styling
-    style A fill:#2B2B2B,stroke:#000,color:#FFFFFF
-    style B fill:#FAEEDA,stroke:#BA7517,color:#412402
-    style C fill:#FCEBEB,stroke:#E24B4A,color:#501313
-
-    style D fill:#FCEBEB,stroke:#E24B4A,color:#501313
-    style E fill:#E6F1FB,stroke:#185FA5,color:#042C53
-    style F fill:#E6F1FB,stroke:#185FA5,color:#042C53
-
-    style G fill:#EEEDFE,stroke:#534AB7,color:#26215C
-    style H fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+```cycle
+A programme fails | Often for a reason somebody had raised | grey
+The wrong lesson | The work is blamed, not the decisions | amber
+Control tightens | And trust falls | red
+People go quiet | They share less of what they know | purple
+The next promise | Is made with less information | blue
 ```
-[[CAPTION:Figure]] How each misdiagnosed failure makes the next one more likely.
+[[CAPTION:Figure]] How the wrong lesson makes the next failure more likely.
 
-The compounding effect has a specific character that is worth understanding. It is not rapid. An organisation does not lose its engineering capability in one programme or two. The erosion is slow enough that it is not visible as a trend until it has been running for some time. Individual programmes fail for specific, identifiable reasons. The pattern connecting those reasons - the same misattribution, the same wrong lesson, the same tightening of control, the same erosion of trust - becomes visible only when someone looks across multiple programmes rather than within each one.
+**Control tightens.** The team that "failed" is watched more closely and trusted with less. Decisions move further from the people who understand them.
 
-By the time the pattern is visible, the capability loss is significant. The engineers who held the institutional knowledge of why previous architectures were designed as they were have moved on. The culture of honest risk escalation that existed before the first compounding cycle has been replaced by a culture of managed optimism. The governance structure that was already insulated from delivery reality is now further insulated by a layer of reporting designed to show progress rather than to surface problems.
+**Estimates lose their value.** Everyone remembers that engineering missed the date. Few remember that engineering never chose it. The programme in Chapter 1 took twenty-two months, and the lead engineer's first estimate had named twenty-two as the worst case. By the time of the review, that estimate had long been replaced by the plan, so nobody made the comparison.
 
-The organisation is not failing dramatically. It is failing gradually, in ways that feel manageable at each stage, until the accumulated cost of many cycles of the wrong lesson becomes impossible to ignore.
+**People go quiet.** This is the most expensive result. Imagine that you raise a risk, watch it being noted, watch it come true, and then read that the team should have raised it sooner. You will still do your job. You will still produce estimates. But you have learned what a warning is worth here, and the next one will be vaguer, later, or missing.
 
----
-
-## What learning would actually look like
-
-The contrast with an organisation that learns from programme failure is instructive. It is rare, yet it shows what a diagnostic review must examine to produce the right lesson.
-
-A governance structure that learns correctly from the programme in Chapter 1 would ask different questions in the lessons-learned exercise.
-
-Not: why did the engineering team not escalate the risks in time? But: why did the escalation mechanism - the programme board risk review at week three - receive the escalation and not generate the decisions it required?
-
-Not: why were the requirements not well enough defined? But: who had the authority and the client relationship to resolve the hardware-software interface ambiguities, and why did that resolution not happen in the window where it could have changed the outcome?
-
-Not: why did the engineering team not deliver what they committed to? But: who made the commitment, on what information, and what was the relationship between that commitment and the honest engineering assessment that was produced three weeks later?
-
-These questions are harder to ask from inside the governance structure, because they locate the cause in the governance structure rather than in the execution layer. They require a willingness to examine the governance decisions - the decision to note the risk register rather than act on it, the decision to confirm the delivery date rather than surface the gap, the decision to move to task status rather than stay on the three red items until the decisions they required had been made - as the primary cause of the failure rather than as the context in which the execution failure occurred.
-
-That willingness is rare. But it is not impossible. And in the organisations where it exists, the lessons-learned exercise produces something different: not more process, but changed governance behaviour. Not revised templates, but different conversations in programme reviews. Not tighter control, but clearer decision authority. Not less trust in engineering estimates, but better conditions for honest estimation.
-
-The outcome, over subsequent programmes, is measurably different. Not perfect - complex programmes will always carry risk and uncertainty and will sometimes fail for reasons that could not have been predicted. But the specific, preventable failure described in Part One - the failure of accurate information to reach the people who could act on it, the commitment made before the work was understood, the risk register filed rather than acted on - becomes less common. And when it does occur, the organisation is more likely to identify the real cause and less likely to compound it with the wrong lesson.
+None of this happens quickly, and that is why it is hard to see. Each programme seems to fail for reasons of its own. The pattern shows only when somebody looks across several of them, and by then the people who could have explained it may have left.
 
 ---
 
-## Breaking the cycle
+## Ask better questions
 
-Chapters 1 to 5 have traced the full anatomy of preventable programme failure. Delivery commitments are made by people who do not have to keep them. The gap between commercial aspiration and engineering assessment is suppressed rather than managed. Governance forums receive timely risk information and treat it as a status update rather than a decision request. When the programme overruns, the post-mortem attributes the failure to execution rather than governance, adding tighter controls and heavier reporting that degrade trust for the programme after that.
+The way out is to follow each finding back to a decision. The facts stay the same, and the questions change.
 
-This pattern does not require incompetent engineers or malicious leaders. Capable, well-intentioned people produce it reliably whenever their organisation separates authority from operational knowledge and insulates decision-makers from the consequences of their choices.
+| The usual question | A more useful one |
+| :--- | :--- |
+| Why did the team not raise the risk in time? | When was it first raised, who heard it, and what did they decide? |
+| Why were the requirements unclear? | Who could have settled them, and what stopped them? |
+| Why did the team miss its commitment? | Who made the commitment, and what did they know at the time? |
+| Which step in the process was not followed? | What made it sensible to skip that step? |
+| What should the team do differently? | What should *we* decide differently next time? |
 
-The people closest to the work almost always see the failure coming. The structural question is whether the system routes their knowledge to those with the authority to act - and whether leadership treats that knowledge as a decision obligation rather than paperwork to file.
+[[CAPTION:Table]] Questions that stop at the work, and questions that reach the decision.
 
-Answering that question requires stepping back from individual templates and ceremonies to establish the systems discipline and foundational principles that constrain every mechanism in Firmitas. Chapter 6 sets out those twelve principles.
+The aim is not to blame the managers instead of the engineers. The people who made the decisions were also doing what the system around them made sensible, as Chapter 4 showed. Moving the blame upwards teaches the managers to go quiet as well. The aim is to find the decision that would have changed the outcome, and to make it easier to take next time.
+
+Three habits help:
+
+- **Keep the first estimate.** Put it beside the result, along with the conditions that came with it. If it has been overwritten, you cannot learn from it.
+- **Ask someone from outside to run the review.** They have less to protect, and they will ask the obvious question.
+- **Judge the review by what changes.** If the only result is a new template, the review has probably stopped too early. Look for a decision that will be made differently, by a named person.
+
+Organisations that do this still have failures. Complex work always carries some risk. But they stop having the same failure, and people keep telling them the truth.
+
+---
+
+## The pattern so far
+
+Part One has followed one kind of failure from beginning to end. A promise is made before the work is understood (Chapters 1 and 3). The honest estimate is treated as an obstacle (Chapter 2). The warning arrives and nothing acts on it (Chapter 4). The review blames the work, and the next programme begins with less trust than the last.
+
+It does not take bad engineers or bad managers. Capable, well-meaning people produce it wherever the authority to decide is kept apart from the knowledge of the work.
+
+The people closest to the work usually see the trouble coming. The question is whether what they know can reach someone who will act on it. Chapter 6 sets out twelve principles for building an organisation where it can.
