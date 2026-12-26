@@ -1,0 +1,4 @@
+# The pages each skill draws on. When a pull request changes one of them, tools/skills.py asks
+# whether the skill needs to change too.
+ai-change-review:
+  - content/ai-playbook/index.md

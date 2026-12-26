@@ -1,0 +1,14 @@
+{
+  "name": "markbac",
+  "description": "Skills from the Vitruvian Trilogy and the AI Engineering Playbook",
+  "owner": {
+    "name": "Mark Bacon"
+  },
+  "plugins": [
+    {
+      "name": "vitruvian",
+      "source": "./plugins/vitruvian",
+      "description": "Apply the Vitruvian Trilogy and the AI Engineering Playbook to your own work"
+    }
+  ]
+}

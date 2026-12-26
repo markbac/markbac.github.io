@@ -1,0 +1,11 @@
+{
+  "name": "vitruvian",
+  "version": "0.1.0",
+  "description": "Apply the Vitruvian Trilogy and the AI Engineering Playbook to your own work",
+  "author": {
+    "name": "Mark Bacon"
+  },
+  "homepage": "https://markbac.github.io/ai-playbook/skills/",
+  "repository": "https://github.com/markbac/markbac.github.io",
+  "license": "MIT"
+}
