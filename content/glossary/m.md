@@ -327,10 +327,6 @@ See also: [MPEG](#mpeg), [AAC](a.md#aac).
 ## MPF
 **Metallic Path Facility.** An Openreach product that gives another operator a whole copper line from the exchange to the customer, so the operator provides both voice and broadband.
 
-![MPF](images/15008623.png)
-
-[[CAPTION:Figure]] MPF.
-
 See also: [SMPF](s.md#smpf), [Local Loop](l.md#local-loop), [MDF](#mdf).
 
 ## MPU

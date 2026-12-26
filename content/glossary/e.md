@@ -30,10 +30,6 @@ See also: [DN](d.md#dn).
 ## EAD
 **Ethernet Access Direct.** Openreach's point-to-point fibre Ethernet circuit, used to connect business sites and for backhaul, at speeds up to 10 Gbit/s.
 
-![EAD](images/15008088.png)
-
-[[CAPTION:Figure]] EAD.
-
 See also: [EoFTTC](#eofttc), [Leased Line](l.md#leased-line), [Backhaul](b.md#backhaul).
 
 ## EAP
@@ -127,10 +123,6 @@ See also: [Process](p.md#process).
 
 ## EoFTTC
 **Ethernet over FTTC.** A business Ethernet service over fibre to the cabinet: copper runs from the premises to the street cabinet, and fibre from there to the exchange. It gives symmetrical speeds of tens of megabits per second at lower cost than a fibre leased line.
-
-![EoFTTC](images/15008108.png)
-
-[[CAPTION:Figure]] EoFTTC.
 
 See also: [EAD](#ead), [VDSL](v.md#vdsl), [EFM](#efm).
 
