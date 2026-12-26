@@ -1,6 +1,9 @@
 ---
 title: Utilitas
 author: Mark Bacon
+book_title: Utilitas
+series: Book II of the Vitruvian Trilogy
+cover: images/front-cover.png
 ---
 
 # Utilitas

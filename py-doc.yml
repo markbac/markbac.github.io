@@ -391,7 +391,7 @@ documents:
       - {file: content/firmitas/appendices/e-end-to-end-worked-example.md, heading_offset: 1}
       - {file: content/firmitas/appendices/f-further-reading-where-to-start.md, heading_offset: 1}
       - {file: content/firmitas/appendices/g-full-bibliography.md, heading_offset: 1}
-    outputs: {docx: {}, pdf: {}}
+    outputs: {docx: {}, pdf: {template: templates/book.tex}}
 
   utilitas:
     # Utilitas (Book II of the Vitruvian Trilogy): front matter, Parts One to Three (20 chapters),
@@ -432,7 +432,7 @@ documents:
       - {file: content/utilitas/appendices/e-end-to-end-worked-example.md, heading_offset: 1}
       - {file: content/utilitas/appendices/f-further-reading-where-to-start.md, heading_offset: 1}
       - {file: content/utilitas/appendices/g-full-bibliography.md, heading_offset: 1}
-    outputs: {docx: {}, pdf: {}}
+    outputs: {docx: {}, pdf: {template: templates/book.tex}}
 
   venustas:
     # Venustas (Book III of the Vitruvian Trilogy): front matter, Parts One to Three (20 chapters),
@@ -473,7 +473,7 @@ documents:
       - {file: content/venustas/appendices/e-end-to-end-worked-example.md, heading_offset: 1}
       - {file: content/venustas/appendices/f-further-reading-where-to-start.md, heading_offset: 1}
       - {file: content/venustas/appendices/g-full-bibliography.md, heading_offset: 1}
-    outputs: {docx: {}, pdf: {}}
+    outputs: {docx: {}, pdf: {template: templates/book.tex}}
 
   ai-playbook:
     # Shared AI Engineering Playbook across Firmitas, Utilitas, and Venustas.

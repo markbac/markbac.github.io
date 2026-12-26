@@ -1,6 +1,9 @@
 ---
 title: Firmitas
 author: Mark Bacon
+book_title: Firmitas
+series: Book I of the Vitruvian Trilogy
+cover: images/front-cover.png
 ---
 
 # Firmitas
