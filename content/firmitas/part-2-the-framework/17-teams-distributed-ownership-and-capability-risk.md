@@ -12,7 +12,7 @@ Teams are socio-technical systems. Swap individuals inside a poorly bounded, cog
 
 ## Cognitive load, Conway's Law, and end-to-end ownership
 
-Melvin Conway observed in 1967 that organisations design systems mirroring their communication structures. Rather than fighting Conway's Law, Firmitas uses it as a primary design tool: align team boundaries directly with clean architectural seams so low-coupling subsystems are built by low-dependency teams.
+Melvin Conway observed in 1968 that organisations design systems mirroring their communication structures. Rather than fighting Conway's Law, Firmitas uses it as a primary design tool: align team boundaries directly with clean architectural seams so low-coupling subsystems are built by low-dependency teams.
 
 The governing constraint on team scope is **cognitive load** - the total mental effort required to hold a subsystem in mind, reason safely about changes, and diagnose faults:
 

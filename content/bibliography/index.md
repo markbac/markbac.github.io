@@ -188,9 +188,11 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 ## 5. Seminal papers and historical milestones
 
 - **Beck, K. et al.** (2001) *Manifesto for Agile Software Development*. Available at: https://agilemanifesto.org. `[I, II, III]`
+- **Besker, T., Martini, A. and Bosch, J.** (2018) 'Technical Debt Cripples Software Developer Productivity', *Proceedings of the 2018 International Conference on Technical Debt (TechDebt 2018)*, pp. 105–114. `[I]`
 - **Boehm, B.W.** (1988) 'A Spiral Model of Software Development and Enhancement', *IEEE Computer*, 21(5), pp. 61–72. `[I, II]`
 - **Brooks, F.P., Jr.** (1987) 'No Silver Bullet: Essence and Accidents of Software Engineering', *IEEE Computer*, 20(4), pp. 10–19. `[I, III]`
 - **Conway, M.E.** (1968) 'How Do Committees Invent?', *Datamation*, 14(4), pp. 28–31. `[I, III]`
+- **Cowan, N.** (2001) 'The Magical Number 4 in Short-Term Memory: A Reconsideration of Mental Storage Capacity', *Behavioral and Brain Sciences*, 24(1), pp. 87–114. `[III]`
 - **Cunningham, W.** (1992) 'The WyCash Portfolio Management System', *OOPSLA '92 Experience Report*, ACM SIGPLAN OOPS Messenger, 4(2), pp. 29–30. `[I, III]`
 - **Goodhart, C.A.E.** (1975) 'Problems of Monetary Management: The U.K. Experience', *Papers in Monetary Economics*, Vol. I. Sydney: Reserve Bank of Australia. `[I, II]`
 - **Graham, P.** (2009) 'Maker's Schedule, Manager's Schedule', *Paul Graham Essays*, July. Available at: https://paulgraham.com/makersschedule.html. `[III]`
@@ -198,6 +200,7 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50. `[III]`
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076. `[III]`
 - **Little, J.D.C.** (1961) 'A Proof for the Queuing Formula: L = lambda W', *Operations Research*, 9(3), pp. 383–387. `[I, II]`
+- **Mark, G., González, V.M. and Harris, J.** (2005) 'No Task Left Behind? Examining the Nature of Fragmented Work', *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI 2005)*, pp. 321–330. `[III]`
 - **Mars Climate Orbiter Mishap Investigation Board** (1999) *Phase I Report*. Washington, DC: NASA, 10 November. Available at: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf. `[III]`
 - **Menzies, T., Nichols, W., Shull, F. and Layman, L.** (2017) 'Are Delayed Issues Harder to Resolve? Revisiting Cost-to-Fix of Defects throughout the Lifecycle', *Empirical Software Engineering*, 22(4), pp. 1903–1935. `[I]`
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November. `[I, III]`

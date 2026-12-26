@@ -4,9 +4,9 @@ title: Introduction
 
 # Introduction
 
-Launching a successful Version 1.0 is less than thirty percent of an engineering system's life.
+Launching a successful Version 1.0 is the beginning of an engineering system's life, not the end of the work.
 
-Across connected infrastructure, industrial equipment, rail, defence, automotive, medical devices, and enterprise platforms, successful products live in the field for eight, twelve, or twenty years. Over that span, hardware components go obsolete, semiconductor revisions shift peripheral timing, regulations tighten, customer variants multiply, cyber threats evolve, and seventy percent of the original design team moves on to new roles.
+Across connected infrastructure, industrial equipment, rail, defence, automotive, medical devices, and enterprise platforms, successful products live in the field for eight, twelve, or twenty years. Over that span, hardware components go obsolete, semiconductor revisions shift peripheral timing, regulations tighten, customer variants multiply, cyber threats evolve, and most of the original design team may move on to new roles.
 
 How a system behaves in Year 5 is governed neither by schedule management (*Firmitas*) nor by business-case spreadsheets (*Utilitas*) alone. It is governed by *Venustas*: **whether the technical architecture and the socio-technical culture maintaining it were designed for human understanding, clean boundary evolution, and low day-to-day friction.**
 

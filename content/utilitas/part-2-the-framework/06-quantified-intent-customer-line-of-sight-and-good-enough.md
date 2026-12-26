@@ -52,16 +52,16 @@ span: Stop polishing | Faster saves no crew time | grey | 30
 | Value Attribute | Current Baseline | Minimum Floor (`Must-Meet`) | Target (`Goal`) | "Good Enough" Ceiling (`Stop Polishing`) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Depot node commissioning time** (gloved, wet conditions) | Manual wired rig: `18 mins` | `<= 90 seconds` per wagon (the window before shunting, Chapter 1) | `45 seconds` (NFC tap + auto-verify LED) | `< 30 seconds` (shunting crew walks for 40s between wagons anyway) |
-| **Unattended battery service life** (UK route duty cycle) | `14 months` on legacy trial | `>= 60 months` (matches 5-year bogie overhaul) | `72 months` (20% margin over overhaul) | `> 84 months` (wagon enters mandatory 5-year strip-down regardless) |
+| **Unattended battery service life** (UK route duty cycle) | `14 months` on legacy trial | `>= 60 months` (matches 5-year bogie overhaul) | `72 months` (20% margin over overhaul) | `> 84 months` (the battery is changed at the 60-month overhaul anyway, and two spare years cover a late one) |
 | **False critical alarm rate** per `1,000` wagon-days | `14.0` (muted by ops desk) | `<= 0.5` | `<= 0.1` | `< 0.02` (sensor replacement cost exceeds inspection cost below this) |
-| **Cloud fleet ingestion capacity** | `5,000` nodes | `40,000` nodes | `150,000` nodes | `> 250,000` nodes (exceeds total addressable regional fleet) |
+| **Cloud fleet ingestion capacity** | `5,000` nodes | `40,000` nodes | `100,000` nodes | `> 150,000` nodes (the whole addressable fleet, Chapter 1) |
 
 [[CAPTION:Table]] Quantifying operational intent from unacceptable floor to economic "good enough" ceiling.
 
 Look at how that single four-column table transforms both blind spots from Chapter 3 at once:
 
 - **It protects operational usefulness** by making a six-step `4-minute` touchscreen ritual fail the `<= 90 second` gloved depot floor on day one, and by tying battery life directly to the operator's `60-month` mechanical bogie overhaul cycle.
-- **It stops engineering perfectionism cold** by proving visibly that building a ten-million-node custom time-series database or ten-year exotic battery pack buys **zero** extra operational value once the `250,000`-node and `84-month` ceilings are cleared.
+- **It stops engineering perfectionism cold** by proving visibly that building a ten-million-node custom time-series database or ten-year exotic battery pack buys **zero** extra operational value once the `150,000`-node and `84-month` ceilings are cleared.
 
 ---
 

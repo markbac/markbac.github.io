@@ -14,13 +14,15 @@ In *Venustas*, designing a humane engineering environment is not a soft human-re
 
 ## Protecting deep uninterrupted work from meeting sprawl
 
-Software, firmware, electronics, and mechanical design operate on what Paul Graham termed the **maker's schedule**: a single twenty-minute interruption in the middle of tracing a subtle concurrency invariant or thermal-margin calculation does not cost twenty minutes; it collapses the working-memory model in the engineer's head and costs ninety minutes of re-immersion.
+Software, firmware, electronics, and mechanical design operate on what Paul Graham termed the **maker's schedule**: a single twenty-minute interruption in the middle of tracing a subtle concurrency invariant or thermal-margin calculation does not cost twenty minutes. It collapses the working-memory model in the engineer's head, and that takes time to rebuild.
 
-```chart type=bar title="What one interruption costs, in minutes" unit=" min" colours=#534AB7
+The work itself also waits. In one study that observed 24 information workers, interrupted work that was resumed the same day waited about 25 minutes on average, usually with two other tasks in between (Mark, González and Harris, 2005). That is only the time before people went back to it. Getting back into a hard problem comes on top.
+
+```chart type=bar title="A twenty-minute interruption, in minutes" unit=" min" colours=#534AB7
 The interruption itself | 20
-Getting back into the problem | 90
+Average wait before work resumes | 25
 ```
-[[CAPTION:Figure]] The meeting is the smaller part of the bill.
+[[CAPTION:Figure]] The interruption is less than half of the delay. The wait is an average from one study, and the twenty minutes is our example.
 
 Management's primary daily stewardship duty here is ruthless **barrier removal against calendar and notification fragmentation**:
 

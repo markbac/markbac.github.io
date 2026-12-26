@@ -12,7 +12,7 @@ What paralyses mature systems is almost never essential complexity. It is **acci
 
 ## Shallow modules and information leakage
 
-Good modular design shrinks the amount of detail an engineer must hold in human working memory at one time. Human working memory is stubbornly small: hold five or six interacting variables in your head and judgement stays sharp; force an engineer to track twenty-five coupled timing, register, and protocol rules across seven files simultaneously, and defects become mathematically inevitable.
+Good modular design shrinks the amount of detail an engineer must hold in human working memory at one time. Human working memory is stubbornly small. One influential review puts its limit at about four items (Cowan, 2001). Ask an engineer to track twenty-five coupled timing, register, and protocol rules across seven files at once, and mistakes become very likely, however capable the engineer.
 
 Modules fail to protect working memory when they are **shallow**:
 

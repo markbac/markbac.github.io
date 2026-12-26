@@ -42,7 +42,7 @@ Without further information, gambling blindly on Choice A to "save `£160,000` o
 
 Now ask the decisive Utilitas question: **what if we run a two-week accelerated thermal-shock and alkaline washdown chamber test on twenty rapid-machined/welded sample housings before ordering production tooling?**
 
-Suppose the lab test costs `£14,000` (including `0.5` weeks of schedule float consumed, priced at `£10k/wk CoD` = `£5,000`, so **`£19,000` total spike cost**) and reliably reveals whether the weld survives:
+Suppose the lab test costs `£14,000`, plus `0.5` weeks of schedule float priced at `£10k/wk CoD` = `£5,000` (**`£19,000` total spike cost**), and reliably reveals whether the weld survives:
 
 - **In the `70%` case where the weld passes accelerated life testing** (reducing residual failure probability from `30%` down to `2%`): we confidently select **Choice A**, incurring only `0.02 x -£950k = -£19,000` residual risk instead of `-£170,000` on Choice B.
 - **In the `30%` case where the weld cracks in the chamber:** we select **Choice B** (`-£170,000`) *before* shipping forty thousand defective units into customer plants.
