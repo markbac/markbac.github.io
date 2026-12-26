@@ -4,252 +4,132 @@ title: "Chapter 8: Cash Flows, Time Value, and Range-Based Proposals"
 
 # Chapter 8: Cash Flows, Time Value, and Range-Based Proposals
 
-Many capable engineers freeze or tune out when finance directors talk about discount rates, hurdle rates, and Net Present Value (NPV). As a result, technical leaders either retreat into pure technical arguments (*"we need to re-architect this for cleanliness"*) that lose in budget reviews, or hand over rough guesses that commercial teams paste into Chapter 4's four-decimal fiction spreadsheets.
+A new boiler costs £3,000 and saves £400 a year in gas. It takes seven and a half years to pay for itself. If you plan to move house in three, that matters more than how good the boiler is.
 
-You do not need an accounting qualification to govern engineering economics. You need the **minimum rigorous mechanics** of cash flows, time value, and uncertainty ranges - understood from first principles so you can run them on one page.
+You have just done the kind of sum that finance directors do. The proper version has only two more steps. You allow for the fact that money later is worth less than money now, and you admit that you are not sure of the numbers.
 
----
-
-## Cash flows: follow the actual movement of money
-
-Accrual accounting splits expenditure into capitalised depreciation, inventory adjustments, and departmental cost centres that often obscure reality. Engineering economics starts somewhere simpler and truer: **the net cash-flow stream** - actual pounds leaving and entering the organisation in each time period as a direct consequence of a decision.
-
-You do this at home. A new boiler costs £3,000 now and saves £400 a year in gas, so it takes seven and a half years to pay for itself. If you plan to move in three, that matters more than how good the boiler is.
-
-Every product or architectural investment has the same three phases:
-
-1. **Investment outflow (`Years 0 to 1`):** Engineering salaries/contractors (NRE), prototype spins, test jigs, enclosure tooling, and certification fees (`negative cash flow`).
-2. **Operating cash inflows and outflows (`Years 1 to N`):** Unit revenues or internal operational savings (`positive`), minus unit manufacturing BOM/test cost, cloud/cellular airtime, ongoing maintenance engineering, and field warranty replacements (`negative`).
-3. **End-of-life or transition cash flow (`Year N`):** Contractual decommissioning, WEEE/battery disposal, or migration cost (`usually negative`, occasionally salvage).
-
-Rule one of incremental cash-flow analysis is strict: **count only cash flows that change because of the decision from today forward.** Past R&D spend is sunk and never enters the table. Overhead allocations that remain identical whether you approve the project or not (such as the head-office lease) are excluded; real opportunity costs (such as pulling six embedded engineers off a revenue-generating product) *are* included.
+This chapter shows both steps. You need a calculator and one sheet of paper.
 
 ---
 
-## Why time changes the value of money
+## Step 1: follow the money
 
-A pound received four years from now is worth materially less than a pound in your hand today, even with zero inflation. If your organisation has `£1,000,000` today, it can deploy that capital into productive assets, earn a return `r` (its **minimum attractive rate of return** or **discount rate**, typically `10%` to `15%` per year in commercial technology businesses to reflect capital cost and business risk), and compound that return each year.
+Forget budgets and departments for a moment. Write down **what goes out, what comes in, and in which year**. This is called the cash flow.
 
-Running that compounding in reverse gives the **Present Value (`PV`)** of a net cash flow `CF_t` occurring `t` years from now at annual discount rate `r`:
+The hard part is knowing what to leave out. Ask of each amount, "Would this change if we decided not to go ahead?" If it would not, it does not belong on the page.
 
-$$\text{PV}(CF_t) = \frac{CF_t}{(1 + r)^t}$$
+| Amount | Count it? | Why |
+| :----------------------------------------- | :------- | :--------------------------------------- |
+| What you will spend from today | Yes | You could still decide not to |
+| What you have spent already | No | It has gone, whatever you decide |
+| Rent that you pay either way | No | It is the same in both cases |
+| People who would leave other useful work | Yes | That other work will not get done |
+| Clearing up at the end | Yes | It is easy to forget, and it always comes |
 
-Summing present values from today (`t = 0`) through the lifecycle horizon `N` gives **Net Present Value (`NPV`)**:
+[[CAPTION:Table]] What belongs in the sum.
 
-$$\text{NPV} = \sum_{t=0}^{N} \frac{CF_t}{(1 + r)^t}$$
-
-At a `12%` annual discount rate, the discount multipliers for years `0` through `6` fit on the back of an index card:
-
-| Year (`t`) | `0` (Now) | `1` | `2` | `3` | `4` | `5` | `6` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Discount factor at `r = 12%`** | `1.00` | `0.89` | `0.80` | `0.71` | `0.64` | `0.57` | `0.51` |
-
-[[CAPTION:Table]] Present-value multipliers at a 12% annual discount rate.
-
-Look at two immediate engineering consequences hidden inside those seven numbers:
-
-1. **Schedule delay hurts twice.** Slipping launch by twelve months pushes every positive revenue year one column to the right (cutting present value by `~11%` automatically at `12%` discount), *and* usually burns twelve extra months of `t = 0 / 1` engineering outflow at `1.00x` full weight, *and* shortens total market life before obsolescence.
-2. **Multi-year operational savings are still huge.** Even discounted at `12%`, a `£200,000` annual saving in warranty truck-rolls or cloud compute across Years 1 to 6 sums to `£200k x (0.89 + 0.80 + 0.71 + 0.64 + 0.57 + 0.51) = £824,000` in present value today. Spending `£120,000` of upfront Phase 1 engineering (`t = 0`) to prevent a `£200,000/year` operational bleed yields a net present gain of **`+£704,000`**. That single calculation wins boardroom arguments that purely technical pleas lose every week.
+The second row is the difficult one. "We have already spent so much" feels like a reason to go on. It is only a reason to feel sad.
 
 ---
 
-## Replacing point theatre with range-based proposals
+## Step 2: money later is worth less
 
-Because engineering duration, fleet sales volume, and field fault rates are uncertain before build, Utilitas **forbids single-point NPV approval**. Every significant product or architectural business case is presented as a **Three-Scenario Range Table** paired with **Breakeven Bounds**:
+Would you rather have £100 today, or £100 in four years? Nearly everyone says today, and they are right. You could use the money in the meantime. And the person who promised it might not be there.
 
-| Metric (`12%` Discount, 5-Year Uniform Shipments) | Downside Scenario | Base Case | Upside Scenario |
-| :--- | :--- | :--- | :--- |
-| **Upfront NRE & Certification (`Year 0`)** | `-£880k` (52 wks) | `-£700k` (44 wks) | `-£620k` (40 wks) |
-| **5-Year Shipped Volume (`Y1–Y5` uniform)** | `18,000` units (`3,600/yr`) | `38,000` units (`7,600/yr`) | `65,000` units (`13,000/yr`) |
-| **Net Unit Margin (ASP minus BOM & test)** | `£56` / unit (`£96 - £40`) | `£64` / unit (`£102 - £38`) | `£68` / unit (`£105 - £37`) |
-| **Annual Support, Cloud & Warranty Op-Ex** | `-£135k` / yr (`2.5%` fault) | `-£115k` / yr (`0.8%` fault) | `-£125k` / yr (`0.4%` fault) |
-| **End-of-Life Disposal Reserve (`Year 5`)** | `-£30k` | `-£55k` | `-£85k` |
-| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** |
-| **Discounted Payback Period** | Not reached in 5 yrs | **Year 2.3** | **Year 0.9** |
+Businesses put a number on that preference and call it the **discount rate**. Many use something between 10% and 15% a year. This book uses 12%.
 
-[[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre (exact `12%` discounting, rounded to nearest `£1k`; full eight-bucket breakdown in Appendix C).
-
-The Base Case breaks down as follows.
-
-```chart type=waterfall title="Base case: from revenue to NPV (present value at 12%)" unit="k" height=360
-Revenue | =2794
-NRE | -580
-Tooling and cert | -120
-BOM and assembly | -1027
-Factory test | -14
-Comms and cloud | -162
-Field support | -90
-Sustaining | -162
-Disposal | -31
-NPV | =608
+```chart type=bar title="What a promise of £100 is worth today, at 12% a year" unit="" height=260
+Now | 100
+In 1 year | 89
+In 2 years | 80
+In 3 years | 71
+In 4 years | 64
+In 5 years | 57
+In 6 years | 51
 ```
-[[CAPTION:Figure]] Where the Base Case money goes, in £k of present value (rows from Appendix C). Bill of materials costs more than everything spent before launch.
+[[CAPTION:Figure]] What a promise of £100 is worth today, at 12% a year. After six years it is worth about half.
 
-**These columns are scenarios, not percentiles.** The downside column sets every input to its pessimistic value at once, and the upside column does the reverse. Suppose each input is a one-in-ten bad outcome and the inputs are independent. Three of them landing together is then a one-in-a-thousand event, so calling the combined result a `P10` NPV would badly overstate its likelihood. Real inputs are partly correlated, so the true odds lie somewhere in between. Use the scenarios to see how far the outcome can move and why. If the committee needs a genuine `P10 / P50 / P90` NPV, run a Monte Carlo simulation over the input ranges and state the correlations you assumed.
-
-To verify the Base Case line by hand, lay out the annual net cash flows across Years `0` through `5`: each year ships `7,600` units at `£64` net margin (`+£486.4k`) minus `£115.0k` annual Op-Ex = **`+£371.4k/year`**, with `-£55.0k` disposal in Year `5` (`+£316.4k`):
-
-| Base Case Cash Flow (`£k`) | `Year 0` | `Year 1` | `Year 2` | `Year 3` | `Year 4` | `Year 5` | **Total / NPV** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Undiscounted Net Cash Flow** | `-700.0` | `+371.4` | `+371.4` | `+371.4` | `+371.4` | `+316.4` | `+1,102.0` |
-| **Discount Factor (`r = 12%`)** | `1.000` | `0.893` | `0.797` | `0.712` | `0.636` | `0.567` | — |
-| **Present Value (`PV`)** | `-700.0` | `+331.6` | `+296.1` | `+264.4` | `+236.0` | `+179.5` | **`+607.6`** |
-| **Cumulative Discounted Cash Flow** | `-700.0` | `-368.4` | `-72.3` | `+192.0` | `+428.1` | `+607.6` | **Payback: Yr 2.3** |
-
-[[CAPTION:Table]] Year-by-year Base Case discounted cash-flow verification (`NPV ≈ +£608k`).
-
-Read what that compact pair of tables tells an investment committee in sixty seconds that a single cell reading `NPV = £607,614.28` completely conceals:
-
-- **The base case is solidly profitable (`+£608k`),** clearing the `12%` hurdle rate comfortably and reaching discounted payback in **Year 2.3**.
-- **Downside exposure is severe (`-£657k` if everything goes wrong together),** driven primarily by whether 5-year volume drops below the **Base Case breakeven threshold of `~24,800` units**. Unit margin and upfront NRE matter next. The direct cost of a `2.5%` fault rate is only about `£72k` of NPV, but a product that fails in the field also loses orders, which is how reliability reaches the number that matters.
-- **Governance action becomes crystal clear:** Before committing `£700k`, spend `£25k` validating customer pilot orders above `25,000` units and protecting environmental/battery reliability in Phase 1 so the `2.5%` fault tail is engineered out early.
+To use the chart, multiply each year's money by the figure for that year, and then divide by a hundred. Add up all the years and take away what you spend at the start. The answer is the **net present value**. If it is above zero, the plan does better than the 12% that you asked for.
 
 ---
 
-## Sensitivity ordering: find the two numbers that matter
+## An example: the bakery van
 
-Never waste days arguing over a `±15%` uncertainty in cloud storage fees if cloud storage represents two percent of lifecycle cash flow. Run a quick **one-at-a-time sensitivity swing** across your four or five uncertain inputs (swinging each from its `P10` to `P90` bound while holding others at `P50`).
+This example is invented.
 
-```vega-lite
-{
- "width": 520,
- "height": 190,
- "data": {
-  "values": [
-   {
-    "input": "Shipped volume (18,000 to 65,000)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": -315
-   },
-   {
-    "input": "Shipped volume (18,000 to 65,000)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 1853
-   },
-   {
-    "input": "Net unit margin (£56 to £68)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": 388
-   },
-   {
-    "input": "Net unit margin (£56 to £68)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 717
-   },
-   {
-    "input": "Upfront NRE (£880k to £620k)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": 428
-   },
-   {
-    "input": "Upfront NRE (£880k to £620k)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 688
-   },
-   {
-    "input": "Annual op-ex (£135k to £115k)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": 536
-   },
-   {
-    "input": "Annual op-ex (£135k to £115k)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 608
-   }
-  ]
- },
- "layer": [
-  {
-   "mark": {
-    "type": "bar",
-    "height": 26
-   },
-   "encoding": {
-    "y": {
-     "field": "input",
-     "type": "nominal",
-     "sort": [
-      "Shipped volume (18,000 to 65,000)",
-      "Net unit margin (£56 to £68)",
-      "Upfront NRE (£880k to £620k)",
-      "Annual op-ex (£135k to £115k)"
-     ],
-     "title": null,
-     "axis": {
-      "labelLimit": 320
-     }
-    },
-    "x": {
-     "field": "from",
-     "type": "quantitative",
-     "title": "NPV (£k), all other inputs at Base Case",
-     "scale": {
-      "domain": [
-       -500,
-       2000
-      ]
-     }
-    },
-    "x2": {
-     "field": "to"
-    },
-    "color": {
-     "field": "side",
-     "type": "nominal",
-     "title": null,
-     "scale": {
-      "domain": [
-       "Pessimistic",
-       "Optimistic"
-      ],
-      "range": [
-       "#BA7517",
-       "#0F6E56"
-      ]
-     },
-     "legend": {
-      "orient": "top"
-     }
-    }
-   }
-  },
-  {
-   "mark": {
-    "type": "rule",
-    "strokeWidth": 2
-   },
-   "encoding": {
-    "x": {
-     "datum": 608
-    }
-   }
-  },
-  {
-   "mark": {
-    "type": "rule",
-    "strokeDash": [
-     5,
-     4
-    ],
-    "color": "#A32D2D"
-   },
-   "encoding": {
-    "x": {
-     "datum": 0
-    }
-   }
-  }
- ]
-}
+A bakery is thinking about delivering. A van costs £20,000 and should last five years. The owner expects eight orders a day, 250 days a year, and £4.50 left from each order after paying for the ingredients. The van costs £3,000 a year to run.
+
+That leaves £6,000 a year. Over five years it comes to £30,000, for a van that cost £20,000. It looks like a clear gain of £10,000.
+
+Now allow for time. Those five payments of £6,000 are worth about £21,600 today. **The gain is not £10,000. It is about £1,600.** The van is still worth having, but only just.
+
+---
+
+## Step 3: say how sure you are
+
+The owner does not know that there will be eight orders a day. Nobody does. So work it out three times: a poor result, a likely one, and a good one.
+
+```chart type=bar title="What the van is worth today, in £" unit="" height=240
+5 orders a day | -10500
+8 orders a day | 1600
+11 orders a day | 13800
 ```
-[[CAPTION:Figure]] One-at-a-time sensitivity for the proposal above. The solid line is the Base Case NPV (`+£608k`) and the dashed line is zero. Volume is the only single input that takes the NPV below zero.
+[[CAPTION:Figure]] What the van is worth in today's money, in pounds. A single figure of £1,600 would have hidden the other two.
 
-In almost every physical-digital engineering decision, two variables dominate ninety percent of the NPV swing - typically **time to market / adoption volume** and **field failure / unit margin**, not minor variations in developer tool licences. Directing early engineering spikes and management attention onto those top two sensitivity drivers is the essence of capital discipline.
+Next, turn the question round. How many orders does the van need to pay for itself? The answer is between seven and eight a day. This is called the **break-even point**, and it is often the most useful number on the page. People may not know whether to trust "£1,600". They can tell you whether eight orders a day sounds likely.
+
+---
+
+## Step 4: find the guess that matters
+
+The plan rests on four guesses. They do not matter equally. Move each one from its poor value to its good value, leave the others alone, and see how far the answer moves.
+
+```chart type=bar title="How far each guess moves the answer, in £" unit="" height=260
+Orders a day (5 to 11) | 24300
+Money left from each order (£4.20 to £4.80) | 4300
+Running cost (£3,500 to £2,500) | 3600
+Price of the van (£22,000 to £19,000) | 3000
+```
+[[CAPTION:Figure]] How far each guess moves the answer, in pounds. One matters far more than the other three.
+
+The owner had planned to spend the week haggling over the van. The chart suggests something better. Hire a van for a month, take orders, and count them.
+
+This happens in most plans. One or two guesses decide the result, and the discussion is often about the others. **Spend your effort on the longest bar.** Chapter 12 shows how to work out what a test like that is worth.
+
+---
+
+## What to put on the page
+
+```steps cols=4
+Three results | Poor, likely and good, side by side | blue
+The break-even point | What has to be true for this to pay | blue
+The biggest guess | The one that could sink the plan | amber
+What you will do about it | How you will find out, before you spend the rest | green
+```
+[[CAPTION:Figure]] A proposal that can be trusted fits on one page.
+
+Two cautions. Do not call the poor result "the worst case", because something worse can always happen. And remember that everything going wrong at once is unlikely. If you change every guess to its poor value together, you see how bad it could be. You do not see how bad it will probably be.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A company wants to build a sensor. It will cost £700,000 before the first one is sold. The likely result is a gain of £608,000 in today's money, over five years. The poor result is a loss of £657,000. The good one is a gain of just over £2 million.
+
+A board that saw only the first figure would say yes and move on. This board sees all three, and asks what drives them. The answer is how many are sold. The likely plan has 38,000. The break-even point is about 24,800.
+
+So the board does not approve £700,000. It approves £25,000, to find out whether customers will commit to more than 25,000. That is a much easier decision, and a much better one.
+
+[Appendix C](../appendices/c-utilitas-instruments-and-worksheets.md) has the full working for this example, with the formula and a worksheet to copy.
+
+---
+
+## Try it on your own work
+
+1. Take one plan that you are part of. What goes out, what comes in, and when?
+2. Is anybody using money that has already gone as a reason to continue?
+3. What has to be true for the plan to pay for itself?
+4. Which single guess could sink it?
+5. What could you do this month to find out about that one?

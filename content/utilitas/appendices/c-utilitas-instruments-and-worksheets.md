@@ -86,6 +86,199 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 2. **[Driver 2, e.g. Operator pilot conversion]:** Validate via [paid Stage 1 pilot commitment].
 ```
 
+### Worked example: the sensor in Chapter 8
+
+This is the full working for the invented sensor. The figures in the worksheet above are for the same product.
+
+**The formula.** A cash flow `CF` that arrives in year `t` is worth less today. At a discount rate `r`, the net present value (`NPV`) is the sum over all years:
+
+$$\text{NPV} = \sum_{t=0}^{N} \frac{CF_t}{(1 + r)^t}$$
+
+**Three scenarios.** Each column changes every input at once. They are not percentiles. If you need a true P10, P50 and P90, run a simulation over the input ranges, and state which inputs you assumed move together.
+
+| Metric (`12%` Discount, 5-Year Uniform Shipments) | Downside Scenario | Base Case | Upside Scenario |
+| :--- | :--- | :--- | :--- |
+| **Upfront NRE & Certification (`Year 0`)** | `-£880k` (52 wks) | `-£700k` (44 wks) | `-£620k` (40 wks) |
+| **5-Year Shipped Volume (`Y1–Y5` uniform)** | `18,000` units (`3,600/yr`) | `38,000` units (`7,600/yr`) | `65,000` units (`13,000/yr`) |
+| **Net Unit Margin (ASP minus BOM & test)** | `£56` / unit (`£96 - £40`) | `£64` / unit (`£102 - £38`) | `£68` / unit (`£105 - £37`) |
+| **Annual Support, Cloud & Warranty Op-Ex** | `-£135k` / yr (`2.5%` fault) | `-£115k` / yr (`0.8%` fault) | `-£125k` / yr (`0.4%` fault) |
+| **End-of-Life Disposal Reserve (`Year 5`)** | `-£30k` | `-£55k` | `-£85k` |
+| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** |
+| **Discounted Payback Period** | Not reached in 5 yrs | **Year 2.3** | **Year 0.9** |
+
+[[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre (exact `12%` discounting, rounded to nearest `£1k`; full breakdown in the worksheet above).
+
+The break-even volume in the Base Case is about 24,800 units.
+
+```chart type=waterfall title="Base case: from revenue to NPV (present value at 12%)" unit="k" height=360
+Revenue | =2794
+NRE | -580
+Tooling and cert | -120
+BOM and assembly | -1027
+Factory test | -14
+Comms and cloud | -162
+Field support | -90
+Sustaining | -162
+Disposal | -31
+NPV | =608
+```
+[[CAPTION:Figure]] Where the Base Case money goes, in £k of present value (rows from the worksheet above). Bill of materials costs more than everything spent before launch.
+
+The next table checks the Base Case by hand. Each year ships 7,600 units at £64 (£486.4k), less £115k of running cost, which leaves £371.4k. Year 5 also pays £55k for disposal.
+
+| Base Case Cash Flow (`£k`) | `Year 0` | `Year 1` | `Year 2` | `Year 3` | `Year 4` | `Year 5` | **Total / NPV** |
+| :---------------------- | :-------: | :-------: | :-------: | :-------: | :-------: | :-------: | :---------: |
+| **Undiscounted Net Cash Flow** | `-700.0` | `+371.4` | `+371.4` | `+371.4` | `+371.4` | `+316.4` | `+1,102.0` |
+| **Discount Factor (`r = 12%`)** | `1.000` | `0.893` | `0.797` | `0.712` | `0.636` | `0.567` | — |
+| **Present Value (`PV`)** | `-700.0` | `+331.6` | `+296.1` | `+264.4` | `+236.0` | `+179.5` | **`+607.6`** |
+| **Cumulative Discounted Cash Flow** | `-700.0` | `-368.4` | `-72.3` | `+192.0` | `+428.1` | `+607.6` | **Payback: Yr 2.3** |
+
+[[CAPTION:Table]] Year-by-year Base Case discounted cash-flow verification (`NPV ≈ +£608k`).
+
+Last, change one input at a time and hold the others at the Base Case.
+
+```vega-lite
+{
+ "width": 520,
+ "height": 190,
+ "data": {
+  "values": [
+   {
+    "input": "Shipped volume (18,000 to 65,000)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": -315
+   },
+   {
+    "input": "Shipped volume (18,000 to 65,000)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 1853
+   },
+   {
+    "input": "Net unit margin (£56 to £68)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": 388
+   },
+   {
+    "input": "Net unit margin (£56 to £68)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 717
+   },
+   {
+    "input": "Upfront NRE (£880k to £620k)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": 428
+   },
+   {
+    "input": "Upfront NRE (£880k to £620k)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 688
+   },
+   {
+    "input": "Annual op-ex (£135k to £115k)",
+    "side": "Pessimistic",
+    "from": 608,
+    "to": 536
+   },
+   {
+    "input": "Annual op-ex (£135k to £115k)",
+    "side": "Optimistic",
+    "from": 608,
+    "to": 608
+   }
+  ]
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "height": 26
+   },
+   "encoding": {
+    "y": {
+     "field": "input",
+     "type": "nominal",
+     "sort": [
+      "Shipped volume (18,000 to 65,000)",
+      "Net unit margin (£56 to £68)",
+      "Upfront NRE (£880k to £620k)",
+      "Annual op-ex (£135k to £115k)"
+     ],
+     "title": null,
+     "axis": {
+      "labelLimit": 320
+     }
+    },
+    "x": {
+     "field": "from",
+     "type": "quantitative",
+     "title": "NPV (£k), all other inputs at Base Case",
+     "scale": {
+      "domain": [
+       -500,
+       2000
+      ]
+     }
+    },
+    "x2": {
+     "field": "to"
+    },
+    "color": {
+     "field": "side",
+     "type": "nominal",
+     "title": null,
+     "scale": {
+      "domain": [
+       "Pessimistic",
+       "Optimistic"
+      ],
+      "range": [
+       "#BA7517",
+       "#0F6E56"
+      ]
+     },
+     "legend": {
+      "orient": "top"
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "datum": 608
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "strokeDash": [
+     5,
+     4
+    ],
+    "color": "#A32D2D"
+   },
+   "encoding": {
+    "x": {
+     "datum": 0
+    }
+   }
+  }
+ ]
+}
+```
+[[CAPTION:Figure]] One-at-a-time sensitivity for the proposal above. The solid line is the Base Case NPV (`+£608k`) and the dashed line is zero. Volume is the only single input that takes the NPV below zero.
+
 ---
 
 ## 4. Fitness-gated Reuse -> Rework -> Buy -> Build canvas
@@ -206,6 +399,22 @@ These nine plain-text Markdown worksheets put the Part Two and Part Three instru
 - **Estimated Net EVI Gain:** [+£86.7k (> 4.5x spike cost); approve if EVI > 2x spike cost]
 - **Residual Imperfect-Test Caveat:** [False-pass / false-fail limits of the accelerated test]
 ```
+
+### Worked example: the glued case in Chapter 12
+
+Costs are relative to a glued case that never fails.
+
+| Choice | Working | Expected cost |
+| :----------------- | :------------------------------------------------------ | ----------: |
+| Glue, no test | 0.30 × £950,000 | £285,000 |
+| Bolts, no test | £120,000 parts + £40,000 tooling + £10,000 remaining risk | £170,000 |
+| Test, then choose | £19,000 test + 0.70 × £19,000 + 0.30 × £170,000 | £83,300 |
+
+[[CAPTION:Table]] The three choices. The test is worth £170,000 − £83,300 = £86,700.
+
+- **The test:** £14,000 for the laboratory and samples, plus half a week of delay at £10,000 a week.
+- **The £19,000 in the middle term** is a different figure that happens to be the same. It is the risk left after a pass: 2% of £950,000.
+- **If the test is weak,** use a larger remaining risk. Suppose that 15% of the cases that pass still fail in use. The middle term becomes 0.70 × £142,500, and the total rises to £169,750. The test is then worth almost nothing.
 
 ---
 
