@@ -88,7 +88,6 @@ We have tested it on small changes with Claude Sonnet, and only lightly since we
 
 ## Where it comes from
 
-- [Governance and accountability rules](../index.md#3-governance-and-accountability-rules-firmitas-pillar)
-- [Architectural craft and comprehension gates](../index.md#5-architectural-craft-and-comprehension-gates-venustas-pillar)
-- [Pull request gate](../index.md#6-copy-ready-ai-pull-request-and-governance-gate)
+- [The playbook's four steps](../index.md#four-steps)
+- [The playbook's checklist](../index.md#a-checklist-to-copy)
 - [Firmitas, Chapter 18: Commercial Context, AI, and Human Accountability](../../firmitas/part-2-the-framework/18-commercial-context-ai-and-human-accountability.md)

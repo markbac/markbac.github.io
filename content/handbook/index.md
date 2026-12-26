@@ -1,9 +1,17 @@
 ---
 title: Architecture Handbook
 author: Mark Bacon
+book_title: Architecture Handbook
+series: Systems and software architecture
+cover: images/front-cover.jpg
+rear_cover: images/rear-cover.jpg
 ---
 
 # Architecture Handbook
+
+**From the smallest chip to the cloud**
+
+![The front cover of the Architecture Handbook](images/front-cover.jpg){ width="35%" } ![The rear cover of the Architecture Handbook](images/rear-cover.jpg){ width="35%" }
 
 This handbook is for people who design connected systems: architects, technical leads, and the engineers who build what gets designed. It follows a product all the way through, from the small computer inside a sensor to the services in the cloud.
 
