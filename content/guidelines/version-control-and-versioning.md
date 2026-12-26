@@ -68,6 +68,24 @@ ADR: ADR-0023
 Assisted-by: example-agent
 ```
 
+## Scopes
+
+A scope names a stable area of the product, so that you can filter the history by it. Keep the list in a scope file next to CODEOWNERS, and map each scope to a component. For firmware, common scopes are `boot`, `drivers`, `power`, `modem`, `security`, `storage`, `config`, `diagnostics`, `ota` and `test`.
+
+A scope is never a file name, a function name or a ticket ID. `fix(modem)` is right. `fix(main.c)` and `feat(PROJ-123)` are wrong. Ticket IDs belong in the `Refs:` footer.
+
+## What counts as breaking
+
+A change is breaking when something outside it relies on the old behaviour. Look for these:
+
+- a wire protocol or packet format
+- a stored data format, or the flash layout
+- the bootloader contract
+- a configuration schema or a public API
+- any other behaviour that another system depends on.
+
+If in doubt, mark it as breaking. Say in the footer what the consumer has to do.
+
 ## Semantic versioning for firmware
 
 | Level | Increment when |
@@ -78,6 +96,21 @@ Assisted-by: example-agent
 
 Hardware revision compatibility is recorded in the compatibility matrix ([EG-021](release-update-and-production.md)) and not encoded in the version number.
 
+## Choosing a branching model
+
+Trunk-based development is the default, because it finds clashes early and avoids long branches that are expensive to merge. It needs a fast pipeline that people trust. Work that takes longer than a few days goes behind a feature flag. If you support several versions in the field, add `release/X.Y` maintenance branches (VCS-13).
+
+Avoid one branch for each developer or component, because nobody then sees the whole system working together. [Branching strategies](../guides/git/02-branching-strategies.md) compares the other models.
+
+## Code held in other repositories
+
+Pin third-party code, such as an RTOS or a vendor SDK, to an exact version ([EG-011](technology-and-third-party.md)). Use a package manager where there is one. Otherwise choose between these:
+
+- **A submodule** pins one commit and keeps the code visibly separate. See [how submodules work](../guides/git/01-how-git-works.md#submodules-nesting-repositories).
+- **A subtree** copies the code in, so that a plain clone builds.
+
+Record the choice in an ADR. Update each dependency in a pull request of its own.
+
 ## From commit to release
 
 ```mermaid
@@ -87,6 +120,26 @@ flowchart LR
   C --> D[Signed tag]
   D --> E[Release build and evidence]
   E --> F[Artefacts and release notes]
+```
+
+## Commit template
+
+Save this as `.gitmessage`, and run `git config commit.template .gitmessage`. The editor then opens with the reminders in place. The commit-msg hook in the [templates section](../templates/pull-request-and-commits.md) checks the first line.
+
+```text
+# <type>(<scope>): <summary, imperative, under 72 characters, no full stop>
+#
+# Types: feat fix perf refactor docs test build ci chore revert
+# Add ! after the scope for a breaking change.
+# Scope: a stable area from the scope file, never a file name or ticket ID.
+
+# Body: why the change was needed and what behaviour changed.
+
+# Footers:
+# Refs: REQ-..., PROJ-...
+# ADR: ADR-....
+# BREAKING CHANGE: what breaks and what the consumer must do
+# Assisted-by: <tool>
 ```
 
 ## Compliance
