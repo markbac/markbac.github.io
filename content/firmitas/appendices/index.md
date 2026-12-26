@@ -10,7 +10,7 @@ These seven appendices provide the standalone reference instruments, operating p
 - **[Appendix B: Glossary of Terms](b-glossary-of-terms.md)** - Normative definitions of key engineering, governance, and systems terms as used throughout this book.
 - **[Appendix C: Firmitas Instruments and Templates](c-firmitas-instruments-and-templates.md)** - Plain-text Markdown templates for conditional three-point estimates, risk and issue registers, phase gate records, architecture decision records, interface control documents, technical debt records, and the 26-question Delivery Diagnostic.
 - **[Appendix D: Operating Profiles and Regulatory Assurance](d-operating-profiles-and-regulatory-assurance.md)** - Guidance on tailoring Firmitas across minimal, balanced, and regulated operating contexts, mapped by intent to major quality, functional safety, and cybersecurity standards.
-- **[Appendix E: End-to-End Worked Example](e-end-to-end-worked-example.md)** - A multi-disciplinary rail-corridor telemetry programme traced from pre-bid spike through Foundation, Development Core, Validation, and field operation.
+- **[Appendix E: End-to-End Worked Example](e-end-to-end-worked-example.md)** - A programme like Chapter 1's that went well: how it was promised, planned, surprised three times and delivered.
 - **[Appendix F: Further Reading: Where to Start](f-further-reading-where-to-start.md)** - An opinionated practitioner guide to the essential books behind Firmitas, grouped by problem domain with advice on what to read first.
 - **[Appendix G: Full Bibliography](g-full-bibliography.md)** - The complete alphabetical reference list of books, seminal papers, and engineering standards informing this volume.
 
