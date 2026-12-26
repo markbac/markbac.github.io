@@ -1,12 +1,13 @@
 """Tests for skills.py. Run them with: python -m unittest discover -s tools"""
 
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from skills import build_zips, check_changes, check_links, check_skills
+from skills import build_zips, changed_files, check_changes, check_links, check_skills
 
 RULES = "## Rules\n\n1. Answer first.\n2. Never invent facts.\n"
 SKILL = "plugins/vitruvian/skills/demo/SKILL.md"
@@ -124,6 +125,48 @@ class SkillsTest(unittest.TestCase):
         self.assertEqual(self.levels({"content/source.md"}, "0.1.0"), ["warning"])
         self.assertEqual(self.levels({"content/source.md", SKILL}, "0.0.9"), [])
         self.assertEqual(self.levels({"site/docs/blog/posts/x.md"}, "0.1.0"), [])
+
+    def test_lower_version_and_licence_change(self):
+        self.assertEqual(self.levels({SKILL}, "0.2.0"), ["error"])
+        self.assertEqual(self.levels({SKILL}, "0.0.10"), [])
+        self.assertEqual(self.levels({"plugins/vitruvian/LICENSE"}, "0.1.0"), ["error"])
+
+    def test_folder_without_a_skill_file(self):
+        self.write("plugins/vitruvian/skills/half/notes.md", "Notes\n")
+        self.assert_one_error("SKILL.md")
+
+    def test_source_entry_without_a_skill(self):
+        self.write("plugins/vitruvian/sources.yml", "demo:\n  - content/source.md\ngone:\n  - content/source.md\n")
+        self.assert_one_error("gone")
+
+    def test_empty_shared_rules(self):
+        self.write("plugins/vitruvian/shared-rules.md", "\n")
+        self.assert_one_error("empty")
+
+    def test_missing_file_beside_the_skill(self):
+        self.write(SKILL, skill_text(body="Read [this](stakes.md), and [the site](https://example.com/x.md)."))
+        self.assert_one_error("stakes.md")
+
+    def test_link_followed_by_punctuation(self):
+        self.write(SKILL, skill_text(body="See **https://markbac.github.io/a/b/**, or https://markbac.github.io/a/b/; both work."))
+        self.assertEqual(check_links(self.root, self.site), [])
+
+    def test_changed_files_sees_moves_and_accents(self):
+        def git(*args):
+            subprocess.run(["git", "-C", str(self.root), "-c", "user.name=T", "-c", "user.email=t@example.com",
+                            "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+        self.write("plugins/vitruvian/skills/demo/references/moved.md", "Some text to move.\n" * 5)
+        git("init", "-b", "main")
+        git("add", "-A")
+        git("commit", "-m", "one")
+        git("switch", "-c", "work")
+        git("mv", "plugins/vitruvian/skills/demo/references/moved.md", "content/moved.md")
+        self.write("plugins/vitruvian/skills/demo/references/caf\u00e9.md", "New\n")
+        git("add", "-A")
+        git("commit", "-m", "two")
+        self.assertEqual(changed_files(self.root, "main"), {
+            "plugins/vitruvian/skills/demo/references/moved.md", "content/moved.md",
+            "plugins/vitruvian/skills/demo/references/caf\u00e9.md"})
 
     def test_zip(self):
         self.write("plugins/vitruvian/skills/demo/references/more.md", "More\n")

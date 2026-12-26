@@ -62,6 +62,14 @@ def check_skills(root: Path) -> list[Problem]:
     problems = []
     rules = read(root / PLUGIN / "shared-rules.md").strip()
     sources = load_sources(root)
+    if not rules:
+        problems.append(Problem("error", f"{PLUGIN}/shared-rules.md", "the shared rules are empty"))
+    names = {folder.name for folder in folders}
+    for folder in sorted((root / PLUGIN / "skills").iterdir()):
+        if folder.is_dir() and folder.name not in names:
+            problems.append(Problem("error", f"{PLUGIN}/skills/{folder.name}", "this folder has no SKILL.md"))
+    for name in sorted(set(sources) - names):
+        problems.append(Problem("error", f"{PLUGIN}/sources.yml", f"{name} is listed, but there is no such skill"))
     for folder in folders:
         name = folder.name
         path = f"{PLUGIN}/skills/{name}/SKILL.md"
@@ -86,7 +94,9 @@ def check_skills(root: Path) -> list[Problem]:
             error("keep SKILL.md under 200 lines, and move detail to references/")
         if rules not in text:
             error(f"the shared rules differ from {PLUGIN}/shared-rules.md")
-        for link in sorted(set(re.findall(r"references/[\w./-]*\w", text))):
+        links = set(re.findall(r"references/[\w./-]*\w", text))
+        links |= {link for link in re.findall(r"\]\(([^)\s#]+)", text) if "://" not in link}
+        for link in sorted(links):
             if not (folder / link).is_file():
                 error(f"{link} does not exist")
         if not sources.get(name):
@@ -106,19 +116,26 @@ def check_links(root: Path, site: Path) -> list[Problem]:
     files += sorted((root / PAGES).glob("*.md"))
     for file in files:
         for url in sorted(set(re.findall(re.escape(SITE_URL) + r"[^\s)>\]\"'`]*", read(file)))):
-            page = site / unquote(urlsplit(url).path).strip("/.")
+            url = url.rstrip(".,;:!?*_")
+            page = site / unquote(urlsplit(url).path).strip("/")
             if not (page.is_file() or (page / "index.html").is_file()):
                 where = file.relative_to(root).as_posix()
                 problems.append(Problem("error", where, f"{url} is not on the site"))
     return problems
 
 
+def version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
 def check_changes(root: Path, changed: set[str], base_version: str | None) -> list[Problem]:
     """What a pull request that changed these files still needs."""
     problems = []
     version = json.loads(read(root / MANIFEST))["version"]
-    if version == base_version and any(p.startswith(f"{PLUGIN}/skills/") for p in changed):
-        problems.append(Problem("error", MANIFEST, f"a skill changed, so {version} needs a new version"))
+    shipped = any(p.startswith(f"{PLUGIN}/skills/") or p == f"{PLUGIN}/LICENSE" for p in changed)
+    if shipped and base_version is not None and version_key(version) <= version_key(base_version):
+        message = f"a skill changed, so the version must be higher than {base_version}, not {version}"
+        problems.append(Problem("error", MANIFEST, message))
     for name, paths in load_sources(root).items():
         if any(p.startswith(f"{PLUGIN}/skills/{name}/") for p in changed):
             continue
@@ -149,13 +166,19 @@ def git(root: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, encoding="utf-8")
 
 
-def compare_with(root: Path, ref: str) -> list[Problem]:
-    diff = git(root, "diff", "--name-only", f"{ref}...HEAD")
+def changed_files(root: Path, ref: str) -> set[str]:
+    """Every path the branch touched since it left ref, with both ends of a move and names as they are."""
+    diff = git(root, "diff", "--name-only", "--no-renames", "-z", f"{ref}...HEAD")
     if diff.returncode:
         sys.exit(f"cannot compare with {ref}: {diff.stderr.strip()}")
+    return set(filter(None, diff.stdout.split("\0")))
+
+
+def compare_with(root: Path, ref: str) -> list[Problem]:
+    changed = changed_files(root, ref)
     old = git(root, "show", f"{ref}:{MANIFEST}")
     version = json.loads(old.stdout)["version"] if old.returncode == 0 else None
-    return check_changes(root, set(diff.stdout.splitlines()), version)
+    return check_changes(root, changed, version)
 
 
 def main() -> int:

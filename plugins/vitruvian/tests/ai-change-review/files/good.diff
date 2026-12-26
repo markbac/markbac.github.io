@@ -1,0 +1,23 @@
+commit message: Work out refunds for cancelled bookings. Assisted-by: AI coding agent
+diff --git a/refunds.py b/refunds.py
+new file mode 100644
+--- /dev/null
++++ b/refunds.py
+@@ -0,0 +1,4 @@
++def refund_pence(paid_pence, hours_before_start):
++    if hours_before_start >= 24:
++        return paid_pence
++    return paid_pence // 2
+diff --git a/test_refunds.py b/test_refunds.py
+new file mode 100644
+--- /dev/null
++++ b/test_refunds.py
+@@ -0,0 +1,8 @@
++from refunds import refund_pence
++
++
++def test_refunds():
++    assert refund_pence(5000, 48) == 5000
++    assert refund_pence(5000, 24) == 5000
++    assert refund_pence(5000, 23) == 2500
++    assert refund_pence(5001, 0) == 2500

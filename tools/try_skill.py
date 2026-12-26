@@ -39,7 +39,10 @@ def run(skill: str, case: dict, without: bool, model: str) -> tuple[bool, str]:
                               encoding="utf-8", timeout=120)
     started, result = False, None
     for line in done.stdout.splitlines():
-        event = json.loads(line)
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue  # a stray message rather than an event
         if event.get("type") == "assistant":
             for part in event["message"]["content"]:
                 if part.get("type") == "tool_use" and part["name"] == "Skill":
