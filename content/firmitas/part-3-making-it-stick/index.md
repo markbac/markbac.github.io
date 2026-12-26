@@ -4,16 +4,20 @@ title: "Part Three: Making It Stick"
 
 # Part Three: Making It Stick
 
-A framework that coheres on paper yet collapses on contact with real organisational politics is merely a proposal.
+Everybody agrees with a good idea in a meeting. The test comes on a bad Thursday, when a customer is angry and the date is close.
 
-Part Two set out the twelve structural elements of Firmitas. Real organisations, however, carry history, entrenched incentives, plan inertia, and leaders who may not yet recognise their own fingerprints on the failures diagnosed in Part One. Adoption attempts fail in predictable ways, measurement systems quietly reward the opposite of stated principles, and every framework has hard boundaries beyond which it is the wrong instrument.
+Part Two described how things should work. Real organisations have habits, history, and people who do well out of the way things are. These five chapters are about making a change that survives them.
 
-Part Three addresses those realities across five chapters:
+| Chapter | The question it answers |
+| :---------------------------------------------- | :------------------------------------------------ |
+| [Chapter 19: The Leader Who Has to Change](19-the-leader-who-has-to-change.md) | What do leaders have to do differently on Monday? |
+| [Chapter 20: Assessing Readiness and Adopting Progressively](20-assessing-readiness-and-adopting-progressively.md) | Where are you now, and what should you do first? |
+| [Chapter 21: Anti-Patterns and Measuring What Matters](21-anti-patterns-and-measuring-what-matters.md) | How do good ideas turn into empty rituals, and what should you measure? |
+| [Chapter 22: What Firmitas Cannot Fix](22-what-firmitas-cannot-fix.md) | When will this not help? |
+| [Chapter 23: The Long View](23-the-long-view.md) | What do you gain if you keep going for ten years? |
 
-- **Chapter 19 (The Leader Who Has to Change)** speaks directly to the decision-makers who hold authority over dates, risk reviews, and post-mortems - diagnosing why dysfunctional governance feels responsible from the inside and what behavioural shifts change it.
-- **Chapter 20 (Assessing Readiness and Adopting Progressively)** provides the twenty-six-question Firmitas Delivery Diagnostic and a four-stage progressive adoption path that avoids the framework-layering trap.
-- **Chapter 21 (Anti-Patterns and Measuring What Matters)** pairs the observable warning signs of compliance theatre with a measurement model grounded in task switching, flow, decision latency, and conditional estimate accuracy rather than curated burndown charts.
-- **Chapter 22 (What Firmitas Cannot Fix)** states plainly who does not need the full framework, which commercial and political conditions defeat it, and where delivery solidity hands off to value alignment (*Utilitas*) and technical craft (*Venustas*).
-- **Chapter 23 (The Long View)** closes the book with what compounds over five to ten years when engineering organisations treat delivery capability as an asset to steward rather than a resource to exhaust.
+[[CAPTION:Table]] The chapters in this part.
 
-Read Part Three with the same candour Part One asked for.
+The first of these chapters is written to the people in charge. If that is you, it may be uncomfortable. If it is not, resist the urge to leave it open on somebody's desk.
+
+Read Part Three as honestly as you read Part One.
