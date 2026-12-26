@@ -67,7 +67,7 @@ The summary below shows how Firmitas instruments align by engineering intent wit
 
 - **Core statutory intent:** Demonstration of Reliability, Availability, Maintainability, and Safety (RAMS) (`EN 50126`), integrity-graded software development (`EN 50716`, which replaced `EN 50128` and `EN 50657` in 2023), and structured Safety Case evidence (`EN 50129`) alongside the environmental and EMC standards for the location: `BS EN 50125-3` and `BS EN 50121-4` for wayside signalling and telecommunications equipment, and `BS EN 50155` for electronics on rolling stock.
 - **Edition note:** Software already developed under `EN 50128` or `EN 50657` keeps its standing under `EN 50716`'s transition clause. Confirm the edition with your assessor before baselining the safety plan.
-- **Firmitas alignment:** Versioned RBS, MISRA-compliant static analysis gates in CI, strict role independence at higher SIL bands within peer/independent verification workflows, and continuous Safety Case evidence assembly across Gates 1–3 (illustrated end-to-end in Appendix E).
+- **Firmitas alignment:** Versioned RBS, MISRA-compliant static analysis gates in CI, strict role independence at higher SIL bands within peer/independent verification workflows, and continuous Safety Case evidence assembly across Gates 1–3 (the templates are in Appendix C, and Appendix E tells the story of a safety-related programme in plain terms).
 
 ### ISO 26262 (Road vehicles - functional safety)
 
