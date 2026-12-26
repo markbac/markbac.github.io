@@ -335,6 +335,10 @@ documents:
       - {file: content/templates/agent-task-brief.md, site_path: delivery-and-operations/agent-task-brief, heading_offset: 1}
       - {file: content/templates/agents-md.md, site_path: delivery-and-operations/agents-md, heading_offset: 1}
       - {file: content/templates/product-conformance-profile.md, site_path: delivery-and-operations/product-conformance-profile, heading_offset: 1}
+      - {file: content/templates/group-vitruvian-trilogy.md, site_path: vitruvian-trilogy/index, page_break: true}
+      - {file: content/templates/trilogy-firmitas.md, site_path: vitruvian-trilogy/firmitas, heading_offset: 1}
+      - {file: content/templates/trilogy-utilitas.md, site_path: vitruvian-trilogy/utilitas, heading_offset: 1}
+      - {file: content/templates/trilogy-venustas.md, site_path: vitruvian-trilogy/venustas, heading_offset: 1}
     outputs: {docx: {}, pdf: {}}
 
   radar:

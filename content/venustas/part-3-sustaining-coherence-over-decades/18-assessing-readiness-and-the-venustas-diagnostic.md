@@ -24,7 +24,7 @@ Look at the **last ninety days**, and at real things: the work itself, the diary
 
 Each question says where to look. Ask the newest person on the team to score it as well. Theirs is often the most accurate, because they have not got used to things yet.
 
-The questions suit any team that makes something and has to keep it going. If your work has no physical parts, read "the thing" as your service or your software. Appendix C has the same twenty-five on one sheet, worded for engineers.
+The questions suit any team that makes something and has to keep it going. If your work has no physical parts, read "the thing" as your service or your software. Appendix C has the questions on one sheet. The website has [a version worded for engineers](../../templates/trilogy-venustas.md).
 
 ---
 

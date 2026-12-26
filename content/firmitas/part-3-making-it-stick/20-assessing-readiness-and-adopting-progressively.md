@@ -30,7 +30,7 @@ Five questions, marked †, ask about something that may not have happened to yo
 
 **Your total:** add up the points, multiply by 25, and divide by the number of questions that you answered. If you answered all of them, the total is just the points. It is always out of 50.
 
-Appendix C has the same questions on one sheet, worded for engineering teams.
+Appendix C has the questions on one sheet. The website has [a version worded for engineering teams](../../templates/trilogy-firmitas.md).
 
 ---
 

@@ -74,6 +74,14 @@ Grouped by when in a project you are likely to need them.
 | [AGENTS.md for AI agents](agents-md.md) | Telling AI agents how to work in a repository |
 | [Conformance profile and component register](product-conformance-profile.md) | Tailoring guidelines to a product, and listing its components |
 
+[[CAPTION:Table]] Forms that go with the Vitruvian Trilogy.
+
+| Page | What is in it |
+|------|---------------|
+| [Engineering forms for Firmitas](trilogy-firmitas.md) | Estimates, risks, gates, decisions, interfaces and debt, with a scorecard |
+| [Engineering forms for Utilitas](trilogy-utilitas.md) | Value briefs, gap audits, lifecycle cost, tenders and portfolios, with a scorecard |
+| [Engineering forms for Venustas](trilogy-venustas.md) | Interface reviews, co-design, variants, new technology and repair plans, with a scorecard |
+
 ## Files to download
 
 The templates that tools read are also available as files.

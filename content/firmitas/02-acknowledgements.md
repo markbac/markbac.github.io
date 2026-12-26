@@ -4,42 +4,30 @@ title: Acknowledgements
 
 # Acknowledgements
 
-The ideas in this book are not new.
+The ideas in this book are not new. That is the point of it.
 
-That is not a disclaimer. It is the point.
+Frederick Brooks explained in 1975 why adding people to a late project makes it later. He called the book *The Mythical Man-Month*, and in 1986 he added an essay on why software has no silver bullet. Organisations still add people to late projects, and they still buy silver bullets.
 
-In *The Mythical Man-Month* (1975), Frederick Brooks showed why adding people to a late project makes it later, and why unexamined optimism wrecks schedules. In 1986 he explained why software has no silver bullet. Decades later, organisations still staff up late programmes, buy silver bullets, and mistake optimism for a plan.
+So most of what follows was learned by somebody else first. These are the people I owe the most.
 
-Tom DeMarco spent a career showing that engineering organisations fail not through incompetence, but by stripping away the conditions that make good work possible. Across *Peopleware* (with Timothy Lister), *The Deadline*, *Slack*, and *Waltzing with Bears*, he returned to the same hard truths. Schedule pressure wrecks quality. Risk is managed by naming it rather than wishing it away. Permanently urgent organisations burn through human capability while pretending to maximise it.
+**On people and pressure.** Tom DeMarco showed that good teams fail when the conditions for good work are taken away. I have leaned on *The Deadline*, *Slack*, and the two books that he wrote with Timothy Lister, *Peopleware* and *Waltzing with Bears*. Lister taught me how teams protect themselves when it is not safe to be honest. Gerald Weinberg spent a lifetime on the human side of technical work. Dan Pink and Simon Sinek explained why purpose and trust matter, and Michael Lopp described what leading engineers is like from day to day.
 
-Timothy Lister brought equal clarity to the sociology of engineering teams - trust, working environments, risk discipline, and how engineers protect themselves when leadership makes candour unsafe.
+**On seeing the whole system.** W. Edwards Deming insisted that most quality problems belong to the system, and so to the people who run it. This book rests on that idea. Donella Meadows and Peter Senge gave the rest of us words for it. Arthur Jones is credited with the shortest version: all organisations are perfectly designed to get the results they get.
 
-W. Edwards Deming understood quality as a system property long before the software industry existed. His insistence that quality failures belong to management's system rather than individual workers underpins the core argument of this book. Donella Meadows and Peter Senge gave leaders practical language for the feedback loops, delays, and local optimisations that defeat piecemeal reform.
+**On estimates and promises.** Steve McConnell wrote the clearest account of estimating that I know, in *Software Estimation*, and more in *Rapid Development* and *Code Complete*. Watts Humphrey showed that better estimates and better quality arrive together. Johanna Rothman writes honestly about running real projects when nobody is sure of anything. Joel Spolsky's twelve questions, the Joel Test, gave me the idea for the questions in Chapter 20.
 
-Steve McConnell provided the field's clearest treatment of estimation, planning, and the cost of shortcuts. *Software Estimation*, *Rapid Development*, and *Code Complete* refuse to separate technical rigour from delivery honesty. Watts Humphrey demonstrated empirically that estimation accuracy and product quality rise together when organisations give engineers both disciplined methods and genuine trust.
+**On flow and cost.** Donald Reinertsen explained, with the mathematics, why keeping everybody busy slows everything down. Gene Kim, Kevin Behr and George Spafford turned the same lesson into a story, *The Phoenix Project*. Steve Tockey showed in *Return on Software* that engineering choices are also choices about money.
 
-Johanna Rothman has written with rare candour about managing real projects and portfolios under uncertainty. Joel Spolsky's plain-spoken writing on engineering management - especially the twelve-question Joel Test - directly inspired the Firmitas Delivery Diagnostic in Chapter 20.
-
-Gerald Weinberg spent a lifetime examining the human and political reality of technical work. Arthur Jones of Procter & Gamble is credited with one of the sharpest sentences ever written about management: all organisations are perfectly designed to get the results they get.
-
-Donald Reinertsen brought rigour to the economics of product development flow - queues, batch sizes, variability, and the cost of delay. *The Principles of Product Development Flow* explains mathematically why chasing hundred-percent utilisation destroys throughput. Gene Kim, Kevin Behr, and George Spafford carried those lessons to a wider leadership audience through *The Phoenix Project*.
-
-Matthew Skelton and Manuel Pais gave teams a clear vocabulary for cognitive load and Conway's Law in *Team Topologies*. John Ousterhout did the same for architectural complexity and deep modules in *A Philosophy of Software Design*.
-
-Dan Pink showed that autonomy, mastery, and purpose are structural prerequisites for sustained performance rather than soft perks. Simon Sinek articulated why purpose and trust determine whether teams pull together or defend themselves. Michael Lopp captured the day-to-day craft of engineering leadership with honesty in *Managing Humans*. And Steve Tockey showed in *Return on Software* that engineering choices are always economic choices, whether engineers and executives admit it or not.
+**On how the parts fit.** Matthew Skelton and Manuel Pais, in *Team Topologies*, wrote about how much a team can hold in its head. John Ousterhout did the same for the parts of a system, in *A Philosophy of Software Design*.
 
 ---
 
-I owe an intellectual debt to all of these writers and practitioners, and to the engineers, architects, and programme leads I have worked alongside across defence, telecoms, and connected systems. Their lessons - including my own early mistakes in worrying too much about pleasing stakeholders on deadlines rather than forcing real issues into the open - shaped every chapter here.
+I also owe a great deal to the engineers, architects and programme leads I have worked with in defence, telecoms and connected systems. Some of the lessons came from my own early mistakes. I worried too much about pleasing people over a deadline, when I should have brought the real problems into the open.
 
-The reason this book exists despite that literature is simple and uncomfortable: organisations are still not applying what we already know.
+So why write another book? Because we are still not doing what we already know.
 
-A manager who reads *Peopleware* on Sunday and returns on Monday to utilisation targets, rubber-stamped gates, and reverse-engineered schedules lacks a structural way to change those conditions. The knowledge exists. The governance architecture to protect it usually does not.
-
-Firmitas is an attempt to build that structural response. It stands on the works above and asks why, five decades after Brooks named these traps, capable organisations still walk straight into them.
-
-The answer is systemic. So is the solution.
+Somebody reads *Peopleware* on Sunday. On Monday they go back to a date that was fixed before anyone asked, and a meeting that approves everything. They know what is wrong, and they have no way to change it. This book tries to give them one.
 
 ---
 
-*Appendix F provides a curated guide to where to start in this literature and why. Appendix G lists the full formal bibliography of books, papers, and standards informing this volume.*
+*Appendix F suggests where to start reading. Appendix G lists everything that this book draws on.*

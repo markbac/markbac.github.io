@@ -4,441 +4,294 @@ title: "Appendix C: Utilitas Instruments and Worksheets"
 
 # Appendix C: Utilitas Instruments and Worksheets
 
-These nine plain-text Markdown worksheets put the Part Two and Part Three instruments into version control alongside product charters, bids, and Architecture Decision Records (`ADRs`). Keep numbers in honest ranges (`£`) and preserve every mandatory boundary field.
+Here are eight short worksheets and a score sheet. Sections 3 and 7 also have the working for the examples in Chapters 8 and 12.
+
+Copy the ones you need, and change the words to suit your work. Use ranges, and mark your guesses. A page of honest guesses is far more use than a page of exact figures that nobody believes.
+
+The website has [longer versions for engineering teams](../../templates/trilogy-utilitas.md), in a form that you can keep with your code.
+
+```steps cols=4
+What do they need? | Four numbers (1) and five checks (2) | blue
+Is it worth it? | The whole cost (3), and asking for the money (8) | green
+How shall we do it? | Reuse, adapt, buy or build (4), and a fixed price (5) | amber
+What comes first? | The order, and when to stop (6), and a test (7) | #534AB7
+```
+[[CAPTION:Figure]] Which worksheet answers which question.
 
 ---
 
-## 1. Quantified customer intent and "good enough" brief
+## 1. What people need, in four numbers
 
-*Reference: Chapters 6 and 7.*
+*Goes with Chapters 6 and 7. The example is the clinic in Chapter 6.*
 
-```markdown
-# Value & Intent Brief: [Product / Initiative Name]
+| Write | For example |
+| :------------------------ | :--------------------------------------------------- |
+| Who has the problem, and what it costs them | Patients. Some give up and go home |
+| **Who went to watch, and when** | Two of us, on Monday and Friday mornings |
+| Today | A wait of 12 minutes |
+| The floor. Worse than this has failed | 5 minutes |
+| The target | 2 minutes |
+| **The ceiling. Stop here** | 1 minute |
+| The cheapest way to find out that we are wrong | Try a second person at the desk for a week |
 
-- **Identifier / Version:** VAL-[YYYY]-[NNN] / v[1.0]
-- **Direct Field Observation Completed:** [Dates, operational sites, and names of engineers who observed day-1/day-2 use]
-- **Weekly Cost of Delay (`CoD`):** £[XX,000] / week ([Steady Margin | Market Window | Regulatory Cliff | Field Bleed])
-
-## 1. Operational Problem Hypothesis
-
-- **Who experiences the problem in the field:** [Operator / Technician / Asset Owner]
-- **Measurable loss or hazard today:** [Quantified baseline cost, downtime, or safety risk]
-- **Cheapest early falsifier (`Weeks 1-3`):** [Mock-up, log audit, or bench test that could disprove value]
-
-## 2. Four-Point Quantified Outcome Bands
-
-| Value / NFR Attribute | Current Baseline | Minimum Floor (`Must-Meet`) | Target (`Commercial Goal`) | "Good Enough" Ceiling (`Stop Polishing Above`) |
-| :--- | :--- | :--- | :--- | :--- |
-| [e.g. Gloved depot install time] | [18 mins] | [<= 90 s per wagon] | [45 s] | [< 30 s - zero extra crew saving] |
-| [e.g. Battery service life] | [14 mos] | [>= 60 mos] | [72 mos] | [> 84 mos - exceeds bogie strip-down] |
-| [e.g. False critical alarms] | [14 / 1k days] | [<= 0.5 / 1k days] | [<= 0.1 / 1k days] | [< 0.02 / 1k days] |
-```
+[[CAPTION:Table]] One need, on one page. Add another set of four numbers for each thing that matters.
 
 ---
 
-## 2. Five-point boundary and ambiguity gap audit
+## 2. Five checks before you agree
 
-*Reference: Chapters 2, 7, and 13.*
+*Goes with Chapters 2, 7 and 13. This example is an invented sensor for railway wagons.*
 
-```markdown
-# Boundary & Operational Gap Audit: [Bid / Contract / Release Name]
+| Ask about | Included | Not included | If you want it |
+| :------------------- | :------------------- | :------------------- | :------------------- |
+| **Where it joins on** | It sends readings to one agreed address | Setting up your maintenance system | £85,000, and six weeks |
+| **Where it will live** | −25 °C to +70 °C, and rain | Places with explosive gas | £145,000 |
+| **What happens when something fails** | It keeps three days of readings | A satellite link | A price for each unit |
+| **Who looks after it** | It reports its own faults | Sending somebody to change one | £9 a unit, each year |
+| **How long it must last** | Five years of security updates | A new radio when the network closes | A yearly fee |
 
-| Audit Dimension | Priced In-Scope Baseline (Testable Bound) | Explicitly Excluded from Base | Priced Customer Option (If Desired) |
-| :--- | :--- | :--- | :--- |
-| **1. External System Integration** | [e.g. Signed JSON webhook per ICD-01, 72h local buffer] | [ERP / SAP asset mapping & work-order rules] | [Option B: Native SAP PM adapter +£85k NRE, +6 wks] |
-| **2. Physical & Environmental Envelope** | [e.g. -25 degC to +70 degC, IP67, BS EN 50155 Vib Cat 1] | [ATEX Zone 1 explosive gas certification] | [Option C: Intrinsically safe variant +£145k NRE] |
-| **3. Connectivity & Degraded Mode** | [e.g. 4 frames/day <= 2 MB/mo; customer-supplied APN] | [Roaming satellite backhaul & uncapped raw streaming] | [Option D: Managed global SIM +£0.85/unit/mo] |
-| **4. Day-2 Install, Triage & RMA** | [e.g. NFC tap commissioning + 12 remote health counters] | [On-site trackside swap labour] | [Option E: Turnkey depot swap SLA +£9/unit/yr] |
-| **5. Lifecycle Security & Updates** | [e.g. Dual-bank OTA engine + 5 yrs quarterly security patches] | [Hardware modem replacement on 4G sunset after Yr 8] | [Option F: Extended Yr 6-10 sustaining retainer] |
-```
+[[CAPTION:Table]] The third column prevents the argument, and the fourth keeps the conversation friendly.
 
 ---
 
-## 3. Range-based eight-bucket lifecycle TCO and NPV proposal
+## 3. The whole cost, and whether it pays
 
-*Reference: Chapters 8, 9, 14, and 16.*
+*Goes with Chapters 8, 9 and 14.*
 
-```markdown
-# Range-Based Investment & TCO Proposal: [Initiative Name]
+Fill in every row, three times over. Write "nothing" if a row really is nothing.
 
-- **Discount Rate (`r`) / Horizon (`N`):** [12%] / [5 years]
-- **Status-Quo ("Do Nothing") Cash Bleed:** [-£XXXk / year] ([Explain lost margin, manual triage, or warranty burn])
+| | Poor | Likely | Good |
+| :------------------------------------------- | :-------: | :-------: | :-------: |
+| How many, or how often | | | |
+| 1. Designing it | | | |
+| 2. Getting ready | | | |
+| 3. Making each one | | | |
+| 4. Setting up each one | | | |
+| 5. Running it | | | |
+| 6. Helping and fixing | | | |
+| 7. Keeping it fit for use | | | |
+| 8. Ending it | | | |
+| What comes in, or is saved | | | |
+| **What is left, in today's money** | | | |
 
-## 1. Eight-Bucket Lifecycle TCO & Return (`£`, All Multi-Year Rows Discounted at `r = 12%`)
+[[CAPTION:Table]] Eight costs and one income. Do the same for doing nothing, which is rarely free.
 
-| Cost / Revenue Bucket | Downside Scenario | Base Case | Upside Scenario | Primary Driver / Cross-Silo Note |
-| :--- | :---: | :---: | :---: | :--- |
-| **Shipped Active Fleet Volume (`Y1–Y5`)** | [18,000] | [38,000] | [65,000] | [Base Case Breakeven Volume = ~24,800 units] |
-| **1. Upfront NRE (`Y0`, HW/FW/SW/V&V)** | [-£720k] | [-£580k] | [-£510k] | [Includes AI/automation QA verification tax] |
-| **2. Tooling, Jigs & Lab Cert (`Y0`)** | [-£160k] | [-£120k] | [-£110k] | [Includes £34k automated pogo-pin factory rig] |
-| **3. Unit BOM & Assembly (`PV`)** | [-£513k] | [-£1,027k] | [-£1,710k] | [£39.50 / £37.50 / £36.50 BOM across Y1–Y5, discounted @ 12%] |
-| **4. Factory Test & Provisioning (`PV`)** | [-£6k] | [-£14k] | [-£23k] | [£0.50/unit automated across Y1–Y5, discounted @ 12%] |
-| **5. Comms & Cloud Op-Ex (`PV`)** | [-£90k] | [-£162k] | [-£252k] | [£25k / £45k / £70k per yr; edge FFT cuts data 85%] |
-| **6. Field Support, NFF & Warranty (`PV`)** | [-£198k] | [-£90k] | [-£54k] | [£55k / £25k / £15k per yr; target <= 0.4% RMA @ £180/visit] |
-| **7. Sustaining & Security Upkeep (`PV`)** | [-£198k] | [-£162k] | [-£144k] | [£55k / £45k / £40k per yr; CRA / IEC 62443 + HIL upkeep] |
-| **8. End-of-Life / Disposal (`Y5 PV`)** | [-£17k] | [-£31k] | [-£48k] | [£30k / £55k / £85k Year-5 cassette recycling reserve] |
-| **Gross Revenue / Savings (`PV`)** | [+£1,246k] | [+£2,794k] | [+£4,921k] | [£96 / £102 / £105 ASP across Y1–Y5, discounted @ 12%] |
-| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** | **Discounted Payback (Base Case): [Yr 2.3]** *(rows rounded to £1k)* |
+Then add three lines underneath.
 
-## 2. Top Two Sensitivity Drivers & Early Falsifier Spikes
+- **The break-even point:** what has to be true for this to pay?
+- **The biggest guess:** which one could sink it?
+- **What we will do about that guess** before we spend the rest:
 
-1. **[Driver 1, e.g. Winter battery/radio duty cycle]:** Test via [2-week £14k spike] before Gate 1 (`EVI = +£86k`).
-2. **[Driver 2, e.g. Operator pilot conversion]:** Validate via [paid Stage 1 pilot commitment].
+### The working for the sensor in Chapter 8
+
+This is the invented sensor from the end of Chapter 8, at a discount rate of 12%. The same number is sold each year for five years.
+
+| | Poor | Likely | Good |
+| :------------------------------------- | --------: | --------: | --------: |
+| Spent before the first sale | £880,000 | £700,000 | £620,000 |
+| Sold each year | 3,600 | 7,600 | 13,000 |
+| Left from each one sold | £56 | £64 | £68 |
+| Running cost each year | £135,000 | £115,000 | £125,000 |
+| Disposal, in year 5 | £30,000 | £55,000 | £85,000 |
+| **What is left, in today's money** | **−£657,000** | **+£608,000** | **+£2,068,000** |
+
+[[CAPTION:Table]] Three complete stories. In each column, everything is poor, likely or good together.
+
+Here is the likely column, worked through year by year. Selling 7,600 at £64 brings in £486,400. Take away £115,000 to run it, and £371,400 is left. Year 5 also pays for disposal.
+
+| Year | Money in or out | Multiply by | In today's money | Total so far |
+| :-------: | -------------: | :-----------: | -------------: | -------------: |
+| 0 | −£700,000 | 1.000 | −£700,000 | −£700,000 |
+| 1 | £371,400 | 0.893 | £331,600 | −£368,400 |
+| 2 | £371,400 | 0.797 | £296,100 | −£72,300 |
+| 3 | £371,400 | 0.712 | £264,400 | £192,000 |
+| 4 | £371,400 | 0.636 | £236,000 | £428,100 |
+| 5 | £316,400 | 0.567 | £179,500 | **£607,600** |
+
+[[CAPTION:Table]] The likely case, to the nearest £100. The total passes zero early in year 3.
+
+The figures in the third column come from the discount rate. For year 2, divide 1 by 1.12, and then by 1.12 again. In symbols, where $CF_t$ is the money in year $t$ and $r$ is the rate:
+
+$$\text{Net present value} = \sum_{t=0}^{N} \frac{CF_t}{(1 + r)^t}$$
+
+```chart type=waterfall title="Likely case: from income to what is left, £k in today's money" unit="k" height=340
+Income | =2794
+Designing it | -580
+Getting ready | -120
+Making each one | -1027
+Setting up each one | -14
+Running it | -162
+Helping and fixing | -90
+Keeping it fit for use | -162
+Ending it | -31
+What is left | =608
 ```
+[[CAPTION:Figure]] The same likely case, split into the eight costs of Chapter 9 (£k, in today's money).
 
-### Worked example: the sensor in Chapter 8
+Last, move one guess at a time from its poor value to its good one, and leave the others alone.
 
-This is the full working for the invented sensor. The figures in the worksheet above are for the same product.
-
-**The formula.** A cash flow `CF` that arrives in year `t` is worth less today. At a discount rate `r`, the net present value (`NPV`) is the sum over all years:
-
-$$\text{NPV} = \sum_{t=0}^{N} \frac{CF_t}{(1 + r)^t}$$
-
-**Three scenarios.** Each column changes every input at once. They are not percentiles. If you need a true P10, P50 and P90, run a simulation over the input ranges, and state which inputs you assumed move together.
-
-| Metric (`12%` Discount, 5-Year Uniform Shipments) | Downside Scenario | Base Case | Upside Scenario |
-| :--- | :--- | :--- | :--- |
-| **Upfront NRE & Certification (`Year 0`)** | `-£880k` (52 wks) | `-£700k` (44 wks) | `-£620k` (40 wks) |
-| **5-Year Shipped Volume (`Y1–Y5` uniform)** | `18,000` units (`3,600/yr`) | `38,000` units (`7,600/yr`) | `65,000` units (`13,000/yr`) |
-| **Net Unit Margin (ASP minus BOM & test)** | `£56` / unit (`£96 - £40`) | `£64` / unit (`£102 - £38`) | `£68` / unit (`£105 - £37`) |
-| **Annual Support, Cloud & Warranty Op-Ex** | `-£135k` / yr (`2.5%` fault) | `-£115k` / yr (`0.8%` fault) | `-£125k` / yr (`0.4%` fault) |
-| **End-of-Life Disposal Reserve (`Year 5`)** | `-£30k` | `-£55k` | `-£85k` |
-| **Net Present Value (`NPV` @ `12%`)** | **`-£657k`** | **`+£608k`** | **`+£2,068k`** |
-| **Discounted Payback Period** | Not reached in 5 yrs | **Year 2.3** | **Year 0.9** |
-
-[[CAPTION:Table]] Range-based five-year investment proposal replacing single-point precision theatre (exact `12%` discounting, rounded to nearest `£1k`; full breakdown in the worksheet above).
-
-The break-even volume in the Base Case is about 24,800 units.
-
-```chart type=waterfall title="Base case: from revenue to NPV (present value at 12%)" unit="k" height=360
-Revenue | =2794
-NRE | -580
-Tooling and cert | -120
-BOM and assembly | -1027
-Factory test | -14
-Comms and cloud | -162
-Field support | -90
-Sustaining | -162
-Disposal | -31
-NPV | =608
+```chart type=bar title="How far each guess moves the answer, £k" unit="" height=240
+How many are sold (18,000 to 65,000) | 2168
+What is left from each one (£56 to £68) | 329
+Spent before the first sale (£880k to £620k) | 260
+Running cost (£135k to £115k a year) | 72
 ```
-[[CAPTION:Figure]] Where the Base Case money goes, in £k of present value (rows from the worksheet above). Bill of materials costs more than everything spent before launch.
+[[CAPTION:Figure]] How far each guess moves the answer, in £k. Sales matter more than everything else together, and no other guess takes the answer below zero by itself.
 
-The next table checks the Base Case by hand. Each year ships 7,600 units at £64 (£486.4k), less £115k of running cost, which leaves £371.4k. Year 5 also pays £55k for disposal.
-
-| Base Case Cash Flow (`£k`) | `Year 0` | `Year 1` | `Year 2` | `Year 3` | `Year 4` | `Year 5` | **Total / NPV** |
-| :---------------------- | :-------: | :-------: | :-------: | :-------: | :-------: | :-------: | :---------: |
-| **Undiscounted Net Cash Flow** | `-700.0` | `+371.4` | `+371.4` | `+371.4` | `+371.4` | `+316.4` | `+1,102.0` |
-| **Discount Factor (`r = 12%`)** | `1.000` | `0.893` | `0.797` | `0.712` | `0.636` | `0.567` | — |
-| **Present Value (`PV`)** | `-700.0` | `+331.6` | `+296.1` | `+264.4` | `+236.0` | `+179.5` | **`+607.6`** |
-| **Cumulative Discounted Cash Flow** | `-700.0` | `-368.4` | `-72.3` | `+192.0` | `+428.1` | `+607.6` | **Payback: Yr 2.3** |
-
-[[CAPTION:Table]] Year-by-year Base Case discounted cash-flow verification (`NPV ≈ +£608k`).
-
-Last, change one input at a time and hold the others at the Base Case.
-
-```vega-lite
-{
- "width": 520,
- "height": 190,
- "data": {
-  "values": [
-   {
-    "input": "Shipped volume (18,000 to 65,000)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": -315
-   },
-   {
-    "input": "Shipped volume (18,000 to 65,000)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 1853
-   },
-   {
-    "input": "Net unit margin (£56 to £68)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": 388
-   },
-   {
-    "input": "Net unit margin (£56 to £68)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 717
-   },
-   {
-    "input": "Upfront NRE (£880k to £620k)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": 428
-   },
-   {
-    "input": "Upfront NRE (£880k to £620k)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 688
-   },
-   {
-    "input": "Annual op-ex (£135k to £115k)",
-    "side": "Pessimistic",
-    "from": 608,
-    "to": 536
-   },
-   {
-    "input": "Annual op-ex (£135k to £115k)",
-    "side": "Optimistic",
-    "from": 608,
-    "to": 608
-   }
-  ]
- },
- "layer": [
-  {
-   "mark": {
-    "type": "bar",
-    "height": 26
-   },
-   "encoding": {
-    "y": {
-     "field": "input",
-     "type": "nominal",
-     "sort": [
-      "Shipped volume (18,000 to 65,000)",
-      "Net unit margin (£56 to £68)",
-      "Upfront NRE (£880k to £620k)",
-      "Annual op-ex (£135k to £115k)"
-     ],
-     "title": null,
-     "axis": {
-      "labelLimit": 320
-     }
-    },
-    "x": {
-     "field": "from",
-     "type": "quantitative",
-     "title": "NPV (£k), all other inputs at Base Case",
-     "scale": {
-      "domain": [
-       -500,
-       2000
-      ]
-     }
-    },
-    "x2": {
-     "field": "to"
-    },
-    "color": {
-     "field": "side",
-     "type": "nominal",
-     "title": null,
-     "scale": {
-      "domain": [
-       "Pessimistic",
-       "Optimistic"
-      ],
-      "range": [
-       "#BA7517",
-       "#0F6E56"
-      ]
-     },
-     "legend": {
-      "orient": "top"
-     }
-    }
-   }
-  },
-  {
-   "mark": {
-    "type": "rule",
-    "strokeWidth": 2
-   },
-   "encoding": {
-    "x": {
-     "datum": 608
-    }
-   }
-  },
-  {
-   "mark": {
-    "type": "rule",
-    "strokeDash": [
-     5,
-     4
-    ],
-    "color": "#A32D2D"
-   },
-   "encoding": {
-    "x": {
-     "datum": 0
-    }
-   }
-  }
- ]
-}
-```
-[[CAPTION:Figure]] One-at-a-time sensitivity for the proposal above. The solid line is the Base Case NPV (`+£608k`) and the dashed line is zero. Volume is the only single input that takes the NPV below zero.
+That is why the board in Chapter 8 paid to find out about sales first.
 
 ---
 
-## 4. Fitness-gated Reuse -> Rework -> Buy -> Build canvas
+## 4. Reuse, adapt, buy or build
 
-*Reference: Chapter 11.*
+*Goes with Chapter 11. Work down the list, and stop asking about anything that does not fit.*
 
-```markdown
-# Subsystem Acquisition Record: [Subsystem Name, e.g. Cellular Telemetry Transport]
+| | Does it fit, here? | Whole-life cost | Who can look after it? | How hard to leave? |
+| :------------------- | :--------------- | :--------------- | :--------------- | :--------------- |
+| **Reuse** what we have | | | | |
+| **Adapt** what we have | | | | |
+| **Buy** one | | | | |
+| **Build** one | | | | |
 
-- **Linked ADR:** ADR-[NNNN]
+[[CAPTION:Table]] Four choices, in the order to try them.
 
-| Step (Evaluate in Order) | Candidate Asset | 1. Fitness Gate (`Pass / Fail` + Why) | 2. 5-Yr TCO (base case) | 3. In-House Skill & Bus Factor | 4. Horizon & Seam Option Value |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| **1. Reuse (as-is)** | [Legacy Depot Daemon v2] | **FAIL** - synchronous retries blow primary battery budget by 8x in tunnels | N/A (Rejected) | High familiarity, wrong physics | Shoehorning causes £2m RMA risk |
-| **2. Rework** | [Refactor Depot framing + new sleep FSM] | **PASS** - fits RAM, latency & 60-mo power budget | `£68k` | 3 embedded engineers fluent | Clean `200-LoC` transport seam |
-| **3. Buy / OSS** | [Zephyr LwM2M + commercial SIM agent] | **PASS** - proven, slightly higher flash footprint | `£94k` (incl. per-node fee) | Moderate ramp (3 wks) | Vendor agent replaceable behind seam |
-| **4. Build Bespoke** | [Clean-sheet custom UDP/DTLS stack] | **PASS** - fits envelope | `£210k` | High crypto maintenance burden | Undifferentiated plumbing - avoid |
-
-- **Selected Option:** **[Step 2: Rework / Step 3: Buy]**, isolated behind `ICD-[NNN]` adapter interface.
-```
+- **Where was it used before, and how is our place different?**
+- **What we chose, and why:**
+- **Why not each of the others:** one line each.
 
 ---
 
-## 5. Fixed-price tender survival and No-Bid checklist
+## 5. Before you give a fixed price
 
-*Reference: Chapter 13.*
+*Goes with Chapter 13.*
 
-```markdown
-# Mandatory Fixed-Price Tender Gate: [Tender Reference & Customer]
+- [ ] We have tested the biggest doubt.
+- [ ] The offer says what is included, and what is not.
+- [ ] We priced the average result, and not the likeliest. Nobody has cut that figure since.
+- [ ] Everything that the customer must do has a date, and we get extra time if they are late.
+- [ ] The person who will do the work has signed too.
 
-- [ ] **1. Pre-Bid Falsifier Spike Completed:** Top physical/integration unknown bench-tested (`Budget: £[XX]k`).
-- [ ] **2. Asymmetric Gaps Closed in Writing:** Five-point Boundary & Exclusion Schedule + Priced Option Menu bound into commercial offer.
-- [ ] **3. EMV Risk Reserve Priced Above Most-Likely Cost:** `Most Likely = £[X]k` + `Quantified EMV Risk Reserve = £[Y]k` (protected from uncompensated sales discounting).
-- [ ] **4. Customer Dependencies Contractually Dated:** Customer-furnished equipment, simulators, and witness slots carry day-for-day relief triggers.
-- [ ] **5. Hard No-Bid Red-Line Check (Any 'YES' triggers No-Bid unless CEO/CFO signs strategic exception):**
-  - [ ] Does mandatory schedule sit below engineering's `Optimistic (O)` floor with uncapped penalties? (`Yes / No`)
-  - [ ] Does buyer forbid boundary definitions on open-ended third-party integrations? (`Yes / No`)
-  - [ ] Is base-case lifecycle net margin negative after realistic factory test and warranty TCO? (`Yes / No`)
-```
+**Say no if any of these is true**, unless the person at the top puts their name to the risk.
 
----
-
-## 6. Portfolio CD3 sequencing and Kill/Continue gate record
-
-*Reference: Chapters 10 and 15.*
-
-```markdown
-# Portfolio Flow & Kill/Continue Record: [Quarter / Review Date]
-
-- **Bottleneck Skill Group & Active WIP Cap:** [e.g. Embedded Safety & RF Systems - Max 3 active initiatives; 20% slack reserved]
-
-| Rank | Initiative | Weekly `CoD` (`£/wk`) | Remaining Bottleneck Wks | `CD3` Score | Forward Incremental `NPV` (Sunk Ignored) | Kill / Trigger Status | Decision |
-| :---: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| 1 | [Fleet Drain Patch] | £32k | 2 | `16,000` | +£840k | Healthy | **Continue (#1)** |
-| 2 | [PumpGuard-X3] | £38k | 10 | `3,800` | +£1,120k | Pilot trigger met | **Continue (#2)** |
-| 3 | [Legacy Portal v4] | £6k | 14 | `428` | -£90k | Pilot orders < 40% floor | **KILL & Reallocate** |
-```
+- [ ] The date is earlier than our best case, and there are penalties.
+- [ ] They will not let us say what is not included.
+- [ ] We would lose money over the whole life of the job, if it went as we expect.
 
 ---
 
-## 7. Utilitas diagnostic scorecard (25 questions + Q26 mirror)
+## 6. What comes first, and when to stop
 
-*Reference: Chapter 18 (`0` = No/Absent, `1` = Partial/Heroic, `2` = Systemic).*
+*Goes with Chapters 10 and 15. The figures are invented.*
 
-| # | Diagnostic Question | Score (`0–2`) |
-| :----- | :------------------------------------------------------------ | :------------: |
-| **1** | **Customer Line of Sight & Quantified Intent** | |
-| 1 | Do working engineers directly observe real field installation, operation, and maintenance before spec sign-off? | |
-| 2 | Are key outcomes specified in four-point numeric bands (*Baseline*, *Floor*, *Target*, *"Good Enough" Ceiling*)? | |
-| 3 | Do teams actively stop polishing commodity subsystems once the verified *"Good Enough" Ceiling* is met? | |
-| 4 | Are day-two workflows (gloved install, remote triage, offline buffering, RMA swap) verified before Gate 3? | |
-| 5 | Are stakeholder solution requests reframed into testable value hypotheses before locking implementation? | |
-| **2** | **Closing Ambiguity Gaps & Commercial Structures** | |
-| 6 | Does every bid or charter pass a 5-point Boundary & Operational Gap Audit with priced option menus? | |
-| 7 | Are two-stage discovery or target-cost contracts used where procurement permits on novel R&D? | |
-| 8 | On mandatory fixed-price tenders, are pre-bid spikes (`1-3%`) funded on top physical/integration unknowns? | |
-| 9 | Do fixed-price bids hold a quantified `EMV` Risk Reserve and dated Customer Dependency Schedule? | |
-| 10 | Are written **No-Bid Red Lines** enforced when mandatory tender physics or risk transfer fail? | |
-| **3** | **Range-Based Proposals & Lifecycle TCO** | |
-| 11 | Do business cases use downside / base / upside scenarios and breakeven volume instead of 4-decimal point NPV theatre? | |
-| 12 | Do Gate 1 models price all eight physical-digital TCO buckets (incl. factory test time & NFF truck-rolls)? | |
-| 13 | Are cross-silo trade-offs (`+£1` BOM/NRE to save `£10` factory/warranty op-ex) approved across departmental budgets? | |
-| 14 | Are AI generation and automation costed across full lifecycle TCO (spec, QA verification tax, Yr 1-7 upkeep)? | |
-| 15 | Are sensitivity swings run to isolate the top two variables capable of turning NPV negative? | |
-| **4** | **Cost of Delay, Reuse -> Build, & Value of Information** | |
-| 16 | Does every active programme publish an agreed weekly **Cost of Delay (`£/week`)**? | |
-| 17 | Are prototype, test-rig, and lab expediting choices decided rapidly against critical-path Cost of Delay saved? | |
-| 18 | Does architecture follow **Reuse -> Rework -> Buy -> Build**, rejecting legacy shoehorning when fitness fails? | |
-| 19 | Are external modules and legacy dependencies isolated behind narrow interfaces to protect option value? | |
-| 20 | Are early spikes timeboxed and priced below their **Expected Value of Information (`EVI`)**? | |
-| **5** | **Portfolio Flow, Kill Criteria, & Field Value Telemetry** | |
-| 21 | Is active portfolio WIP capped at bottleneck skill capacity with `15-20%` strategic slack? | |
-| 22 | Are competing bets sequenced by **CD3** with explicit displacement when urgent work enters? | |
-| 23 | Do investments carry pre-agreed **Kill / Pivot Criteria** judged on forward cash flows (ignoring sunk spend)? | |
-| 24 | Are field value metrics (active fleet ratio, alarm precision, realised unit TCO) paired with anti-Goodhart guardrails? | |
-| 25 | Does leadership run blame-free **12-to-24-month Business-Case Retros** against Gate 1 range forecasts? | |
-| | **Total Scored Readiness (Maximum `50`)** | **`__ / 50`** |
-| **Q26** | **Unscored Personal Mirror:** *Where in the past 12 months did I defend a pet solution past "good enough", squeeze a silo budget at TCO's expense, or protect a sunk-cost commitment after its assumptions failed?* | *(Written reflection)* |
+| Job | A week's delay costs | Weeks left | Score | Will it bring in more than it costs to finish? | Decision |
+| :--------------- | :-------: | :-----: | :-------: | :------------------- | :----------- |
+| Fix the fault | £32,000 | 2 | 16,000 | Yes | First |
+| The new product | £48,000 | 12 | 4,000 | Yes. Two hospitals have signed | Second |
+| The old website | £6,000 | 14 | 430 | No. It would lose £90,000 | **Stop** |
 
-[[CAPTION:Table]] Standalone Utilitas Value and Economics Diagnostic scorecard.
+[[CAPTION:Table]] The score is the cost of a week's delay divided by the weeks left. Do not count money that has gone already.
+
+- **Who is everybody waiting for, and how many jobs can they handle at once?**
+- **If we start something, what stops?**
+- **What did we say would make us stop each one?**
 
 ---
 
-## 8. Expected Value of Information (`EVI`) falsifier spike brief
+## 7. A test
 
-*Reference: Chapter 12.*
+*Goes with Chapter 12. Fill it in before you run the test.*
 
-```markdown
-# EVI Falsifier Spike Brief: SPIKE-[YYYY]-[NNN]
+| Write | For example |
+| :------------------------ | :--------------------------------------------------- |
+| The decision that depends on it | Glue the case, or bolt it |
+| What we would do without a test | Bolt it |
+| The question | Does the glue survive being washed down with strong chemicals? |
+| The most we will spend, in money and time | £19,000, and two weeks |
+| **If it passes, we will...** | Use glue |
+| **If it fails, we will...** | Use bolts |
+| How it could mislead us | Two weeks of washing is not the same as two years |
 
-- **One-Way Decision Protected:** [e.g. Ultrasonic polycarbonate vs. die-cast bolted housing tooling]
-- **Uninformed Choice (Without Spike):** [Choice B, Expected Cost = -£170k]
-- **Falsifiable Question Tested:** [Single concrete physical, RF, customer, or integration hypothesis]
-- **Timebox & Hard Cost Cap:** [e.g. 2 weeks; £14k lab/parts + £5k schedule CoD = £19k total]
-- **Decision Rule Before Running:**
-  - If [objective pass threshold], select [Choice A] (residual risk = [£X]).
-  - If [objective fail threshold], select [Choice B] before committing tooling/contract.
-- **Estimated Net EVI Gain:** [+£86.7k (> 4.5x spike cost); approve if EVI > 2x spike cost]
-- **Residual Imperfect-Test Caveat:** [False-pass / false-fail limits of the accelerated test]
-```
+[[CAPTION:Table]] If the two answers in bold are the same, you do not need the test.
 
-### Worked example: the glued case in Chapter 12
+### The working for the glued case in Chapter 12
 
-Costs are relative to a glued case that never fails.
+Each figure is the extra cost, compared with a glued case that never fails.
 
-| Choice | Working | Expected cost |
+| Choice | Working | Average cost |
 | :----------------- | :------------------------------------------------------ | ----------: |
-| Glue, no test | 0.30 × £950,000 | £285,000 |
-| Bolts, no test | £120,000 parts + £40,000 tooling + £10,000 remaining risk | £170,000 |
+| Glue, with no test | 0.30 × £950,000 | £285,000 |
+| Bolts, with no test | £120,000 parts + £40,000 tools + £10,000 remaining risk | £170,000 |
 | Test, then choose | £19,000 test + 0.70 × £19,000 + 0.30 × £170,000 | £83,300 |
 
-[[CAPTION:Table]] The three choices. The test is worth £170,000 − £83,300 = £86,700.
+[[CAPTION:Table]] The three choices. The test saves £170,000 − £83,300 = £86,700.
 
-- **The test:** £14,000 for the laboratory and samples, plus half a week of delay at £10,000 a week.
-- **The £19,000 in the middle term** is a different figure that happens to be the same. It is the risk left after a pass: 2% of £950,000.
-- **If the test is weak,** use a larger remaining risk. Suppose that 15% of the cases that pass still fail in use. The middle term becomes 0.70 × £142,500, and the total rises to £169,750. The test is then worth almost nothing.
+- **The test** costs £14,000 for the laboratory, and half a week of delay at £10,000 a week.
+- **The second £19,000** is a different figure that happens to match. It is the risk that is left after a pass: 2% of £950,000.
+- **A weak test is worth much less.** Suppose that 15% of the cases that pass still fail in use. The remaining risk grows to £142,500, and the average cost to £169,750. The test has then saved almost nothing.
 
 ---
 
-## 9. One-page CFO "Do Nothing" engineering investment proposal
+## 8. Asking for the money
 
-*Reference: Chapters 8 and 16.*
+*Goes with Chapter 16. The example is the one in that chapter.*
 
-```markdown
-# Risk-Adjusted Engineering Proposal: [Initiative Name, e.g. Hotspot Seam & HIL Upgrade]
+| Write | For example |
+| :------------------------ | :--------------------------------------------------- |
+| **What it costs us now, each year** | Slow releases £252,000, sorting faults £135,000, risk of a failure £75,000. About £462,000 |
+| What it would take | £72,000 to £117,000, for the worst fifth of the problem |
+| What we would get back | £260,000 to £340,000 a year |
+| When it pays for itself | In about four months |
+| **How we will show that it worked** | Within two releases, the checks take 4 days in place of 18 |
 
-- **Sponsor & Engineering Lead:** [Names] | **Date:** [YYYY-MM-DD]
+[[CAPTION:Table]] A request for money, in five lines. Start with the first one.
 
-## 1. Status-Quo ("Do Nothing") Annual Cash Bleed (Never £0)
-- **Release / Schedule Delay Cost:** [e.g. 4 releases/yr x 3.5 wks regression x £18k/wk CoD = £252k/yr]
-- **Recurring Operational / Triage Labour:** [e.g. 1.5 FTE manual triage = £135k/yr]
-- **Expected Outage / Warranty Exposure:** [e.g. 25% annual probability x £300k penalty = £75k/yr]
-- **Total Status-Quo Annual Bleed:** [**~£462k / year**]
+---
 
-## 2. Bounded Intervention Cost & 3-Year Return (Discount Rate: 12%)
-- **Upfront Effort Range (`P10 / P50 / P90`):** [8 / 10 / 13 wks = -£72k / -£90k / -£117k NRE]
-- **Verified Annual Recovery Range:** [£260k – £340k / year (`base case = £300k/yr`)]
-- **Discounted Payback (base case):** [< 4.5 months] | **3-Year NPV (base case):** [**+£630k**]
+## 9. The questions from Chapter 18, on one sheet
 
-## 3. Verifiable Post-Investment Proof
-- **Measured Metric & Window:** [e.g. End-to-end release regression drops from 18 days to <= 4 days
-  and unplanned triage drops below 0.5 FTE within two releases of completion.]
-```
+Score 2 if you do it every time, 1 if you sometimes do, and 0 if you rarely do or cannot show it. Chapter 18 has the full questions, and says where to look for each one.
+
+| | In a few words | Score |
+| :---: | :------------------------------------------------------------ | :-----: |
+| | **Do we know what people need?** | |
+| 1 | The people who made it watched somebody use it first | |
+| 2 | We describe success with four numbers | |
+| 3 | We stop when it is good enough | |
+| 4 | We plan for fitting, faults and repairs | |
+| 5 | When somebody asks for a solution, we look for the problem | |
+| | **Do we agree clearly, and say no when we should?** | |
+| 6 | We look for the gaps before we sign | |
+| 7 | New work has a short first stage before the price is fixed | |
+| 8 | We test the biggest doubt before we give a fixed price | |
+| 9 | The price includes something for risk, and it survives | |
+| 10 | We have written reasons to walk away, and we use them | |
+| | **Do we look at the whole cost?** | |
+| 11 | Plans show a bad, a likely and a good result | |
+| 12 | Plans include everything, from first design to disposal | |
+| 13 | One budget can spend more so that another saves a lot more | |
+| 14 | We count the cost of checking what AI makes | |
+| 15 | We know the two guesses that could sink the plan | |
+| | **Do we know what time and knowledge are worth?** | |
+| 16 | We know what a week's delay costs on each piece of work | |
+| 17 | We decide quickly whether to pay for speed | |
+| 18 | We look first for something to reuse, adapt or buy | |
+| 19 | We could change a supplier without rebuilding everything | |
+| 20 | We set a limit on each test | |
+| | **Do we choose, stop and check?** | |
+| 21 | We limit how much we start | |
+| 22 | When something urgent arrives, we say what it pushes aside | |
+| 23 | Each large piece of work has an agreed point at which we stop | |
+| 24 | We measure what changed for people, and check for harm | |
+| 25 | We go back later and compare the plan with what happened | |
+| | **Total** | **/ 50** |
+
+[[CAPTION:Table]] The score sheet.
+
+Then find your stage. Chapter 18 explains each one.
+
+- **0 to 16:** Stage 1: see
+- **17 to 25:** Stage 2: count
+- **26 to 37:** Stage 3: choose
+- **38 to 50:** Stage 4: keep learning
+
+**Question 26, for you alone:** what did I keep polishing, what did I make somebody else pay for, and what did I keep going because stopping would have been embarrassing?
