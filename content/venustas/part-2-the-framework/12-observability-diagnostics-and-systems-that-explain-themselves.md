@@ -1,91 +1,95 @@
 ---
-title: "Chapter 12: Observability, Diagnostics, and Systems That Explain Themselves"
+title: "Chapter 12: Systems That Explain Themselves"
 ---
 
-# Chapter 12: Observability, Diagnostics, and Systems That Explain Themselves
+# Chapter 12: Systems That Explain Themselves
 
-Nothing betrays poor engineering craft faster than a deployed device going silent on a customer's asset, getting unbolted and shipped back to the factory, sitting on a senior engineer's desk, powering up cleanly on bench power, and getting stamped **"No Fault Found" (`NFF`)**.
+The washing machine stops halfway through, with the clothes still in the water. An engineer comes out on Thursday, presses the button, and it runs perfectly. *"Can't find anything wrong with it."* On Saturday it stops again.
 
-As *Utilitas* (Chapter 9) calculated, NFF van visits drain hundreds of thousands of pounds from lifecycle margins. In *Venustas*, a silent mystery failure is an **architectural defect in self-explanation.**
+Everyone involved has been let down. The owner has wet clothes and a bill. The engineer has wasted a journey. The maker has a customer who will buy something else next time. And nobody has learned anything, because the one thing that knew what had happened, the machine, said nothing.
 
-Systems built for maintaining **explain themselves under stress** - both locally to a technician in the rain and remotely over constrained telemetry links - without needing a debugger cable or six veterans in a war room.
+Things go wrong in every product, service and organisation. The good ones can tell you what happened. This is not luck, and it cannot be added in a hurry on the bad day. It has to be designed in.
 
 ---
 
-## Four architectural building blocks of self-explaining systems
-
-Even on a microcontroller with `64 KB` of RAM and `2 KB/day` of radio budget, four compact mechanisms eliminate ninety percent of field diagnostic guesswork.
-
-### 1. Persistent post-mortem crash and reset tombstones
-
-Every unexpected reset - hard fault, stack overflow guard hit, watchdog timeout, brown-out comparator trip, or failed assertion - must record a compact, CRC-protected **Crash Tombstone (`64` bytes in the layout below)** in retained `.noinit` SRAM, persisted safely to a dedicated non-volatile flash ring on the **next clean early boot**:
-
-```c
-typedef struct {
-    uint32_t magic;            /* 0xDEADBEEF: valid tombstone present */
-    uint32_t reset_cause;      /* MCU RCC/CSR bits (BOR, IWDG, HARDFAULT) */
-    uint32_t pc;               /* Faulting program counter */
-    uint32_t lr;               /* Link register */
-    uint8_t  git_sha[8];       /* Truncated build commit ID for symbol lookup */
-    uint16_t rail_mv;          /* Last ADC supply rail sample before fault */
-    int16_t  board_degc_x10;   /* Board temperature in 0.1 degC */
-    uint8_t  fsm_ring[16][2];  /* Last 16 (state_id, event_id) transitions */
-    uint32_t crc32;            /* Integrity check across fields above */
-} crash_tombstone_t;
-
-_Static_assert(sizeof(crash_tombstone_t) == 64, "tombstone layout changed");
-
-__attribute__((section(".noinit"))) static crash_tombstone_t g_tombstone;
-```
+## Four habits of a system that explains itself
 
 ```mermaid
----
-config:
-  packet:
-    bitsPerRow: 16
-    bitWidth: 48
----
-packet
-0-3: "magic"
-4-7: "reset_cause"
-8-11: "pc"
-12-15: "lr"
-16-23: "git_sha[8]"
-24-25: "mV"
-26-27: "degC"
-28-59: "fsm_ring[16][2]"
-60-63: "crc32"
+flowchart LR
+    B["Before<br>Count the small signs"] --> D["During<br>Keep the fault small"]
+    D --> N["Right now<br>Tell the person<br>in front of it"]
+    N --> A["Afterwards<br>Remember the<br>last moments"]
+    A -->|"What we learned"| B
+    style B fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style D fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style N fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style A fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
-[[CAPTION:Figure]] The 64-byte tombstone, 16 bytes to a row. The numbers are byte offsets, `mV` is `rail_mv`, and `degC` is `board_degc_x10`.
+[[CAPTION:Figure]] Four habits, one for each stage of a fault.
 
-Two hard-won embedded safety rules govern HardFault capture: **never attempt flash erase/write inside a HardFault handler** (flash may be locked, interrupts are masked, and supply voltage may be drooping toward brown-out), and **validate stack-pointer bounds before dereferencing the stacked exception frame** so a stack overflow does not trigger an infinite double-fault lockup. Write the struct cleanly to `.noinit` RAM, reset via watchdog or `NVIC_SystemReset()`, and commit the verified tombstone from `.noinit` RAM to flash once rails and clocks stabilise on the next boot.
+### 1. Remember the last moments
 
-On next healthy connection, firmware includes that compact tombstone automatically in its priority diagnostic frame. Instead of *"Unit #4182 rebooted twice on Tuesday, no idea why"*, engineers read: *"Build `a91f4c2` tripped window watchdog inside `modem_tls_poll` after 4,100 ms stall at `2,710 mV` supply droop and `-18 degC`."* Root cause takes twenty minutes instead of three weeks.
+Aircraft carry flight recorders because, after an accident, memory is unreliable and evidence is lost. The recorder does not prevent anything on that flight. It makes the next one safer.
 
-### 2. Monotonic boundary health counters (not text-log spam)
+Few things need a flight recorder, but most would benefit from the idea. When something fails, keep a short record made at the time: what was happening, what had just changed, and what the conditions were. Five facts written down at once are worth more than an hour of guessing next week.
 
-Shipping megabytes of unstructured ASCII `printf("Error in read\n")` logs over constrained cellular or industrial buses wastes battery and tells you almost nothing statistically.
+Make the record automatic if you can. People in the middle of a problem are busy with the problem.
 
-Define a compact, versioned array of **32-bit saturating or wrapping monotonic health counters** across every hardware and protocol seam, transmitted once per heartbeat:
+### 2. Count the small signs
 
-- Bus integrity: `spi_crc_err_cnt`, `i2c_bus_recovery_cnt`, `rs485_framing_err_cnt`.
-- Power & thermal: `solar_charge_mah_today`, `battery_internal_r_mohm` (estimated from voltage sag during known radio TX pulses), `min_vcc_mv_24h`.
-- Connectivity: `cell_attach_attempts`, `cell_attach_failures`, `tls_session_resumptions`, `ota_chunk_retries`.
+Big failures usually send messages ahead. The door sticks a little more each week. Calls about the same form creep up. One supplier is late, then late again.
 
-Watching `battery_internal_r_mohm` rise steadily six weeks before cold-weather voltage collapse - or seeing `rs485_framing_err_cnt` climb on one specific pump kiosk after heavy rain - lets maintenance crews fix degraded cabling on a routine daytime round before a single alarm drops.
+Any one of these is easy to shrug off, and that is why you should count them. A count turns *"it seems worse lately"* into *"four last month, eleven this month"*, and lets you act on an ordinary Tuesday and not at midnight.
 
-### 3. Fault-containment bulkheads
+Choose a few things to count, and look at them regularly. Recording everything feels thorough, but it buries the signs you need.
 
-In fragile architectures, a fault in a non-critical subsystem brings down the entire node: a full non-volatile log partition blocks sensor sampling, or a hung cellular base station starves the local safety relay loop.
+### 3. Keep the fault small
 
-Enforce strict **fault-containment bulkheads** across priorities and storage:
+A tripped fuse is annoying. It is also a good piece of design: the kettle fails, and the lights stay on.
 
-- Isolate safety-critical or primary sensing state machines in independent hardware watchdogs/partitions (`or dedicated MCUs`) with zero blocking calls into network or filesystem tasks.
-- Use fixed-size circular ring buffers that overwrite oldest diagnostic trace entries deterministically rather than failing when full.
-- Implement exponential back-off with jitter (`plus Chapter 7's hardware peripheral power-cycle switch`) on external radios so network outages never induce battery-draining retry storms.
+Ask of each part: *if this stops, what else stops with it?* Then ask whether it needs to. A shop whose card reader is down should still be able to sell for cash. A team should be able to work when one person is ill. When the outside world is the problem, wait a while before trying again. A hundred people redialling the same engaged number only keep it engaged.
 
-### 4. Unambiguous human-facing field states
+A small fault is also easier to understand, because there are fewer places to look.
 
-For the technician standing in front of the unit without a laptop, map internal health onto a tiny, unmistakable physical grammar (`for example: solid green = healthy & reporting; slow amber blink = local sensing healthy, backhaul queued/offline; double red blink = sensor cable open/short; dark/fast red = power rail below floor`) plus a read-only local diagnostic summary (`NFC` or isolated service port) showing live sensor engineering units and last fault code.
+### 4. Tell the person in front of it
 
-When a technician can see in ten seconds *"unit is healthy; sensor cable Channel 2 is open-circuit three metres down the conduit"*, healthy hardware stays bolted on the asset and only real faults come back to the bench.
+The person who finds the fault is seldom an expert. What they need is a plain answer to three questions: *Is it working? If not, which part? What should I do now?*
+
+```compare
+| Leaves them guessing | Helps them act
+A machine | Error 0x4F | Water is not draining. Clean the filter behind the front panel
+A website | Something went wrong | Your card was declined. You have not been charged
+A colleague | It's broken again | Orders after 2 pm are not reaching the warehouse
+```
+[[CAPTION:Figure]] The same three faults, reported badly and well.
+
+---
+
+## People are part of the system
+
+A system cannot explain itself if people are afraid to. If the first question after a problem is *"Whose fault was it?"*, the small signs stop being reported, and the first anyone hears is the crash.
+
+Ask *"What happened, and what made it easy to happen?"* instead. Thank the person who reports their own mistake. They have given you what the silent washing machine could not.
+
+---
+
+## An engineering example
+
+A monitoring unit beside a railway keeps restarting. Without a record, it is taken down, sent back, tested on a warm desk and found to be fine. It goes back out, and restarts again.
+
+Now suppose that the unit keeps a tiny note each time it stops. The note reads: *stopped while waiting for the radio, after four seconds, battery voltage low, minus 18 degrees.* An engineer who reads that does not need the unit on a desk. The radio draws the most power, cold weakens the battery, and the two together starve the rest of the unit. The next step is to test that one idea in the cold.
+
+The note takes less space than this paragraph. It has to be planned before the unit is built.
+
+---
+
+## Where to start on Monday
+
+1. Take the last problem that ended with "we never found out why".
+2. Ask which five facts, recorded at the time, would have answered it.
+3. Arrange for those five to be recorded from now on, automatically if possible.
+4. Rewrite the one error message or status report that causes the most confusion.
+
+Chapter 13 applies the same standard to words: a document should also explain itself to a stranger.
+
+For crash records, health counters and status lights in devices, see the [logging, debug and diagnostics guideline](../../guidelines/logging-debug-and-diagnostics.md).

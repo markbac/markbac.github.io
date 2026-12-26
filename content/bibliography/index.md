@@ -198,6 +198,7 @@ Each standalone volume includes its own curated practitioner reading guide (**Ap
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50. `[III]`
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076. `[III]`
 - **Little, J.D.C.** (1961) 'A Proof for the Queuing Formula: L = lambda W', *Operations Research*, 9(3), pp. 383–387. `[I, II]`
+- **Mars Climate Orbiter Mishap Investigation Board** (1999) *Phase I Report*. Washington, DC: NASA, 10 November. Available at: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf. `[III]`
 - **Menzies, T., Nichols, W., Shull, F. and Layman, L.** (2017) 'Are Delayed Issues Harder to Resolve? Revisiting Cost-to-Fix of Defects throughout the Lifecycle', *Empirical Software Engineering*, 22(4), pp. 1903–1935. `[I]`
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November. `[I, III]`
 - **Ostrand, T.J., Weyuker, E.J. and Bell, R.M.** (2004) 'Where the Bugs Are', *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2004)*. `[III]`

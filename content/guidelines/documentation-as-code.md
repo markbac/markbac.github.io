@@ -71,6 +71,49 @@ flowchart LR
   E --> F[Build and publish versioned docs]
 ```
 
+## Worked example: a compact set of documents
+
+*Venustas*, [Chapter 13](../venustas/part-2-the-framework/13-clear-writing-living-models-and-friction-free-standards.md), explains the idea for a general reader. For most subsystems, fewer than 15 pages in `/docs` are enough:
+
+1. **C4 diagrams as text**, in Mermaid or Structurizr DSL.
+   - *Level 1, context:* the product, its users and the systems around it.
+   - *Level 2, containers:* boards, processors, factory rig, cloud services and data stores. Label each link with its protocol and Interface Control Document (ICD).
+   - *Level 3, components:* only where the structure is not obvious. Skip level 4 and read the code.
+2. **An overview based on arc42:** budgets and quality limits, rules that cut across the system, important fault scenarios, and deployment.
+3. **Decision records that are never edited away.** When a decision changes, mark the old record as superseded ([EG-008](decision-records.md)).
+
+A level 2 diagram at the right level of detail:
+
+```mermaid
+flowchart LR
+    SENS["Point-Machine Sensors<br>(Hall / DC Clamp / NTC)"] -->|"Analogue + EXTI<br>ICD-HW-01"| MCU["SignalCore-V4 MCU<br>(Unified C Binary +<br>Signed CBOR Policy)"]
+    MCU -->|"TLS 1.3 / CBOR v2<br>ICD-NET-02"| CLOUD["Cloud Ingest Service<br>(Python / PostgreSQL)"]
+    RIG["Factory Pogo Rig<br>(32s Cal & Provision)"] -->|"SWD + UART<br>ICD-DFT-03"| MCU
+
+    style SENS fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
+    style MCU fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style CLOUD fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style RIG fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+```
+[[CAPTION:Figure]] A level 2 view that names each interface document.
+
+A decision record at the right length:
+
+```markdown
+# ADR-014: Replace Customer #ifdef Flags with Signed CBOR Policy Block
+- Date: 2026-04-12 | Status: Accepted | Deciders: Claire (FW), Tomas (Arch),
+  H. Patel (HW)
+- Context: 29 compile-time #ifdef flags yield 22 shipped binaries and
+  30-week operator adaptations.
+- Decision: Express operator heater thresholds, intervals, and endpoints as
+  a 48-byte CBOR policy block plus a detached 64-byte ECDSA P-256 signature,
+  loaded at provisioning or OTA onto one unified image.
+- Trade-Off: +4.2 KB flash for CBOR validator; rejects invalid configs
+  deterministically at load time.
+- Revisit If: A future operator requires distinct real-time DSP algorithms
+  rather than threshold data.
+```
+
 ## Compliance
 
 | Rule | Checked by |

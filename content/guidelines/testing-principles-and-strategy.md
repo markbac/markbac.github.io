@@ -71,6 +71,54 @@ Set the principles that guide how we test, require a test strategy for each prod
 | Update and compatibility | Rig | Upgrade, downgrade and rollback across supported versions |
 | Production test | Factory | Manufacturing defects and provisioning correctness |
 
+## Worked example: the levels on a connected product
+
+This example shows how a product with electronics, embedded software and a cloud service can apply TST-02. The shares are a starting point, not a target. *Venustas*, [Chapter 11](../venustas/part-2-the-framework/11-verification-as-craft-from-host-simulation-to-hil.md), explains the idea behind it for a general reader.
+
+```pyramid
+Tier 3: HIL | 5% | Real boards, injected faults. Nightly and at gate merges | #534AB7
+Tier 2: Virtual target | 15% | QEMU or Renode, ICD simulators. Every pull request, under 60 s | #185FA5
+Tier 1: Native host | 80% | Domain logic with sanitisers. Every save, under 3 s | #0F6E56
+```
+[[CAPTION:Figure]] One way to divide the checks on a connected product.
+
+### Tier 1: on the developer's own computer
+
+Keep hardware registers behind a narrow Hardware Abstraction Layer (HAL). The rest of the firmware is then portable C or Rust: state machines, signal processing, protocol framing, alarm hysteresis and configuration checks.
+
+- Compile that code for the workstation and the CI runner, with `gcc` or `clang` and `-fsanitize=address,undefined`, or with `cargo test`.
+- Use a fake clock, such as `virtual_clock_advance_ms(5000)`. Counter wrap-around after thirty days, leap seconds and late retries then run in milliseconds.
+- Include boundary cases and corrupted packets (TST-06).
+
+### Tier 2: a virtual target and a shared contract
+
+Use an emulator such as Renode or QEMU where task scheduling, flash layout or the messages between firmware and cloud matter. Run it against the same executable Interface Control Document (ICD) tests that the cloud team uses. A pull request that changes a message field in a way that breaks the cloud service then fails before it is merged.
+
+### Tier 3: real hardware, with faults
+
+Keep the Hardware-in-the-Loop (HIL) rig for what only hardware can show, such as silicon errata, bus contention, crystal start-up in the cold and supply droop. Use it to inject faults, not only to run smoke tests:
+
+- Ramp a programmable supply through the brown-out thresholds during a flash write, for example 3.3 V, 2.1 V, 1.8 V and back to 3.3 V, to prove recovery from the second firmware bank.
+- Use a relay matrix to open sensor circuits and short `RS-485` lines.
+- Use a programmable RF attenuator to imitate entering and leaving a tunnel.
+
+### Fakes at the boundary, not mocks of the inside
+
+TP-04 says to test what the unit promises. A mock of the internal calls fails when somebody tidies the code. A fake at the boundary does not:
+
+```c
+/* Brittle mock: breaks when the SPI framing or retry helper is refactored */
+expect_call(spi_select_cs, 0);
+expect_call(spi_tx_byte, 0x42);
+expect_call(spi_rx_u16, 0x08F0);
+
+/* Fake at the boundary: survives a rewrite of the inside */
+fake_sensor_set_current_ma(1850);
+fake_clock_advance_ms(250);
+motor_monitor_step();
+ASSERT_EQ(alarm_sink_last_code(), ALARM_OVERCURRENT_WARN);
+```
+
 ## Compliance
 
 | Rule | Checked by |

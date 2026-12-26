@@ -61,6 +61,79 @@ Make the device explain its own behaviour and failures, cheaply and safely, duri
 | DEBUG | Detail for development | Compiled out or disabled |
 | TRACE | Fine-grained flow for development | Compiled out |
 
+## Worked example: a device that explains itself
+
+*Venustas*, [Chapter 12](../venustas/part-2-the-framework/12-observability-diagnostics-and-systems-that-explain-themselves.md), explains the idea for a general reader. This is one way to meet DBG-03 to DBG-08 on a small microcontroller.
+
+### A crash record
+
+After an unexpected reset, keep a small record in RAM that survives the reset:
+
+```c
+typedef struct {
+    uint32_t magic;            /* 0xDEADBEEF: valid tombstone present */
+    uint32_t reset_cause;      /* MCU RCC/CSR bits (BOR, IWDG, HARDFAULT) */
+    uint32_t pc;               /* Faulting program counter */
+    uint32_t lr;               /* Link register */
+    uint8_t  git_sha[8];       /* Truncated build commit ID for symbol lookup */
+    uint16_t rail_mv;          /* Last ADC supply rail sample before fault */
+    int16_t  board_degc_x10;   /* Board temperature in 0.1 degC */
+    uint8_t  fsm_ring[16][2];  /* Last 16 (state_id, event_id) transitions */
+    uint32_t crc32;            /* Integrity check across fields above */
+} crash_tombstone_t;
+
+_Static_assert(sizeof(crash_tombstone_t) == 64, "tombstone layout changed");
+
+__attribute__((section(".noinit"))) static crash_tombstone_t g_tombstone;
+```
+
+```mermaid
+---
+config:
+  packet:
+    bitsPerRow: 16
+    bitWidth: 48
+---
+packet
+0-3: "magic"
+4-7: "reset_cause"
+8-11: "pc"
+12-15: "lr"
+16-23: "git_sha[8]"
+24-25: "mV"
+26-27: "degC"
+28-59: "fsm_ring[16][2]"
+60-63: "crc32"
+```
+[[CAPTION:Figure]] The 64-byte record, 16 bytes to a row. The numbers are byte offsets, `mV` is `rail_mv`, and `degC` is `board_degc_x10`.
+
+Two safety rules apply:
+
+- **Never erase or write flash inside a fault handler.** Flash may be locked and the supply may be falling. Write the record to `.noinit` RAM, reset, and save it to flash on the next clean boot.
+- **Check the stack pointer before reading the stacked frame.** Otherwise a stack overflow causes a second fault.
+
+Send the record with the next healthy connection. "It rebooted twice" then becomes "build `a91f4c2` hit the watchdog in `modem_tls_poll` at 2,710 mV and -18 degC".
+
+### Health counters
+
+Send a small, versioned set of counters with each heartbeat:
+
+- **Buses:** `spi_crc_err_cnt`, `i2c_bus_recovery_cnt`, `rs485_framing_err_cnt`
+- **Power and temperature:** `solar_charge_mah_today`, `battery_internal_r_mohm`, `min_vcc_mv_24h`
+- **Connection:** `cell_attach_attempts`, `cell_attach_failures`, `tls_session_resumptions`, `ota_chunk_retries`
+
+A slow rise in battery resistance, or framing errors after rain, lets a crew fix the cause on a planned visit.
+
+### Keeping faults apart
+
+- Keep safety and primary sensing in their own partition or processor, with no blocking calls to network or storage tasks.
+- Use fixed-size ring buffers that overwrite the oldest entry.
+- Retry external radios with exponential back-off and jitter, so that an outage does not drain the battery.
+
+### Status lights
+
+Give a technician without a laptop a few clear signals. For example: solid green for healthy and reporting, slow amber for sensing but offline, double red for an open or shorted sensor cable, and dark for no power. Offer a read-only summary over NFC or a service port.
+
 ## Compliance
 
 | Rule | Checked by |

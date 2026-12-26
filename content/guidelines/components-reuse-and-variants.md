@@ -65,6 +65,51 @@ components:
     variation-points: [flash-layout, signature-scheme]
 ```
 
+## Worked example: replacing variant forks
+
+*Venustas*, [Chapter 9](../venustas/part-2-the-framework/09-evolutionary-architecture-variants-and-long-lived-platforms.md), explains the idea for a general reader. In firmware, keep customer names and board revisions out of application code. Most differences fit one of three mechanisms (COM-09):
+
+1. **Hardware differences go in drivers.** Put each chip behind the same header. Where flash allows, build all the drivers into one image and choose at boot from the board revision straps ([EG-009](interfaces-and-co-design.md)).
+2. **Customer differences go in signed settings.** Hold intervals, thresholds and addresses in a signed configuration record. Check it when it is loaded, and reject combinations that are not valid.
+3. **Extra features go in modules.** Register an optional feature behind a narrow interface. Do not spread `if (sku == PREMIUM)` through the core.
+
+```mermaid
+flowchart TD
+    ZOO["Apparent 'Variant Zoo'<br>(24 Customer SKUs x 3 PCB Revs =<br>72 Tangled Build Forks)"] --> SYM["Extract Orthogonal Primitives"]
+    SYM --> P1["1. Unified Binary + Boot HW Strap<br>(Selects clean HAL vtable)"]
+    SYM --> P2["2. Signed Policy Config Block<br>(Thresholds, cadences, endpoints)"]
+    SYM --> P3["3. Composable Pipeline Stages<br>(Core RMS + optional FFT module)"]
+
+    style ZOO fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style SYM fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style P1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style P2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style P3 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+```
+[[CAPTION:Figure]] From a separate build for every variant to one image, signed settings and optional modules.
+
+The effect on the code:
+
+```c
+/* BEFORE: tangled compile-time variant zoo inside domain control loop */
+#if defined(HW_REV_C) && !defined(CUST_NORDIC_LP)
+    int32_t current_ma = read_i2c_expander_adc() * 14 / 10;
+    if (temp_c < 2) { enable_heater(65); }
+#elif defined(CUST_OP2_HEATER)
+    int32_t current_ma = read_spi_adc_rev_b();
+    if (temp_c < -5) { enable_heater(90); }
+#endif
+
+/* AFTER: one unified binary — boot-bound HAL vtable + validated policy data */
+int32_t current_ma = 0;
+if (g_motor_hal->read_window_ma(&current_ma) == HAL_OK) {
+    uint8_t duty_pct = heater_policy_eval(g_active_policy, board_temp_degc_x10);
+    heater_hal_set_duty_pct(duty_pct);
+}
+```
+
+Neither function knows a customer's name or a board revision. A new operator adds a settings block and no branches in the code.
+
 ## Compliance
 
 | Rule | Checked by |

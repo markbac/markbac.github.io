@@ -84,6 +84,22 @@ vendor code, generated files. Ask a human first for anything security-relevant.
 Builds cleanly, tests pass, analysis clean, docs updated, PR template completed.
 ```
 
+## Example: invariants for an embedded repository
+
+```markdown
+# AGENTS.md (Repository Invariants — Checked by Humans & CI)
+- Physical units mandatory on all numeric identifiers (`_ma`, `_mv`, `_ms`,
+  `_degc_x10`).
+- ISR-02: Zero blocking bus calls or `malloc()` inside interrupts or domain
+  C modules.
+- MISRA deviations require inline `/* MISRA-DEV-NN: <hardware rationale> */`
+  comment.
+- Verification: Run `./scripts/host_test.sh` (ASan/UBSan, < 2 s) before
+  opening any PR.
+```
+
+*Venustas*, [Chapter 13](../venustas/part-2-the-framework/13-clear-writing-living-models-and-friction-free-standards.md), gives the reason: tell the agent your rules, then check its work as you would a person's.
+
 ## Compliance
 
 | Rule | Checked by |

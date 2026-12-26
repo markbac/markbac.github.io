@@ -4,87 +4,98 @@ title: "Chapter 13: Clear Writing, Living Models, and Friction-Free Standards"
 
 # Chapter 13: Clear Writing, Living Models, and Friction-Free Standards
 
-Muddy prose and muddy architecture share the exact same root: fuzzy thinking that nobody forced onto a clear page.
+Try to explain, in five sentences, how the thing you are working on fits together. Say what it does, what it does not do, and what happens when it fails.
 
-When an architect cannot describe what a subsystem owns, what it refuses to own, and how it fails in two crisp pages of plain English and one clean diagram, writing ten thousand lines of code will not magically clarify the design. Yet as Chapter 4 showed, traditional hundred-page design documents and heavy coding manuals almost always rot into ignored shelfware.
+If that was easy, you understand it. If it was hard, the trouble is probably not your writing. Muddled writing usually comes from muddled thinking, and the page is where you find out. That makes writing a design tool, and a cheap one.
 
-*Venustas* resolves that paradox with a single non-negotiable test for every document, diagram, and engineering standard:
+Yet most organisations have shelves of documents that nobody reads. Chapter 4 showed how they get there. The answer is not to stop writing. It is to write less, keep it true, and hold every page to one test:
 
-> **Does this artefact genuinely help engineers day to day and reduce friction, while visibly improving quality and delivery?**
+> **Does this genuinely help people day to day, and does it make the work better?**
 
-If yes, put it in version control right beside the code and automate its verification. If no, delete or simplify it until it passes the test.
+If it does, keep it close to the work and look after it. If it does not, shorten it until it does, or throw it away.
 
 ---
 
-## Living architecture models: C4, arc42, and Docs-as-Code
+## Three things worth writing down
 
-Nobody needs a `140-page` prose duplication of every function signature in Doxygen; the source code already knows its own function signatures, and never lies about them. What source code *cannot* explain on its own is **global intent, context boundaries, cross-repo data flow, and why rejected alternatives were ruled out.**
-
-Capture those missing layers with a **compact Docs-as-Code spine** (`< 15 pages` for most subsystems) stored in `/docs` inside the repository, reviewed in the exact same pull requests as the code, and linted/rendered automatically in CI:
-
-1. **Three-level C4 diagrams-as-code (`Mermaid` or `Structurizr DSL`):**
-   - **Level 1 (System Context):** The product, external human operators/maintainers, physical assets monitored, and external enterprise/network systems.
-   - **Level 2 (Containers / Physical-Digital Partitioning):** PCBs/MCUs, Linux/RTOS partitions, factory rig, mobile/NFC tool, cloud ingestion, and datastore boundaries - explicitly labelling every wire/bus protocol and `ICD` reference.
-   - **Level 3 (Components - drawn *only* where non-obvious):** The five to eight deep modules inside firmware or a service showing strict dependency direction and task/interrupt boundaries. *(Skip Level 4 class diagrams completely; read the headers instead.)*
-2. **Pragmatic `arc42` overview skeleton:** Keep sections crisp - quality/budget constraints (`RAM, flash, uA, latency`), cross-cutting rules (`units, error codes, security trust roots, crash tombstones`), key runtime fault scenarios, and deployment/provisioning topology.
-3. **Immutable Architecture Decision Records (`ADRs`):** One page per significant choice; when constraints evolve in Year 4, mark `ADR-004` *Superseded by `ADR-019`* rather than erasing history, preserving institutional memory for newcomers (`Chapter 4`).
-
-Below is the exact level of brevity that keeps a living C4 Level-2 container view and an ADR actively read inside Git rather than ignored in a wiki:
+Do not write down what anyone can see by looking. Write down what they cannot see.
 
 ```mermaid
-flowchart LR
-    SENS["Point-Machine Sensors<br>(Hall / DC Clamp / NTC)"] -->|"Analogue + EXTI<br>ICD-HW-01"| MCU["SignalCore-V4 MCU<br>(Unified C Binary +<br>Signed CBOR Policy)"]
-    MCU -->|"TLS 1.3 / CBOR v2<br>ICD-NET-02"| CLOUD["Cloud Ingest Service<br>(Python / PostgreSQL)"]
-    RIG["Factory Pogo Rig<br>(32s Cal & Provision)"] -->|"SWD + UART<br>ICD-DFT-03"| MCU
-
-    style SENS fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A
-    style MCU fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style CLOUD fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style RIG fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+flowchart TD
+    N["Someone new arrives"] --> Q1["Where am I?"] --> M["The map<br>One page, one picture"]
+    N --> Q2["Why is it like this?"] --> D["The decisions<br>One page each"]
+    N --> Q3["How do we do things?"] --> R["The rules<br>Few, each with a reason"]
+    style M fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style D fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style R fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
+[[CAPTION:Figure]] What a newcomer asks, and the document that answers.
 
-```markdown
-# ADR-014: Replace Customer #ifdef Flags with Signed CBOR Policy Block
-- Date: 2026-04-12 | Status: Accepted | Deciders: Claire (FW), Tomas (Arch), H. Patel (HW)
-- Context: 29 compile-time #ifdef flags yield 22 shipped binaries and 30-week operator adaptations.
-- Decision: Express operator heater thresholds, intervals, and endpoints as a 48-byte CBOR policy
-  block plus a detached 64-byte ECDSA P-256 signature, loaded at provisioning or OTA onto one unified image.
-- Trade-Off: +4.2 KB flash for CBOR validator; rejects invalid configs deterministically at load time.
-- Revisit If: A future operator requires distinct real-time DSP algorithms rather than threshold data.
-```
+**The map.** One picture and a page of words that show the main parts, who uses them, and how they connect. Start with the view from far away. Add a closer view only where people get lost. A map that shows every paving stone is no use for finding the station.
+
+**The decisions.** When you make a choice that will be hard to undo, write half a page: what the situation was, what you chose, what you gave up, and what would make you think again. Do not tidy these away later. If you change your mind, write a new one that points back to the old. In five years somebody will ask *"Why on earth is it like this?"*, and this page will save them from repeating your mistake or undoing your good sense.
+
+**The rules.** Keep them few, and give every rule its reason. "Do not prop open the fire door" gets ignored on a hot day. "Do not prop open the fire door, because it keeps smoke out of the stairs for long enough to get everyone out" does not. People follow rules that make sense to them, and find their way round the ones that do not.
 
 ---
 
-## Friction-free coding standards and automated static analysis
+## Keep documents alive
 
-Walk into a healthy *Venustas* pull request review, and you will see **zero** comments about brace placement, include order, naming case, or missing null checks.
+A document that was right last year and is wrong today is worse than none, because people trust it. Three habits keep documents true:
 
-Why? Because **if a machine can check a rule deterministically, a machine checks it in half a second before a human reviewer ever opens the diff.**
-
-- **Zero-debate formatting:** Enforce `clang-format`, `ruff`, `rustfmt`, or `prettier` automatically on save and in CI. Pick one sensible configuration once and never spend another minute of human review energy on whitespace.
-- **High-signal safety and reliability rules (`MISRA C:2025`, Barr Group Embedded C, `clang-tidy`, `cppcheck`):** Configure static analysis in CI at commit one (`zero warnings on mainline`), tuning out noisy false-positive pedantry and documenting any rare justified hardware-register deviation inline with a reviewed rationale comment. Engineers embrace `MISRA` and static analysers enthusiastically when fast local scripts catch signed/unsigned overflow bugs on their laptop in two seconds rather than dumping a `4,000-warning` PDF on their desk two weeks before certification.
-- **Short, reasoned rules with stable IDs:** Express remaining semantic design rules (`e.g. "ISR-02: Never invoke blocking bus transfers inside an interrupt handler"`) in one sentence plus *one sentence explaining the physical failure it prevents*. Engineers follow rules whose physical *why* makes sense; they route around arbitrary decrees.
+- **Keep them beside the work.** If the instructions live where the job is done, they get noticed and corrected. If they live in a library, they go stale quietly.
+- **Change them together.** When the work changes, the page changes on the same day, as part of the same job.
+- **Let strangers test them.** Give the page to a newcomer and watch, without helping. Where they stop, the page is wrong.
 
 ---
 
-## Preserving human mental models when supervising AI-generated code
+## Let machines check the dull things
 
-> **Canonical home (*Technical Craft*):** *Firmitas* (Chapter 18) owns AI governance and accountability, *Utilitas* (Chapter 9) owns lifecycle TCO pricing, and the companion [AI Engineering Playbook](../../ai-playbook/index.md) unites all three pillars. This section sets the craft gates that protect readability and module depth.
+Nobody should spend a meeting discussing commas. If a computer can check a rule, let it, and let it do so while the work is being done. A spelling checker that underlines a word as you type is a help. A list of four hundred errors a fortnight after you finished is a punishment.
 
-Where AI quietly threatens *Venustas* is **comprehension bloat**: an assistant happily emits `450` lines of defensive, repetitive, plausible-looking wrapper code where a thoughtful human engineer seeing the domain symmetry writes `65` crystal-clear lines. Merge twenty pull requests like that, and your codebase swells into an unfamiliar jungle that nobody on the team truly holds in their head.
+This is not mainly about saving time. People have only so much attention for each other's work. If they use it up on layout, none is left for the question that matters: *is this a good idea, and will the next person understand it?*
 
-Enforce three craft rules on every AI-assisted contribution:
+---
 
-1. **The human author owns every line intellectually.** *"The agent generated it"* is never an acceptable answer in a design or code review. If the submitting engineer cannot explain why every branch, timeout, and memory boundary exists, the pull request is not ready.
-2. **Enforce strict module depth and line-count austerity.** Challenge generated pass-through abstractions ruthlessly; reward deleting unnecessary lines over generating volume.
-3. **Never let AI bypass living architectural invariants.** Provide your repository's concise architectural rules, unit conventions, and coding standard directly in versioned agent context files (`e.g. AGENTS.md`), and gate every output through the exact same static analysis, runtime sanitisers, and behavioural test pyramid (`Chapter 11`):
+## When a machine writes the first draft
 
-```markdown
-# AGENTS.md (Repository Invariants — Checked by Humans & CI)
-- Physical units mandatory on all numeric identifiers (`_ma`, `_mv`, `_ms`, `_degc_x10`).
-- ISR-02: Zero blocking bus calls or `malloc()` inside interrupts or domain C modules.
-- MISRA deviations require inline `/* MISRA-DEV-NN: <hardware rationale> */` comment.
-- Verification: Run `./scripts/host_test.sh` (ASan/UBSan, < 2 s) before opening any PR.
-```
+> **Where the rest is:** *Firmitas* (Chapter 18) covers who is accountable for AI, *Utilitas* (Chapter 9) covers what it costs, and the [AI Engineering Playbook](../../ai-playbook/index.md) brings the three books together. This section is about keeping the result understandable.
 
-Clear artefacts stay clear only when the teams owning them are structured within human cognitive limits.
+AI tools produce text, plans and code in seconds, and most of it looks reasonable. The risk is not only that some of it is wrong. It is that there is so much of it. When ten paragraphs do the job of two, and nobody has cut them, the work slowly fills with material that no one has really read. Call it **comprehension bloat**.
+
+Three rules keep it in check:
+
+1. **Whoever submits it owns it.** "The AI wrote it" is not an answer. If you cannot explain a part, it is not ready.
+2. **Cut before you share.** The first draft was free, so it is probably too long. Praise people for what they took out.
+3. **Give the machine your rules too.** Tell it how you work, and check what it produces exactly as you would check a person's work.
+
+---
+
+## An engineering example
+
+Chapter 9 described how one team replaced its special cases with settings files. Here is their record of that decision, in full:
+
+> **Decision 14: settings instead of special cases**
+>
+> **Situation.** We have 29 special cases in the code and ship 22 versions. A new customer takes 30 weeks.
+>
+> **Choice.** Each customer's rules go in a small settings file, checked when it is loaded. Everyone gets the same software.
+>
+> **What we give up.** A little memory, and the freedom to make a quick exception for one customer.
+>
+> **Think again if** a customer needs the product to work in a different way, not only with different numbers.
+
+It takes a minute to read. A newcomer who wonders why they cannot "just add a quick special case" has the answer, the reason, and the circumstances in which they would be right.
+
+---
+
+## Where to start on Monday
+
+1. Pick one document that everybody is supposed to read, and ask three people when they last opened it.
+2. Cut it to the parts they would miss.
+3. Write down one recent decision on half a page, using the four headings above.
+4. Find one thing that people correct by hand in each other's work, and let a tool do it.
+
+Clear pages stay clear only if the people who look after them have room to think. Chapter 14 is about giving them that room.
+
+For software and connected products, see the guidelines on [documentation](../../guidelines/documentation-as-code.md), [coding standards](../../guidelines/coding-standard.md) and [using AI agents](../../guidelines/ai-agent-usage.md).

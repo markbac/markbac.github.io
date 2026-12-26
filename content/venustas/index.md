@@ -30,12 +30,12 @@ Many engineering systems do not fail at launch; they decay from within after suc
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 5: Beauty Is Clarity, Simplicity, and Maintainability](part-1-why-successful-systems-decay-from-within/05-beauty-is-clarity-simplicity-and-maintainability.md) |
 | [Part Two: The Framework](part-2-the-framework/index.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 6: Conceptual Integrity and Deep Modules](part-2-the-framework/06-conceptual-integrity-and-deep-modules.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 7: Hardware, Firmware, and Software Co-Design as One Craft](part-2-the-framework/07-hardware-firmware-and-software-co-design-as-one-craft.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 8: Mechanical, Manufacturing, and Physical-World Interfaces](part-2-the-framework/08-mechanical-manufacturing-and-physical-world-interfaces.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 9: Evolutionary Architecture, Variants, and Long-Lived Platforms](part-2-the-framework/09-evolutionary-architecture-variants-and-long-lived-platforms.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 7: Co-Design: Shape Together What Must Work Together](part-2-the-framework/07-hardware-firmware-and-software-co-design-as-one-craft.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 8: The Physical World: Design for the People Who Make, Fit, and Repair It](part-2-the-framework/08-mechanical-manufacturing-and-physical-world-interfaces.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 9: Growing Without Sprawl: Variants, Old Versions, and New Technology](part-2-the-framework/09-evolutionary-architecture-variants-and-long-lived-platforms.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 10: Code and Architecture Forensics](part-2-the-framework/10-code-and-architecture-forensics.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 11: Verification as Craft: From Host Simulation to Hardware-in-the-Loop](part-2-the-framework/11-verification-as-craft-from-host-simulation-to-hil.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 12: Observability, Diagnostics, and Systems That Explain Themselves](part-2-the-framework/12-observability-diagnostics-and-systems-that-explain-themselves.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 11: Verification as Craft: Quick Checks First, Real Conditions Last](part-2-the-framework/11-verification-as-craft-from-host-simulation-to-hil.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 12: Systems That Explain Themselves](part-2-the-framework/12-observability-diagnostics-and-systems-that-explain-themselves.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 13: Clear Writing, Living Models, and Friction-Free Standards](part-2-the-framework/13-clear-writing-living-models-and-friction-free-standards.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 14: Designing Teams and Boundaries for Low Cognitive Load](part-2-the-framework/14-designing-teams-and-boundaries-for-low-cognitive-load.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 15: Growing Technical Leaders Through Dual Systems Thinking](part-2-the-framework/15-growing-technical-leaders-through-dual-systems-thinking.md) |

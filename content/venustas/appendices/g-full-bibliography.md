@@ -109,6 +109,7 @@ This bibliography lists all books, seminal papers, and international engineering
 - **Graham, P.** (2009) 'Maker's Schedule, Manager's Schedule', *Paul Graham Essays*, July. Available at: https://paulgraham.com/makersschedule.html.
 - **Kruchten, P.** (1995) 'The 4+1 View Model of Architecture', *IEEE Software*, 12(6), pp. 42–50.
 - **Lehman, M.M.** (1980) 'Programs, Life Cycles, and Laws of Software Evolution', *Proceedings of the IEEE*, 68(9), pp. 1060–1076.
+- **Mars Climate Orbiter Mishap Investigation Board** (1999) *Phase I Report*. Washington, DC: NASA, 10 November. Available at: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf.
 - **Nygard, M.** (2011) 'Documenting Architecture Decisions', *Cognitect Blog*, 15 November.
 - **Ostrand, T.J., Weyuker, E.J. and Bell, R.M.** (2004) 'Where the Bugs Are', *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2004)*.
 - **Parnas, D.L.** (1972) 'On the Criteria To Be Used in Decomposing Systems into Modules', *Communications of the ACM*, 15(12), pp. 1053–1058.
