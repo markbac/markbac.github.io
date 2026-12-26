@@ -4,197 +4,123 @@ title: "Chapter 3: The Commitment That Wasn't Theirs"
 
 # Chapter 3: The Commitment That Wasn't Theirs
 
-At some point in the life of almost every engineering programme, a date is set that the engineering team did not set.
+A friend promises that you will drive their cousin to the airport by nine. They have not asked you. They do not know that your car is at the garage, or that the main road is closed. By the time you hear about it, the cousin has booked the flight.
 
-It may arrive as a contract commitment, agreed by the commercial team before engineering was consulted. It may arrive as a board-level announcement, made for strategic or political reasons, that the product will be available by a specific quarter. It may arrive as a customer expectation, established in pre-sales conversations that engineering was not part of, which hardened into a contractual obligation before anyone thought to check whether it was achievable.
+Whose promise is it now? You did not make it. But if the cousin misses the plane, everyone will ask what went wrong with your driving.
 
-However it arrives, the effect is the same. The programme begins with a commitment that was made by people who will not have to keep it, handed to people who had no part in making it, presented as a fixed constraint within which delivery must occur.
+Many engineering programmes begin like this. The date may come from a contract, agreed before engineering was consulted. It may come from a board announcement, or from a sales conversation that hardened into an obligation. However it arrives, the effect is the same. The people who made the commitment will not have to keep it. The people who must keep it had no part in making it.
 
-This is the single most common structural cause of engineering programme failure. Not incompetence. Not insufficient process. Not inadequate tools or methodologies. The commitment that arrived already made, from above, before the work was understood.
-
----
-
-## The reverse-engineered plan
-
-When a date is set before the scope is understood, planning does not produce a plan. It produces a rationalisation.
-
-The planning process runs backwards. The date is fixed. The scope is known, approximately. The task is to construct a sequence of activities that will connect the current state to the required outcome by the required date. This is not planning. It is the construction of a narrative that makes the date look achievable. And in most organisations, the people doing the constructing know it.
-
-The reverse-engineered plan has several distinguishing characteristics that experienced engineers recognise immediately.
-
-Contingency is absent or minimal. Every task is estimated at best case. Dependencies are shown as sequential when they are actually parallel, or as parallel when they are actually sequential, depending on which arrangement produces the right end date. Risks appear on the risk register but are not reflected in the plan - the plan assumes they will be managed away, not that they will materialise and require time to address. Integration phases are compressed to whatever space remains after the development tasks have been allocated. Testing is scheduled for the end, with whatever time is left.
-
-The plan, when complete, shows delivery on the required date. Everyone in the planning exercise knows the plan is not achievable as written. Nobody says so clearly, because saying so would require challenging the date, and challenging the date would require either a difficult internal conversation or a difficult client conversation, neither of which anyone is incentivised to initiate.
-
-The plan is presented to programme governance. It is approved. The programme begins.
-
-At some point - usually between months three and six, depending on the complexity of the programme and the severity of the compression - the plan encounters the work. The work does not conform to the plan's assumptions. The integration phase that was allocated three weeks requires eight. The third-party dependency that was assumed to be available turns out to need qualification. The test environment that was scheduled to be ready at month four is ready at month six.
-
-Each individual divergence from the plan is reported as a delay. Each delay is treated as an execution failure. The plan was achievable. The team has not achieved it. The corrective response is pressure, increased reporting frequency, and questions about whether the team is the right team.
-
-None of this addresses the cause. The plan was not achievable. It was never achievable. It was constructed to show a date, not to reflect a reality.
+It is one of the most common structural causes of programme failure, and it has nothing to do with skill. This chapter looks at what such a promise does to the plan, and what you can do when one lands on your desk.
 
 ---
 
-## The iron triangle ignored
+## The plan that runs backwards
 
-Every engineering programme operates within three constraints: time, cost, and quality. These three constraints are related. Changing one changes the others. This relationship is not controversial - it is one of the oldest and most consistently validated observations in engineering programme management.
+A normal plan starts with the work and ends with a date. When the date comes first, planning runs backwards. The task becomes finding a set of activities that ends on the right day.
 
-Delivering faster costs more, because you need more resource in parallel, or you need to buy time through shortcuts that will cost you later. Delivering cheaper takes longer, because you have less resource. Delivering faster and cheaper requires accepting lower quality - fewer features, more defects, more technical debt, a system that is less maintainable and less resilient than one built with adequate time and resource.
+You can recognise a backwards plan by its shape:
 
-These trade-offs are real. They are not negotiable. The physics of complex systems does not make exceptions for commercial commitments.
+- **Every task is at its best case.** There is little or no contingency.
+- **The risks are listed but not planned for.** The register names them, and the schedule assumes that they will not happen.
+- **Tasks overlap because the date needs them to**, not because the work allows it.
+- **Integration and testing get whatever time is left.**
 
-Most programme governance structures behave as though the triangle does not apply to them. The client wants it delivered on the original date, within the original budget, to the original scope and quality. The programme board does not want to have the conversation about trade-offs. The commercial team does not want to tell the client that the scope is not achievable in the time for the money. Nobody wants to be the person who says that something has to give.
+Most of the people who build a plan like this know that it will not work. Few say so clearly, because that means challenging the date, and nobody is rewarded for starting that conversation. So the plan is presented, approved and begun.
 
-The result is that all three constraints are nominally maintained while the programme quietly compromises on quality in ways that are never formally acknowledged. Features are descoped without being formally removed from the requirements. Testing is compressed without the acceptance criteria being formally revised. Technical debt accumulates without being formally recognised as a risk. The programme delivers something that looks, on paper, like what was contracted, while actually delivering something materially different - less complete, less tested, less maintainable than the original specification required.
+Some months later it meets the work. Integration was given three weeks and needs eight. A supplier's part needs more checking than anyone allowed for. Each difference is reported as a delay, and each delay is treated as the team's failure to follow an achievable plan. More pressure and more reporting follow.
 
-This is not dishonesty in the individual sense. It is the rational collective response to a governance structure that insists all three constraints are fixed while providing no mechanism for managing the tension between them. The programme team does what it must to show progress against a plan that does not reflect reality. The quality that is quietly compromised is the only constraint that can be degraded without immediately showing on a dashboard.
-
-The cost appears later. In production defects. In integration failures. In the support burden of a system that was not built to be maintained. In the next programme that inherits the technical debt of this one. By that point, the people who made the governance decisions that created the pressure are rarely in the room where the cost is being counted.
-
----
-
-## The commitment made on someone else's behalf
-
-The most damaging variant of the commitment problem is the one that appears most normal.
-
-An executive signs a contract. A sales director confirms a delivery date to a client. A product manager commits to a feature release in a roadmap presentation. A programme director announces a go-live date to the business. In each case, a commitment has been made. In each case, the commitment was made by someone who will not personally deliver against it.
-
-The commitment then flows down through the organisation. By the time it reaches the people who will actually do the work, it has the weight of contractual obligation, management expectation, and commercial necessity behind it. Challenging it is not simply a matter of offering a different estimate. It is a matter of challenging something that is already agreed, already communicated, already built into someone else's plans.
-
-This is the structural mechanism behind Chapter 1. A date was set before technical assessment was possible; when the assessment revealed the gap, governance had no mechanism to reconcile the two. The commitment was not the engineering team's, yet it became their problem the moment it was handed down.
+None of that touches the cause. The plan was built to show a date, not to describe the work.
 
 ---
 
-## The cycle
+## Something has to give
 
-The diagram below shows how this plays out across a programme - and across the programmes that follow it.
+Time, cost and quality are tied together. Going faster usually costs more, or leaves something out. Spending less usually takes longer. Demand both, and quality pays.
+
+Few people argue with this in general. Many programmes still behave as if they were exempt. The date, the budget and the scope all stay fixed, and nobody wants to say that something has to give.
+
+Something gives anyway. It is usually quality, because quality is the one that can slip without showing on a dashboard. Features quietly shrink. Testing gets shorter while the acceptance criteria stay the same. Shortcuts pile up, and nobody writes them down.
+
+This is rarely dishonesty. It is what sensible people do when all three limits are declared fixed and there is no agreed way to trade one against another. If leaders do not choose what gives, the choice is still made. It is made late, in private, by whoever is under the most pressure.
+
+---
+
+## A gesture is not a commitment
+
+Dates are not the enemy. Customers have plans of their own. Bids need a price and a schedule, and boards need something to steer by. The trouble starts when two different things share one name.
+
+| | A commercial gesture | A delivery commitment |
+| :--- | :--- | :--- |
+| **Where the date comes from** | What the customer, the market or the business case needs | An assessment by the people who will do the work |
+| **What it tells you** | When somebody would like it | When it can probably be done, and on what conditions |
+| **If the honest estimate disagrees** | The estimate is doing its job. There is a gap to manage | Something was misunderstood. Find out what |
+
+[[CAPTION:Table]] Two kinds of date that look the same on a plan.
+
+Many contract dates are commercial gestures. That is acceptable, as long as everyone knows it. The harm comes from writing the gesture into the plan as if it were a commitment, and then treating the honest estimate as the problem.
+
+---
+
+## Two ways to meet the gap
+
+Sooner or later, somebody who understands the work produces an estimate, and it does not match the date. What happens next decides most of what follows.
 
 ```mermaid
 flowchart TD
-    A["Commitment made<br>without engineering input"] --> B["Engineering produces<br>honest three-point estimate"]
-    B --> C["Gap identified<br>Commitment vs estimate"]
-
-    C --> D{"Governance response"}
-
-    %% Negative loop (common)
-    D -->|Common| E["Compress estimate<br>towards commitment<br>Risk noted but accepted"]
-    E --> F["Programme proceeds<br>on unachievable plan"]
-    F --> G["Risks materialise<br>predictably"]
-    G --> H["Programme fails<br>or overruns"]
-    H --> I["Accountability pushed<br>to delivery teams"]
-    I --> J["Conclusion:<br>Engineers cannot deliver"]
-    J --> K["Next programme:<br>More control<br>Less trust<br>More pressure"]
-    K --> A
-
-    %% Positive loop (rare)
-    D -->|Rare| L["Acknowledge gap<br>Make trade-offs visible"]
-    L --> M["Rebaseline or renegotiate<br>scope / time / cost"]
-    M --> N["Programme proceeds<br>on honest plan"]
-    N --> O["Risks actively managed"]
-    O --> P["Programme delivers<br>to realistic expectations"]
-    P --> Q["Conclusion:<br>Estimates are reliable"]
-    Q --> R["Next programme:<br>More trust<br>Better decisions"]
-    R --> S["Joint early assessment<br>before commitment"]
-    S --> B
-
-    %% Styling
-    style A fill:#F5F5F5,stroke:#666,color:#222
-    style B fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style C fill:#FAEEDA,stroke:#BA7517,color:#412402
+    A["The date does not match<br>the honest estimate"] --> D{"What do we<br>do about it?"}
+    D -->|"Usual"| E["Squeeze the estimate<br>until it fits"]
+    E --> F["Start on a plan<br>nobody believes"]
+    F --> H["Find out late,<br>when little can change"]
+    D -->|"Rare"| L["Say the gap out loud"]
+    L --> M["Trade scope, time or cost<br>while there is a choice"]
+    M --> N["Start on a plan<br>people can keep"]
+    style A fill:#FAEEDA,stroke:#BA7517,color:#412402
     style D fill:#FFF4CC,stroke:#B38F00,color:#4D3B00
-
-    %% Negative path
     style E fill:#FCEBEB,stroke:#E24B4A,color:#501313
     style F fill:#FCEBEB,stroke:#E24B4A,color:#501313
-    style G fill:#FCEBEB,stroke:#E24B4A,color:#501313
     style H fill:#FCEBEB,stroke:#E24B4A,color:#501313
-    style I fill:#FCEBEB,stroke:#E24B4A,color:#501313
-    style J fill:#FCEBEB,stroke:#E24B4A,color:#501313
-    style K fill:#FCEBEB,stroke:#E24B4A,color:#501313
-
-    %% Positive path
     style L fill:#E1F5EE,stroke:#0F6E56,color:#04342C
     style M fill:#E1F5EE,stroke:#0F6E56,color:#04342C
     style N fill:#E1F5EE,stroke:#0F6E56,color:#04342C
-    style O fill:#E1F5EE,stroke:#0F6E56,color:#04342C
-    style P fill:#E1F5EE,stroke:#0F6E56,color:#04342C
-    style Q fill:#E1F5EE,stroke:#0F6E56,color:#04342C
-    style R fill:#E1F5EE,stroke:#0F6E56,color:#04342C
-    style S fill:#E1F5EE,stroke:#0F6E56,color:#04342C
 ```
-[[CAPTION:Figure]] How a promise made without engineering feeds the next failure, and the way out.
+[[CAPTION:Figure]] The gap between the date and the estimate is there either way. The choice is when to face it.
 
-The left-hand path - the common one - does not produce a single failure. It produces a cycle. Each iteration of the cycle reinforces the conditions that cause the next failure. Trust in engineering estimates decreases. Control increases. The gap between the people who make commitments and the people who keep them widens. The next programme is harder to run well than the one before it.
+The usual route feels easier because the hard conversation is put off. It is not avoided. It comes back months later, when the money is spent and the options have gone.
 
-The right-hand path exists. It requires a specific moment of governance courage - the willingness to treat the gap between the commitment and the honest estimate as a risk to be managed, not a problem to be suppressed. It requires someone with sufficient authority to say: the honest estimate does not match the commitment. That is information. What are we going to do about it?
+The rare route needs someone with enough authority to say: *"The honest estimate does not match the date. What are we going to do about it?"* The answer may be a smaller first release, more people on one part, a later date, or a deliberate decision to accept the risk. Any of these is better than pretending.
 
-That moment almost never occurs in organisations where the left-hand path has become normal. Because the left-hand path has taught everyone in the governance structure that the gap is not a risk to be managed. It is an awkward fact to be noted, filed, and moved past on the way to task status.
-
----
-
-## The commercial and contractual reality
-
-It would be incomplete to discuss the committed date without acknowledging the context in which most committed dates are made.
-
-Fixed-price contracts are a commercial reality. Clients need to plan their own programmes and cannot do so against an open-ended delivery estimate. Competitive bids require price and schedule commitments. Boards and investors expect delivery dates. Programme roadmaps require milestones. These are not unreasonable requirements. They are the conditions under which engineering organisations operate.
-
-The problem is not the existence of commitments. The problem is the absence of honesty about what commitments are.
-
-A commitment made before scope is understood is not a delivery commitment. It is a commercial gesture - a statement of intent that creates expectations in the absence of evidence. Most fixed-price contract dates are commercial gestures. They represent the date the client needs, or the date the market opportunity requires, or the date the business case depends on. They do not represent the date that a genuine assessment of the work would produce.
-
-This distinction matters because it changes what the organisation should do when the honest estimate diverges from the committed date.
-
-When the honest estimate diverges from a genuine, evidence-based commitment - one produced by people who understood the work and made a specific promise about what they would deliver - the divergence is a problem with the estimation. The commitment was made in good faith based on understanding. The estimate has shown that the understanding was incomplete. That requires investigation.
-
-When the honest estimate diverges from a commercial gesture - a date set before the work was understood - the divergence is not a problem with the estimation. The estimation is doing its job: revealing the gap between aspiration and reality. The problem is the gap itself, and the question is what to do about it.
-
-What most organisations do is suppress the gap. The estimate is compressed toward the commitment. The risk register is noted. The programme proceeds on the commercial gesture, now dressed as a plan.
-
-What they should do is manage the gap. This requires a conversation - usually an uncomfortable one - about what is genuinely achievable and what trade-offs are available. It may require a conversation with the client about revised expectations. It may require an internal conversation about what can be descoped, what additional resource could be justified, or what the real cost of the overrun will be if the date is held and the quality compromised.
-
-None of those conversations are easy. All of them are cheaper than the conversation that happens at month six when the programme has failed in exactly the way the honest estimate predicted it would.
-
-The principle is simple even if the practice is difficult: a plan that requires honest risks to be suppressed is not a plan. It is a schedule waiting to become an incident report.
+> A plan that needs its risks to be hidden is not a plan. It is an incident report waiting for a date.
 
 ---
 
-## When the engineering team is handed the commitment
+## If the promise lands on you
 
-The person in the most difficult position in this story is not the commercial director who made the commitment. They made a commercial decision, rationally, within their authority and their frame of reference. It is not the programme board member who noted the risk register and moved on. They responded to the information in the way their governance culture had taught them to respond to it.
+The hardest place to stand is not the sales team's or the board's. It belongs to the senior engineer or programme manager who receives the date, sees at once that it will not work, and has to decide what to do.
 
-The most difficult position belongs to the senior engineer or programme manager who receives the commitment, understands immediately that it is not achievable on an honest plan, and must decide what to do about it.
+There are three choices:
 
-In most organisations, the options are narrower than they should be.
+1. **Refuse the date.** This is sometimes right. It needs good evidence, and an organisation that hears a challenge as honesty and not as obstruction. Many do not.
+2. **Accept it and say nothing.** This buys a quiet month and a much harder year.
+3. **Accept it as a target, and put the conditions in writing.** Work towards the date. State the gap, the risks that make it up, and the day by which each one needs a decision.
 
-Challenging the commitment directly requires political capital, a clear chain of evidence, and confidence that the challenge will be received as professional honesty rather than obstruction. In many organisations, that confidence is not warranted. The engineer who challenges the committed date is the engineer who is not a team player, who does not understand the commercial reality, who is being negative.
+The third is the one that Firmitas is built to support. You do not have to win an argument about the date. You have to make its conditions visible, and keep them visible, so that nobody can be surprised later. It might sound like this:
 
-Accepting the commitment and planning around it - the reverse-engineered plan - produces a programme that everyone knows is not achievable. The engineer who does this has bought themselves a quieter month and a much harder programme.
+> *"We will work towards the March date. Today our honest range runs from January to November, and July is the most likely. Three things decide where we land. The first is the interface, and we need an answer from the customer by the 14th. If we do not have one by then, I will come back with what it does to the date."*
 
-The middle path - accepting the commitment as a working target while formally documenting the gap, attaching the risks explicitly, and establishing clear trigger points at which the gap will require escalation - is the most rational response and the one Firmitas is designed to support. It does not require the engineer to challenge the commitment directly. It requires them to make the conditions of the commitment visible and to maintain that visibility throughout the programme, so that when the risks materialise, the governance structure cannot claim surprise.
-
-That middle path is not risk-free. It requires a governance structure that treats risk registers as decision instruments rather than reporting artefacts. In the programme described in Chapter 1, that governance structure did not exist. The risks were visible. The decisions were not made. The outcome was predictable.
-
-Building a governance structure where that middle path is not just available but normal - where the gap between commitment and honest estimate is treated as a programme risk to be managed rather than a fact to be suppressed - is one of the primary structural objectives of this framework.
+This only works if someone reads the conditions and acts on them. Chapter 9 sets out the full protocol, and Chapter 10 describes a risk register that asks for decisions. Chapter 4 explains why, in many organisations, neither happens by itself.
 
 ---
 
-## The double cost of getting it wrong
+## The bill nobody sees
 
-One pattern worth naming specifically, because it is often invisible in programme retrospectives, is what happens when an organisation delivers a complex platform or product for its own operational use.
+When you deliver to a customer, a late project has a visible price: penalties, an awkward relationship, a lost renewal.
 
-When delivering for an external client under contract, the cost of an overrun is bounded. Penalty clauses, reputational damage, a difficult client relationship. Real costs, but defined ones. The delivering organisation absorbs them and moves on.
+When an organisation builds something for its own use, it pays twice. It pays for the overrun. Then it pays again for every week that people spend on workarounds, old systems and manual lists because the new one is not there. If the new one finally arrives with corners cut, the organisation must live with those too.
 
-When an organisation delivers for its own use - building the infrastructure it needs to operate - the overrun hits twice. The first hit is the delivery overrun itself. The second is the operational cost of the delay: every week the platform does not exist is a week the business operates on workarounds, legacy systems, or manual processes, incurring cost and creating risk that the project budget never captured. And when the platform eventually arrives - built under pressure, with risks deferred, with quality compressed to meet a date - the technical debt does not disappear. It becomes part of the operational infrastructure the business depends on.
+The second bill is easy to miss, because it sits in somebody else's budget. The project's cost is in one account, the cost of waiting is in another, and the cost of the shortcuts appears years later in a third. Nobody adds them up, and nobody traces them back to the day the date was fixed.
 
-This second hit is almost always invisible in programme governance. The project cost is on one ledger. The operational cost of lateness is on another. The long-term cost of quality shortcuts is on a third. The decisions that produced all three costs were made in the first programme review, when the risk register was noted and the task status was reviewed. But by the time all three costs become visible, the connection to that governance decision has been lost.
-
-The principle is the same whether the delivery is internal or external: the cost of a commitment that was not made by the people who have to keep it is almost always higher than it appears at the point where it is made. The difference is that in internal delivery, the organisation has nowhere else to send the bill.
+So when you weigh up a date, ask who pays if it is wrong, including the people who are not in the room.
 
 ---
 
-## The next step
-
-The chapters so far have described a failure that originates in a commitment, persists through a governance structure that cannot process honest information, and compounds through a cycle that makes the next failure more likely than the last.
-
-Chapter 4 examines what that failure looks like from the inside - not the timeline of events, but the six interacting systems that produce it. Understanding those systems is the prerequisite for changing them.
+A bad promise explains how a programme gets into trouble. It does not explain why the trouble continues once somebody has pointed it out. That is the subject of Chapter 4.
