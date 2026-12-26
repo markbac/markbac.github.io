@@ -67,6 +67,26 @@ owner: Update team
 rationale: Avoids service interruption during updates.
 ```
 
+## Worked example: four levels of requirement
+
+*Firmitas*, [Chapter 11](../firmitas/part-2-the-framework/11-requirements-from-intent-to-testable-specification.md), says to split a big need until each piece can be checked. For a railway sensor, that looks like this. Each level has its own kind of test.
+
+```mermaid
+flowchart LR
+    L1["1. Contract<br>Meet the railway's<br>safety standards"] --> L2["2. System<br>Report a hot axle<br>within 500 ms"]
+    L2 --> L3["3. Subsystem<br>Read two sensors<br>20 times a second"]
+    L3 --> L4["4. Derived<br>Fail safe within 50 ms<br>if the bus stops"]
+```
+
+| Level | What it holds | How it is verified |
+|-------|---------------|--------------------|
+| 1. Contractual and operational | What the customer, the law or a standard asks for, such as BS EN 50129 | System acceptance |
+| 2. System | What the whole product does, seen from outside, including on day two | System integration test |
+| 3. Subsystem | What each discipline must provide, with an interface control document for each join | Subsystem or hardware-in-the-loop test |
+| 4. Derived | Limits that come from your own design choices, such as memory budgets, watchdogs and key rotation | Unit or bench test |
+
+Level 4 is the one that teams forget to write down. Nobody asked for these requirements, so they stay in one architect's head until another team breaks one.
+
 ## Compliance
 
 | Rule | Checked by |

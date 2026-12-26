@@ -6,95 +6,129 @@ title: "Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails"
 
 A hospital with every bed full on Monday looks efficient. On Tuesday a bus crashes, and there is nowhere to put anyone. The empty beds were never waste. They were what made the hospital work on a bad day.
 
-Alongside the belief that pressure improves estimates sits an equally destructive management instinct: that the most efficient engineering organisation is one in which every engineer is booked to 100 percent capacity every week.
+Many managers feel uneasy if somebody has nothing to do on Thursday afternoon. So they fill it. When every hour of every person is full, the plan looks perfect.
 
-Full utilisation looks tidy on a resource spreadsheet and reassures finance leaders that paid capacity is busy. In complex engineering delivery, it guarantees long queues, brittle schedules, silent quality decay, and staff burnout. This chapter establishes how flow and deliberate slack govern delivery capacity across Firmitas.
-
----
-
-## Flow versus busyness
-
-**Flow** is not individual typing speed or sprint velocity; it is the smooth, predictable movement of verified value from initial intent to operational reality across every handoff, review, and integration stage.
-
-Healthy flow shows up as stable lead times, small batch sizes, rapid feedback, and early discovery of interface mismatches while fixes remain cheap. Poor flow often masquerades as high activity: every engineer is busy and local tasks close on schedule, yet unverified assumptions pile up ahead of late system integration.
-
-Chapter 1's programme looked busy for five months while firmware grew atop an unresolved hardware interface and an untested supplier library. Activity was high; verified value was barely moving.
+Then something small goes wrong, and there is no Thursday afternoon to put it right in.
 
 ---
 
-## Queues: where programme schedules actually go
+## Being busy is not the same as getting things done
 
-The most revealing health metric on an engineering programme rarely appears on executive dashboards: **queue depth**.
+Think of a road. If you want to use every metre of it, fill it with cars. It is now completely full, and nothing is moving.
 
-A queue forms wherever work waits: waiting for client clarification, waiting for peer design review, waiting for a shared hardware-in-the-loop bench, waiting for procurement sign-off, or waiting for an overloaded specialist. In status tools, queued work stays labelled *"in progress"*, hiding the difference between active engineering and dead waiting time.
+**Flow** means that work moves steadily from start to finish. Busy people do not prove that you have it. In Chapter 1, everybody was busy for five months, and the job hardly moved.
 
-Queues inflict compounding damage in three ways:
+To see the difference, follow one piece of work and forget about the people. How long did it take from the first request to the finished thing? For how many of those days was somebody working on it?
 
-1. **Delayed feedback:** Every week an interface assumption sits unverified in a queue, dependent code accumulates on top of it, multiplying eventual rework.
-2. **Increased work in progress (WIP):** Blocked engineers start second and third tasks to stay utilised, multiplying context-switching overhead across the team.
-3. **Hidden critical-path erosion:** Chapter 1's three red risks were decision queues. Work never visibly halted, yet four months of latent delay accumulated silently while decisions waited.
+```chart type=bar title="One change to a leaflet, in days" colours=blue
+Write it | 1
+Wait for the manager | 9
+Correct it | 1
+Wait for the printer | 9
+```
+[[CAPTION:Figure]] An invented change to a leaflet, in days. Working twice as fast saves one day. Halving the waits saves nine.
 
-Measuring **flow efficiency** - the ratio of active touch time to total elapsed lead time - routinely reveals that complex engineering work spends far more time waiting in governance, dependency, and test queues than in active build. Shortening queues beats speeding up busywork every time.
+A pile of waiting work is a **queue**. It is hard to see, because the list says "in progress". Look for work that is waiting for an answer, a signature, a machine, or the one person who knows.
 
----
+Queues do more harm than losing time.
 
-## Why high utilisation destroys throughput
-
-Queueing behaviour under variability is unforgiving and well established (formalised across operations science by Little's Law and Kingman's congestion relationship, and documented in engineering delivery by Donald Reinertsen and Tom DeMarco).
-
-When work arrives and resolves with natural variability - as all non-trivial engineering does - wait times do not rise linearly with utilisation; they curve sharply upward past roughly 80 percent loading and shoot toward infinity as utilisation approaches 100 percent.
-
-![Utilisation versus Queue Wait Multiplier](../images/utilisation-queue-curve.png)
-
-[[CAPTION:Figure]] Non-linear congestion curve (Kingman's utilisation factor) showing why booking teams above 80–85 percent collapses delivery flow.
-
-- **At ~75–80 percent planned allocation:** A team absorbs a two-day surprise, answers an urgent interface query from a partner team, and reviews pull requests promptly without forming cascading queues.
-- **At 95–100 percent planned allocation:** Every minor surprise triggers a queue. Blocked engineers switch tasks, review turnaround stretches from hours to days, defects escape hurried checks, and minor slips cascade across every dependent workstream.
-
-Driving resource plans to 100 percent allocation buys the *appearance* of resource efficiency by destroying *flow efficiency*. As DeMarco observed in *Slack*, an organisation with zero spare capacity cannot adapt, cannot improve, and slows down precisely when pressure rises.
+- **You find mistakes later.** While the work waits, people build other things on top of it.
+- **People start something else.** Now there are two unfinished jobs, and they have to keep switching between them.
+- **Decisions wait too.** The three red risks in Chapter 1 were a queue. Nobody noticed, because they were not on anybody's list of tasks.
 
 ---
 
-## The four forms of deliberate slack
+## Why a full week goes slowly
 
-Slack is neither idleness nor padded waste. It is **capacity reserved by design** to absorb routine variation, retire friction, and sustain clear technical thinking. Firmitas protects four distinct forms of slack:
+Imagine a shop with one till. If customers arrive for half of the time, nobody waits for long. As it gets busier, you would expect the queue to grow steadily. It does not. It grows slowly at first, and then it shoots up.
 
-1. **Time slack:** Unallocated engineering capacity within each cadence reserved for investigating anomalies properly, retiring high-friction technical debt, automating repetitive test steps, and helping unblock neighbouring workstreams before small snags become schedule issues.
-2. **Cognitive slack:** Protecting sustained, uninterrupted mental focus by limiting concurrent work in progress per engineer. Deep diagnostic and architectural thinking collapses under chronic context switching across four simultaneous threads.
-3. **Structural slack:** Decoupled interfaces, modular boundaries, and cross-trained team capability so a requirement change or a single engineer's absence bends the plan slightly rather than halting delivery.
-4. **Programme and portfolio slack:** Explicit contingency buffers at integration boundaries and unallocated capacity across the wider portfolio so one programme's surprise does not raid and destabilise three healthy programmes alongside it.
+```chart type=column title="Waiting time as the week fills up" axis="Times the length of the job" colours=blue height=280
+50% full | 1
+75% full | 3
+85% full | 5.7
+90% full | 9
+95% full | 19
+```
+[[CAPTION:Figure]] The simplest model of one queue. Real teams differ, but the shape is the same.
 
----
+The reason is that work does not arrive evenly, and jobs do not all take the same time. If there are gaps, a surprise uses up a gap. If there are none, it pushes back everything behind it.
 
-## How eliminating slack erodes quality, learning, and people
+So aim to plan about three-quarters of people's time, and not more than about 80%. The rest will not be empty. It will fill up with the things that you did not know about.
 
-When leadership strips slack out of plans, three casualties follow in predictable order:
-
-- **Quality erodes silently first.** Rigorous code and schematic reviews, root-cause defect investigation, test-bench automation, and clear decision records are never as visibly urgent on Tuesday afternoon as shipping the next feature ticket. Under 100 percent utilisation they are skipped, converting apparent short-term speed into expensive late-stage validation failures.
-- **Institutional learning stops.** Diagnosing systemic causes and improving toolchains require reflection capacity. Fully loaded teams patch symptoms, close the incident, and rush back to backlog items, guaranteeing repeat failures.
-- **Capable people burn out or leave.** Chronic overload degrades technical judgement first and retention second. Losing a senior systems engineer who carries five years of architectural context inflicts a replacement and productivity cost dwarfing whatever hours utilisation pressure extracted.
-
----
-
-## Distinguishing deliberate slack from accidental waste
-
-Defending slack never means excusing waste. Conflating the two is how poor governance rationalises overload.
-
-- **Waste** is activity that adds zero customer value, zero learning, and zero resilience: status meetings held because nobody trusts written registers, duplicate manual reporting, and rework caused by unchallenged catch-all requirements. **Eliminate waste ruthlessly.**
-- **Slack** is protected reserve capacity that absorbs variation, accelerates flow, and enables continuous improvement. **Protect slack deliberately.**
-
-A simple leadership test separates them: *if we remove this activity or buffer, do lead-time predictability, defect escape rates, and day-to-day engineering friction improve over the next two quarters, or degrade?* Removing waste improves all three; removing slack degrades all three.
+Mathematicians have studied this for about a century. Donald Reinertsen and Tom DeMarco, among others, have applied it to projects. Appendix F says where to read more.
 
 ---
 
-## Governing for flow rather than utilisation
+## Four kinds of slack
 
-Slack is politically uncomfortable wherever finance and PMO dashboards equate unallocated hours with idle cost. Defending it is therefore a non-delegable leadership duty under Principle 8.
+**Slack** is room that you leave on purpose. Free hours are only one kind.
 
-Stop asking *"is every engineer 100 percent booked across three concurrent projects?"* Ask instead:
+| Kind | What it is | An everyday example |
+| :------------------ | :----------------------------------- | :------------------------------------ |
+| **Time** | Hours that are not promised to anybody | Leaving ten minutes early for the train |
+| **Attention** | Few enough jobs to think about one properly | Turning off the radio to park the car |
+| **Structure** | Parts, and people, that can stand in for each other | Two people who know how to open the shop |
+| **The whole organisation** | Room between projects, so that one does not rob another | A spare teacher for the school |
 
-- *Where is work currently waiting in queues, and what barrier clears the longest queue this week?*
-- *How many concurrent projects or workstreams is each engineer forced to switch across?*
-- *Does this plan carry explicit integration and team slack commensurate with its technical uncertainty?*
+[[CAPTION:Table]] Each kind absorbs a different sort of surprise.
 
-Governing flow and slack turns busy, fragile programmes into calm, predictable ones. Chapter 13 examines how the technical system itself - architecture, change control, and technical debt governance - either sustains that flow or quietly chokes it.
+The second is the easiest to lose. Give a person four jobs, and they do not do a quarter of each. They spend part of every day remembering where they were.
+
+---
+
+## What goes first when there is no slack
+
+```steps cols=3
+Quality | Nobody has time to check, so nobody does. It does not show yet | amber
+Learning | You mend the same thing every month, and never ask why | amber
+People | They get tired, then they get careless, and then they leave | red
+```
+[[CAPTION:Figure]] It always happens in this order, and only the last one is easy to see.
+
+By the time that you notice the third, you have been paying for the first for a year.
+
+---
+
+## Slack is not waste
+
+Some free time really is waste, and so is a lot of busy time. This test will tell you which is which.
+
+**If we took it away, would things get better or worse over the next six months?**
+
+- A weekly meeting where people read out their reports: better. That is waste, so stop it.
+- A form that nobody reads: better. Stop that too.
+- Friday morning, when the team tidies up and helps each other: worse. That is slack, so protect it.
+
+You will have to defend it, because on paper it always looks like something that you could cut. This is a job for a leader. Nobody else can do it.
+
+Stop asking, "Is everybody busy?" Ask these questions.
+
+1. Where is work waiting, and what would release it?
+2. How many jobs is each person trying to do at once?
+3. If something went wrong tomorrow, who would have the time to deal with it?
+
+---
+
+## An engineering example
+
+This example is invented.
+
+Six engineers share one test bench. The bench is booked solid for eight weeks, and the manager is pleased with that. It cost £30,000, and it is never idle.
+
+Each engineer waits about nine days for a turn. While they wait, they start something else. When a test fails, they have half forgotten what they were doing, and they have to queue again.
+
+The manager buys a second bench. Now each one is in use for a little less than half of the time. Finance asks why the firm needs two benches that stand idle.
+
+The wait has gone from nine days to less than one. Faults are found in the week that they are made. The next product is finished five weeks sooner. **The bench was cheap. The waiting was not, and nobody had been counting it.**
+
+---
+
+## Try it on your own work
+
+1. Follow one finished job back to the day that somebody asked for it. How much of that time was work?
+2. How many things have you started and not finished? Which one could you stop?
+3. What is the longest queue where you work? Who could shorten it?
+4. When did you last cancel something important because the week was full?
+5. What would you give up, to have one free morning a week?
+
+Sometimes it is the thing itself that slows everybody down. Chapter 13 is about its shape.

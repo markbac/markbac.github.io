@@ -4,138 +4,129 @@ title: "Chapter 9: Commitments, Estimates, and Honest Plans"
 
 # Chapter 9: Commitments, Estimates, and Honest Plans
 
-Chapter 1's programme failed twice before month two: first when a fourteen-month contract date was signed without engineering assessment, and second when a seventeen-month most-likely estimate arrived at week three and was set aside to preserve that date.
+"I'll be there at seven," says one friend. The other says, "About seven. It'll be half past if the bridge is closed, and I'll text you by six if it is."
 
-Closing the accountability loop diagnosed in Part One requires unambiguous rules for how estimates are produced, what turns an estimate into a genuine commitment, what to do when a commercial date has already been signed, and how to bid fixed-price work without planting a predictable failure at contract signature.
+The first answer sounds better. The second one is more use, because you know when to put the potatoes on.
 
----
-
-## Commercial targets versus delivery commitments
-
-A **delivery commitment** is an explicit promise, owned jointly by those doing the work and those governing the programme, to deliver a defined outcome within an agreed range based on an honest assessment of scope, conditions, and risk.
-
-Most dates called commitments in organisations are actually **commercial targets** - dates driven by market windows, client schedules, investor milestones, or tender deadlines before technical scope is understood. Commercial targets are a normal part of business life; clients and boards need planning horizons. Trouble starts when a commercial target is treated as an unconditional engineering promise rather than a hypothesis to be tested against reality.
-
-When an honest engineering estimate diverges from a commercial target, the estimate has not failed; it has done its job by making the gap visible while options remain open. Suppressing that gap produces a fictional plan. Managing that gap - through scope staging, risk reduction, targeted investment, or early client negotiation - turns wishful thinking into governance.
-
-Principle 3 is uncompromising: a commitment not made by those who must keep it is a target with someone else's name on it. Handing a reverse-engineered Gantt chart to a technical lead and asking *"can we make this work if everything goes cleanly?"* extracts compliance, not a commitment.
+This chapter shows how to make promises like the second one. It also covers what to do when somebody has already made the first kind for you.
 
 ---
 
-## Producing honest conditional estimates
+## Three words that get mixed up
 
-Reliable estimation requires three structural conditions:
+| Word | What it is | Who it belongs to |
+| :------------------ | :-------------------------------------- | :-------------------------------- |
+| **A target** | When somebody would like it | The person who wants it |
+| **An estimate** | When it will probably be done, as a range | The people who will do the work |
+| **A commitment** | A promise, with conditions that both sides have accepted | Both of them, together |
 
-1. **Estimators close to the work.** Estimates produced by proxy - by project managers, sales teams, or executives extrapolating loosely from past projects - miss interface seams and non-functional effort. Those building and verifying the system must size the work; where scope is still too raw to size narrowly, an explicit wide range is the only honest output.
-2. **Full system and operational context.** Sizing functional code in isolation from hardware dependencies, regulatory evidence, test-rig qualification, and field deployment produces prototype estimates. Estimators need sight of the whole system boundary.
-3. **Psychological and governance safety.** If governance treats every estimate as an opening bid to be haggled down, estimates rapidly become defensive fiction.
+[[CAPTION:Table]] All three look the same on a calendar.
 
-### The three-point conditional estimate
+There is nothing wrong with a target. The shop wants to be open for Christmas, and that is a good reason. The trouble starts when a target is written into the plan as if it were a commitment.
 
-Single-point dates strip away the uncertainty governance most needs to understand. Firmitas requires **three-point estimates paired explicitly with conditions and named risks** (see Appendix C for the standard instrument):
+If the estimate and the target do not match, **nobody has done anything wrong**. You have found a gap, while you can still do something about it.
 
-- **Best case (with enabling conditions):** The fastest realistic duration if every stated enabling condition holds - for example, *12 months if the client signs off interface specification rev B by week 4, the supplier stack passes independent bench verification by week 6, and the integration rig is qualified by month 3*. Without its conditions, a best-case figure is a wish, not an estimate.
-- **Most likely (the planning baseline):** Realistic professional judgement accounting for normal integration friction, review cycles, and routine variation. This is the baseline against which the programme plan and resourcing are built.
-- **Worst case (priced named risks):** The schedule and cost consequence if specific, named high-impact risks materialise - connecting the estimate directly to the risk register rather than adding arbitrary percentage padding.
+---
 
-Because the estimate and the risk register describe the same reality, **accepting an estimate requires accepting its attached risk register and funding the decisions needed to hold the conditions**. Extracting the number while filing the conditions invalidates the baseline on day one.
+## Give three numbers, and say why
 
-```threshold
-span: Not credible | Faster than the best case | grey | 12
-pin: Best: 12 | green
-span: Best case | Conditions need owners | amber | 2
-pin: Target: 14 | red
-span: The gap | A board decision | red | 3
-pin: Likely: 17 | blue
-span: Priced named risks | What it costs if they happen | amber | 5
-pin: Worst: 22 | grey
-span: Not priced | Re-estimate | grey | 3
+Ask the people who will do the work. Show them the whole job, and not only their part. Then do not argue with the answer.
+
+Here is the estimate from Chapter 1, with the date that had already been promised.
+
+```chart type=bar title="Months" colours=blue
+If all goes well | 12
+Promised to the customer | 14
+Most likely | 17
+If the named risks happen | 22
 ```
-[[CAPTION:Figure]] Chapter 1's estimate against its contract date, in months. The three months between the target and the baseline are a decision for the board.
+[[CAPTION:Figure]] The estimate, in months. The promise was better than likely, and worse than perfect. That made it easy to believe.
+
+Each number needs its reasons.
+
+- **If all goes well: 12 months.** Say what "well" means. "The customer answers by week four, the supplier's part works, and the test equipment is ready by month three." Without that list, it is only a wish.
+- **Most likely: 17 months.** This allows for the usual trouble. Make your plan from this one.
+- **If the named risks happen: 22 months.** This is not padding. Each extra month belongs to a risk that you can point to.
+
+If you accept the number, you have accepted the list as well. **Somebody now has to make those things happen.** That is usually the leader's job.
 
 ---
 
-## Building plans forward, not backward
+## Plan forwards
 
-A genuine plan is built **forward from most-likely estimates**, never backward from a wished-for end date. Four properties distinguish a real engineering plan from schedule theatre:
+Start with the work, and see what date comes out. If you start with the date, you will find a plan that fits it, because you can always make a plan fit.
 
-- **Most-likely task sizing:** Tasks reflect realistic effort rather than best-case compression.
-- **Explicit slack:** Reserve capacity is visible at phase boundaries and integration points to absorb normal engineering variation without cascading delay.
-- **Live linkage to risk triggers:** If a named risk breaches its trigger date without resolution, the plan shows immediately which milestones move and by how much.
-- **Drama-free revisability:** A plan models current understanding of the future. When evidence changes, updating the baseline promptly is basic competence, not a confession of failure.
+An honest plan has four signs.
+
+1. It uses the most likely times, and not the best ones.
+2. It has some empty space in it, and everybody can see where. Chapter 12 explains why.
+3. It shows which dates will move if a risk comes true.
+4. It gets changed when the facts change, and nobody is told off for that.
 
 ---
 
-## Protocol when a commercial date is already signed
+## When the date is already signed
 
-In an ideal sequence, engineering sizes the work before any external date is promised. In real organisations, senior engineers and programme leads regularly inherit dates already signed in contracts or announced to boards. Pretending that never happens leaves practitioners defenceless when they need structure most.
+You will not always be asked first. Here is what to do when a date lands on your desk.
 
-When handed a pre-signed commercial date, Firmitas mandates a strict five-step protocol - **zero reverse-engineered schedules, zero silent quality cuts, and zero false optimism**:
-
-1. **Conduct a time-boxed discovery baseline immediately.** Within the first two to four weeks, the delivery team maps requirements, interfaces, test infrastructure, and unknowns, producing an honest conditional three-point estimate and risk register regardless of the signed date.
-2. **Keep the engineering baseline and commercial target visibly separate.** Never overwrite the most-likely plan to make the spreadsheet match the contract date. Record the signed date as the *commercial target*, keep the *engineering baseline* honest, and log any schedule gap between them immediately as a red programme risk or open issue.
-3. **Present governance with costed, actionable options.** Never bring leadership a bare refusal; bring the factual baseline alongside every viable lever to narrow or manage the gap:
-   - *Scope staging:* Deliver a minimum viable or core contractual subset by the target date, with secondary capabilities in a formally agreed follow-on release.
-   - *Targeted risk retirement:* Fund immediate parallel spikes, early test-rig procurement, or specialist support where parallelisation genuinely shortens the critical path without violating Brooks's Law.
-   - *Early commercial renegotiation:* Open a factual conversation with the client at month one - when credibility is high and trade-offs exist - rather than waiting for an undeniable breach at month six.
-   - *Explicit risk acceptance:* If executive leadership chooses to hold the external date while retiring risks toward best case, record that choice formally in the gate log with clear trigger dates at which rebaselining or client notification becomes automatic.
-4. **Protect verification and non-functional integrity.** Refuse to close schedule gaps by quietly deleting integration time, hardware-in-the-loop qualification, or design reviews. Any reduction in verification scope must be signed off explicitly by the executive risk owner.
-5. **Rebaseline on trigger breach.** When an enabling condition misses its trigger window (for instance, client specification sign-off slips past week five), update the forecast immediately rather than hoping late-stage heroics will recover lost months.
-
-```bpmnt
-pool Programme with a pre-signed date
-  lanes Delivery team, Governance board
-  lane Delivery team
-  start Signed date inherited
-  task Run a two to four week discovery baseline
-  task Record target and baseline separately
-  xor Is there a gap?
-    yes:
-      task Log the gap as a red risk
-      task Present costed options
-      lane Governance board
-      task Choose and record an option
-    no:
-      task Confirm the baseline
-  lane Delivery team
-  task Deliver with verification protected
-  xor Trigger missed?
-    yes:
-      task Rebaseline at once
-      -> Present costed options
-    no:
-      end Outcome delivered
+```steps cols=3
+Look properly | Take two to four weeks. Produce your own three numbers | blue
+Keep both dates | Write down the target and the estimate, side by side. Never replace one with the other | blue
+Offer choices | Take the gap to the people who can close it, with a price for each way | amber
+Protect the checking | Do not save time by quietly testing less | amber
+Say when it changes | If a condition is missed, give the new date that week | green
 ```
-[[CAPTION:Figure]] The five-step protocol for a date that was signed before engineering was asked.
+[[CAPTION:Figure]] Five steps for a promise that you did not make.
+
+The third step matters most. If you only say, "It can't be done," you will be asked to try harder. Bring choices.
+
+```compare
+| What it means | What it costs
+Do less by the date | The main part now, and the rest later | A second delivery to arrange
+Remove a risk | Pay now to check or buy something early | Money, and a decision this week
+Move the date | Tell the customer in month one, while they still have time to plan | An awkward conversation
+Accept the risk | Keep the date, knowing the chances | A name on the decision, and a day to look again
+```
+[[CAPTION:Figure]] Four ways to deal with the gap. The fifth is to say nothing, and it costs the most.
+
+Any of these can be right. They are decisions, and leaders are there to make them.
 
 ---
 
-## Bidding fixed-price tenders honestly
+## Before you sign
 
-It is better not to sign such a date at all. Many clients still insist on a fixed price, so the question is how to offer one honestly.
+It is better not to be in this position at all. Two rules help.
 
-Two rules belong to delivery. The person who will own the work signs the bid along with the person who sells it. And the reserve in the price comes from the gap between the most likely estimate and the worst case, so nobody can trim it to win.
+- **The person who will do the work signs the offer too**, next to the person who sells it.
+- **The money for surprises comes from the estimate.** It is the gap between the most likely case and the bad one. If somebody wants to remove it, they have to say which risk has gone away.
 
-*Utilitas* [Chapter 13](../../utilitas/part-2-the-framework/13-commercial-structures-and-surviving-rigid-procurement.md) has the full method: what to test before you bid, which assumptions to write into the offer, how to price the risk, and when to walk away.
-
----
-
-## Rubber-stamped versus genuine commitment at week three
-
-Returning to Chapter 1's week-three board review shows how these rules change action on the ground:
-
-| Dimension | Rubber-stamped commitment (Chapter 1) | Genuine Firmitas commitment |
-| :--- | :--- | :--- |
-| **Baseline adopted** | 14-month contract date enforced without conditions | 17-month most-likely baseline governed openly alongside 14-month commercial target |
-| **Red Risk 1: Interface ambiguity** | Noted; team told to mitigate | Programme Director assigned client resolution by week 5; miss triggers formal rebaseline |
-| **Red Risk 2: Supplier component** | Noted; supplier assurances assumed | Technical Director funded to complete independent bench check by month 2; fallback spike authorised |
-| **Red Risk 3: Test rig lead time** | Deferred; ordered in month 5 | Capital approved in the meeting; 12-week order placed within 5 days for month-4 readiness |
-| **Accountability** | Diffused downward onto execution | Shared explicitly: engineering owns execution; board owns cleared conditions and commercial gap |
-
-[[CAPTION:Table]] Contrast between rubber-stamped schedule enforcement and conditional commitment acceptance at week three.
+*Utilitas* [Chapter 13](../../utilitas/part-2-the-framework/13-commercial-structures-and-surviving-rigid-procurement.md) covers fixed prices, and when to walk away.
 
 ---
 
-## The commitment rule
+## An engineering example
 
-An estimate states what the evidence says the work requires. A plan maps how that work flows with honest slack and risk triggers. A commitment binds delivery and leadership together around accepted conditions. Keep those three distinct, govern commercial gaps in the open, and refuse bids that demand fiction as the price of entry.
+This is what the board in Chapter 1 could have said in week three. It would have taken about ten minutes longer.
+
+| The risk | What the board said | What it could have said |
+| :----------------- | :------------------------ | :------------------------------------------- |
+| The description is unclear | "Please manage it" | "Priya will get an answer by week five. If she can't, we change the date" |
+| A part has not been checked | "The supplier says it's fine" | "Here is the money to test it. Tell us by the end of month two" |
+| There is nothing to test on | "Order it when you need it" | "Order it today" |
+| Fourteen months or seventeen? | "The date stands" | "We plan for seventeen. We tell the customer this week, and offer them a choice" |
+
+[[CAPTION:Table]] The same meeting and the same facts, with four decisions added.
+
+Appendix C has a form for an estimate like this one.
+
+---
+
+## Try it on your own work
+
+1. Look at your next big date. Is it a target, an estimate or a commitment? Would everyone give the same answer?
+2. What are your three numbers? What does the best one depend on?
+3. Has a plan of yours ever been made backwards from a date? How did you know?
+4. Think of a gap that nobody has mentioned. What choices could you offer?
+5. What is the soonest that you could tell the customer?
+
+A commitment rests on its conditions. Chapter 10 shows how to keep an eye on them.

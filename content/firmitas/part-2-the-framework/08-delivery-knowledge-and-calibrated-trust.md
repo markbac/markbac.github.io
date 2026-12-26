@@ -4,106 +4,108 @@ title: "Chapter 8: Delivery Knowledge and Calibrated Trust"
 
 # Chapter 8: Delivery Knowledge and Calibrated Trust
 
-At week three of Chapter 1's programme, the people who understood the technical risks lacked the authority to act on them, while the people with the authority lacked the operational understanding to feel their urgency.
+Head office sends every shop the same plan for its window. In the shop by the sea, the sun comes round at noon and melts the chocolate eggs. The assistant could have told them. But the plan came from head office, so the eggs went in the window.
 
-Most engineering hierarchies default to that split. Formal authority concentrates upward toward commercial and executive forums; operational delivery knowledge stays close to the bench, the codebase, and the integration rig. The further a technical or schedule decision travels from the work, the more context it loses and the more vulnerable it becomes to wishful commercial thinking.
+Head office was not foolish. It knew what sells, and what the other shops were doing. The assistant did not. **Each of them knew half of what was needed.**
 
-Principle 4 states that delivery knowledge lives closest to the work. Acting on that principle does not mean abolishing governance or handing unconditional autonomy to every team regardless of readiness. It means aligning decision rights with real capability through **calibrated trust**.
-
----
-
-## Where delivery knowledge lives - and where it does not
-
-Delivery knowledge is the concrete, current understanding of what *this* system requires to work: where the hardware-software interface specification contradicts itself, whether a supplier's protocol stack actually meets deterministic timing bounds, and what it takes to qualify an integration rig.
-
-Proximity to the work generates that knowledge. It is specific, fast-moving, and perishable: a one-line summary on a slide deck captures only a fraction of what the engineer diagnosing the interface knows first-hand, and that insight vanishes quickly if people are reshuffled or taught that speaking up changes nothing.
-
-Senior leadership and commercial functions hold a different, equally vital body of knowledge: market timing, contractual exposure, regulatory strategy, capital constraints, and portfolio trade-offs. Failure occurs when either layer mistakes its knowledge for the whole picture - when executives dictate technical estimates in a delivery vacuum, or when engineers make isolated implementation choices blind to commercial and operational reality.
-
-Sound governance connects those two bodies of knowledge instead of letting seniority override evidence.
+This chapter is about putting the two halves together, and about how much to leave to the person who is standing in the shop.
 
 ---
 
-## Calibrated trust: competence, context, and clarity
+## Two kinds of knowledge
 
-"Trust the team" is foundational to Firmitas, yet slogans about empowerment fail whenever leaders confuse calibrated trust with blind abdication. Leaving a newly formed or inexperienced team alone with an ambiguous safety-critical specification is not empowerment; it is neglect. Conversely, micromanaging a seasoned team that understands both the domain and the constraints wastes capability and destroys morale.
+| | People who do the work | People who run things |
+| :----------------- | :------------------------------------- | :------------------------------------- |
+| **What they know** | What really happens, what is broken, how long things take | What customers want, what money there is, what else is going on |
+| **Where it comes from** | Being there | Seeing across the whole |
+| **What goes wrong if they decide alone** | A good answer to the wrong question | A good question with an impossible answer |
 
-Calibrated trust rests on three explicit conditions: **competence, context, and clarity**.
+[[CAPTION:Table]] Neither side has the whole picture.
 
-```mermaid
-flowchart LR
-    C1["Competence<br>Demonstrated domain,<br>technical & delivery skill"]
-    C2["Context<br>Customer reality, commercial<br>constraints & system impact"]
-    C3["Clarity<br>Explicit decision boundaries,<br>guardrails & escalation triggers"]
-    CT["Calibrated Trust<br>Local autonomy matched<br>to readiness; barriers removed"]
+The first kind goes out of date quickly, and it is hard to pass on. A line on a slide says "some problems with the supplier". The person who made the phone call knows a great deal more than that.
 
-    C1 --> CT
-    C2 --> CT
-    C3 --> CT
+So the further a decision moves from the work, the less it is based on. In Chapter 1, the people who understood the three risks could not act on them, and the people who could act did not understand them.
 
-    style C1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style C2 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style C3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
-    style CT fill:#FFF4CC,stroke:#B38F00,color:#4D3B00
+---
+
+## Trust that fits
+
+"Trust the team" is good advice, and it is not enough. If you hand your car keys to somebody who has never driven, that is not trust. It is carelessness. If you sit beside an experienced driver and tell them when to brake, that is not care, either.
+
+Trust should fit the person and the job. We call that **calibrated trust**. It needs three things.
+
+```steps cols=3
+Skill | Have they done something like this before? | blue
+The whole story | Do they know who it is for, what it may cost, and what else it affects? | amber
+Clear limits | Do they know what they can settle, and what they cannot? | green
 ```
-[[CAPTION:Figure]] The three conditions for calibrated trust.
+[[CAPTION:Figure]] If all three are there, step back. If one is missing, supply it.
 
-### Competence
+**Skill** belongs to a particular job. A team that has run ten office moves can plan the eleventh alone. Ask the same team to move a hospital ward, and they need somebody beside them who has done it before. That is no insult. The aim is that next time they will not need it.
 
-Decision latitude must match demonstrated capability in the specific technical and regulatory domain. A team that has run ten office moves can be left to plan the eleventh. The same team, asked to move a hospital ward for the first time, needs an experienced partner, earlier reviews, and more coaching until it has learned the work. Calibrating support to capability is respect, not distrust; the goal of leadership support is always to grow the team's competence so the scaffolding can be stepped back.
+**The whole story** is the one that leaders forget to give. People make hundreds of small choices that nobody will ever check. If they know that the customer works outdoors in gloves, they will make the buttons big without being told.
 
-### Context
+**Clear limits** save everybody from guessing. The next section shows how to set them.
 
-Competent engineers still make poor trade-offs if kept in the dark about how the customer operates the product, what commercial penalties or unit-cost ceilings apply, or how neighbouring subsystems behave. Leadership owes teams unfiltered operational and commercial context. When engineers understand *why* a latency budget, unit-cost ceiling, or field-commissioning workflow matters, their daily implementation choices align naturally with programme outcomes without needing upward sign-off.
-
-### Clarity
-
-Teams need unmistakable boundaries defining:
-
-- **What the team owns outright:** internal task sequencing, implementation design within agreed interfaces, local verification methods, and management of risks inside team contingency.
-- **What requires structured peer consultation:** cross-team interface changes, shared component choices, and significant architectural trade-offs (governed through in-team review, as Chapter 16 details).
-- **What escalates to programme or executive authority:** breaches of risk trigger dates, changes to external commitments, capital procurement, client scope negotiations, and regulatory assurance deviations.
-
-When any of the three - competence, context, or clarity - is missing, leadership's job is to supply the missing ingredient: coach or reinforce capability, share the missing context, or sharpen the boundary. Substituting micromanagement solves none of the three.
+When something goes wrong, ask which of the three was missing. Watching people more closely does not supply any of them.
 
 ---
 
-## Eliminating micromanagement and uninformed override
+## Say where the lines are
 
-Once competence, context, and clarity are in place, governance layers above the team must honour two disciplines.
+Write down three lists. One page is enough.
 
-First, **no micromanagement**. Questioning routine task order in board meetings, dictating internal ways of working that already satisfy system guardrails, or parachuting extra headcount onto a late workstream without the team's agreement replaces informed operational judgement with distant guesswork. Teams subjected to chronic second-guessing stop exercising initiative; they pause work to assemble defensive justification packs and wait to be told what to do.
+```compare
+| Decide it yourself | Ask others first | Bring it to me
+In a café | How to lay out the counter | Changing a dish that the kitchen makes | Closing for a day
+In a project | The order of the work, and how to do it | Anything that another team relies on | A new date, a new price, or a risk past its deadline
+```
+[[CAPTION:Figure]] Three lists that prevent a hundred small arguments.
 
-Second, **no uninformed override**. Leadership may legitimately override a technical preference when a genuine commercial, portfolio, or regulatory constraint makes that necessary - provided the constraint is explained openly and the resulting technical or schedule consequence is formally owned by leadership. What destroys engineering integrity is an override driven by hierarchy alone, where a senior stakeholder dismisses an evidence-based engineering assessment without engaging with its substance. Nothing teaches smart engineers to tell management what it wants to hear faster than watching careful evidence lose to rank.
-
----
-
-## Gate reviews that test readiness rather than slideware
-
-Nowhere is the gap between authority and knowledge clearer than in ceremonial gate reviews.
-
-Phase gates exist for a sound engineering purpose: pausing before a major commitment boundary to verify that requirements are testable, architecture is validated, key risks are retired or bounded, and the forward plan is honest. Used properly, a gate protects both the business and the delivery team.
-
-In practice, many gates degenerate into document-inspection rituals approved by executives who lack the technical context to judge whether the engineering substance behind a green checklist is sound. Approving a gate pack because the slides are complete while unresolved interface assumptions lurk underneath transfers unexamined risk into the most expensive phase of build - and gives governance false comfort that due diligence occurred.
-
-In Firmitas, a gate review is a substantive decision forum, never a rubber stamp. Whoever holds gate authority must either possess the operational expertise to interrogate readiness directly or rely on candid assessment from senior engineers who have examined the artefacts, interfaces, and test evidence first-hand. If readiness criteria are not met, only three honest decisions exist: pause until met, descope explicitly, or proceed with a named risk and revised baseline formally owned by the gate authority.
+Make the first list as long as you can. Chapter 16 explains how to do this across a large organisation.
 
 ---
 
-## Bridging the authority-experience gap by design
+## Two habits to stop
 
-Executives without a hands-on engineering background can govern complex programmes well, provided the governance system does not rely on gut feel to translate technical risk into business urgency.
+**Stepping in.** You ask why a job was done on Tuesday and not on Monday. You move somebody to another task without telling the team. Each time, people learn to wait for you. Soon they will not start anything until you have looked at it, and you will wonder why they show no initiative.
 
-An executive who has never debugged firmware against a shifting hardware register map may not feel instinctively why an unresolved week-three interface ambiguity threatens month-seven integration. That is why Firmitas builds translation directly into its instruments: conditional three-point estimates (Chapter 9) and trigger-dated risk registers tied explicitly to schedule impact (Chapter 10). When a risk entry states plainly that missing a week-five client decision shifts delivery by at least eight weeks, operational reality becomes legible to every decision-maker in the room.
+**Overruling without a reason.** Sometimes you must overrule people who know the work better than you do. There may be a law, a customer or a budget that they cannot see. Then do three things. Tell them the reason. Listen to what it will cost. Put your own name on that cost.
+
+What does the damage is, "Because I say so." People who have watched good evidence lose to a job title will not bring you evidence again. They will bring you what you want to hear.
 
 ---
 
-## What changes in practice
+## When the decision is not yours to understand
 
-When decision authority aligns with delivery knowledge through calibrated trust, governance meetings get shorter and sharper:
+Many leaders are responsible for work that they could not do. You do not have to know how the thing works. You have to be able to see what a decision is worth.
 
-- **Teams manage delivery flow day to day**, resolving local technical friction directly rather than queuing for management permission.
-- **Programme boards govern by exception**, spending their time clearing escalated barriers, funding technical investigations, and owning commercial trade-offs.
-- **Honest signal strengthens over time**, because engineers see that raising an uncomfortable fact early produces practical help rather than blame or compression.
+So ask for every problem to be put in the same form: **if we do not do this by that date, it will cost us this much**. For example, "If the customer has not answered by week five, we will be at least eight weeks later."
 
-Chapter 9 applies this alignment directly to the hardest flashpoint in engineering governance: turning conditional estimates into honest commitments - including when commercial dates or fixed-price tenders constrain the room for manoeuvre.
+You do not need to be an engineer to understand that. Chapters 9 and 10 use the same form for estimates and risks.
+
+And before you approve anything important, talk to somebody who has seen the real thing. A tidy set of slides shows that somebody can make slides.
+
+---
+
+## An engineering example
+
+This example is invented.
+
+A company makes ticket machines. Its software team has released forty updates without trouble, so its manager lets it choose when to release. The limits are written down. The team may release on any weekday. It must talk to the hardware team before it changes anything about the printer. Anything that touches card payments goes to the manager.
+
+In June a new team joins, to work on payments. They are good engineers, but none of them has worked with card payments before. For the first three releases, the manager pairs them with somebody who has. By October they are releasing alone.
+
+A visitor asks why the two teams were treated differently. "They weren't," says the manager. "They both got what they needed."
+
+---
+
+## Try it on your own work
+
+1. What do you know about your work that nobody above you knows? Have you told them what it will cost?
+2. What do they know that you do not? Have you asked?
+3. Think of somebody that you check too much. Which is missing: skill, the whole story, or clear limits?
+4. Could you write the three lists for your own team? Would your team write the same ones?
+5. When were you last overruled? Were you told why?
+
+Chapter 9 uses all this in the place where it is hardest: agreeing a date.

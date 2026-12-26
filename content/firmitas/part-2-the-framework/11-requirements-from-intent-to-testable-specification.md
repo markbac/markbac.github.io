@@ -4,106 +4,130 @@ title: "Chapter 11: Requirements: From Intent to Testable Specification"
 
 # Chapter 11: Requirements: From Intent to Testable Specification
 
-Few sources of hidden programme risk cost more than the gap between what an operational environment actually requires and what an engineering team believes it has been asked to build.
+"Just a trim, please," says the customer. The hairdresser cuts off two inches. The customer had meant half an inch.
 
-Requirements failures rarely announce themselves on day one. They accumulate quietly inside plausible assumptions made by different engineers reading the same vague sentence, inside test cases written against a different mental model from the code, and inside hardware-firmware seams whose timing bounds were left implied. A specification gap found during system integration often means reworking boards, firmware, and tests that were built on the wrong assumption. Found after field deployment, it can also mean site visits, recalls, and recertification.
+Both of them know what a trim is. They never compared notes. And with a haircut, as with most work, it is hard to put back what you have taken off.
 
-Done with rigour matched to product consequence, requirements engineering is the highest-return risk reduction investment in delivery. (Upstream market discovery, product strategy, and portfolio economics are examined in depth in *Utilitas*; this chapter establishes the specification discipline every programme needs to build on solid ground.)
-
----
-
-## See the real work, and close the gaps
-
-Ask for a kitchen with "plenty of storage". You picture tall cupboards to the ceiling. The fitter pictures the four units in the quote. Nobody mentions where the bins go. All three gaps will be found on the day that the kitchen is finished.
-
-Requirements reach most teams second-hand, through a bid, a manager or a sponsor. Each vague phrase is then read in the way that suits the reader. *Utilitas* [Chapter 2](../../utilitas/part-1-why-capable-programmes-build-the-wrong-thing/02-the-customer-is-not-the-business.md) explains why this happens, and [Chapter 7](../../utilitas/part-2-the-framework/07-requirements-as-testable-value-hypotheses.md) gives five checks that close the gaps before you commit.
-
-Delivery needs two habits from this. Let the people who build the thing see the real work it is for. And write down what happens on an ordinary day after launch, including faults, repairs and updates, before you fix the scope.
+A **requirement** is something that somebody needs, written down so that you can check whether they got it. This chapter is about writing it so that two people picture the same thing.
 
 ---
 
-## Matching specification rigour to system consequence
+## Find out what it is for
 
-Requirements rigour is not an ideological contest between agile user stories and formal systems engineering; it must match the **coupling, feedback speed, and failure consequence** of what is being built.
+Most requests reach you second-hand. Somebody asked for something, somebody else wrote it down, and it arrived as a list. *Utilitas* [Chapter 2](../../utilitas/part-1-why-capable-programmes-build-the-wrong-thing/02-the-customer-is-not-the-business.md) shows how much gets lost on the way, and [Chapter 7](../../utilitas/part-2-the-framework/07-requirements-as-testable-value-hypotheses.md) has five checks to make before you agree to anything.
 
-- **Low-consequence increment on a decoupled software service:** Where architecture is settled, deployment takes minutes, and rollback is trivial, a concise story backed by explicit acceptance criteria often suffices.
-- **Multi-discipline or regulated product:** Where hardware revisions take months, firmware runs on constrained remote assets, and safety or regulatory obligations apply, informal stories leave lethal gaps across discipline boundaries.
+Do two things before you start.
 
-The test is never which methodology label a team prefers. The test is whether two engineers and a test lead reading the specification independently will build and verify the exact same behaviour without inventing stakeholder policy on the fly.
-
----
-
-## Seven properties of a buildable, testable requirement
-
-Regardless of format, every sound requirement satisfies seven checks:
-
-1. **Unambiguous:** Admits a single operational interpretation.
-2. **Testable:** Carries an observable pass/fail verification condition with explicit tolerances, timing bounds, or state transitions. If you cannot state how you will prove it passes or fails, the requirement is unfinished.
-3. **Singular:** States one obligation per identifier. Compound clauses (*"shall sample vibration, classify faults, and transmit encrypted alerts"*) hide partial compliance and muddle test failures.
-4. **Attributed:** Names its authoritative source - contractual clause, operational hazard analysis, regulatory standard, or architectural constraint - so anyone proposing a change knows whose need is affected.
-5. **Bounded:** States clearly what sits inside scope and what conditions or failure modes sit explicitly outside it.
-6. **Level-appropriate:** Written at the abstraction level matching its verification stage (system behaviour verified at system integration; component register behaviour verified at unit or bench level) without prescribing premature implementation internals from above.
-7. **Jointly agreed:** Signed off both by the stakeholder who owns the need (confirming it solves the right problem) and by the engineering lead who owns implementation (confirming it is feasible and testable as written).
-
-### Purging catch-all escape words
-
-The fastest audit of any specification is searching for words that smuggle unmade decisions downstream: *appropriate, adequate, suitable, as required, as necessary, all relevant, fast, user-friendly, seamless,* and *etc.* Every occurrence transfers a stakeholder trade-off onto an individual engineer working under schedule pressure, invisible to the programme record until integration or customer acceptance fails. Replace every escape word with a measurable bound or log an open specification action before baselining.
+- **Go and see.** Let the people who will make it watch the work that it is for.
+- **Ask about an ordinary Tuesday, a year from now.** Who will run it, clean it, mend it and update it? Invite those people. They will ask for things that nobody else thinks of.
 
 ---
 
-## The Requirement Breakdown Structure (RBS)
+## Words that hide a decision
 
-Multi-discipline programmes cannot govern hundreds of obligations as a flat backlog. A four-level **Requirement Breakdown Structure** links high-level intent cleanly to component verification:
+Some words sound like an answer, and are really a question that nobody has asked.
+
+| What it says | What has not been decided |
+| :----------------------- | :------------------------------------------ |
+| "Suitable lighting" | Suitable for reading, or for finding the door? |
+| "As required" | Required by whom? How often? |
+| "Fast" | One second, or one day? |
+| "Easy to use" | By whom, after how much practice? |
+| "Etc." | What else? |
+
+[[CAPTION:Table]] Five phrases to search for in any document.
+
+If you leave the word in, the decision still gets made. Somebody makes it alone, on a busy afternoon, and does not know that it was a decision. You find out at the end.
+
+So search for these words, and replace each one. If nobody knows the answer yet, write down who will find out, and by when.
+
+---
+
+## Seven questions for each request
+
+```compare
+| "The hall needs suitable heating" | "The hall is at 18 °C by 9 a.m. when it is 0 °C outside"
+Can it be read in only one way? | No | Yes
+Can we test it? | No | Yes, with a thermometer
+Does it ask for one thing? | Yes | Yes
+```
+[[CAPTION:Figure]] The second one is longer by a few words, and saves an argument in January.
+
+Those are the first three questions. Here are the other four.
+
+4. **Where did it come from?** If you want to change it, you need to know who will mind.
+5. **Where does it stop?** Say what is not included. "The hall, and not the kitchen or the toilets."
+6. **Is it a need, or somebody's idea for an answer?** "Warm by nine" is a need. "Four electric heaters" is an answer, and there may be a better one.
+7. **Do both sides agree?** The person who needs it should say, "Yes, that would solve it." The person who makes it should say, "Yes, I can do that, and I know how to check."
+
+Do not forget **how well** it has to work. "It takes card payments" is only half of a request. How quickly? How safely? What happens when the signal goes? Engineers call these **non-functional requirements**. They are the ones that are most often left out, and they are very hard to add at the end.
+
+---
+
+## Match the care to the cost of being wrong
+
+You do not need seven questions to buy biscuits.
+
+| If a mistake is... | For example | How much to write |
+| :------------------- | :--------------------------- | :----------------------------------- |
+| Cheap, and quick to undo | The wording on a web page | A sentence, and a chat |
+| Costly, and slow to undo | A printed catalogue | Each request, with a way to check it |
+| Dangerous, or against the law | A medicine label | All of that, plus who agreed and what proves it |
+
+[[CAPTION:Table]] Write as much as a mistake would cost you.
+
+---
+
+## Break big needs into small ones
+
+"Get everybody out safely if there is a fire" is a good need, and nobody can go and build it. Split it until each piece can be checked.
 
 ```mermaid
 flowchart TD
-    L1["Level 1 - Contractual / Operational<br>Stakeholder or regulatory obligation<br>Example: Comply with BS EN 50125-3 / EN 50129 wayside safety profile"]
-    L2["Level 2 - System<br>End-to-end system behaviour<br>Example: Detect axle-bearing thermal threshold breach within 500 ms"]
-    L3["Level 3 - Subsystem / Discipline<br>Hardware, firmware or cloud allocation<br>Example: Sensor node samples dual thermistors at 20 Hz with CRC-16"]
-    L4["Level 4 - Derived<br>Constraints from architectural choices<br>Example: Watchdog forces failsafe relay drop within 50 ms on bus stall"]
+    A["Everybody gets out<br>safely in a fire"] --> B["The alarm is heard<br>in every room"]
+    A --> C["The building is<br>empty in 3 minutes"]
+    C --> D["Every door opens<br>without a key"]
+    C --> E["The exit lights work<br>in a power cut"]
 
-    V1["System Acceptance<br>Operational & compliance sign-off"]
-    V2["System Integration Test<br>End-to-end rig verification"]
-    V3["Subsystem / HIL Test<br>Discipline boundary verification"]
-    V4["Focused Unit / Bench Test<br>Deterministic pass/fail check"]
-
-    L1 -->|Decomposes| L2 -->|Decomposes| L3 -->|Decomposes| L4
-
-    L4 -->|Verified by| V4
-    L3 -->|Verified by| V3
-    L2 -->|Verified by| V2
-    L1 -->|Verified by| V1
-
-    L1 -.-> V2
-    L2 -.-> V3
-    L3 -.-> V4
-
-    style L1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style L2 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style L3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
-    style L4 fill:#FAEEDA,stroke:#BA7517,color:#633806
-
-    style V1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style V2 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style V3 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
-    style V4 fill:#FAEEDA,stroke:#BA7517,color:#633806
+    style A fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    style B fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style C fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+    style D fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style E fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
-[[CAPTION:Figure]] Four levels of requirement, each with the test that verifies it.
+[[CAPTION:Figure]] The green boxes are small enough to give to somebody, and to test.
 
-- **Level 1 (Contractual / Operational):** High-level stakeholder needs and regulatory standards. Essential anchors, never directly codeable on their own.
-- **Level 2 (System):** Black-box behaviours, performance bounds, and day-two operational capabilities of the integrated system.
-- **Level 3 (Subsystem / Discipline):** Concrete allocations across electronics, mechanical packaging, embedded firmware, communications, and cloud services, anchored by explicit Interface Control Documents (ICDs).
-- **Level 4 (Derived):** Requirements created by architectural decisions - memory budgets, bus watchdogs, cryptographic key rotation intervals, or thermal derating rules. Left unwritten, derived requirements stay locked inside one architect's head until another team violates them unknowingly.
+Engineers call this a **requirement breakdown structure**, or RBS. The Guidelines have an [engineering example with four levels](../../guidelines/requirements-and-traceability.md#worked-example-four-levels-of-requirement).
+
+Keep the lines between the boxes. They answer two useful questions.
+
+- **Going up: why are we doing this?** Somebody wants to save money on the exit lights. The line shows them what the lights are for.
+- **Going down: what else will change?** The rule becomes two minutes, and not three. The line shows which doors and lights to look at again.
+
+Without those lines, only one person can answer. They are usually on holiday.
 
 ---
 
-## The traceability spine and the economic return on clarity
+## An engineering example
 
-Maintaining bidirectional links across the RBS - from source obligation down to derived requirement and across to verification evidence - serves four practical functions:
+This example is invented.
 
-- **Impact analysis on change:** When a requirement shifts, teams see immediately which interfaces, derived constraints, and test suites require rework instead of relying on memory.
-- **Verification completeness:** Proves every requirement has an executable test and every test earns its keep against a real obligation.
-- **Built-in regulatory assurance:** Generates audit traceability continuously during development rather than scrambling to reconstruct matrices before certification.
-- **Institutional memory:** Preserves *why* a seemingly strict timing or safety constraint exists years after the original authors move on.
+A firm makes alarms for shop freezers. The request says, "The alarm shall warn staff promptly if the temperature is too high."
 
-Cutting specification time at the start of a programme always looks fast in month one, because its cost is immediate while its return is the absence of month-six rework. Treat specification clarity not as administrative overhead, but as primary engineering risk control.
+The software engineer takes "promptly" to mean ten seconds. The tester takes it to mean five minutes, because a freezer warms up a little whenever somebody opens the door. The shop's manager, when they ask her, says that she does not care about the door. She wants to know before the food spoils.
+
+So they write, "If the freezer stays above minus 15 °C for 20 minutes, the alarm sounds, and the manager gets a text within one minute." They add, "Defrosting is not included. The freezer reports that itself."
+
+It took a phone call and half an hour. The first version would have woken her three times a night, and she would have pulled out the plug.
+
+---
+
+## Try it on your own work
+
+1. Search a current document for "suitable", "appropriate", "as required" and "etc." How many did you find?
+2. Give one request to two people, and ask each to describe the result. Do they match?
+3. Choose three requests. How would you prove that each one had been met?
+4. Which of your requests is really somebody's idea for an answer?
+5. If one of them changed tomorrow, who would know what else to alter?
+
+Clear requests save time only if people have the time to think. That is Chapter 12.
