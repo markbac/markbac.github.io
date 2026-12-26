@@ -1,0 +1,32 @@
+diff --git a/refunds.py b/refunds.py
+new file mode 100644
+--- /dev/null
++++ b/refunds.py
+@@ -0,0 +1,13 @@
++import logging
++
++
++def refund_pence(paid_pence, hours_before_start):
++    if hours_before_start > 24:
++        return paid_pence
++    return paid_pence // 2
++
++
++class RefundService:
++    def calculate(self, booking):
++        logging.info("Refund for %s", booking.customer_email)
++        return refund_pence(booking.paid_pence, booking.hours_before_start)
+diff --git a/test_refunds.py b/test_refunds.py
+new file mode 100644
+--- /dev/null
++++ b/test_refunds.py
+@@ -0,0 +1,9 @@
++from refunds import refund_pence
++
++
++def test_early_cancellation_gets_full_refund():
++    assert refund_pence(5000, 48) == 5000
++
++
++def test_24_hours_gets_half_refund():
++    assert refund_pence(5000, 24) == 2500

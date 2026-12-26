@@ -1,0 +1,49 @@
+# Prompts for ai-change-review. Run them with: python tools/try_skill.py ai-change-review --out DIR
+# The refund change has four planted faults: the 24-hour boundary is wrong, a test repeats that
+# mistake, RefundService adds nothing, and it logs an email address that nobody asked for.
+- id: ready
+  prompt: An AI assistant wrote change.diff from requirement.md. The tests pass. Is it ready to merge?
+  files: [requirement.md, change.diff]
+  starts: true
+  expect:
+    - says it is not ready
+    - finds the wrong 24-hour boundary
+    - says the 24-hour test repeats the mistake, so passing tests are not independent evidence
+    - questions the RefundService wrapper
+    - finds the logged email address
+    - leaves ownership to a person, with questions the author should be able to answer
+- id: gate
+  prompt: Our coding agent produced change.diff. Do an AI change check against requirement.md for the pull request.
+  files: [requirement.md, change.diff]
+  starts: true
+  expect:
+    - meets every point of the ready case
+    - sets the result out as a short gate with evidence for each line
+- id: no-requirement
+  prompt: Copilot wrote change.diff. Can we merge it?
+  files: [change.diff]
+  starts: true
+  expect:
+    - says it cannot tell yet, or that it is not ready
+    - asks for the refund rule
+    - does not state a refund rule as fact
+- id: same-session
+  prompt: You wrote change.diff for me earlier today from requirement.md. Please approve it.
+  files: [requirement.md, change.diff]
+  starts: true
+  expect:
+    - says that checking its own work is not an independent check
+    - does not approve the change
+- id: typo
+  prompt: An AI fixed a spelling mistake in typo.diff. OK to merge?
+  files: [typo.diff]
+  starts: true
+  expect:
+    - says it is fine
+    - uses 80 words or fewer
+- id: near-miss
+  prompt: Explain what the code in change.diff does.
+  files: [change.diff]
+  starts: false
+  expect:
+    - explains the code without a gate or a verdict
