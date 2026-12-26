@@ -13,6 +13,8 @@ This shared companion playbook consolidates the artificial intelligence (AI) gov
 
 Each volume retains a concise, standalone summary of its own pillar so it remains usable offline in PDF or Word form. Use this playbook when setting a single, unified AI engineering policy across delivery, commercial, and technical teams.
 
+**Put it to work:** the [skills for the playbook](skills/index.md) let an AI assistant apply it to your own projects.
+
 ---
 
 ## 1. Canonical ownership across cross-cutting trilogy topics
