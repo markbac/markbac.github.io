@@ -55,6 +55,14 @@ flowchart LR
   E --> F[Post-release review]
 ```
 
+## Example: a fleet that runs several versions
+
+Devices in the field never all upgrade on one day. Three design choices keep a mixed fleet safe:
+
+- **A small, fixed bootloader with two image banks.** Start a new image as *pending*. If power fails, or the cloud handshake does not succeed in time, the watchdog returns the device to the last good image.
+- **Messages that only grow.** Never reuse or change the type of a field ID. Tolerate unknown fields. Version the protocol separately from the firmware.
+- **Room for new cryptography.** Size flash headers, key slots and buffers for certificate rotation and new algorithms from the start.
+
 ## Compliance
 
 | Rule | Checked by |

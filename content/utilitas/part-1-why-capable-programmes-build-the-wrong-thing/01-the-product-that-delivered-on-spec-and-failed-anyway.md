@@ -85,6 +85,12 @@ Look closely at why standard delivery governance missed all four failures:
 - **Every schedule estimate was honest and met** - the team estimated accurately how long it would take to shoehorn the wrong daemon and build an unnecessary storage engine.
 - **Capital expenditure hit its target** - because accounting silos rewarded the R&D budget for saving `£90,000` upfront while charging the resulting `£2.2m` battery replacement disaster to a separate post-sales warranty cost centre two financial years later.
 
-FreightSense-M4 did not lack *firmitas*. Its delivery beams held firm. It lacked *utilitas*: direct sight of the operational user, explicit closure of commercial ambiguity, honest lifecycle TCO arithmetic, and shared clarity on where "good enough" ended and value destruction began.
+FreightSense-M4 had half of *Firmitas*. Its commitments were honest, its people had slack, and its risks were reviewed on time. That half held firm.
+
+The other half was missing. *Firmitas* also asks engineers to see the work at first hand and to close every gap in the specification before anyone commits (Book I, Chapter 11). Done properly, that would have caught the pairing screen and the disputed alerts.
+
+It would not have caught everything. Nothing in good delivery tells you that a cheaper battery will cost far more later, or that a data store is already good enough. A team can plan well, specify well, and still build something that does not pay.
+
+That is the gap *Utilitas* fills. FreightSense-M4 lacked direct sight of the operational user, a price on every gap in the contract, honest arithmetic for the cost of the whole life, and shared clarity on where "good enough" ended and value destruction began.
 
 The remaining four chapters of Part One unpack the systemic mechanics behind that failure.

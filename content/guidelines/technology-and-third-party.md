@@ -49,6 +49,14 @@ Keep technology choices consistent, deliberate and reversible, and keep every th
 | Footprint | Flash, RAM and CPU cost against budgets |
 | Exit | How hard is it to replace, and is it behind our interface? |
 
+## Example: a bounded trial of a new language
+
+*Venustas*, [Chapter 9](../venustas/part-2-the-framework/09-evolutionary-architecture-variants-and-long-lived-platforms.md), gives three questions for any new technology. Here they are applied to Rust in existing C firmware:
+
+1. **The problem.** Security audits keep finding bounds and lifetime faults in the code that parses untrusted radio messages.
+2. **The trial.** In four weeks, write that one parser as a `no_std` Rust library behind a C header. Check flash size, stack use, debugging and reproducible builds.
+3. **The whole cost.** Count training, hiring, compiler qualification for safety work, and the load of two languages in one codebase. Adopt it only if the total goes down.
+
 ## Compliance
 
 | Rule | Checked by |

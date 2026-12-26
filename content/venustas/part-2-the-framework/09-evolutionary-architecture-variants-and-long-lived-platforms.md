@@ -1,81 +1,87 @@
 ---
-title: "Chapter 9: Evolutionary Architecture, Variants, and Long-Lived Platforms"
+title: "Chapter 9: Growing Without Sprawl: Variants, Old Versions, and New Technology"
 ---
 
-# Chapter 9: Evolutionary Architecture, Variants, and Long-Lived Platforms
+# Chapter 9: Growing Without Sprawl: Variants, Old Versions, and New Technology
 
-Version 1.0 ships to one launch customer on one PCB revision. By Year 5, commercial success demands supporting fourteen customer configurations, four regional radio regulations, three replacement sensors after semiconductor end-of-life notices, and five years of deployed field units running older bootloaders.
+A bakery opens a second shop. The new manager takes a photocopy of the recipe book and makes a few changes to suit local taste. It works, so the third shop does the same.
 
-Without a deliberate evolutionary architecture, that success turns straight into Chapter 1's twenty-nine-`#ifdef` prison. Sustaining simplicity across multi-year product lines requires three disciplines: **replacing variant forks with orthogonal primitives**, **designing wire and update mechanisms for decade-long coexistence**, and **governing new technology adoption with cold lifecycle proof.**
+Ten shops later there are ten recipe books. A supplier changes the flour, and all ten need correcting. Four are corrected properly, three are corrected wrongly, and nobody can find the other three.
+
+No one made a foolish decision. Copying was the quickest thing to do each time. This is how success turns into sprawl, and it happens to products, forms, contracts, spreadsheets and training courses just as easily as to bread.
+
+Staying simple while you grow takes three habits: keep one original with settings, let old and new live side by side, and make new technology earn its place.
 
 ---
 
-## Killing `#ifdef` sprawl: capability primitives over customer forks
+## One original, with settings
 
-Ban customer names (`#ifdef CUST_RAIL_NORTH`) and board revisions (`#ifdef PCB_REV_C`) from application and domain source files completely.
+When somebody asks for a different version, do not start by making a copy. First ask what is *actually* different.
 
-Whenever sales wins a new variant or procurement qualifies an alternate chip, ask what **underlying capability dimension** actually varied. Across almost every physical-digital product family, dozens of surface SKUs collapse cleanly onto **three orthogonal mechanisms**:
-
-1. **Hardware/driver binding at clean HAL seams (`Link-Time or Boot-Strap Discovery`):** Isolate silicon differences strictly inside single-responsibility driver implementations (`adc_ads8688.c` vs `adc_internal_dma.c`) implementing the exact same header (`motor_current.h`). Even better, where flash allows (`+6 KB`), compile *both* drivers into one unified signed firmware image and select the active driver table at boot from Chapter 7's PCB revision strap pins. Shipping **one verified firmware binary across three hardware revisions** eliminates `67%` of factory and OTA release matrix errors overnight.
-2. **Signed, schema-validated policy configuration (`Data, Not Code`):** Express operator-specific sample intervals, alarm thresholds, heater duty cycles, and endpoint URLs as a compact, cryptographically signed, bounds-checked configuration record (`CBOR` / `JSON` flashed at provisioning or updated via fleet management). Validate configuration invariants at load time (`rejecting invalid combinations deterministically`) so operator diversity adds **zero** source branches.
-3. **Composable capability modules (`Plugin / Feature Table`):** Where a higher-tier SKU adds genuine algorithmic capability (such as acoustic bearing-spall FFT alongside basic RMS vibration), register capabilities behind a narrow pipeline interface rather than tangling `if (sku == PREMIUM)` branches throughout core sampling loops.
+The bakery's ten books turn out to differ in three ways: how much salt, how long in the oven, and whether there are seeds on top. Everything else is the same. So there should be one recipe and a small card for each shop with three settings on it.
 
 ```mermaid
-flowchart TD
-    ZOO["Apparent 'Variant Zoo'<br>(24 Customer SKUs x 3 PCB Revs =<br>72 Tangled Build Forks)"] --> SYM["Extract Orthogonal Primitives"]
-    SYM --> P1["1. Unified Binary + Boot HW Strap<br>(Selects clean HAL vtable)"]
-    SYM --> P2["2. Signed Policy Config Block<br>(Thresholds, cadences, endpoints)"]
-    SYM --> P3["3. Composable Pipeline Stages<br>(Core RMS + optional FFT module)"]
-
-    style ZOO fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
-    style SYM fill:#E6F1FB,stroke:#185FA5,color:#0C447C
-    style P1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style P2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
-    style P3 fill:#E1F5EE,stroke:#0F6E56,color:#085041
+flowchart LR
+    Z["Ten recipe books,<br>each slightly different"] --> Q["What is actually<br>different?"]
+    Q --> O["One recipe"]
+    Q --> C["A small card<br>for each shop"]
+    Q --> X["A few optional<br>extras"]
+    style Z fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    style O fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style C fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style X fill:#E1F5EE,stroke:#0F6E56,color:#085041
 ```
+[[CAPTION:Figure]] Replace copies with one original, a few settings and a few optional extras.
 
-Instead of compiling, testing, and certifying seventy-two decaying forks, continuous integration builds and hardware-in-the-loop rigs verify **one mainline trunk** plus a clean matrix of validated configuration profiles.
+Three rules keep it that way:
 
-Look at how dramatically domain logic simplifies once hardware binding and customer thresholds leave the preprocessor:
-
-```c
-/* BEFORE: tangled compile-time variant zoo inside domain control loop */
-#if defined(HW_REV_C) && !defined(CUST_NORDIC_LP)
-    int32_t current_ma = read_i2c_expander_adc() * 14 / 10;
-    if (temp_c < 2) { enable_heater(65); }
-#elif defined(CUST_OP2_HEATER)
-    int32_t current_ma = read_spi_adc_rev_b();
-    if (temp_c < -5) { enable_heater(90); }
-#endif
-
-/* AFTER: one unified binary — boot-bound HAL vtable + validated policy data */
-int32_t current_ma = 0;
-if (g_motor_hal->read_window_ma(&current_ma) == HAL_OK) {
-    uint8_t duty_pct = heater_policy_eval(g_active_policy, board_temp_degc_x10);
-    heater_hal_set_duty_pct(duty_pct);
-}
-```
-
-Neither `motor_hal` nor `heater_policy_eval` knows a customer name or a PCB revision letter. Every new regional operator adds a 48-byte policy block (plus its 64-byte signature) and zero C branches.
+- **Name the difference, not the customer.** "Less salt" can be used again. "The Bristol version" cannot.
+- **Check the settings.** If a card says to bake for nine hours, somebody or something should object.
+- **Allow a real exception.** Now and then a request is so different that it is a separate product. Say so openly, and price it as one. The danger is the separate product that nobody admits to.
 
 ---
 
-## Designing for ten-to-fifteen-year field coexistence
+## Old and new will live together
 
-Long-lived systems never upgrade atomically on a single Tuesday. At any moment in Year 6, part of the fleet runs firmware `v2.4` inside unreachable tunnels, part runs `v4.1`, and the cloud platform runs `v5.0`. Three architectural invariants keep decade-long evolution safe:
+It is tempting to plan as though everyone will change over on the same day. They will not. Some customers still have last year's form. Some equipment is in places that are hard to reach. For years, the old and the new will have to work side by side.
 
-- **Immutable hardware-verified bootloader + dual-bank atomic rollback:** Keep the Stage-1 bootloader tiny, formally verified, and free of network stacks; boot new application images in a *pending-confirm* state that automatically reverts to the known-good bank via hardware watchdog if power fails or cloud handshake fails within `N` minutes.
-- **Additive, backward-compatible protocol evolution:** Never reuse or retype wire field IDs (`Protobuf / CBOR integer keys`), always tolerate unknown future fields gracefully without crashing, and keep explicit protocol negotiation separate from application firmware versions.
-- **Cryptographic agility:** Size flash headers, key slots, and RAM buffers for certificate rotation and algorithm upgrades (`e.g. ECDSA P-256` migration paths and root-CA rollover) from day one so security expiry in Year 7 never bricks soldered hardware.
+- **Add, and do not redefine.** If box 7 on a form used to mean "date of birth", never reuse it for "date of joining". Old copies are still out there. Leave box 7 alone and add box 12.
+- **Ignore politely what you do not recognise.** Something old will meet something new. It should carry on with the parts it understands.
+- **Always keep a way back.** Before you change something that people depend on, know how you would return to yesterday, and practise it. If the new version is not clearly working, go back without a debate.
 
 ---
 
-## When modernisation earns its keep (and shiny-object syndrome fails)
+## Make new technology earn its place
 
-Engineers love new languages, new RTOS kernels, new build systems, and new cloud paradigms. Left unchecked, **CV-driven development** introduces a third web framework or a partial language rewrite that leaves future maintainers straddling two worlds forever (`Chapter 17`). Equally, dogmatic refusal to modernise leaves teams fighting memory-corruption CVEs in hand-rolled C string parsers in 2026.
+People who are good at their work enjoy new tools. That is healthy, but every new tool also has to be learned, supported and one day replaced. A team that takes up each fashion ends up maintaining all of them. A team that refuses everything ends up struggling with problems that others solved years ago.
 
-*Venustas* governs every new technology or modernisation proposal through **three strict gates**:
+Put each proposal through three questions, in this order:
 
-1. **Does it solve a concrete, active problem we actually suffer from?** (*"Everyone on Hacker News uses X"* fails immediately; *"40% of our security audit findings come from bounds/lifetime bugs in untrusted cellular packet parsing"* passes.)
-2. **Can a bounded spike prove that it solves that problem cleanly inside our constraints?** Run a timeboxed four-week pilot on a narrow, isolated seam (for instance, writing the untrusted `CBOR`/frame parser as a `no_std` **Rust** static library linked cleanly behind a C header into existing RTOS firmware, verifying flash size, stack bounds, debug toolchain, and CI reproducibility).
-3. **Does it provably reduce total long-term cost to develop and maintain across the whole team?** Factor in training ramp, hiring pool, compiler qualification (`in SIL / DAL contexts`), and avoiding two-language cognitive tax across fifty modules. If total five-year friction and defect cost drop, adopt deliberately with proper training; if not, keep your stack boring and consistent.
+1. **Which problem that we have today does it solve?** "Everyone is using it" is not a problem.
+2. **Can a small trial prove it?** Choose one corner of the work and a fixed number of weeks, and decide in advance what result would persuade you.
+3. **Will it cost the whole team less over its life?** Count the learning, the hiring and the time spent running two ways of working at once. Then say what you will stop using.
+
+A proposal that passes all three deserves proper training and a full changeover. Half a changeover is the worst result, because you pay for both.
+
+---
+
+## An engineering example
+
+SignalCore, the railway monitor in Chapter 1, had a line of code for each customer's rules: *if this is the northern operator, turn the heater on at 2 degrees.* After four years there were twenty-nine special cases in the code, most of them for customers, and twenty-two versions of the software to build and test.
+
+The way out was to notice that the operators did not need different software. They needed different *numbers*: when to turn the heater on, and how strongly. The team moved those numbers into a small settings file for each operator and checked it for sense when it was loaded. A similar tidy-up dealt with the different circuit boards, and one version of the software then served everyone.
+
+After that, a new operator meant a new file, not a new product. Appendix E tells the full story.
+
+---
+
+## Where to start on Monday
+
+1. Find something that your team keeps in several nearly identical versions.
+2. Lay two of them side by side and mark only the differences that somebody needs.
+3. Give each difference a name that does not mention a customer.
+4. Merge those two first. Leave the rest until this one works.
+
+Chapter 10 shows how to find the places where sprawl is already costing you the most.
+
+The [components, reuse and variants guideline](../../guidelines/components-reuse-and-variants.md) shows the same approach in software and hardware, and the [release guideline](../../guidelines/release-update-and-production.md) covers updating products that are already in use.

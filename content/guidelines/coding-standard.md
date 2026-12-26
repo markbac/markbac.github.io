@@ -60,6 +60,74 @@ Require a coding standard to exist for every language in use, and define what it
 | Testing hooks | Seams for test doubles, test-only code rules |
 | Security | Secret handling, constant-time operations, input validation |
 
+## Example: firmware structure that stays readable
+
+These four practices were first described in *Venustas*. They show how a standard can settle the structure, memory and concurrency topics above.
+
+**Split the hardware layer by role, not by chip vendor.** Vendor kits are chip drivers, not your boundary. Keep vendor types such as `UART_HandleTypeDef` out of application files. Wrap hardware in interfaces named for what they do, such as `radio_link.h` or `heater_relay.h`, which build for the target and for a workstation.
+
+**Use an explicit state machine in place of scattered flags.** Name the states and events, and put the transitions in a table:
+
+```c
+/* Explicit transition table replacing scattered boolean flags */
+typedef enum { ST_SLEEP, ST_ATTACH, ST_TX_WAIT, ST_BACKOFF } link_state_t;
+typedef enum { EV_WAKE, EV_MODEM_UP, EV_TX_OK, EV_TX_FAIL, EV_TIMEOUT,
+               EV_RETRY_DUE, EV_LOW_BATT } link_evt_t;
+
+typedef struct {
+    link_state_t from;
+    link_evt_t   evt;
+    link_state_t to;
+    void       (*action)(void);
+} link_rule_t;
+
+static const link_rule_t k_link_table[] = {
+    { ST_SLEEP,   EV_WAKE,      ST_ATTACH,  modem_power_on        },
+    { ST_SLEEP,   EV_LOW_BATT,  ST_SLEEP,   defer_next_wake       },
+    { ST_ATTACH,  EV_MODEM_UP,  ST_TX_WAIT, tx_queued_frame       },
+    { ST_ATTACH,  EV_TIMEOUT,   ST_BACKOFF, modem_off_and_backoff },
+    { ST_ATTACH,  EV_LOW_BATT,  ST_SLEEP,   abort_and_sleep       },
+    { ST_TX_WAIT, EV_TX_OK,     ST_SLEEP,   modem_power_off       },
+    { ST_TX_WAIT, EV_TX_FAIL,   ST_BACKOFF, modem_off_and_backoff },
+    { ST_TX_WAIT, EV_TIMEOUT,   ST_BACKOFF, modem_off_and_backoff },
+    { ST_TX_WAIT, EV_LOW_BATT,  ST_SLEEP,   abort_and_sleep       },
+    { ST_BACKOFF, EV_RETRY_DUE, ST_ATTACH,  modem_power_on        },
+    { ST_BACKOFF, EV_LOW_BATT,  ST_SLEEP,   abort_and_sleep       },
+};
+```
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "SLEEP (modem off)" as Sleep
+    state "ATTACH (modem on)" as Attach
+    state "TX_WAIT (modem on)" as TxWait
+    state "BACKOFF (modem off)" as Backoff
+    [*] --> Sleep
+    Sleep --> Attach: WAKE
+    Attach --> TxWait: MODEM_UP
+    TxWait --> Sleep: TX_OK
+    Attach --> Backoff: TIMEOUT
+    TxWait --> Backoff: TX_FAIL or TIMEOUT
+    Backoff --> Attach: RETRY_DUE
+    Attach --> Sleep: LOW_BATT
+    TxWait --> Sleep: LOW_BATT
+    Backoff --> Sleep: LOW_BATT
+```
+[[CAPTION:Figure]] The same table as a state diagram. `LOW_BATT` in `SLEEP` only defers the next wake, so it is not drawn.
+
+Every state has a way out, and both powered states also leave on timeout and low battery. A lost event cannot leave the modem on overnight. Count and log any pair of state and event that is not in the table. Test both properties on the host.
+
+**Keep memory and interrupts predictable.** Allocate buffers statically or from fixed pools sized at boot. Keep interrupt routines short: read the register, queue an event, wake a task. Pass data between tasks through typed queues.
+
+**Check resource budgets on every pull request.** Track flash, static RAM, worst-case stack (`-fstack-usage`) and sleep current, so that growth is seen on the day it is proposed.
+
+## Example: checks that run before review
+
+- Format on save and in CI with one agreed configuration of `clang-format`, `ruff`, `rustfmt` or `prettier`.
+- Run static analysis (`MISRA C:2025`, `clang-tidy`, `cppcheck`) from the first commit, with no warnings on `main`. Tune out noise, and record each deviation beside the code with its reason.
+- Give each remaining design rule a stable ID, one sentence for the rule and one for the failure it prevents. For example: "ISR-02: never make a blocking bus transfer in an interrupt handler."
+
 ## Compliance
 
 | Rule | Checked by |

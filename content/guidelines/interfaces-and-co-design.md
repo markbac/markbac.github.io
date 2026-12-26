@@ -55,6 +55,55 @@ Make every boundary an owned, versioned, verified contract, and keep hardware an
 ## Verification
 ```
 
+## Worked example: hardware that helps the firmware
+
+*Venustas*, [Chapter 7](../venustas/part-2-the-framework/07-hardware-firmware-and-software-co-design-as-one-craft.md), explains the idea behind co-design for a general reader. On a connected product, agree these six provisions before board layout starts:
+
+1. **Interrupt and DMA pins.** Do not route a fast pulse, fault line or serial bus to a pin that cannot interrupt, or through a shared expander, without checking the firmware's timing budget. Freeze the pin table together, in version control (INT-06).
+2. **Trace and diagnostic pins.** Bring out Serial Wire Output (SWO), a dedicated diagnostic UART, and three or four spare timing pads on standard footprints.
+3. **Board revision straps.** Fit resistor or GPIO straps, so that firmware can read the hardware revision at boot and does not need a separate build for each board.
+4. **Early power-fail warning.** Give firmware an interrupt 10 to 20 ms before the supply collapses, so that it can save its last counters without corrupting flash.
+5. **An independent watchdog.** Use a window that a runaway interrupt cannot satisfy by accident, and test the reset path in the factory and on the rig (DBG-09).
+6. **Switchable peripherals.** Let firmware reset or power-cycle each modem, network chip and smart sensor. A stuck part then does not need a site visit.
+
+## Worked example: a message contract from device to cloud
+
+Do not send raw C structures over a network. Generate both sides from one schema, with a version field and the units in each name (INT-03, INT-04):
+
+```cddl
+; Shared wire contract: schema/telemetry_v2.cddl
+; generates C & Python codecs
+telemetry_frame_v2 = {
+    0: uint,            ; schema_ver = 2 (immutable key)
+    1: uint,            ; seq_num (monotonic per device)
+    2: int,             ; peak_motor_current_ma
+    3: uint,            ; rail_voltage_mv
+    4: int,             ; board_temp_degc_x10
+    5: uint,            ; sample_quality_flags (bit 0 = bus_stretch)
+    ? 6: bstr .size 64  ; optional crash_tombstone_v1
+}
+```
+
+Give every frame a sequence number that only goes up. The cloud can then ignore duplicates and see gaps.
+
+## Worked example: the physical and factory interfaces
+
+*Venustas*, [Chapter 8](../venustas/part-2-the-framework/08-mechanical-manufacturing-and-physical-world-interfaces.md), covers designing for the people who make, fit and repair a product. Mechanical, electronic, firmware and manufacturing leads should agree these points before the enclosure and Revision B layout are fixed.
+
+### The place it will live
+
+- **Heat and sealing.** A sealed `IP67` or `IP68` case traps heat. Work out the worst case from sun, regulators, processor and radio. Couple hot parts to the case, and let firmware reduce its transmissions when the board is hot.
+- **Radio.** An antenna tuned on a bench detunes against wet metal. Measure return loss and pattern on a representative metal or concrete mounting in Phase 1. Keep labels, battery foil and wiring out of the clear zone.
+- **Electrical noise.** Keep switching regulators, relays and surge protection at the connector edge. Do not route unprotected field cables across analogue or clock areas.
+- **Vibration and pressure.** Use latching connectors and strain relief outside the solder joints. Fit a hydrophobic `ePTFE` vent, so that a hot case cooled by rain does not draw water past its seals.
+
+### The factory and the field
+
+- **Keyed assembly.** Use keyed, colour-coded connectors and asymmetric mountings, so that a part cannot be fitted the wrong way round.
+- **Test access on one side.** Put power, programming (`SWD` or `JTAG`), serial and calibration pads on one side of the board, at least 1.0 mm across on 2.54 mm centres, with fiducials. A fixture can then power, flash, test and calibrate the board without cables. Under 45 seconds is a reasonable target.
+- **A factory test mode.** Exercise every bus, the flash, the radio, the watchdog and the security element. Bind the device's identity to the code on its case. Lock the mode permanently after the end-of-line pass.
+- **Service in gloves.** Use captive fasteners, status lights visible from outside and replaceable wear parts. Do not rely on loose washers or sealant.
+
 ## Compliance
 
 | Rule | Checked by |

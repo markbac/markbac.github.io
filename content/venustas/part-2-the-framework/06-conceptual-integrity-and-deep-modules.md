@@ -89,4 +89,4 @@ In *Venustas*, architectural coherence is stewarded by active principal and lead
 - **Review boundary changes peer-to-peer in working design sessions** around actual interface headers, schematics, and concise Architecture Decision Records (`ADRs`), never slideware theatre.
 - **Pair directly with engineers** when a gnarly boundary problem arises, helping cut complexity down rather than issuing unfunded edicts from the touchline.
 
-Chapter 7 brings this deep-module and stewardship discipline straight to the seam where digital logic meets physical silicon: hardware, firmware, and software co-design.
+Chapter 7 takes the same discipline to the joins between teams: how to shape together what must work together.

@@ -67,10 +67,14 @@ Year 4 | 30 weeks | 29 flags, 22 binaries, two people who know | red
 
 Notice carefully what SignalCore-V3 *already had*:
 
-- **It had *Firmitas*:** Honest conditional estimates, transparent risk registers, and psychological safety to report the `30-week` reality rather than faking a `6-week` promise.
+- **It had the commitment half of *Firmitas*:** Honest conditional estimates, transparent risk registers, and psychological safety to report the `30-week` reality rather than faking a `6-week` promise.
 - **It had *Utilitas*:** Genuine operational customer worth, strong unit margins, and real market demand.
 
-What SignalCore-V3 lacked was ***Venustas***:
+The other half of *Firmitas* had slipped. Book I asks teams to record each shortcut as a debt with a date for repaying it (Chapter 13), and to act when only two people understand a system (Chapter 17). Nobody did either. Both would have raised the alarm years earlier.
+
+But an alarm is not a cure. A debt register can say that twenty-nine flags are a problem. It cannot say what a clean design would look like, or how to get there while still serving customers.
+
+That is the work of ***Venustas***, and SignalCore-V3 lacked it:
 
 - Its modules were **shallow and leaky** rather than hiding hardware, variant, and protocol secrets behind narrow, timeless interfaces.
 - Its variants grew as an **ad-hoc zoo of preprocessor patches** rather than composable capability primitives.
