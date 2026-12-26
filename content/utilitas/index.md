@@ -32,12 +32,12 @@ Delivering on schedule and on specification does not guarantee that an engineeri
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 6: Quantified Intent, Customer Line of Sight, and "Good Enough"](part-2-the-framework/06-quantified-intent-customer-line-of-sight-and-good-enough.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 7: Requirements as Testable Value Hypotheses](part-2-the-framework/07-requirements-as-testable-value-hypotheses.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 8: Cash Flows, Time Value, and Range-Based Proposals](part-2-the-framework/08-cash-flows-time-value-and-range-based-proposals.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 9: Physical-Digital Lifecycle Total Cost of Ownership](part-2-the-framework/09-physical-digital-lifecycle-total-cost-of-ownership.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 9: Whole-Life Cost: What It Really Costs to Own](part-2-the-framework/09-physical-digital-lifecycle-total-cost-of-ownership.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 10: Cost of Delay and the Economics of Flow](part-2-the-framework/10-cost-of-delay-and-the-economics-of-flow.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 11: Reuse, Rework, Buy, Build: Architecture as an Economic Instrument](part-2-the-framework/11-reuse-rework-buy-build.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 11: Reuse, Rework, Buy, Build: Make Only What You Must](part-2-the-framework/11-reuse-rework-buy-build.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 12: Decision-Making Under Uncertainty and the Value of Information](part-2-the-framework/12-decision-making-under-uncertainty-and-the-value-of-information.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 13: Commercial Structures and Surviving Rigid Procurement](part-2-the-framework/13-commercial-structures-and-surviving-rigid-procurement.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 14: Cross-Discipline Cost and Capability Allocation](part-2-the-framework/14-cross-discipline-cost-and-capability-allocation.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 14: Spend Where It Saves: Costs That Cross Team Boundaries](part-2-the-framework/14-cross-discipline-cost-and-capability-allocation.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 15: Portfolio Flow, Capital Allocation, and Kill Criteria](part-2-the-framework/15-portfolio-flow-capital-allocation-and-kill-criteria.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 16: Field Telemetry, Honest Value Metrics, and Boardroom Fluency](part-2-the-framework/16-field-telemetry-honest-value-metrics-and-boardroom-fluency.md) |
 | [Part Three: Making Value Stick](part-3-making-value-stick/index.md) |

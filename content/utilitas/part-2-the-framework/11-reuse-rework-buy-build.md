@@ -1,82 +1,118 @@
 ---
-title: "Chapter 11: Reuse, Rework, Buy, Build: Architecture as an Economic Instrument"
+title: "Chapter 11: Reuse, Rework, Buy, Build: Make Only What You Must"
 ---
 
-# Chapter 11: Reuse, Rework, Buy, Build: Architecture as an Economic Instrument
+# Chapter 11: Reuse, Rework, Buy, Build: Make Only What You Must
 
-Few architectural choices waste more money than getting the build-versus-reuse decision backwards.
+A couple need a wardrobe for an awkward alcove. An aunt offers them hers, free. It is a good wardrobe, but ten centimetres too wide. So they cut down one side, move the rail, rehang a door and buy new hinges. Three weekends and £140 later, they own a wardrobe that leans. A new one, the right size, was £120.
 
-Left entirely to engineering instinct, teams regularly succumb to *Not Invented Here*: writing bespoke message queues, custom OTA bootloaders, or home-grown analytics frameworks because existing components look imperfect on paper. Left entirely to executive instinct, organisations succumb to the opposite pathology - *Forced Legacy Shoehorning*: ordering teams to reuse an internal platform or cheap third-party module on the unexamined assumption that reuse is automatically faster and cheaper.
+Their neighbour made the opposite mistake. She spent the summer building a wardrobe by hand, for a space where any shop-bought one would have fitted.
 
-Chapter 1's FreightSense-M4 suffered both failures simultaneously: shoehorning a stationary cellular daemon onto moving freight wagons (`£2.2m` battery warranty loss) while custom-building a time-series database (`14 engineer-months` wasted).
-
-Utilitas governs every subsystem acquisition choice through a strict, ordered four-step hierarchy - **Reuse -> Rework -> Buy -> Build your own** - gated at every step by **verified fitness for purpose** and **full lifecycle Total Cost of Ownership (TCO)**.
+Both began with a favourite answer. *"It's free, so use it."* *"I can make a better one."* At work these are the two commonest ways to waste money on something you need: forcing the wrong thing to fit, and making what you could have had for less.
 
 ---
 
-## The ordered four-step hierarchy
+## Four choices, in order
 
-Whenever a product requires a subsystem, component, or service, evaluate the four options in strict sequence from lowest wheel-reinvention risk to highest custom investment:
+Whenever you need something, consider the choices in this order:
+
+1. **Reuse.** Do we already have one that fits?
+2. **Rework.** Do we have one that would fit after a small change?
+3. **Buy.** Does somebody else make one that fits?
+4. **Build.** Only then, make our own.
 
 ```mermaid
 flowchart LR
-    G0["Subsystem Need &<br>Testable Envelope<br>(Functional + NFRs)"] --> S1{"1. REUSE as-is?<br>Fits envelope &<br>lifecycle TCO?"}
-    S1 -->|Yes| D1["Adopt behind<br>clean seam"]
-    S1 -->|No| S2{"2. REWORK cleanly?<br>Modest adaptation<br>without shoehorning?"}
-    S2 -->|Yes| D2["Refactor / extend<br>with bounded NRE"]
-    S2 -->|No| S3{"3. BUY / OSS?<br>Proven external<br>fit & viable TCO?"}
-    S3 -->|Yes| D3["Procure / integrate<br>behind adapter"]
-    S3 -->|No| D4["4. BUILD bespoke<br>(Differentiating IP<br>or unique physics)"]
+    N["What do<br>we need?"] --> S1{"Do we have<br>one that fits?"}
+    S1 -->|Yes| D1["Reuse"]
+    S1 -->|No| S2{"Would a small<br>change do it?"}
+    S2 -->|Yes| D2["Rework"]
+    S2 -->|No| S3{"Can we buy<br>one that fits?"}
+    S3 -->|Yes| D3["Buy"]
+    S3 -->|No| D4["Build"]
 
     style D1 fill:#E1F5EE,stroke:#0F6E56,color:#085041
     style D2 fill:#E1F5EE,stroke:#0F6E56,color:#085041
     style D3 fill:#E6F1FB,stroke:#185FA5,color:#0C447C
     style D4 fill:#EEEDFE,stroke:#534AB7,color:#3C3489
 ```
+[[CAPTION:Figure]] Start with what you have. Build last.
 
-1. **Reuse (as-is):** Use an existing, verified internal component, hardware block, or standard platform service unchanged. When it genuinely fits the operational and non-functional envelope, nothing beats zero new defects, zero NRE, and existing operational familiarity.
-2. **Rework (targeted adaptation):** Modify or extend an existing asset *provided its core architecture aligns with the new constraints* - for instance, adding a new sensor channel to a proven data-acquisition board whose power budget, RTOS scheduling model, and safety partitioning already fit.
-3. **Buy (commercial off-the-shelf or mature open source):** Procure a proven commercial module, SaaS service, or well-maintained permissive open-source library (`e.g. Zephyr RTOS, mbedTLS, PostgreSQL`) for undifferentiated capability where external ecosystems amortise R&D across thousands of users.
-4. **Build (bespoke in-house engineering):** Design and build from scratch **only** when steps 1 to 3 fail fitness-for-purpose or lifecycle TCO, *or* when the subsystem embodies core competitive differentiation and proprietary physics/algorithms your business exists to own.
+The order matters because each step usually brings more work and more unknowns than the one before. But it is an order for *asking*, not a rule that the first answer always wins. If two choices fit, compare what they cost over their whole life (Chapter 9).
 
----
-
-## The non-negotiable gate: fitness for purpose vs shoehorning
-
-The hierarchy above works **only** if Step 1 and Step 2 enforce a ruthless technical gate: **never shoehorn an asset that violates physical, operational, or architectural invariants just because someone assumes reuse saves money.**
-
-Forced shoehorning is one of the most expensive illusions in engineering management. You can recognise a shoehorn trap by four early warning signs:
-
-- **Inverted non-functional assumptions:** Reusing mains-powered daemon code on a primary lithium cell, enterprise cloud libraries on `256 KB` RAM, or benign-office enclosures in corrosive trackside environments.
-- **Adapter NRE exceeding clean implementation:** Writing three brittle translation layers, polling wrappers, and timing workarounds costing `£140,000` to preserve a "free" legacy module that would have cost `£95,000` to replace cleanly.
-- **Safety or regulatory contamination:** Dragging `80,000` lines of unverified legacy C into a `BS EN 50716 SIL 2` or `IEC 62304 Class C` partition where retrospective static analysis and structural test coverage cost five times more than writing a compact `6,000`-line clean module.
-- **Coupled roadmap gridlock:** Tying a nimble new product's release cadence to a monolithic legacy platform owned by an overloaded team with twelve months of competing commitments.
-
-If a one-week Phase 1 technical spike reveals any of those four conditions, **Reuse/Rework fails the fitness gate immediately**, and evaluation moves cleanly to **Buy** or **Build**.
+There is one good reason to build even when you could buy: this is the thing people come to you for. A restaurant can buy its chairs, its till and its bread. It should not buy its signature dish.
 
 ---
 
-## Weighing the four economic dimensions on one canvas
+## First, does it fit?
 
-For options that *do* clear technical fitness-for-purpose, choose between them across four explicit economic tests (template in Appendix C):
+The word that matters in all four questions is *fits*. Before anybody mentions price, write down what the thing must do, and where it must do it. Then hold each candidate up against that list. If it fails on something essential, it is out, however cheap it is.
 
-| Evaluation Dimension | Key Questions to Price in Ranges (`£`) |
+People skip this step most often when the thing is free, or when a senior person has already promised to use it. Watch for four signs that you are forcing a fit:
+
+- **It was made for a different life.** It worked well, but somewhere warmer, quieter, smaller or less busy.
+- **The changes keep growing.** Each one is small. Together they cost more than starting again.
+- **It brings baggage.** To use one part, you must accept rules, checks or problems that came with the rest.
+- **It ties you to somebody else's timetable.** Every change you need must wait its turn with another team.
+
+Give the question a short, honest trial before you commit, no longer than a week or two. Try the awkward part first. The couple needed a tape measure, not three weekends.
+
+---
+
+## Then, four questions about what does fit
+
+| Question | What you are really asking |
 | :--- | :--- |
-| **1. Full 5-to-10-Year TCO** | What is total discounted cost across upfront integration NRE, per-unit royalty/BOM, factory provisioning impact, annual support/SaaS escalation, and security/compliance upkeep across `P10 / P50 / P90` fleet volume? |
-| **2. In-House Skill & Bus-Factor Reality** | Do we genuinely employ engineers with deep, current competence to build *and* sustain this domain (`e.g. LTE-M modem firmware, cryptographic stacks, switching PSU EMC`) for ten years - or are we betting the company on one contractor? |
-| **3. Strategic Product Horizon** | Is this undifferentiated commodity plumbing (where *Buy/Reuse* frees scarce talent) or core differentiating capability across our next three product generations (where *Build* compounds competitive advantage and avoids vendor margin capture)? |
-| **4. Modularity & Switching Option Value** | If a commercial vendor triples licence fees in Year 3, gets acquired, or end-of-lifes a chip, does a narrow interface adapter let us swap the component for `£40k`, or does vendor lock-in force a `£1.5m` system rewrite? |
+| **What will it cost over its whole life?** | Include fitting it in, yearly fees and upkeep, not only the price |
+| **Can we look after it?** | Do several of our people understand it, or only one? |
+| **Is this what we are known for?** | If it is, own it. If it is not, let somebody else have the worry |
+| **How hard would it be to change our minds?** | What happens if the price triples or the supplier closes? |
 
-[[CAPTION:Table]] The four economic filters governing Reuse, Rework, Buy, and Build decisions.
+[[CAPTION:Table]] Four questions for choosing between things that fit.
+
+Write the answers on one page, with a line on each choice you turned down. In two years somebody will ask why you did not simply use the old one.
 
 ---
 
-## Protecting option value with narrow architectural seams
+## Keep a way out
 
-Architecture carries direct financial **option value**: the right, without the obligation, to swap an underlying technology later at bounded cost when economics or supply chains shift.
+You do not have to be right for ever. You only have to be able to change your mind without great expense.
 
-Suppose at `5,000` Year-1 units **Buying** a pre-certified third-party cellular/GNSS module (`£16` BOM) beats **Building** a discrete RF design (`£8` BOM, `£220k` NRE), whereas at `100,000` Year-3 units **Building** saves `£800,000` in unit BOM (`£580,000` net after the `£220k` NRE).
+Think of a kitchen with fitted appliances. If the oven is a standard size, you can replace it in an afternoon. If the cupboards were built round one unusual model, a broken oven means a new kitchen.
 
-If firmware scatters vendor-specific `AT` modem commands across forty application files, switching at Year 3 costs `£350,000` of painful firmware surgery and regression risk - wiping out half the gain. If Phase 1 isolates the modem behind a clean `200`-line transport interface (`Venustas` deep-module craft), the company captures **both** halves of the economic curve: fast, low-NRE market entry via **Buy** in Year 1, followed by a cheap `£35,000` swap to high-margin hardware in Year 3 once volume is proven.
+So keep a standard gap round anything you did not make yourself. Let one person or one place deal with the supplier. Keep your own copy of your information, in a form that others can read. Do not let the supplier's way of working spread into everything you do.
 
-Good architecture turns irreversible bets into affordable options.
+This costs a little at the start, and it buys you a choice later. You can take the quick answer today, and swap it for a better one when you know more.
+
+```compare
+| Built in | Easy to change
+A supplier's product | Its quirks are in every form and habit | One place deals with it
+Your information | Only their system can read it | You hold a copy anyone can read
+If the price triples | You pay | You move
+```
+[[CAPTION:Figure]] The same purchase, made with and without a way out.
+
+---
+
+## An engineering example
+
+FreightSense, the wagon monitor in Chapter 1, made both mistakes in one project.
+
+It **forced a fit**. The team was told to reuse some communications software from an older product, because it was free and already proven. It had been proven in a depot, which never moves. On a freight wagon that spent hours in tunnels, it searched for a signal every ninety seconds, and flattened batteries that were meant to last for years. A saving of £90,000 led to a replacement bill of £2.2 million.
+
+It also **built what it could have bought**. Another team spent fourteen months of effort on its own system for storing readings. Good ones were already on sale, and no customer would ever have noticed the difference.
+
+One question would have stopped the first mistake: *"Where was this used before, and how is our place different?"* Another would have stopped the second: *"Would a customer choose us because of this?"*
+
+---
+
+## Where to start on Monday
+
+1. Find something that your team is building now. Ask who else already makes one.
+2. Find something that your team was told to reuse. List what is different about where you will use it.
+3. If the list worries you, spend a few days trying the most awkward part.
+4. Choose one supplier you depend on, and work out what it would take to leave.
+
+Chapter 12 shows how to decide how much a trial like that is worth.
+
+Appendix C has a one-page form for recording the choice. The [technology and third-party guideline](../../guidelines/technology-and-third-party.md) covers the technical checks and has a worked example in figures.
