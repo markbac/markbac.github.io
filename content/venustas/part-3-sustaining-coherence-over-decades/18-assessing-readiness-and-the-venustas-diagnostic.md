@@ -138,4 +138,4 @@ Each book's 26-question diagnostic works standalone (all three scored `0–50`),
 
 1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured/heroic range (`0–23 / 50`), stabilise **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85% slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct customer field visibility and weekly Cost of Delay) on one insulated pilot first.
 2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: `3-hour` daily maker blocks and `#1` hotspot extraction behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
-3. **Days 181+ (Compound all three pillars):** Advance all three pillars together into Stages 2–4 so delivery honesty, economic clarity, and enduring craft compound into one unified operating habit (Chapter 20).
+3. **Days 181+ (Compound all three pillars):** Advance all three pillars together into Stages 2–4 so delivery honesty, economic clarity, and enduring craft compound into one unified operating habit (Chapter 21).

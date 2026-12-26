@@ -30,7 +30,9 @@ Three elements anchor that definition:
 
 A pervasive counterfeit of accountability is tight operational control: frequent status interrogations, granular task tracking, centralised sign-off gates, and pressure on dates. Control assumes complex engineering is wholly predictable if watched closely enough. In practice, heavy-handed control manufactures the illusion of certainty while choking off the candour and adaptation uncertain work requires.
 
-Firmitas replaces control with **stewardship**.
+Lorries keep hitting a low bridge. A manager can tell the drivers to be more careful, and ask for a weekly report. Or the manager can put a height bar across the road before the turn. Only one of those needs a manager.
+
+Firmitas calls the second approach **stewardship**.
 
 Those doing the engineering work solve the engineering problems. Management exists to establish clear purpose and constraints, align authority with capability, and **remove barriers - never create them**.
 

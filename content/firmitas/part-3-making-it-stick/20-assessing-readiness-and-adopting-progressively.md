@@ -197,7 +197,7 @@ Each volume of the trilogy carries its own standalone 26-question diagnostic (ea
 
 1. **Days 1–90 (Stabilise Load and Worth):** If *Firmitas* scores in the fractured or heroic range (`0–23 / 50`), run **Firmitas Stage 1** (conditional estimates, trigger-dated risks, sub-85 percent slack) alongside **Utilitas Stage 1** (`0–16 / 50`: direct engineer field visibility, weekly Cost of Delay, and a 5-point ambiguity gap audit on the next bid) on one insulated pilot.
 2. **Days 91–180 (Layer Venustas Breathing Room):** Once delivery commitments hold and commercial gaps are priced honestly, layer **Venustas Stage 1** (`0–16 / 50`: `3-hour` daily no-meeting maker blocks, Git hotspot forensics, and extracting the `#1` high-churn hotspot behind a host-compilable seam) while advancing *Firmitas* and *Utilitas* into Stage 2.
-3. **Days 181+ (Compound all three pillars):** Advance *Firmitas* (`Stages 3–4`), *Utilitas* (`Stages 3–4`), and *Venustas* (`Stages 2–4`) together so governance honesty, lifecycle economics, and architectural craft compound into one operating habit (*Venustas*, Chapter 20).
+3. **Days 181+ (Compound all three pillars):** Advance *Firmitas* (`Stages 3–4`), *Utilitas* (`Stages 3–4`), and *Venustas* (`Stages 2–4`) together so governance honesty, lifecycle economics, and architectural craft compound into one operating habit (*Venustas*, Chapter 21).
 
 ```mermaid
 gantt

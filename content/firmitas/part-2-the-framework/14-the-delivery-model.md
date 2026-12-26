@@ -4,6 +4,8 @@ title: "Chapter 14: The Delivery Model"
 
 # Chapter 14: The Delivery Model
 
+Nobody builds a house in two-week slices, starting with a quarter of the roof. Nobody should choose every paint colour before the foundations are dug, either. Some decisions have to come first and stay put. Others get better if you wait and see the light in the room. A good way of working knows the difference.
+
 Most programmes inherit their delivery model by habit: either rigid sequential phase-gates inherited from legacy procurement, pure software-sprint agility applied blindly to hardware-firmware systems, or a heavyweight scaled framework bought to reassure senior management.
 
 Familiar models fail when they mismatch the physics of the work. Pure sequential lifecycles demand complete upfront knowledge that does not exist and defer cross-discipline integration until rework is ruinously expensive. Pure sprint-by-sprint emergence ignores six-week PCB fabrication lead times, safety-case traceability, and system-level architectural coherence.

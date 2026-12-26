@@ -4,6 +4,8 @@ title: "Chapter 2: Estimation: Why It Fails and What Honest Looks Like"
 
 # Chapter 2: Estimation: Why It Fails and What Honest Looks Like
 
+Ask a builder on the phone what a loft conversion will cost, and a good one says "somewhere between forty and eighty thousand". Let the builder climb up and look at the beams, and the range shrinks. A builder who gives you one exact figure over the phone is not more skilled. That builder is guessing, and has not told you.
+
 The programme in Chapter 1 failed at the moment a commitment was made without an honest estimate. That failure compounded the moment the honest estimate arrived and was ignored.
 
 Understanding why requires looking closely at what estimation actually is, what corrupts it, and what a governance layer's response to an estimate reveals about the surrounding system.

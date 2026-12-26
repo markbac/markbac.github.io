@@ -4,13 +4,15 @@ title: "Chapter 3: Accidental Complexity, Shallow Modules, and Fractured Discipl
 
 # Chapter 3: Accidental Complexity, Shallow Modules, and Fractured Disciplines
 
-Every engineering domain carries **essential complexity** - difficulty inherent in the physical and operational problem itself. Detecting bearing spalling inside electromagnetic rail noise, guaranteeing atomic firmware rollback across sudden power loss, or maintaining cryptographic identity across twenty thousand unattended field nodes cannot be wished away without abandoning the problem.
+Every engineering domain carries **essential complexity** - difficulty inherent in the physical and operational problem itself. Tax is complicated. So is planning a hospital rota, or landing an aircraft in fog. You cannot wish that kind of difficulty away without giving up on the problem.
 
 What paralyses mature systems is almost never essential complexity. It is **accidental complexity**: self-inflicted tangles created by how we split modules, pass knowledge across boundaries, and divide disciplines into silos.
 
 ---
 
 ## Shallow modules and information leakage
+
+A good coffee machine has one button. Behind it, the machine heats the water, measures the coffee and watches the pressure. A bad one makes you do all three, in the right order, and blames you when the coffee is cold. The parts of any system can be judged in the same way: how much do they do for you, and how much do they ask you to know?
 
 Good modular design shrinks the amount of detail an engineer must hold in human working memory at one time. Human working memory is stubbornly small. One influential review puts its limit at about four items (Cowan, 2001). Ask an engineer to track twenty-five coupled timing, register, and protocol rules across seven files at once, and mistakes become very likely, however capable the engineer.
 

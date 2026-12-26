@@ -31,6 +31,8 @@ Even two days of structured field observation prior to Phase 1 specification rou
 
 Vague adjectives are the enemies of engineering economics. Statements such as *"fast commissioning"*, *"long battery life"*, *"low false-alarm rate"*, or *"high ingestion scalability"* mean completely different numbers to sales, engineering, and the customer.
 
+Take a clinic that wants "shorter waits at reception". Patients now wait twelve minutes. Beyond five, some give up and miss their slot. At two, nobody complains. Below one, nobody notices. Those four numbers say more than any adjective, and the last one tells you when to stop.
+
 Drawing on Tom Gilb's quantified specification discipline and extending it with an explicit economic ceiling, Utilitas expresses every primary value driver across **four numeric anchors**:
 
 1. **Current Baseline:** Measurable performance in the customer's existing operation today (or competitor benchmark).

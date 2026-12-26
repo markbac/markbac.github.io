@@ -4,6 +4,8 @@ title: "Chapter 15: Portfolio Flow, Capital Allocation, and Kill Criteria"
 
 # Chapter 15: Portfolio Flow, Capital Allocation, and Kill Criteria
 
+A cook with one oven and five dishes does not put all five in at once. Every dish would come out late, and none would come out right. The cook asks which one is needed first, and what can wait.
+
 Even a perfectly priced product business case fails if it enters an overloaded portfolio where thirty "strategic priorities" fight over the same twelve principal hardware, firmware, and platform engineers.
 
 Most executive teams treat portfolio management as an annual budget-allocation spreadsheet: if twenty initiatives each display a positive Net Present Value (`NPV`) and fit inside total headcount salaries, all twenty get approved onto the roadmap. Six months later, every programme is late, teams are thrashing across four concurrent projects, cross-programme dependencies are missed, and actual capital return collapses.
@@ -44,14 +46,15 @@ Equally, refuse to let **accounting labels (`CapEx` vs. `OpEx`)** distort whole-
 
 ---
 
-## Four economic questions for every portfolio review
+## Five economic questions for every portfolio review
 
-Run monthly or quarterly portfolio governance by exception (focused on triggered risks, dependency dates, and capital reallocation, never passive status readouts) around four questions:
+Run monthly or quarterly portfolio governance by exception (focused on triggered risks, dependency dates, and capital reallocation, never passive status readouts) around five questions:
 
 1. **What is the current CD3 (`Cost of Delay / Remaining Bottleneck Duration`) of active and queued bets?** Sequence bottleneck capacity so high-CD3 work finishes fast rather than starving inside multi-way splits (Chapter 10).
 2. **What does starting this new initiative today actively displace or delay?** Require every "start" proposal to name explicitly which queued or active initiative gives up capacity and price that displaced Cost of Delay honestly. If executives refuse to name what pauses, they have not prioritised; they have merely wished.
-3. **Are upstream foundations and cross-programme dependencies verified?** Starting full build before Phase 1 value hypotheses, boundary gaps, and regulatory review lead times (`e.g. a fixed 24-week Independent Safety Assessor queue`) are cleared turns capital into rework. Manage cross-programme and statutory dependencies as first-class portfolio risks with explicit **trigger dates**.
-4. **Has any active initiative breached its pre-agreed kill or pivot criteria?**
+3. **Are upstream foundations and cross-programme dependencies verified?** Starting full build before Phase 1 value hypotheses, boundary gaps, and regulatory review lead times (`for example, a 24-week wait for an independent safety review`) are cleared turns capital into rework. Manage cross-programme and statutory dependencies as first-class portfolio risks with explicit **trigger dates**.
+4. **Could we survive this one going badly?** If its worst case would break the promises of three others, record that as a risk to the whole portfolio, with a trigger date.
+5. **Has any active initiative breached its pre-agreed kill or pivot criteria?**
 
 ---
 
@@ -61,7 +64,7 @@ Stopping a failing programme mid-flight is the hardest emotional act in corporat
 
 Utilitas neutralises sunk-cost bias by writing **explicit Kill / Re-evaluate Triggers** on the Gate 1 investment sheet before main build starts:
 
-- **Market / Customer Trigger:** *"If binding pilot commitments from at least two freight operators fall below 12,000 units at >= £88 unit price by Week 20, pause build and re-evaluate."*
+- **Market / Customer Trigger:** *"If binding pilot commitments cover fewer than two of the five hospitals by Week 20, pause the build and re-evaluate."*
 - **Unit TCO / Physics Trigger:** *"If Rev A hardware + factory test + 5-year connectivity TCO exceeds £54/unit at P50 volume with no viable redesign path, halt before production tooling."*
 - **Remaining-Spend NPV Trigger:** Evaluate **forward incremental NPV** from today onward (`ignoring all sunk spend to date`). Whenever remaining cost to finish and support exceeds remaining discounted cash inflows - or yields a far lower return per bottleneck engineer-month than the top queued opportunity - **stopping or pivoting is a governance success, never a personal failure.**
 

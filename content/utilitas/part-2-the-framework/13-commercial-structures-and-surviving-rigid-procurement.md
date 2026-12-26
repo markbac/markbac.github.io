@@ -4,11 +4,13 @@ title: "Chapter 13: Commercial Structures and Surviving Rigid Procurement"
 
 # Chapter 13: Commercial Structures and Surviving Rigid Procurement
 
+Pay a decorator by the day, and slow work costs you money. Agree a fixed price before anyone has looked behind the wallpaper, and one of you is about to have a bad week. Neither of you has to be dishonest. The agreement decides who pays for the surprise.
+
 Contracts encode economic incentives into law.
 
 Sign a contract whose payment structure rewards the wrong behaviour, and even well-intentioned customer and supplier teams get pulled into adversarial value destruction. Sign an unhedged fixed-price tender around an ambiguous specification, and engineering inherits a losing financial equation on day one.
 
-Utilitas equips engineering and commercial leaders to match contract structures to technical uncertainty - and, critically, provides a hard-headed survival playbook for regulated, defence, rail, telecoms, and public-sector tenders where procurement rules **forbid** two-stage agile contracts.
+Utilitas equips engineering and commercial leaders to match contract structures to technical uncertainty - and, critically, provides a hard-headed survival playbook for public-sector and regulated tenders where procurement rules **forbid** two-stage agile contracts.
 
 ---
 
@@ -58,7 +60,7 @@ Notice the power of **Model 3 (Two-Stage Discovery-Gated with Target-Cost Pain/G
 
 "Use a two-stage contract" is sound advice until you bid into public infrastructure, defence procurement, utilities, or tier-one rail/automotive tenders where statutory procurement portals give you two choices: **submit a compliant fixed-price lump-sum bid by Friday at 17:00, or do not bid at all.**
 
-Walking away from every fixed-price tender would shut down half the industrial engineering sector; signing unexamined fixed-price bids destroys margins and burns out teams. Surviving rigid procurement profitably requires **five non-negotiable commercial-engineering disciplines** (*complementing the delivery-commitment rules in Firmitas, Chapter 9*):
+Walking away from every fixed-price tender would shut down half the industrial engineering sector; signing unexamined fixed-price bids destroys margins and burns out teams. Surviving rigid procurement profitably requires **five non-negotiable commercial-engineering disciplines**. *Firmitas* Chapter 9 adds one rule that comes before all of them: the engineer who will own the work signs the bid too.
 
 ### 1. Fund targeted pre-bid falsifier spikes (`1%` to `3%` of bid value)
 

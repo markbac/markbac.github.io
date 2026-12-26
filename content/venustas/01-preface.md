@@ -40,7 +40,7 @@ First, technical leadership requires **dual systems thinking**: thinking systema
 
 Second, standards, documentation, and architectural governance earn their keep **only when they reduce day-to-day friction for the people doing the work** while visibly improving quality and delivery. Any standard that adds ceremony without helping the engineer at the bench or keyboard becomes shelfware, and deserves to be replaced.
 
-Like its companions, this book states cleanly where its power stops (Chapter 19), before closing the entire trilogy in Chapter 20 with how solidity, worth, and enduring craft reinforce one another under a single Monday-morning rule: trust the team doing the work, and design leadership around removing their barriers.
+Like its companions, this book states cleanly where its power stops (Chapter 19), before closing the entire trilogy in Chapter 21 with how solidity, worth, and enduring craft reinforce one another under a single Monday-morning rule: trust the team doing the work, and design leadership around removing their barriers.
 
 ---
 

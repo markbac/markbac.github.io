@@ -47,7 +47,8 @@ Many engineering systems do not fail at launch; they decay from within after suc
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 17: Aesthetic Anti-Patterns and Progressive Legacy Rehabilitation](part-3-sustaining-coherence-over-decades/17-aesthetic-anti-patterns-and-progressive-legacy-rehabilitation.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 18: Assessing Readiness and the Venustas Diagnostic](part-3-sustaining-coherence-over-decades/18-assessing-readiness-and-the-venustas-diagnostic.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 19: What Venustas Cannot Fix](part-3-sustaining-coherence-over-decades/19-what-venustas-cannot-fix.md) |
-| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 20: The Vitruvian Whole: Firmitas, Utilitas, and Venustas Together](part-3-sustaining-coherence-over-decades/20-the-vitruvian-whole.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 20: When the Pillars Pull Apart](part-3-sustaining-coherence-over-decades/20-when-the-pillars-pull-apart.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;[Chapter 21: The Vitruvian Whole: Firmitas, Utilitas, and Venustas Together](part-3-sustaining-coherence-over-decades/21-the-vitruvian-whole.md) |
 | [Appendices](appendices/index.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Appendix A: The Twelve Principles of Venustas](appendices/a-the-twelve-principles-of-venustas.md) |
 | &nbsp;&nbsp;&nbsp;&nbsp;[Appendix B: Glossary of Terms](appendices/b-glossary-of-terms.md) |

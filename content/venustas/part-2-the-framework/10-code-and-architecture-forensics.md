@@ -4,6 +4,8 @@ title: "Chapter 10: Code and Architecture Forensics"
 
 # Chapter 10: Code and Architecture Forensics
 
+A council with a thousand potholes and money for fifty does not start with the deepest. It starts with the ones on the busiest roads. A deep hole in a lane that nobody drives down can wait. Old systems are the same: what matters is the mess that people have to drive over every day.
+
 Open any five-year-old repository of two hundred thousand lines and run a static complexity analyser. It will cheerfully flag four hundred functions with high cyclomatic complexity or long parameter lists.
 
 Hand that list to management asking for six months to clean up all four hundred functions, and you will rightly be turned down (`Utilitas`, Chapter 16). Worse, static source snapshots miss the single most important variable in maintenance engineering: **whether anyone ever needs to touch the file.**

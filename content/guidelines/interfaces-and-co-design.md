@@ -66,6 +66,35 @@ Make every boundary an owned, versioned, verified contract, and keep hardware an
 5. **An independent watchdog.** Use a window that a runaway interrupt cannot satisfy by accident, and test the reset path in the factory and on the rig (DBG-09).
 6. **Switchable peripherals.** Let firmware reset or power-cycle each modem, network chip and smart sensor. A stuck part then does not need a site visit.
 
+## Worked example: a narrow software interface
+
+*Venustas*, [Chapter 6](../venustas/part-2-the-framework/06-conceptual-integrity-and-deep-modules.md), explains the idea for a general reader. Here are two C interfaces for reading a motor current:
+
+```c
+/* SHALLOW, LEAKY INTERFACE (Forces every caller to know hardware secrets) */
+void spi1_select_adc_cs(bool active);
+uint16_t ads8688_transfer_frame(uint16_t cmd_reg);
+float convert_adc_counts_rev_c(uint16_t raw, uint8_t gain_jumper, int16_t board_temp_raw);
+```
+
+```c
+/* DEEP, TIMELESS INTERFACE (Hides SPI, chip part, calibration & retries) */
+typedef enum {
+    CURRENT_OK = 0,
+    CURRENT_ERR_SENSOR_OPEN,
+    CURRENT_ERR_SATURATED,
+    CURRENT_ERR_HW_FAULT
+} current_status_t;
+
+current_status_t motor_current_read_ma(uint8_t channel, int32_t *out_milliamps);
+```
+
+The second interface gives you three things:
+
+- **Zero hardware leakage:** Swap the `SPI` `ADS8688` converter for an internal `DMA`-driven microcontroller `ADC` or isolated sigma-delta modulator on Hardware Revision D, and **zero lines of caller code change.**
+- **Unambiguous integer SI units (`milliamps`):** No floating-point rounding surprises, no raw `16-bit` counts escaping into cloud payloads, and no confusion over scaling factors.
+- **Deterministic fault states:** Callers handle four meaningful physical conditions (`OK`, `OPEN`, `SATURATED`, `HW_FAULT`) rather than guessing what `0xFFFF` or a hung bus means.
+
 ## Worked example: a message contract from device to cloud
 
 Do not send raw C structures over a network. Generate both sides from one schema, with a version field and the units in each name (INT-03, INT-04):

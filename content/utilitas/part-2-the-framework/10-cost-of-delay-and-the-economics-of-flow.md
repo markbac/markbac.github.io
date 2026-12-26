@@ -10,7 +10,7 @@ In nine out of ten organisations, you will get five wildly different answers - r
 
 As Donald Reinertsen demonstrated, you cannot make rational trade-offs between schedule, unit cost, NRE, and scope when the economic price of time is unquantified. When nobody knows **Cost of Delay (`CoD`)** in pounds per week (`£/week`), organisations commit two opposite errors on the exact same Tuesday:
 
-- Procurement holds up a `£4,200` expedited prototype PCB order for three weeks of three-quote approval paperwork, burning `£90,000` of delayed product margin to save `£600` on freight.
+- An office holds up a `£4,200` order for three weeks while it collects three quotes, to save `£600` on delivery. The product that needs the order is worth `£30,000` a week, so the saving costs `£90,000`.
 - Simultaneously, an executive forces weekend overtime on a low-urgency internal migration whose real Cost of Delay is under `£1,500` a week, burning out senior engineers for negligible financial gain.
 
 ---
@@ -27,7 +27,7 @@ Most engineering initiatives match one of four recognisable urgency profiles:
 
 1. **Steady lifecycle contribution or cost-saving delay:** An internal test-automation rig or steady-market industrial upgrade generates `£75,000` per month (`~£17,300/week`) in verified net margin or factory labour savings without altering peak share. One week's slip delays (or forfeits at end-of-life) roughly `£17,000` of value.
 2. **Competitive market-window erosion:** Launching six months behind a rival allows the rival to lock key fleet accounts into five-year supply contracts, permanently lowering your peak market share by `15%`. Spread across a `£6m` lifecycle contribution pool, twenty-six weeks of delay costs `£900,000` - roughly **`£35,000/week`**, far higher than a single week's steady sales.
-3. **Hard calendar or regulatory cliff:** A rail trackside unit must pass certification before the operator's annual autumn track-possession window, or a connected radio product must ship firmware before a statutory cybersecurity enforcement date (`e.g. EU CRA`). Four weeks early buys modest buffer; two weeks *past* the cliff forfeits an entire year's rollout or triggers daily liquidated damages.
+3. **A date that will not move:** A toy must be in the shops before Christmas. A school building must open for the first day of term. A product must meet a new law by the day that it takes effect. Four weeks early buys modest buffer. Two weeks *past* the date can lose the whole year.
 4. **Live field bleed:** A deployed cellular retry bug (like Chapter 1's FreightSense-M4) is draining `180` wagon batteries a week at `£185` per visit (`£33,300/week` direct cash burn plus reputational damage) every week until the over-the-air fix ships.
 
 ---

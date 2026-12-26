@@ -12,17 +12,13 @@ Done with rigour matched to product consequence, requirements engineering is the
 
 ---
 
-## Direct sight of operational reality - and closing asymmetric gaps
+## See the real work, and close the gaps
 
-In most organisations, requirements arrive mediated through commercial bids, product managers, or internal business sponsors. Business context - pricing, contractual boundaries, regulatory strategy - is essential, yet **the business is not the end user or field operator**.
+Ask for a kitchen with "plenty of storage". You picture tall cupboards to the ceiling. The fitter pictures the four units in the quote. Nobody mentions where the bins go. All three gaps will be found on the day that the kitchen is finished.
 
-When engineers never see how the product is installed, commissioned, operated, and maintained in the real world, specifications drift quietly away from operational truth. Worse, vague specifications trigger a predictable three-way divergence - **the asymmetric ambiguity gap**:
+Requirements reach most teams second-hand, through a bid, a manager or a sponsor. Each vague phrase is then read in the way that suits the reader. *Utilitas* [Chapter 2](../../utilitas/part-1-why-capable-programmes-build-the-wrong-thing/02-the-customer-is-not-the-business.md) explains why this happens, and [Chapter 7](../../utilitas/part-2-the-framework/07-requirements-as-testable-value-hypotheses.md) gives five checks that close the gaps before you commit.
 
-- **The customer reads ambiguity upward** toward broader capability, assuming edge cases, seamless workflows, and flexible configurations are naturally included.
-- **The business reads ambiguity downward** toward the fastest and cheapest interpretation that satisfies the literal wording of the contract or business case.
-- **Day-two operational needs fall through the middle**, because neither sales workshops nor high-level user requests naturally specify fault diagnostics, field commissioning under poor connectivity, safe firmware rollback, degraded-mode behaviour, or fleet observability.
-
-Left unresolved at baseline, that three-way gap guarantees disputes at acceptance testing and painful retrofits in operation. Closing it requires two structural habits: giving engineers direct line of sight to real operational workflows (through structured joint reviews, site observation, and scenario walkthroughs), and explicitly specifying day-two operational, diagnostic, and lifecycle behaviours before baselining scope.
+Delivery needs two habits from this. Let the people who build the thing see the real work it is for. And write down what happens on an ordinary day after launch, including faults, repairs and updates, before you fix the scope.
 
 ---
 

@@ -4,6 +4,8 @@ title: "Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails"
 
 # Chapter 12: Slack, Flow, and Why Efficiency Thinking Fails
 
+A hospital with every bed full on Monday looks efficient. On Tuesday a bus crashes, and there is nowhere to put anyone. The empty beds were never waste. They were what made the hospital work on a bad day.
+
 Alongside the belief that pressure improves estimates sits an equally destructive management instinct: that the most efficient engineering organisation is one in which every engineer is booked to 100 percent capacity every week.
 
 Full utilisation looks tidy on a resource spreadsheet and reassures finance leaders that paid capacity is busy. In complex engineering delivery, it guarantees long queues, brittle schedules, silent quality decay, and staff burnout. This chapter establishes how flow and deliberate slack govern delivery capacity across Firmitas.
@@ -46,7 +48,7 @@ When work arrives and resolves with natural variability - as all non-trivial eng
 
 [[CAPTION:Figure]] Non-linear congestion curve (Kingman's utilisation factor) showing why booking teams above 80–85 percent collapses delivery flow.
 
-- **At ~75–80 percent planned allocation:** A team absorbs a two-day silicon erratum investigation, answers an urgent interface query from a partner team, and reviews pull requests promptly without forming cascading queues.
+- **At ~75–80 percent planned allocation:** A team absorbs a two-day surprise, answers an urgent interface query from a partner team, and reviews pull requests promptly without forming cascading queues.
 - **At 95–100 percent planned allocation:** Every minor surprise triggers a queue. Blocked engineers switch tasks, review turnaround stretches from hours to days, defects escape hurried checks, and minor slips cascade across every dependent workstream.
 
 Driving resource plans to 100 percent allocation buys the *appearance* of resource efficiency by destroying *flow efficiency*. As DeMarco observed in *Slack*, an organisation with zero spare capacity cannot adapt, cannot improve, and slows down precisely when pressure rises.

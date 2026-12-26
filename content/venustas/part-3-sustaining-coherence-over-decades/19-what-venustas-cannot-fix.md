@@ -26,11 +26,11 @@ Equally, *Venustas* cannot rescue an impeccably architected product that nobody 
 
 History is littered with beautifully modular, delightfully testable, thoughtfully documented hardware-software platforms whose creators went bankrupt because:
 
-- Nobody observed the depot technician in the rain before locking the workflow (`Book II`, Chapters 2 and 6).
+- Nobody watched the people who would use it before locking the workflow (`Book II`, Chapters 2 and 6).
 - Engineers spent nine extra months perfecting an elegant custom capability well past the "good enough" ceiling while competitors captured the market (`Book II`, Chapter 3).
 - Unit BOM, factory test time, and cellular airtime exceeded customer willingness-to-pay across every plausible volume scenario (`Book II`, Chapter 9).
 
-Craft in service of an unviable value proposition is merely expensive sculpture. A team that spends four months building an elegant pluggable multi-protocol sensor abstraction for a product whose total lifetime volume is 400 units — while ignoring that battery replacement requires a two-hour track possession — has optimised elegance inside a losing business equation. *Venustas* must always remain disciplined by *Utilitas*: build deep, maintainable clarity where lifecycle value warrants longevity, and stop polishing commodity edges the instant "good enough" holds.
+Craft in service of an unviable value proposition is merely expensive sculpture. Suppose that a team spends four months building a flexible booking engine for a festival that runs once. Nobody has asked whether visitors want to book at all. The team has optimised elegance inside a losing business equation. *Venustas* must always remain disciplined by *Utilitas*: build deep, maintainable clarity where lifecycle value warrants longevity, and stop polishing commodity edges the instant "good enough" holds.
 
 ---
 
@@ -64,4 +64,4 @@ flowchart LR
 ```
 [[CAPTION:Figure]] Four problems that need a different remedy.
 
-With the limits of all three individual disciplines clear, Chapter 20 steps back to unite *Firmitas*, *Utilitas*, and *Venustas* into one complete philosophy of engineering leadership.
+With the limits of all three individual disciplines clear, one difficult question is left. Chapter 20 looks at what to do when all three pillars are present, and they disagree.

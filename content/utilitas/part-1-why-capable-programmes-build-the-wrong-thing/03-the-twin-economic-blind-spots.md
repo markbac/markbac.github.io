@@ -52,9 +52,9 @@ Compressing a realistic forty-week multi-disciplinary engineering effort into tw
 
 ### Why technical debt is high-interest off-balance-sheet borrowing
 
-Because standard financial accounting records cash spent on salaries today while omitting the future friction encoded into tangled firmware or missing test harnesses, executives frequently treat technical debt as a **free cost reduction**.
+Because the accounts show the salaries paid today and not the slower work to come, a shortcut looks like a saving. It is closer to a loan that nobody wrote down. The next change takes longer, and so does the one after that. The people paying it back are rarely the people who took it out.
 
-In reality, unpriced technical debt behaves like borrowing capital from a loan shark without recording the liability on the balance sheet. Every subsequent feature takes twice as long to build and three times as long to verify. Defect escape rises, field reliability drops, and eventually product velocity stalls almost completely while competitors pull ahead. The cost was never avoided; it was merely shifted across financial years with compounding interest onto people who did not sign off the shortcut.
+*Firmitas* [Chapter 13](../../firmitas/part-2-the-framework/13-architecture-change-and-technical-debt-governance.md) explains how to take on such a debt on purpose: keep it small, price it, set a date to repay it, and have both sides sign.
 
 ---
 

@@ -4,6 +4,8 @@ title: "Chapter 2: Entropy, Drift, and the Loss of Conceptual Integrity"
 
 # Chapter 2: Entropy, Drift, and the Loss of Conceptual Integrity
 
+Every kitchen has a drawer that started tidy. One day someone was in a hurry and put the tape measure in with the spoons. Nothing went wrong. A year later, nobody can find anything, and no single person made it so.
+
 Meir Lehman stated the fundamental law of living engineering systems over forty years ago: **as an operational system evolves continuously to meet changing real-world demands, its internal complexity increases monotonically unless deliberate work is done to maintain or reduce it.**
 
 Coherence never preserves itself automatically. Left strictly to ticket-by-ticket feature delivery, even the cleanest Version 1.0 architecture drifts steadily toward disorder.
