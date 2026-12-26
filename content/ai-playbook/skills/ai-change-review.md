@@ -33,7 +33,7 @@ flowchart LR
 - "Do an AI change check on this diff."
 - "Our assistant rewrote the returns procedure. Can we start using it?"
 
-Give it what you asked the AI for as well as what the AI produced. Without the first part, the most it can say is that it can't tell yet.
+Give it what you asked the AI for as well as what the AI produced. Without the first part, it can't tell you whether the change is right. The exception is a change with no effect on meaning, such as a spelling fix, which gets a one-line answer.
 
 ## Example: a refund rule
 
@@ -75,7 +75,7 @@ Asked "The tests pass. Is it ready to merge?", Claude used the skill and gave th
 | Owned by a person | For the author to confirm | What should `refund_pence(5000, 24)` return? Why does the log line include `booking.customer_email`? |
 | Origin recorded, private data safe | Not met | No note that AI helped. The code logs a customer email address. |
 
-Without the skill, Claude also found the 24-hour mistake. In our test runs it did not question the extra class or point out that the author has to be able to explain the change. When we left the requirement out, it sometimes called the wrong rule correct.
+Without the skill, Claude also found the 24-hour mistake, and often the logged email address. In our test runs it did not question the extra class or point out that the author has to be able to explain the change. When we left the requirement out, it sometimes called the wrong rule correct.
 
 ## What it won't do
 
@@ -84,7 +84,7 @@ Without the skill, Claude also found the 24-hour mistake. In our test runs it di
 - **Replace a full bug or security review.** Do those as well when the stakes call for them.
 - **Show that a change meets a safety or regulatory standard.** It can only point out missing evidence.
 
-We have tested it on small software changes with Claude Sonnet. We have not yet tested it on long changes or on documents.
+We have tested it on small changes with Claude Sonnet, and only lightly since we last changed its wording. The example above comes from the version before that. We have not tested it on long changes, on long documents or with other assistants.
 
 ## Where it comes from
 
