@@ -104,6 +104,22 @@ Give every frame a sequence number that only goes up. The cloud can then ignore 
 - **A factory test mode.** Exercise every bus, the flash, the radio, the watchdog and the security element. Bind the device's identity to the code on its case. Lock the mode permanently after the end-of-line pass.
 - **Service in gloves.** Use captive fasteners, status lights visible from outside and replaceable wear parts. Do not rely on loose washers or sealant.
 
+## Worked example: five trades between disciplines
+
+*Utilitas*, [Chapter 14](../utilitas/part-2-the-framework/14-cross-discipline-cost-and-capability-allocation.md), explains why teams miss savings that cross a boundary. Review these five trades before you freeze the split between hardware, firmware and cloud. The figures are illustrative, so replace them with your own.
+
+| Trade | Spend | Save |
+| :--- | :--- | :--- |
+| **1. Room in the processor.** Above about 85% flash, engineers hand-pack tables, give up dual-bank rollback or split regional builds | £0.80 a unit for twice the memory: £24k over 30,000 units | About £120k of engineering over four years |
+| **2. Work in the device, not over the radio.** Send a 240-byte summary four times a day in place of raw bursts | £1.15 a unit for flash and DSP | £3.40 of battery, and £4.50 a year of airtime and cloud (about £16.20 over five years at 12%) |
+| **3. Connectors that are quick to fit.** Use a keyed `IP68` connector in place of a gland and terminal block | £1.70 a unit | 11 minutes of installation (£11.90) and £5.04 of expected water-ingress claims |
+| **4. Boards that are quick to test.** Add test pads, loopback and fast provisioning | £0.35 a unit and £28k one-off | £2.80 a unit, as test time falls from 210 to 22 seconds. Pays back at about 11,400 units |
+| **5. A second source for risky parts.** Use a dual-footprint layout or a clean driver boundary | About £12k one-off | £35k for each week that the line would otherwise stand still |
+
+[[CAPTION:Table]] Five trades in which one discipline spends and another saves.
+
+Below very high volumes (over a million units), saving pennies on the processor seldom pays. Record each agreed trade in an ADR, signed by product, finance and engineering, so that a later cost review does not undo it.
+
 ## Compliance
 
 | Rule | Checked by |

@@ -1,77 +1,100 @@
 ---
-title: "Chapter 14: Cross-Discipline Cost and Capability Allocation"
+title: "Chapter 14: Spend Where It Saves: Costs That Cross Team Boundaries"
 ---
 
-# Chapter 14: Cross-Discipline Cost and Capability Allocation
+# Chapter 14: Spend Where It Saves: Costs That Cross Team Boundaries
 
-In compartmentalised organisations, hardware engineers try to minimise bill of materials (`BOM`), firmware engineers try to fit inside whatever flash and milliamp budget hardware froze, mechanical engineers optimise enclosure tooling cost, manufacturing engineers fight test-time bottlenecks after boards arrive, and cloud engineers autoscale servers without checking cellular SIM bills.
+A hotel's purchasing manager finds cheaper towels and saves £3,000 a year. It is a good result, and it earns a mention at the staff meeting.
 
-Every discipline hits its local target, and the combined product costs forty percent more over its life than it needed to.
+In the laundry, the new towels take longer to dry. They wear thin and have to be replaced sooner. At the front desk, a few more guests complain, and a few more get something off their bill. Nobody connects these things. The laundry manager is asked to explain the electricity.
 
-Systems thinking in *Utilitas* treats **hardware, mechanics, factory test, firmware, radio backhaul, and cloud** as a single coupled economic equation. Moving fifty pence of spending across a discipline boundary routinely saves ten pounds on the other side.
+```chart type=waterfall title="The cheaper towels: yearly effect, £" unit="£" height=300
+Cheaper towels | +3000
+Longer drying | -4500
+Replaced sooner | -2500
+Refunds to guests | -1500
+Net effect | =-5500
+```
+[[CAPTION:Figure]] The purchasing report shows only the first bar.
+
+Everyone did their job, and the hotel is £5,500 a year worse off. When each team looks after its own costs, somebody has to look after the total.
 
 ---
 
-## Five high-leverage cross-discipline trade-offs
+## How a saving becomes a cost
 
-Before freezing system partitioning at Gate 1, bring leads from hardware, firmware, mechanical, manufacturing, and cloud/operations around one table to run five explicit cross-boundary trade-offs.
+It happens in the same way almost everywhere. One team has a target it can see. Its easiest way to meet the target is to pass a little work to the next team. That team does not know where the work came from, and the first team does not know that it went anywhere.
 
-### 1. Silicon headroom versus firmware NRE and lifecycle agility
+```mermaid
+flowchart LR
+    T["A team has<br>its own target"] --> S["It saves £1"]
+    S --> W["Extra work moves<br>to the next team"]
+    W --> C["The next team<br>spends £5"]
+    C -->|"Nobody connects<br>the two"| T
+    style S fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    style W fill:#FAEEDA,stroke:#854F0B,color:#633806
+    style C fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+```
+[[CAPTION:Figure]] A saving that costs money.
 
-Shaving `£0.80` off a microcontroller by picking a part that runs at `88%` flash and `91%` RAM utilisation on launch day is classic false economy below ultra-high consumer volumes (`> 1m` units).
+It works the other way too, and here lies the opportunity. If a pound saved in one place can cost five in another, then a pound *spent* in the right place can save five. But the team that has to spend it gets the bill, and another team gets the benefit. Unless somebody looks at both, the offer will be refused every time.
 
-Once flash crosses `85%`, firmware velocity collapses: engineers spend weeks hand-packing lookup tables, disabling compiler debug symbols, sacrificing dual-bank atomic over-the-air (`OTA`) rollback safety, or maintaining three fragmented regional firmware builds (`+£120,000` sustaining NRE over four years). Across `30,000` industrial units, spending `£0.80` (`£24,000` total fleet BOM) for `2x` flash/RAM headroom saves five times its cost in engineering speed and preserves mid-life feature revenue.
+---
 
-### 2. Edge compute and storage versus radio energy and cloud op-ex
+## Five places to look
 
-Every byte transmitted over cellular, satellite, or LPWAN carries three recurring prices: **joules from the battery**, **pence on the airtime tariff**, and **ingestion/storage cycles in the cloud**.
+| Spend a little more on | To save on | An everyday example |
+| :--- | :--- | :--- |
+| **Room to grow** | Squeezing and starting again | A school builds with space for one more classroom |
+| **Sorting things out at the start** | Handling, moving and storing | Post is sorted at the front desk, not carried round every floor |
+| **Making it easy to fit** | Time and mistakes on site | Furniture that clips together one way only |
+| **Making it easy to check** | Slow inspections and faults that slip through | A form that shows at once what is missing |
+| **A second source** | Standing still when the first one fails | A café that has an account with two bakers |
 
-Adding `£1.15` of external `NOR` flash and DSP headroom on the PCB so firmware computes compact spectral health features locally - transmitting `240-byte` CBOR summaries four times a day instead of raw waveform bursts every five minutes - routinely:
+[[CAPTION:Table]] Five trades that often pay, and that no single team will suggest.
 
-- Cuts cellular data and cloud ingestion bills by `£4.50` per unit per year (`£22.50` undiscounted / `~£16.20` PV over five years).
-- Shrinks primary battery capacity needed by `60%` (saving `£3.40` immediately on lithium cells and enclosure volume).
+These are places to look, not answers. Room to grow is a waste if you never grow. Do the sum each time, with the quantities you really expect (Chapter 9).
 
-Spending `£1.15` on silicon saves `£3.40` on day-one battery BOM **and** `£16.20` in lifecycle op-ex - a net gain of **`+£18.45` per unit** invisible to any siloed BOM review.
+---
 
-```chart type=waterfall title="Edge computing: net gain per unit, £" unit="£" height=300
-Flash and DSP | -1.15
+## Bring everyone to one table
+
+Reports will not find these trades, because each report stops at the edge of a team. People can find them in half a day, if the right people are in the room and it is early enough to change something. *Utilitas* calls this the **System Allocation Workshop**.
+
+1. **Put the shared numbers on the wall.** Show what each one may cost, how many you expect, what a week's delay costs (Chapter 10), and what a visit or a mistake costs. People cannot make good trades with numbers they have not been shown.
+2. **Follow the work from start to finish.** At every handover, ask both sides: *"What do we do to save £1 here that costs you £5?"* Then ask it the other way: *"If you had £1 more, what could you save us?"*
+3. **Move the money.** If purchasing should spend more so that the laundry can spend less, change both budgets. If you leave the budgets alone, you have asked somebody to miss their target as a favour.
+4. **Write down why.** Record each trade on half a page, agreed by everyone who gave or gained.
+
+Do not skip the last step. Six months later somebody new will notice that the towels are expensive. They will find a cheaper one, and be proud of it.
+
+---
+
+## An engineering example
+
+A battery-powered sensor listens to a machine and sends everything it hears over the mobile network, every five minutes. The electronics team has kept its parts as cheap as possible.
+
+Suppose that it spent another £1.15 on memory and processing. The sensor could then work out for itself what matters, and send a short summary four times a day. It would transmit far less, so it could have a smaller battery, which saves £3.40. The mobile and data charges over five years would fall by about £16.20 in today's money.
+
+```chart type=waterfall title="A cleverer sensor: net gain on each one, £" unit="£" height=300
+Memory and processing | -1.15
 Smaller battery | +3.40
-Airtime and cloud | +16.20
+Airtime and data | +16.20
 Net gain | =18.45
 ```
-[[CAPTION:Figure]] A hardware review sees only the first bar.
+[[CAPTION:Figure]] A review of the parts list sees only the first bar.
 
-### 3. Enclosure and connector mechanics versus depot installation and ingress RMA
-
-Mechanical cost reductions that complicate installation or environmental sealing fail field economics almost immediately.
-
-Suppose replacing a fiddly cable-gland terminal block (`£1.40` BOM, `14 minutes` trackside wiring in cold rain, `3%` human torque/seal error rate) with a keyed bayonet `IP68` quick-connect receptacle costs `£3.10` (`+£1.70` unit BOM delta).
-
-Check the customer and warranty side of the ledger:
-
-- Cutting installation labour by `11 minutes` at `£65/hour` burdened technician cost saves the operator **`£11.90` per unit on day one** (sharpening customer value immediately).
-- Dropping moisture-ingress warranty claims from `3.0%` to `0.2%` at `£180` per field call-out saves **`£5.04` per unit in expected warranty cost**.
-
-Net economic gain from the `£1.70` connector upgrade: **`+£15.24` per unit** across operator installation and supplier warranty combined.
-
-### 4. Design for Testability (`DFT`) on PCB/firmware versus factory floor cost
-
-Contract manufacturers bill assembly lines by machine-seconds and bench-operator minutes. Designing `£0.35` of pogo-pin test pads, hardware self-test loopback muxes, and fast parallel JTAG/SWD factory provisioning firmware (`£28,000` NRE) cuts per-unit end-of-line calibration and cryptographic identity injection from `210 seconds` to `22 seconds` (`£2.80` gross factory test saving, or `£2.45` net per unit after the `£0.35` pads).
-
-Above `11,400` units, that collaboration between PCB layout, factory firmware, and production engineering pays back completely in Year 1 and yields `£217,000` net across a `100,000`-unit run while eliminating manual calibration escapes.
-
-### 5. Supply-chain dual-sourcing NRE versus component shortage Cost of Delay
-
-Relying on a single-sourced voltage regulator, MEMS sensor, or RF transceiver saves `£12,000` of upfront layout and driver abstraction effort. When semiconductor allocation pushes lead times to forty-two weeks mid-production, a stalled factory line burning `£35,000/week` in lost shipments loses `£420,000` in twelve weeks while engineers scramble through emergency re-certification.
-
-Spending three days in Phase 1 designing a dual-footprint PCB land pattern or clean Hardware Abstraction Layer (`HAL`) seam for high-risk silicon is cheap structural insurance against catastrophic supply-chain delay.
+Every sensor would be £18.45 better off. Yet if you ask the electronics team how to cut costs, this idea will never come up. It makes their number worse.
 
 ---
 
-## Running a Gate 1 System Cost & Value Allocation Workshop
+## Where to start on Monday
 
-Make cross-discipline economic co-design routine by holding a focused **half-day System Allocation Workshop** during Phase 1 (before freezing hardware schematics and ICDs):
+1. Think of a cost that annoys your team. Trace it back to the decision that caused it, in whichever team that was.
+2. Go and see them. They almost certainly do not know.
+3. Ask what your own team does that costs others money, and expect a list.
+4. Choose one trade that would pay. Work out who would spend and who would save, and take the sum to somebody who can move the budget.
 
-1. Put the **Target Unit Cost**, **5-Year Volume Range (`P10 / P50 / P90`)**, **Weekly Cost of Delay**, and **Field Visit Cost (`£/visit`)** visibly on the whiteboard.
-2. Walk every cross-boundary interface (`Sensor <-> PCB <-> Firmware <-> Enclosure <-> Factory Rig <-> Radio <-> Cloud <-> Field Technician`) asking one question: *"Where are we spending £1 inside one silo to cause £5 of cost in another - or starving £1 in one silo that would save £5 downstream?"*
-3. Record agreed cross-silo budget transfers explicitly (e.g. raising PCB BOM ceiling by `£1.90` to cut battery size by `£3.10` and warranty exposure by `£4.50`) in an **Architecture Decision Record (`ADR`)** co-signed by product, finance, and engineering leads so procurement does not accidentally "value-engineer" the critical connector out six months later.
+Chapter 15 widens the view again, from one piece of work to everything you are trying to do at once.
+
+The [interfaces and co-design guideline](../../guidelines/interfaces-and-co-design.md) works through five of these trades for a connected product.

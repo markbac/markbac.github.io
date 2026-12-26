@@ -69,6 +69,43 @@ Plan honestly, deliver visibly and learn continuously: shared definitions of rea
 ## Actions (owner and date)
 ```
 
+## Worked example: the whole-life cost of a connected product
+
+*Utilitas*, [Chapter 9](../utilitas/part-2-the-framework/09-physical-digital-lifecycle-total-cost-of-ownership.md), explains the idea for a general reader. For a connected product, put these eight costs on one page:
+
+1. **Engineering up to release (NRE):** requirements, hardware, mechanical, firmware, cloud and verification.
+2. **Tooling and first certification:** moulds, factory test rigs, and laboratory fees for EMC, environmental, radio and functional safety tests.
+3. **Bill of materials (BOM) and assembly, for each unit:** parts, circuit board, battery, enclosure, assembly, and spare stock against obsolescence.
+4. **Factory set-up and test, for each unit:** minutes spent on flashing, key injection, calibration, radio check and final test.
+5. **Connectivity and cloud, for each unit and year:** SIM fees, data (including handshakes, retries and update campaigns), computing and storage.
+6. **Installation, support and returns, for each fault or visit:** commissioning, help desk, site visits, "no fault found" swaps and repairs.
+7. **Upkeep, for each year in service:** security patches, network and modem changes, redesigns for obsolete parts, and care of the test rigs.
+8. **End of life:** removal, revoking credentials, archiving data and recycling.
+
+### Finding the crossover
+
+Divide the difference in one-off cost by the difference in unit cost. The figures below are illustrative and undiscounted. That is good enough for a quick screen. Discount the yearly costs when they run for several years.
+
+| Choice | 2,000 units | 200,000 units | Equal at about |
+| :--- | :--- | :--- | :--- |
+| **Radio.** Certified module: £14.50 each and £25k one-off. Discrete design: £7.20 each and £190k one-off | Module £54k, discrete £204k. **Module wins** | Module £2.93m, discrete £1.63m. **Discrete wins**, if you have the radio skills | 22,600 units |
+| **Factory test.** Automated jig: £0.45 each and £38k one-off. Manual bench: £4.10 each and £4k one-off | Jig £39k, manual £12k. **Manual wins** | Jig £128k, manual £824k. **Jig wins** | 9,300 units |
+
+[[CAPTION:Table]] The number of units reverses both choices.
+
+Plotting the radio choice shows where the lines cross:
+
+```chart type=line title="Cumulative cost of the two radio choices, £k" axis="£k" colours=blue,green values=last
+series: Certified module, Discrete design
+0 units | 25 | 190
+10,000 | 170 | 262
+20,000 | 315 | 334
+30,000 | 460 | 406
+40,000 | 605 | 478
+50,000 | 750 | 550
+```
+[[CAPTION:Figure]] They cost the same at about 22,600 units.
+
 ## Compliance
 
 | Rule | Checked by |

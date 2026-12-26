@@ -57,6 +57,22 @@ Keep technology choices consistent, deliberate and reversible, and keep every th
 2. **The trial.** In four weeks, write that one parser as a `no_std` Rust library behind a C header. Check flash size, stack use, debugging and reproducible builds.
 3. **The whole cost.** Count training, hiring, compiler qualification for safety work, and the load of two languages in one codebase. Adopt it only if the total goes down.
 
+## Example: does a reused component really fit?
+
+*Utilitas*, [Chapter 11](../utilitas/part-2-the-framework/11-reuse-rework-buy-build.md), gives the order in which to consider reuse, rework, buying and building. For embedded products, reject a candidate for reuse, or go no further with it, if a one-week trial shows any of these:
+
+- **Its assumptions are reversed.** Examples are software written for mains power on a primary lithium cell, cloud libraries on a device with 256 KB of RAM, or an office enclosure beside a railway.
+- **The adapters cost more than a clean version.** For example, £140,000 of translation layers to keep a "free" module that would cost £95,000 to replace.
+- **It adds unverified code to a safety partition.** Testing and analysing 80,000 lines of old C for `SIL 2` can cost several times more than writing a clean 6,000-line module.
+- **Its release dates belong to another team** that has no room for your changes.
+
+### What a clean boundary is worth
+
+A team buys a certified radio module for £16 a unit. At 5,000 units a year that is right. Two years later it expects 100,000 units, and its own £8 design (£220,000 one-off) would save £580,000 net.
+
+- **Modem commands spread over forty files:** the change costs a further £350,000. More than half of the gain is lost.
+- **Modem behind one 200-line interface (TEC-06):** the change costs £35,000. The team keeps the quick start and nearly all of the later saving.
+
 ## Compliance
 
 | Rule | Checked by |

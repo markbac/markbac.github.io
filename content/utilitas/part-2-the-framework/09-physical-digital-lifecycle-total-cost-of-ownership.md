@@ -1,77 +1,123 @@
 ---
-title: "Chapter 9: Physical-Digital Lifecycle Total Cost of Ownership"
+title: "Chapter 9: Whole-Life Cost: What It Really Costs to Own"
 ---
 
-# Chapter 9: Physical-Digital Lifecycle Total Cost of Ownership
+# Chapter 9: Whole-Life Cost: What It Really Costs to Own
 
-Pure software SaaS companies can occasionally patch a mistaken design assumption on Tuesday afternoon for the cost of a continuous-integration build. Organisations building connected hardware, industrial equipment, telecoms nodes, medical devices, or safety-regulated platforms live under sterner arithmetic.
+A small charity needs a printer. One costs £50 and its ink works out at 8p a page. Another costs £170 and uses 2p of ink a page. The treasurer, who is careful with money, buys the cheap one.
 
-Once fifty thousand devices sit bolted inside trackside cabinets, factory ceilings, or vehicles, every unexamined interaction between silicon, power, manufacturing test, cellular backhaul, cloud ingestion, and field maintenance compounds across years. **Total Cost of Ownership (TCO)** is the full discounted lifecycle cost of conceiving, manufacturing, certifying, operating, supporting, updating, and retiring the system across its intended fleet volume and service horizon.
+The charity prints ten thousand pages before the printer wears out. The careful choice has cost £850. The expensive one would have cost £370.
 
----
-
-## The eight cost buckets of a physical-digital product
-
-Whenever an architecture or commercial review evaluates a design choice, all eight cost buckets below belong on the same one-page model:
-
-1. **Upfront Non-Recurring Engineering (`NRE`):** Internal and external engineering effort across requirements, hardware, mechanical, firmware, cloud software, and verification up to initial release.
-2. **Tooling, Fixtures, and Initial Certification:** Injection-mould or die-cast enclosure tooling, custom automated factory test rigs, accredited electromagnetic compatibility (`EMC`), environmental, radio, and functional safety (`SIL / DAL`) lab fees.
-3. **Unit Bill of Materials (`BOM`) and Assembly (`x Volume`):** Silicon, passives, PCB layers, connectors, battery/power supply, enclosure, surface-mount and final mechanical assembly, plus component obsolescence buffer stock.
-4. **Factory Provisioning, Calibration, and Test Time (`x Volume`):** Contract manufacturer (`CM`) machine and operator minutes per unit for flashing, cryptographic key injection, sensor calibration, RF check, and end-of-line functional test.
-5. **Connectivity and Cloud Infrastructure Op-Ex (`x Active Fleet-Years`):** SIM management fees, cellular/satellite data megabytes (including protocol overhead, TLS handshakes, retries, and over-the-air firmware campaigns), and cloud compute/storage/egress.
-6. **Field Installation, Diagnostics, and Warranty Returns (`x Fault/Visit Rate`):** Commissioning labour, first- and second-line support desk hours, truck-roll / site-access penalties, "No Fault Found" (`NFF`) swap logistics, and RMA refurbishment.
-7. **Sustaining Engineering and Compliance Maintenance (`x Service Years`):** Ongoing vulnerability patching (`IEC 62443` / UK PSTI / EU Cyber Resilience Act), mobile network modem updates, component end-of-life (`EOL`) PCB re-spins, and regression rig upkeep.
-8. **End-of-Life Decommissioning or Fleet Replacement:** Safe physical removal, credential revocation, data archival, and battery/electronics recycling obligations.
+The treasurer looked at the price, because the price was on the label. The rest of the cost was real, but nobody had written it down. The true cost of anything is the price of buying it, plus the price of living with it, plus the price of getting rid of it. Accountants call this the **total cost of ownership (TCO)**. This chapter is about seeing all of it before you choose.
 
 ---
 
-## Volume crossovers: why scale flips architectural answers
+## Eight places where cost hides
 
-The right engineering decision at `500` units is frequently catastrophic at `250,000` units - and vice versa. Fermi crossover arithmetic makes the boundary explicit in two minutes.
+Most people count the first three costs below and forget the other five. The names change from one kind of work to another, but the list hardly does.
 
-Compare two real trade-offs across a **low-volume specialist industrial system (`2,000` units over 5 years)** versus a **high-volume infrastructure fleet (`200,000` units over 7 years)**:
-
-| Engineering Choice | Low Volume (`2,000` units) | High Volume (`200,000` units) |
+| Cost | Ask | For an office coffee machine |
 | :--- | :--- | :--- |
-| **Option 1: Pre-certified cellular module (`£14.50` BOM, `£25k` NRE/cert)** vs **discrete chipset design (`£7.20` BOM, `£190k` RF NRE + lab cert)** | Module total: `£54k`. Discrete total: `£204.4k`. **Module wins by `£150.4k`** (breakeven sits at `~22,600` units). | Module total: `£2.925m`. Discrete total: `£1.63m`. **Discrete wins by `£1.295m`** (provided RF skill exists in-house). |
-| **Option 2: Automated pogo-pin factory test & crypto-provisioning jig (`£38k` NRE, `25s` test = `£0.45`/unit)** vs **manual cable bench test (`£4k` NRE, `240s` test = `£4.10`/unit)** | Automated: `£38.9k`. Manual: `£12.2k`. **Manual bench harness wins by `£26.7k`** (breakeven sits at `~9,300` units). | Automated: `£128k`. Manual: `£824k` (plus human calibration escapes). **Automated jig wins by `£696k`**. |
+| **1. Designing it** | What does it take to decide and create this? | Choosing the machine |
+| **2. Getting ready** | What must be in place, or approved, before we start? | Plumbing, and a safety check |
+| **3. Making each one** | What does every extra one cost? | The machine itself |
+| **4. Setting up each one** | What does it take to prepare it and check it? | Fitting it, and showing people how to use it |
+| **5. Running it** | What does it use every day? | Beans, milk and electricity |
+| **6. Helping and fixing** | What happens when it goes wrong? | Breakdowns and call-outs |
+| **7. Keeping it fit for use** | What must change as the world changes? | Descaling, servicing and new parts |
+| **8. Ending it** | How do we stop, and what is left behind? | Taking it away |
 
-[[CAPTION:Table]] How fleet volume reverses optimal hardware and manufacturing NRE-versus-unit-cost choices.
+[[CAPTION:Table]] Eight costs that belong on every estimate.
 
-![NRE vs. Unit BOM Volume Crossover](../images/tco-volume-crossover.png)
+```iceberg waterline="The price on the label"
+above: Designing it
+above: Getting ready
+above: Making each one
+below: Setting up each one
+below: Running it
+below: Helping and fixing
+below: Keeping it fit for use
+below: Ending it
+```
+[[CAPTION:Figure]] The costs below the line usually arrive in somebody else's budget, in a later year.
 
-[[CAPTION:Figure]] Cumulative cost crossover between a pre-certified cellular module and a discrete RF design (`breakeven ~22,600 units`).
+Put all eight on one page, even if some are guesses. A rough figure in every row is far more use than an exact figure in three. If a row really is nothing, write "nothing", so that others can see you thought about it.
 
-Notice the clarity of calculating the **breakeven unit crossover (`Delta NRE / Delta Unit Cost`)** — using undiscounted totals as a rapid Fermi screen for horizons under three years or ratios exceeding `3:1`, and discounting operating streams at `r` whenever multi-year recurring op-ex dominates:
-
-- At `2,000` units, designing a discrete RF front-end or a custom pneumatic test fixture is pure engineering self-indulgence (`Blind Spot 1`).
-- At `200,000` units, refusing `£38,000` of factory test-fixture NRE to "keep R&D cap-ex lean" burns nearly seven hundred thousand pounds on the factory floor (`Blind Spot 2`).
+Do the same for the choice of doing nothing. Carrying on as you are is rarely free.
 
 ---
 
-## Pricing the hidden giant: field truck-rolls and "No Fault Found" returns
+## The right answer changes with the numbers
 
-In physical infrastructure, rail, utilities, and industrial telemetry, **one field maintenance visit routinely costs more than three to five complete hardware units.**
+Go back to the printers. If the charity had printed only five hundred pages, the cheap printer would have been the right one: £90 against £180. Neither printer is better. It depends on how much you print.
 
-Run the numbers honestly. Suppose unit manufacturing cost is `£42`, gross selling price is `£95`, and a field service visit (van, qualified technician, site safety permit, asset downtime) costs the operator or warranty pool `£180`.
+```chart type=line title="Total cost of each printer, £" axis="£" colours=red,green values=last
+series: Cheap printer, Expensive printer
+0 pages | 50 | 170
+2,000 pages | 210 | 210
+4,000 pages | 370 | 250
+6,000 pages | 530 | 290
+8,000 pages | 690 | 330
+10,000 pages | 850 | 370
+```
+[[CAPTION:Figure]] The lines cross at two thousand pages.
 
-If weak built-in diagnostics cause just **`2%` of a `100,000`-unit fleet per year** to appear silent or suspect - even if half are "No Fault Found" mast blackspots or loose external cables that could have been diagnosed remotely with `£35,000` of firmware health counters and last-gasp power telemetry - annual field call-out cost is:
+You can find the crossing point with one sum:
 
-$$100,000 \times 2\% \times £180 = £360,000 \text{ per year} \quad (\approx £1.30\text{m PV over 5 years at } 12\%)$$
+> **Extra cost at the start ÷ saving on each one = the number at which they are equal**
 
-Observability, cryptographic remote reset safety, dual-bank rollback, and clear local fault codes are not "nice-to-have technical polish". They are high-yield insurance policies against the single largest destroyer of physical-digital margin.
+Here, £120 ÷ 6p = 2,000 pages.
+
+It takes two minutes, and it settles arguments that can run for weeks. The person who wants the cheap one and the person who wants the good one are often both right, for different quantities. Ask each of them: *"How many are you picturing?"*
+
+If the answer is close to the crossing point, do not agonise. Either choice will do. If the costs run on for many years, remember from Chapter 8 that later money counts for less.
 
 ---
 
-## Lifecycle TCO of AI and engineering automation
+## Look hardest at the cost of a visit
 
-> **Canonical home (*Economic Pricing*):** *Firmitas* (Chapter 18) owns AI delivery governance and human accountability, *Venustas* (Chapter 13) owns code-craft and comprehension gates, and the companion [AI Engineering Playbook](../../ai-playbook/index.md) consolidates all three pillars. This section prices the economic slice strictly.
+In a great deal of work, the largest hidden cost is a person having to go somewhere, or stop what they are doing, to put something right.
 
-Artificial intelligence assistants and code-generation tools require full-lifecycle TCO discipline rather than silver-bullet accounting. Evaluating AI or heavy test/build automation requires pricing **all four lifecycle terms**, never initial typing speed alone:
+A wrong delivery costs more than the parcel. A confusing form costs more than the paper. Multiply the cost of one such event by how often it happens, and the answer is often the biggest number on the page.
 
-1. **Specification and context setup cost:** Writing unambiguous interface contracts, constraints, and acceptance suites clean enough that generated output solves the right problem.
-2. **Immediate verification and QA tax:** Reviewing, static-analysing, fuzzing, and hardware-in-the-loop testing generated code - which often takes *more* senior scrutiny per thousand lines than reviewing code written by a trusted domain colleague because AI defects fail silently on subtle concurrency, memory, or timing invariants.
-3. **Comprehension and maintenance carrying cost (`Years 1–7`):** Code is read and debugged ten times more often than it is first typed. If uncurated AI generation inflates codebase size by `3x` with verbose, shallow abstractions nobody on the team holds in their mental model, sustaining engineering cost in Years 2 to 6 rises sharply and wipes out Year-0 authoring savings.
-4. **Tooling and pipeline op-ex vs human friction saved:** Build/HIL automation and static analysis earn positive TCO whenever recurring execution savings (`hours saved per week x loaded engineering rate + escaped-defect cost avoided`) exceed setup and maintenance overhead within a sensible horizon (typically `6` to `18` months).
+Two questions bring it down. *How could we stop this happening?* And, when it does happen, *how could we put it right without a visit?*
 
-When an automation or AI workflow demonstrably reduces day-to-day engineering friction, passes strict QA, and lowers total five-year cost to develop *and* maintain, fund it decisively. When it merely generates unowned code faster today while inflating verification and maintenance debt tomorrow, reject the false saving.
+---
+
+## Automation and AI have whole-life costs too
+
+> **Where the rest is:** *Firmitas* (Chapter 18) covers who is accountable for AI, *Venustas* (Chapter 13) covers keeping the result understandable, and the [AI Engineering Playbook](../../ai-playbook/index.md) brings the three books together. This section is only about what it costs.
+
+A tool that writes a report in ten seconds seems to make the report free. It has only made the typing free. Count four costs:
+
+1. **Asking well.** Somebody has to explain what is wanted, clearly enough to get a useful answer.
+2. **Checking.** Somebody has to read the result with care. This can take longer than checking a trusted colleague's work, because a machine's mistakes look so confident.
+3. **Living with it.** If the tool produces three times as much material, somebody has to look after three times as much, for years.
+4. **Running it.** Licences, set-up and upkeep.
+
+If the time saved is bigger than all four together, go ahead gladly. If the work has only moved from the writer to the checker, nothing has been saved.
+
+---
+
+## An engineering example
+
+A company makes a small sensor for £42. Sending a technician to look at one costs £180, which is more than four new sensors.
+
+Suppose that there are 100,000 in use, and each year 2% of them go quiet. That is 2,000 visits, or £360,000 a year. Now suppose that in half of those cases nothing was wrong with the sensor. The signal was poor, or a cable was loose.
+
+If the sensor could report a weak signal or a lost connection, those thousand visits could be avoided. That is £180,000 a year, and adding the feature costs £35,000 once.
+
+In a meeting about the price of the sensor, the feature looks like a luxury. On a page with all eight costs, it pays for itself in about ten weeks.
+
+---
+
+## Where to start on Monday
+
+1. Take something your team is about to buy or build. Write the eight costs down the side of a page.
+2. Fill in every row, with guesses where you must. Mark the guesses.
+3. Find the biggest number that nobody had mentioned.
+4. Ask whose budget it falls on, and invite that person to the next discussion.
+
+Chapter 10 adds the cost that appears on no list at all: the cost of being late.
+
+The [planning guideline](../../guidelines/planning-delivery-and-improvement.md) has the eight costs in detail for connected products, with worked figures. Appendix D translates them for software teams.
