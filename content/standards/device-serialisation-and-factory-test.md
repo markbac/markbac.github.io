@@ -4,125 +4,107 @@ title: Serialisation, provisioning and factory test
 
 # Serialisation, provisioning and factory test
 
-## 1. Executive Summary & Production Policy
-
-Mass-manufacturing connected IoT devices needs rigorous automated checks before units leave the contract manufacturer. Each printed circuit board assembly (PCBA) is verified, given a deterministic identity, injected with its keys and locked. Inadequate factory testing results in high return rates and field dead-on-arrivals (DOA), while compromised provisioning processes introduce forged identities and supply chain vulnerabilities.
-
-This standard governs hardware serialization numbering schemes, hardware root-of-trust provisioning, automated test fixtures (ATE / bed-of-nails), RF calibration, and physical debug port locking.
+This is about the last few minutes that a device spends in the factory. It gets a number, a secret and a test, and then it's locked and packed. If something goes wrong here, you find out from your customers.
 
 ```mermaid
 flowchart LR
-    SMT["Surface Mount Assembly (PCBA)"] --> Fixture["Bed-of-Nails Automated Test Station"]
-    Fixture --> Identity["Identity & Cert Injection (HSM)"]
-    Identity --> RFTest["Conducted RF & Current Profiling"]
-    RFTest --> Fuse["Blow JTAG / SWD Debug Fuses"]
-    Fuse --> Pack["Laser Marking & Box Packaging"]
+    A["Load the<br/>software"] --> B["Test the<br/>hardware"]
+    B --> C["Give it an identity<br/>and a key"]
+    C --> D["Lock it"]
+    D --> E["Check the<br/>finished product"]
+    E --> F["Label<br/>and pack"]
 ```
 
-[[CAPTION:Figure]] Manufacturing end-of-line testing, provisioning, and locking sequence.
+[[CAPTION:Figure]] One order that works. Test before you give a device an identity, so that you don't waste them on boards that fail.
 
-## 2. Universal Hardware Serialization Scheme
+## Give every device an identity
 
-Every manufactured device must possess globally unique, tamper-evident identifiers inscribed in both digital non-volatile memory and physical external housing.
+A device usually has several numbers, and each has a different job.
 
-### 2.1 Identifier Taxonomy
+| Number | What it's for | Where it's kept |
+| --- | --- | --- |
+| **Serial number** | People: support, stock, repairs | On the label and in the device |
+| **Network address** (MAC) | Wi-Fi, Bluetooth or Ethernet | In the radio chip |
+| **IMEI** | The mobile network | In the cellular module |
+| **Device certificate** | Proving to your service that it's really this device | In the device. Its private key is in protected storage |
 
-| Identifier Type | Standard / Format | Storage Location | Visibility | Purpose |
-| :--- | :--- | :--- | :--- | :--- |
-| **Hardware Serial Number** | GS1 AI(21) alphanumeric string (16-32 chars) | Internal OTP Flash / Secure Element | Laser-etched 2D DataMatrix barcode | Inventory tracking, warranty, and field logistics |
-| **IEEE MAC Address** | IEEE EUI-48 / EUI-64 hexadecimal | Secure Element / Radio OTP registers | Network frames | Local wireless addressing (BLE, Wi-Fi, 802.15.4) |
-| **Cellular Identity (IMEI)** | 15-digit decimal string (3GPP TS 23.003) | Cellular Baseband NVRAM | Carrier network registration | Cellular operator whitelisting and SIM pairing |
-| **Cryptographic Device ID**| SHA-256 fingerprint of Device Public Key | Secure Element X.509 Certificate | Cloud authentication handshake | Zero-touch cloud onboarding and mutual TLS (mTLS) |
+[[CAPTION:Table]] The usual identifiers, and who uses them.
 
-[[CAPTION:Table]] Standard identifiers assigned during factory provisioning.
+1. **Never use a number twice.** One system hands them out, and it refuses a duplicate.
+2. **Never use a serial number as a secret.** It's printed on the outside.
+3. **Print it as a code that a phone or scanner can read,** as well as in letters. Scan each label before the device leaves, to prove that it can be read and that it's on the right device.
+4. **Leave out letters that look alike,** such as O and 0, if people will have to type it.
 
-### 2.2 External Laser Marking & Optical Verification
+If your customers scan your boxes in their own systems, look at the GS1 standards. They say how to put a product number and a serial number into one code.
 
-1. All outer enclosures and internal PCB shields must be marked with a high-contrast **2D DataMatrix** (ISO/IEC 16022) or **QR Code** containing the serial number and device public key hash.
-1. The automated test fixture must verify readability using an industrial vision camera before releasing the board clamp.
+## Give every device its own key
 
-## 3. Cryptographic Provisioning & Hardware Root of Trust
+Each device needs a private key that nobody else has. If all devices share one, somebody only has to take one apart to pretend to be any of them.
 
-Hardcoding shared symmetrical keys or compiling private keys directly into firmware binary images is strictly prohibited. Every connected device must incorporate a dedicated **Secure Element** (such as Microchip ATECC608, NXP SE050, or Infineon OPTIGA Trust M) or an on-die Hardware Security Module (HSM).
+The safest way is to let the device make its own key and never let it out:
 
 ```mermaid
 sequenceDiagram
-    participant Station as Factory Provisioning Station
-    participant HSM as Factory Local HSM
-    participant SE as Device Secure Element (DUT)
-    participant Cloud as Cloud Device Registry (CA)
+    participant S as Factory station
+    participant D as Device
+    participant A as Signing service
+    participant C as Your cloud service
 
-    Station->>SE: Issue GenerateKeyPair(Slot 0) command via I2C
-    SE->>SE: Generate private key inside tamper-proof silicon
-    SE-->>Station: Return Device Public Key (ECC P-256)
-    Station->>HSM: Sign Certificate Request with Factory Intermediate CA
-    HSM-->>Station: Return signed Device Certificate (X.509)
-    Station->>SE: Write Certificate into Data Slot 1, then Lock Slot
-    Station->>Cloud: Register Device Public Key & Serial Number via mTLS API
-    Cloud-->>Station: Registration Confirmed
+    S->>D: Make a key pair
+    Note over D: The private key<br/>stays inside
+    D-->>S: Here's my public key
+    S->>A: Please sign a certificate for it
+    A-->>S: Signed certificate
+    S->>D: Store the certificate, then lock it
+    S->>C: This device exists
+    C-->>S: Got it
 ```
 
-[[CAPTION:Figure]] Secure on-die key generation and certificate signing workflow.
+[[CAPTION:Figure]] The private key never leaves the device, so the factory can't lose it.
 
-### 3.1 Provisioning Rules
+1. **Use protected storage.** This may be a separate security chip, or part of the main processor.
+2. **Never put a key in the firmware file.** Everybody who gets the file gets the key.
+3. **Keep your most important signing key away from the factory.** Give the factory a lesser one that you can cancel. Keep the main one offline.
+4. **Limit what the factory can sign.** If you ordered 10,000 devices, the 10,001st request should fail.
+5. **Plan for the network going down.** Decide whether the line stops, or stores its work and sends it later.
 
-1. **On-Die Private Key Generation**: Private keys must be generated inside the Secure Element itself using a hardware True Random Number Generator (TRNG). Private keys must never leave the silicon boundary under any circumstance.
-1. **Air-Gapped Factory HSM**: Device certificates must be signed locally at the contract manufacturer by a hardware security module (HSM) holding a restricted intermediate factory CA certificate. The root CA remains offline.
-1. **Permanent Slot Locking**: Once the public certificate, device configuration flags, and I2C address are programmed into the Secure Element, the manufacturing script must blow the configuration fuses (`lock_config` and `lock_data`).
+## Test it
 
-## 4. Automated Test Equipment (ATE) Fixture Design
+A test station holds the board, presses pins against it and runs the same checks each time. Every check should have a limit in numbers, not an opinion.
 
-To achieve deterministic test throughput (< 45 seconds per unit), production lines must use custom **Bed-of-Nails (Pogo Pin)** automated test fixtures:
+| Check | What it finds |
+| --- | --- |
+| Look for short circuits before turning on the power | Bad soldering, before it damages anything |
+| Measure the current, both awake and asleep | Wrong or damaged parts, and a battery that would run flat early |
+| Load the software, then read it back | A bad copy |
+| Try every sensor, button, light and connector | Missing and broken parts |
+| Test the radio through a cable or in a shielded box | A weak radio. In the open, you'd hear the other stations |
+| Calibrate, if the product needs it | Small differences between parts |
 
-```mermaid
-flowchart TD
-    subgraph Fixture["Pogo Pin Test Fixture"]
-        PogoVCC["Pogo Pins: Switched Power Rails"]
-        PogoSWD["Pogo Pins: SWD / JTAG Flash Bus"]
-        PogoUART["Pogo Pins: Factory Test Console UART"]
-        PogoSens["Pogo Pins: Analog/Digital Sensor Injection"]
-        RFConn["Spring-Loaded Coaxial RF Probe"]
-    end
+[[CAPTION:Table]] Checks that most connected devices need.
 
-    subgraph Station["Automated Test Host"]
-        Tester["PC Test Orchestrator (Python / LabVIEW)"]
-        Analyzer["Dynamic Current Profiler"]
-        Programmer["High-Speed SWD Flasher (J-Link / Cyclone)"]
-        GoldenRadio["Golden RF Transceiver & Attenuator"]
-    end
+Then test the **finished** product, briefly. A board can pass every check and be damaged when somebody puts it in its case.
 
-    Station --> Fixture
-    Programmer --> PogoSWD
-    Analyzer --> PogoVCC
-    GoldenRadio --> RFConn
-```
+Test the station too. Keep a few boards that you know are good and a few that you know are bad, and run them every day. If a bad board passes, stop.
 
-[[CAPTION:Figure]] Bed-of-nails fixture subsystem layout for automated production line testing.
+> [!TIP]
+> Design the board for this. Ask for test points and a way to start the tests while you're still drawing the circuit. Later, you can't add them cheaply.
 
-### 4.1 Mandatory Test Phases
+## Lock it
 
-Every production board must pass four sequential test gates:
+During development, engineers connect a debugger to see inside the processor. An attacker can use the same connection to copy the software and the keys. So turn it off before the product leaves.
 
-1. **Power-On Short-Circuit & Quiescent Check**: Before full voltage is applied, the fixture checks for short circuits on all power rails. The power analyzer measures initial quiescent current to confirm it matches nominal baseline ($\pm 10\%$).
-1. **Firmware Flashing & Integrity**: The production bootloader, primary application image, and factory diagnostic firmware are flashed via high-speed SWD. Readback CRC32/SHA-256 checksums are verified against the master build manifest.
-1. **Conducted RF Verification**: To avoid antenna interference from neighboring factory equipment, RF performance is verified through a spring-loaded coaxial switch probe directly contacting the PCB RF test pad. The system verifies transmission power (Tx Power $\ge +20\,\mathrm{dBm}$) and receiver sensitivity across operating bands.
-1. **Sensor Calibration**: Onboard sensors (accelerometers, temperature sensors, pressure transducers) are calibrated against precision reference standards in the fixture, and offset calibration factors are written to flash.
+1. **Lock it last,** after every test that needs it.
+2. **Check that it's locked.** Try to connect. If it works, the device fails.
+3. **Remove test commands** from the software that you ship.
+4. **Decide how you'll look at returned devices.** On many chips, the strongest lock can't be undone, even by you. Some chips have a debug lock that opens with a key. If yours does, you can have both.
 
-## 5. Security Hardening: Debug Interface Locking
+## Keep the records
 
-Leaving physical debug interfaces (JTAG, SWD, UART bootloaders) enabled on field-deployed products allows adversaries to dump firmware binaries, reverse-engineer proprietary algorithms, and extract cryptographic credentials.
+For each device, store its identifiers, the software version, every measurement, which station tested it, and when. Never store private keys.
 
-> [!CAUTION]
-> Every device undergoing end-of-line packaging must have its hardware debug interfaces permanently disabled via One-Time Programmable (OTP) hardware fuses before leaving the manufacturing station.
+You'll need this on the day a customer reports a fault. Then the question is "Which other devices were made with that batch of parts?" With records, it takes a minute. Without them, you may have to recall everything.
 
-### 5.1 Debug Port Disabling Procedure
-
-1. After passing all functional tests and certificate verification, the test orchestrator executes the hardware lock command (for example, programming STM32 Readout Protection to RDP Level 2, or blowing NXP / Nordic access port protection fuses - APPROTECT).
-1. Once RDP Level 2 is active, the SWD/JTAG debug port is permanently disabled at the silicon level. Debug probes can no longer connect, halt execution, or inspect memory.
-1. The test station verifies that the debug probe can no longer read flash or registers. If the port remains open, the board is rejected.
-
-## 6. Manufacturing Database Integration & Traceability
-
-1. **Centralized Manufacturing Execution System (MES)**: Every test step, voltage measurement, RF power reading, and certificate hash must be logged in real time to the enterprise MES database indexed by the unique hardware serial number.
-1. **Anti-Cloning Rules**: The MES must reject duplicate serial numbers or certificate requests immediately.
-1. **Defect Quarantining**: Any board failing a test gate must have its serial number blacklisted in the cloud device registry, preventing rejected factory scrap from ever connecting to production cloud environments.
+- **Look at the numbers, not only at pass or fail.** If a current creeps up all week, something is changing, and you can fix it before devices start to fail.
+- **Block the devices that fail.** Their identity shouldn't work on your service, even if one leaves the building.
+- **Follow the ones you repair.** They go through every check again from the start.

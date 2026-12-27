@@ -4,167 +4,129 @@ title: Constrained binary payloads
 
 # Constrained binary payloads
 
-## 1. Executive Summary & Policy Scope
+JSON is easy to read, and most of the time that's worth more than a few bytes. On a slow or expensive network, it isn't. Every byte keeps the radio on for longer, and the radio is usually what empties the battery.
 
-Edge devices, industrial sensors and remote gateways often communicate over networks that are slow, metered or high-latency. Examples are cellular LPWAN (NB-IoT, LTE-M), satellite (Iridium, NTN) and wireless mesh (802.15.4, Wirepas). On these networks, sending uncompressed text such as JSON, XML or plain text costs a lot. Radio time goes up, batteries drain faster, carrier data bills rise and the microcontroller needs more RAM.
+This page is about sending the same facts in fewer bytes.
 
-This standard establishes mandatory requirements for payload serialization across all connected devices in the enterprise portfolio.
+## How much does it save?
 
-```mermaid
-flowchart LR
-    Sensor["Edge Sensor Data"] --> Encoder{"Serialization Engine"}
-    Encoder -->|RFC 8949 Canonical| CBOR["CBOR (Integer-Keyed)"]
-    Encoder -->|nanopb Static Struct| Proto["Protocol Buffers (v3)"]
-    CBOR --> Radio["LPWAN / Satellite Transceiver"]
-    Proto --> Radio
-    Radio --> Cloud["Cloud Telemetry Ingestion"]
+Here is one reading as JSON. It's 86 bytes:
+
+```json
+{"sequence":12345,"time":1767225600,"temperature":21.5,"humidity":55.2,"battery":3.62}
 ```
 
-[[CAPTION:Figure]] Approved binary serialization paths for constrained connected devices.
+| Format | Bytes |
+| --- | --- |
+| JSON | 86 |
+| CBOR, with numbers for names | 23 |
+| Protocol Buffers | 18 |
 
-### 1.1 Policy Mandate
+[[CAPTION:Table]] The same five values in three formats.
 
-> [!IMPORTANT]
-> The transmission of uncompressed textual JSON or XML over cellular LPWAN (NB-IoT, Cat-M1) or satellite links is strictly prohibited for routine periodic telemetry. All routine uplink and downlink messages must use approved compact binary serialization formats adhering to the standards defined herein.
+Most of the saving comes from leaving out the names. The device and the server both know that number 2 is the temperature, so there's no need to say it every time.
 
-## 2. Supported Binary Serialization Formats
+Before you start, look at the whole message. If security and network headers take 100 bytes, then going from 86 to 18 saves less than you'd think. Sending five readings together often saves more than any format does.
 
-Engineering teams must select between two approved serialization technologies based on system architecture requirements:
+## When to use it
 
-| Criterion | CBOR (RFC 8949) | Protocol Buffers (nanopb) |
-| :--- | :--- | :--- |
-| **Primary Standard** | IETF RFC 8949 / RFC 8610 (CDDL) | Google Protocol Buffers v3 |
-| **Schema Requirement** | Optional; verified via CDDL | Mandatory `.proto` file compiled at build time |
-| **Self-Describing Nature**| Yes; embedded type tags permit dynamic parsing | No; strictly positional tag-value stream |
-| **MCU Memory Model** | Streaming buffer or dynamic parser (< 2 KB RAM) | Zero-allocation static C structures (< 1.5 KB RAM) |
-| **Protocol Affinity** | Native standard for CoAP and LwM2M | Ideal for MQTT, gRPC, and cloud streaming |
-| **Schema Evolution** | Flexible; keys can be added dynamically | Strict; field numbers must remain immutable |
+- **Use JSON** when there's mains power and a good connection. It's easier to work with and to debug.
+- **Use a binary format** on satellite and low-power networks, or wherever you pay for each byte.
+- **Use what the protocol gives you.** LwM2M, for example, already has compact formats.
 
-[[CAPTION:Table]] Technical selection criteria for binary serialization standards.
+## Choosing a format
 
-## 3. CBOR Implementation Standards (RFC 8949)
+| | CBOR | Protocol Buffers |
+| --- | --- | --- |
+| **What it is** | Like JSON, but binary | A format that you describe first, and then generate code for |
+| **Do you need the description to read it?** | Not to see its shape, but you do to know what the numbers mean | Yes |
+| **Size** | Small | Usually a little smaller |
+| **Fits well with** | CoAP, LwM2M and security standards | gRPC, and teams that already use it |
+| **On a small processor** | Several small libraries | [nanopb](https://github.com/nanopb/nanopb), which needs no dynamic memory |
 
-When CBOR is selected, implementations must comply with the following architectural rules:
+[[CAPTION:Table]] Both are good. Pick one for a product and use it everywhere.
 
-### 3.1 Canonical Integer-Key Mapping
+## Using CBOR
 
-To minimise payload overhead, CBOR maps must never use string literals as dictionary keys. All keys must be assigned deterministic, sequential unsigned integers:
+**Use numbers as names, and write down what they mean.** CDDL is a small language for this:
 
 ```cddl
-; Concise Data Definition Language (CDDL) Schema Specification
-telemetry_message = {
-    0 => uint,            ; Sequence Counter (0 to 4294967295)
-    1 => uint,            ; Unix Epoch Timestamp in seconds
-    2 => int,             ; Temperature in hundredths of a degree Celsius (for example, 2150 = 21.50 C)
-    3 => uint,            ; Relative Humidity in tenths of a percent (for example, 552 = 55.2%)
-    4 => uint,            ; Battery Terminal Voltage in millivolts (for example, 3620 mV)
-    ? 5 => bstr .size 8   ; Optional Device Hardware Status Flag Mask
+reading = {
+    0 => uint,            ; sequence number
+    1 => uint,            ; seconds since 1970
+    2 => int,             ; temperature, hundredths of a degree (2150 is 21.50 °C)
+    3 => uint,            ; humidity, tenths of a percent (552 is 55.2%)
+    4 => uint,            ; battery, millivolts
+    ? 5 => bstr .size 8,  ; status flags, only sent when something is wrong
 }
 ```
 
-[[CAPTION:Figure]] Concise Data Definition Language (CDDL) schema specification.
+The numbers 0 to 23 take one byte each, so use those for what you send most.
 
-By substituting string keys (such as `"battery_terminal_voltage"`) with single-byte integer indices (`4`), the payload size is reduced by up to 75%.
+**Send whole numbers, not decimals.** 2150 takes three bytes. The number 21.5 often takes five or nine.
 
-### 3.2 Canonical Deterministic Encoding
+**If you sign messages, use one fixed way to write them.** The same facts can be written as CBOR in several ways, and a signature only matches one. The CBOR standard describes a fixed way, called deterministic encoding: the shortest form of each number, names in order, and lengths given at the start.
 
-To support cryptographic hashing, signatures, and reproducible testing, CBOR encoders must follow the **Deterministic Core Encoding Rules of RFC 8949**:
-
-1. **Integer Sizing**: Integers must be encoded using the shortest possible byte sequence. Encoders must not encode the integer `15` as a 2-byte or 4-byte sequence; it must reside in the single initial header byte.
-1. **Deterministic Map Sorting**: Keys within CBOR maps must be sorted in ascending numerical order (`0`, `1`, `2`, ...).
-1. **Definite Lengths Only**: Indefinite-length arrays and maps (using break codes `0xFF`) are prohibited. All collections must declare their definite length upfront.
-
-## 4. Protocol Buffers Implementation Standards (nanopb)
-
-When Protocol Buffers are deployed on microcontroller firmware, the implementation must use **nanopb** or an approved static memory generator.
-
-### 4.1 Schema Definition & Tag Assignment
-
-All message definitions must adhere to Protocol Buffers version 3 syntax (`proto3`):
+## Using Protocol Buffers
 
 ```protobuf
 syntax = "proto3";
 
-package iot.telemetry.v1;
+package sensor.v1;
 
-message EnvironmentalTelemetry {
-    uint32 sequence_number = 1;
-    uint32 timestamp_epoch = 2;
-    sint32 temperature_centi_celsius = 3;  // Uses sint32 for efficient ZigZag encoding
+message Reading {
+    uint32 sequence = 1;
+    uint32 time_unix = 2;
+    sint32 temperature_centi_c = 3;
     uint32 humidity_deci_percent = 4;
-    uint32 battery_millivolts = 5;
+    uint32 battery_mv = 5;
     bytes status_flags = 6;
 }
 ```
 
-[[CAPTION:Figure]] Protocol Buffers telemetry schema definition.
-
-Critical Protobuf design rules:
-
-1. **Reserve Tags 1 to 15 for High-Frequency Fields**: Field numbers 1 through 15 require only a single byte on the wire to encode both the field number and wire type. Field numbers 16 through 2047 require 2 bytes. The most frequently transmitted measurements must use tags 1 to 15.
-1. **Use `sint32` / `sint64` for Signed Negative Values**: Standard `int32` encodes negative numbers as full 10-byte varints. `sint32` uses ZigZag encoding, mapping small negative numbers (such as -1 °C) to compact 1-byte or 2-byte representations.
-1. **Zero Dynamic Memory Allocation**: In embedded C firmware, `nanopb` options files (`.options`) must define fixed maximum sizes for all strings, byte arrays, and repeated fields:
+- **Give 1 to 15 to the fields that you send most.** They take one byte. Higher numbers take two or more.
+- **Use `sint32` for anything that can be negative.** With `int32`, minus one takes ten bytes.
+- **Remember that zero looks the same as missing.** A value of 0 isn't sent at all. If the difference matters, mark the field as `optional`.
+- **On a small device, set the greatest size of every text and list.** Then the memory is known when you build it. With nanopb, this goes in a separate file:
 
 ```text
-// telemetry.options
-iot.telemetry.v1.EnvironmentalTelemetry.status_flags max_size:8
+sensor.v1.Reading.status_flags max_size:8
 ```
 
-[[CAPTION:Figure]] Static memory options file for nanopb compilation.
+## Never send a C struct as it is
 
-This guarantees that `pb_decode()` and `pb_encode()` operate purely on static stack structures without calling `malloc()` or risking heap fragmentation.
-
-## 5. Endianness, Struct Alignment & Padding Hazards
-
-Directly transmitting raw C structures over radio links (`memcpy` of `struct`) is strictly prohibited due to portability and compiler alignment pitfalls:
+It's tempting to copy a struct from memory straight to the radio. Don't.
 
 ```c
-// PROHIBITED: Compilers insert silent padding bytes between fields
-struct BadTelemetry {
-    uint8_t  flag;        // 1 byte
-    // 3 bytes of compiler padding inserted here on 32-bit MCUs!
-    uint32_t timestamp;   // 4 bytes
-    uint16_t voltage;     // 2 bytes
-    // 2 bytes of compiler padding inserted here!
+struct reading {
+    uint8_t  flag;     /* 1 byte, then usually 3 unused bytes */
+    uint32_t time;     /* 4 bytes */
+    uint16_t voltage;  /* 2 bytes, then usually 2 unused bytes */
 };
 ```
 
-[[CAPTION:Figure]] Example of improper C structure prone to compiler padding hazards.
+This holds 7 bytes of facts and usually takes 12. The compiler adds the gaps, and another compiler may add different ones. The order of the bytes within a number can also be different on the other side. It works on your desk, and it breaks with the next chip.
 
-```mermaid
-flowchart TD
-    subgraph MemoryPadding["Compiler Structure Padding (Unpacked)"]
-        F1["flag (1 Byte)"]
-        Pad1["PAD (3 Bytes)"]
-        F2["timestamp (4 Bytes)"]
-        F3["voltage (2 Bytes)"]
-        Pad2["PAD (2 Bytes)"]
-    end
-```
+The unused bytes are a security problem too. They contain whatever was in memory before.
 
-[[CAPTION:Figure]] Hidden compiler alignment padding wasting memory and network bandwidth.
+Write each value yourself, or let a library do it. If you make your own format, put the biggest byte of each number first, as internet standards do.
 
-Architectural guidelines for binary structures:
+## Changing it later
 
-1. **Explicit Serialization**: Never cast raw pointers to structs. Use dedicated serialization helper functions or code generators.
-1. **Network Byte Order**: All multi-byte numeric fields in custom binary headers must use Big-Endian (Network Byte Order) per IETF conventions, using explicit conversion macros (`htons()`, `htonl()`, `ntohs()`, `ntohl()`).
+Devices stay in use for many years, so your server will get old and new messages at the same time.
 
-## 6. Schema Evolution and Lifecycle Management
+1. **Never use a number again.** If 3 meant temperature once, it means temperature for ever. In Protocol Buffers, write `reserved 3;` so that nobody can.
+2. **Only add.** New fields are optional, and nothing that exists changes its meaning or its unit.
+3. **Ignore what you don't know.** An old server that gets a new field should skip it and carry on.
+4. **Check it automatically.** Keep the descriptions in version control. For Protocol Buffers, `buf breaking` stops a change that old devices couldn't read.
+5. **Keep real messages from every version** and test against them.
 
-As connected products evolve over decade-long deployments, message schemas inevitably change. Firmware and cloud platforms must maintain seamless interoperability across heterogeneous firmware revisions:
+## Checking what arrives
 
-1. **Immutable Field Numbers**: In Protocol Buffers and integer-keyed CBOR, a field number once deployed must never be changed, reassigned, or repurposed for a different measurement.
-1. **Field Retirement Procedure**: If a measurement is discontinued, mark the field tag as `reserved` in the schema. This prevents future firmware developers from reusing the obsolete tag:
+Don't trust a message because it's binary. Check the length before you read. Check that values make sense, and give up safely if they don't. Send your decoder random bytes for an hour, and see whether it survives.
 
-   ```protobuf
-   message EnvironmentalTelemetry {
-       reserved 3, 7;
-       reserved "legacy_optical_reading";
-       // New fields start here
-   }
-   ```
+## Further reading
 
-   [[CAPTION:Figure]] Protocol Buffers reserved field specification.
-
-1. **Unknown Field Resilience**: Cloud and edge decoders must ignore and discard unrecognised fields rather than aborting the decoding pipeline. Both CBOR and Protobuf inherently support skipping unknown tags.
-1. **Mandatory Schema Versioning in Continuous Integration**: All `.proto` and `.cddl` files must reside in a centralised repository. Automated CI pipelines must run `buf lint` or `buf breaking` checks to fail any pull request that introduces backward-incompatible wire format alterations.
+- [RFC 8949](https://www.rfc-editor.org/rfc/rfc8949): CBOR.
+- [RFC 8610](https://www.rfc-editor.org/rfc/rfc8610): CDDL.
+- [Protocol Buffers documentation](https://protobuf.dev/).

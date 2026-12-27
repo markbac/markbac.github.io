@@ -4,182 +4,109 @@ title: Unique identifiers
 
 # Unique identifiers
 
-This guideline establishes the engineering standard and architectural decision framework for generating, storing, and indexing unique identifiers across distributed systems, relational databases, event streams, and constrained IoT edge devices.
+Every order, device and message needs a name that nothing else has. It sounds simple, and changing it later is very hard, because the identifier ends up in every database, log and link.
 
-## 1. Context and Problem Space
+**If you have no special needs, use UUID version 7.** The rest of this page explains why, and when to choose something else.
 
-Selecting an identifier scheme is one of the most critical structural decisions in software and data architecture. Primary keys and entity identifiers impact storage efficiency, database index performance, cache locality, horizontal scalability, and information security.
+## Three kinds
 
 ```mermaid
-flowchart TD
-    A["Unique Identifier Strategies"] --> B["Opaque Identifiers"]
-    A --> C["Time-Ordered / Monotonic Identifiers"]
-    A --> D["Database Sequences"]
-    B --> E["UUID v4 (Random)"]
-    B --> F["NanoID (URL-safe)"]
-    C --> G["UUID v7 (RFC 9562)"]
-    C --> H["ULID (Crockford Base32)"]
-    C --> I["Snowflake (64-bit Bitfield)"]
-    D --> J["Auto-Increment BigInt"]
+flowchart LR
+    Q{"What makes<br/>it unique?"} --> A["One database counts<br/>1, 2, 3 ..."]
+    Q --> B["Random<br/>UUID v4, NanoID"]
+    Q --> C["The time, plus random<br/>UUID v7, ULID"]
 ```
 
-[[CAPTION:Figure]] Taxonomy of unique identifier schemes.
+[[CAPTION:Figure]] Three ways to make an identifier.
 
-### 1.1 The Pitfalls of Centralised Database Sequences
+**Counting** is small, fast and easy to read. But one database has to hand out every number. A device without a connection can't make one. People can also learn from the numbers: if today's order is 5,000 and yesterday's was 4,900, everybody knows how your day went. They can try 5,001 too, and if your access checks are weak, they'll see it.
 
-Relational database autoincrementing sequences (such as PostgreSQL `BIGSERIAL` or MySQL `AUTO_INCREMENT`) provide sequential integers that are computationally cheap to index. However, they introduce severe architectural liabilities in modern distributed architectures:
+**Random** identifiers can be made anywhere, and give nothing away. The price is that they arrive in no order, and that's hard work for a database.
 
-- **Single Point of Failure and Contention**: A centralised database must coordinate every sequence increment, generating latch contention under high write throughput.
-- **Inability to Generate Offline or at the Edge**: Constrained edge gateways and mobile clients cannot allocate IDs without an active network roundtrip to the primary database.
-- **Predictability and Security Exploitation**: Sequential IDs expose business intelligence (for example, competitors can deduce daily order volume by subtracting consecutive order numbers) and invite Insecure Direct Object Reference (IDOR) traversal attacks.
+**Time, then random** gives you most of both. You can make them anywhere, and new ones come after old ones. They do tell people when they were made.
 
-## 2. Comparative Evaluation of Identifier Implementations
+## Comparing them
 
-Architects must evaluate candidate identifier schemes across six primary architectural vectors:
+| Identifier | Size | In order? | Good for | Take care |
+| --- | --- | --- | --- | --- |
+| **Database counter** | 8 bytes | Yes | One database, internal use | Easy to guess, and can't be made elsewhere |
+| **UUID v7** | 16 bytes | Yes, by time | Most things | Shows when it was made |
+| **UUID v4** | 16 bytes | No | Hiding the time | Slows down big, busy tables |
+| **ULID** | 16 bytes, 26 letters as text | Yes, by time | Shorter text | Fewer databases know it |
+| **Snowflake** | 8 bytes | Yes, by time | Very high volumes in little space | Every machine needs its own number |
+| **NanoID** | 21 letters as text, by default | No | Short links | It's text, so it takes more space |
+| **UUID v1** | 16 bytes | Partly | Nothing new | Can show a machine's network address |
 
-- **Bit Length and Storage Footprint**: Memory overhead in RAM caches and on-disk tables.
-- **Lexicographical Sortability**: Ability to insert sequentially without random disk I/O.
-- **B-Tree Index Fragmentation**: Mitigating leaf page splits and random page rewrites.
-- **Collision Resistance**: Mathematical entropy under high concurrent generation rates.
-- **URL and Human Friendliness**: Readability in debug logs and browser query parameters.
-- **Information Leakage**: Risk of exposing MAC addresses, internal IP addresses, or creation timestamps.
+[[CAPTION:Table]] Common identifiers. The time inside a v7 UUID and a ULID is in milliseconds.
 
-| Identifier Type | Size (Bits / Bytes) | String Format | Monotonic / Sortable | Collision Entropy | Primary Use Case |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Database Sequence** | 64 bits (8 B) | Integer string | Fully sequential | Zero (coordinated) | Legacy single-instance OLTP or OLAP data warehouses. |
-| **UUID v1** | 128 bits (16 B) | 36-char hex hyphenated | Partially (60-bit timestamp) | Low (MAC + clock seq) | Deprecated; leaks device hardware MAC address. |
-| **UUID v4** | 128 bits (16 B) | 36-char hex hyphenated | None (fully random) | High (122 bits entropy) | Identifiers that must not reveal when they were created; tables with few writes. Not a substitute for a secret token. |
-| **UUID v7 (RFC 9562)** | 128 bits (16 B) | 36-char hex hyphenated | Millisecond sortable | High (74 bits entropy) | **Standard recommended default** for modern RDBMS/NoSQL primary keys. |
-| **ULID** | 128 bits (16 B) | 26-char Crockford Base32 | Millisecond sortable | High (80 bits entropy) | Distributed systems desiring compact, case-insensitive string encoding. |
-| **Snowflake (Twitter)** | 64 bits (8 B) | Integer or hex string | Millisecond sortable | Moderate (12-bit sequence) | Ultra-high throughput microservices requiring compact 64-bit integer storage. |
-| **NanoID** | 168 bits (21 chars) | 21-char base64 URL-safe | None (random) | High (configurable) | Client-facing public resource URLs and frontend application IDs. |
+## Why the order matters
 
-[[CAPTION:Table]] Comprehensive identifier evaluation matrix across architectural dimensions.
-
-## 3. Database B-Tree Index Fragmentation and Storage Impact
-
-The interaction between identifier randomness and database indexing structures dictates write scalability.
-
-### 3.1 The Random UUID v4 Write Amplification Hazard
-
-Relational databases (PostgreSQL, MySQL InnoDB, SQLite) store primary keys within B+Tree index structures. When rows are inserted with random keys such as UUID v4:
-
-- Inserts hit random leaf pages across the tree.
-- When an index page fills, the database engine must execute an expensive **page split**, allocating a new disk block and rewriting adjacent nodes.
-- Over time, pages are left partly empty. The index takes more space, and less of it fits in memory, so reads slow down too. How much depends on the database and the load, so measure it on your own data.
+Databases usually keep keys sorted, in blocks called pages. New keys that are in order all go at the end. Random ones go anywhere. When a page is full, the database has to split it in two and move half of the keys.
 
 ```mermaid
-flowchart TD
-    subgraph Random_UUIDv4["Random UUID v4 Inserts"]
-        R1["ID: f47ac10b..."] --> P3["Leaf Page 3 (Full -> Page Split)"]
-        R2["ID: 1ae24f5c..."] --> P1["Leaf Page 1"]
-        R3["ID: c9a0f8b1..."] --> P2["Leaf Page 2 (Full -> Page Split)"]
+flowchart LR
+    subgraph V7["In order (v7)"]
+        A["Page 1<br/>full"] --> B["Page 2<br/>full"] --> C["Page 3<br/>new keys go here"]
     end
-    subgraph Monotonic_UUIDv7["Monotonic UUID v7 Inserts"]
-        M1["ID: 018e3f4a-0001..."] --> MP1["Right-most Leaf Page"]
-        M2["ID: 018e3f4a-0002..."] --> MP1
-        M3["ID: 018e3f4a-0003..."] --> MP2["Append New Page (Zero Splits)"]
+    subgraph V4["Random (v4)"]
+        D["Page 1<br/>half full"] --> E["Page 2<br/>splitting"] --> F["Page 3<br/>half full"]
     end
 ```
 
-[[CAPTION:Figure]] Comparison of B+Tree insertion dynamics: random UUID v4 page fragmentation versus monotonic UUID v7 append behaviour.
+[[CAPTION:Figure]] New keys at the end keep the pages full. Random keys leave gaps.
 
-### 3.2 Monotonic UUID v7: The Optimal Modern Architecture
+Gaps make the index bigger, so less of it fits in memory, and everything slows down. With a few thousand rows you'll never notice. With hundreds of millions, you might. Measure it with your own data before you change anything.
 
-Standardised under IETF RFC 9562, **UUID v7** resolves the tension between distributed uniqueness and index efficiency:
+## Rules
 
-- **48-bit Unix timestamp**: Encodes milliseconds since epoch in big-endian order at the most significant bits.
-- **4-bit Version**: Fixed to `0111` (binary 7).
-- **12-bit Sub-millisecond or Counter**: Supports high-resolution ordering.
-- **2-bit Variant**: Fixed to `10` (RFC 4122 / 9562 compliant).
-- **62-bit Cryptographic Randomness**: Guarantees global collision avoidance across independent nodes.
+1. **Store a UUID as a UUID.** As 16 bytes it takes less than half the space of its 36 letters. PostgreSQL has a `uuid` type. In MySQL, use `BINARY(16)`.
+2. **Don't write your own generator** if your language or database has one. Python has `uuid.uuid7()` from version 3.14, and PostgreSQL has `uuidv7()` from version 18.
+3. **An identifier isn't a password.** Always check that the person may see the thing. Make reset links and access keys with a generator meant for secrets.
+4. **Don't put meaning in it.** If the identifier contains a country or a product type, one day the thing will move, and the identifier will be wrong.
+5. **Think before you show one to people.** If somebody has to read it over the phone, give them a short reference as well.
+6. **If the time is private, don't use v7 in public.** Use v4 or NanoID there.
 
-The most significant bits increase with time, so database inserts behave like sequential appends at the right-hand edge of the B+Tree. This keeps the pages fuller and avoids most page splits.
+## Small devices
 
-## 4. Implementation Guidelines by Workload
+A device needs two things to make a UUID v7: the time and good random numbers.
 
-Architects and engineering teams must adhere to the following selection rules:
+- **Random numbers** must come from the chip's hardware generator. If you use an ordinary `rand()` with the same starting value, every device makes the same identifiers.
+- **The time** is a problem after a power cut, when many devices don't know it yet. Give each record a simple counter that never goes backwards, together with the device's own identifier. The server can add a UUID when the record arrives.
 
-### 4.1 Workload Decision Rules
-
-- **Standard Distributed Microservices and Databases**: Implement **UUID v7**. Store in the database natively as binary `UUID` (16 bytes) rather than string `VARCHAR(36)` to save $55\%$ index storage.
-- **Ultra-High Throughput Distributed Streams (Kafka / In-Memory Systems)**: Implement **Snowflake / Sonyflake** when storage footprint must remain within 64-bit integer boundaries ($8\mathrm{bytes}$).
-- **Constrained Edge IoT Devices**: Constrained microcontrollers (FreeRTOS, Zephyr) should generate UUID v7 using hardware true random number generators (TRNG) paired with RTC millisecond timestamps. If RTC is unavailable, devices must transmit ephemeral local sequence IDs that edge gateways promote to UUID v7 upon ingestion.
-- **Public-Facing Web URLs and Customer References**: Use **NanoID** or **UUID v7** with Base62 encoding to generate short, URL-safe, non-enumerable slugs.
-
-### 4.2 Reference Generation Examples
-
-#### Python 3 Reference (UUID v7 via standard / fast library)
-
-```python
-import uuid
-import time
-
-def generate_uuid7() -> uuid.UUID:
-    """Generate RFC 9562 UUIDv7 with millisecond timestamp and random entropy."""
-    # Obtain current millisecond timestamp
-    millis = int(time.time() * 1000)
-    
-    # 48 bits of timestamp
-    time_high = (millis >> 16) & 0xFFFFFFFF
-    time_mid = millis & 0xFFFF
-    
-    # Generate cryptographic random bytes for remaining entropy
-    import secrets
-    rand_bytes = secrets.token_bytes(10)
-    
-    # Construct 16-byte raw UUID with version 7 (0x70) and variant 1 (0x80)
-    raw = bytearray(16)
-    raw[0:4] = time_high.to_bytes(4, byteorder="big")
-    raw[4:6] = time_mid.to_bytes(2, byteorder="big")
-    raw[6] = 0x70 | (rand_bytes[0] & 0x0F)
-    raw[7] = rand_bytes[1]
-    raw[8] = 0x80 | (rand_bytes[2] & 0x3F)
-    raw[9:16] = rand_bytes[3:10]
-    
-    return uuid.UUID(bytes=bytes(raw))
-```
-
-[[CAPTION:Figure]] Python reference implementation for RFC 9562 UUID v7 generation.
-
-#### C Reference for Constrained Embedded Systems (FreeRTOS / POSIX)
+This makes one in C, if you have both:
 
 ```c
+#include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
-#include <string.h>
 
-typedef struct {
-    uint8_t bytes[16];
-} uuid7_t;
+/* Fills buffer with random bytes. Returns true if it worked. */
+typedef bool (*RandomFn_t)(uint8_t *buffer, size_t length);
 
-/**
- * Generates an RFC 9562 UUIDv7 in place on an embedded microcontroller.
- * Requires a millisecond tick source and hardware TRNG.
- */
-int generate_uuid7_embedded(uuid7_t *out_uuid, uint64_t epoch_ms, int (*get_trng)(uint8_t *buf, size_t len)) {
-    if (!out_uuid || !get_trng) {
-        return -1;
+/* Makes a version 7 UUID. Returns true if it worked. */
+bool UUID7_Make(uint8_t out[16], uint64_t unixMs, RandomFn_t getRandom)
+{
+    bool isMade = false;
+
+    /* Bytes 6 to 15 are random. */
+    if ((out != NULL) && (getRandom != NULL) && getRandom(&out[6], 10U))
+    {
+        /* Bytes 0 to 5 are the time, biggest part first. */
+        for (size_t i = 0U; i < 6U; i++)
+        {
+            out[i] = (uint8_t) (unixMs >> (40U - (8U * i)));
+        }
+
+        /* Mark it as version 7, and as the standard kind of UUID. */
+        out[6] = (uint8_t) (0x70U | (out[6] & 0x0FU));
+        out[8] = (uint8_t) (0x80U | (out[8] & 0x3FU));
+        isMade = true;
     }
 
-    /* Step 1: Write 48-bit big-endian millisecond timestamp */
-    out_uuid->bytes[0] = (uint8_t)((epoch_ms >> 40) & 0xFF);
-    out_uuid->bytes[1] = (uint8_t)((epoch_ms >> 32) & 0xFF);
-    out_uuid->bytes[2] = (uint8_t)((epoch_ms >> 24) & 0xFF);
-    out_uuid->bytes[3] = (uint8_t)((epoch_ms >> 16) & 0xFF);
-    out_uuid->bytes[4] = (uint8_t)((epoch_ms >> 8) & 0xFF);
-    out_uuid->bytes[5] = (uint8_t)(epoch_ms & 0xFF);
-
-    /* Step 2: Fill remaining 10 bytes with hardware randomness */
-    if (get_trng(&out_uuid->bytes[6], 10) != 0) {
-        return -2; /* TRNG fault */
-    }
-
-    /* Step 3: Set RFC 9562 Version 7 and Variant 1 bits */
-    out_uuid->bytes[6] = 0x70 | (out_uuid->bytes[6] & 0x0F);
-    out_uuid->bytes[8] = 0x80 | (out_uuid->bytes[8] & 0x3F);
-
-    return 0;
+    return isMade;
 }
 ```
 
-[[CAPTION:Figure]] MISRA C compliant embedded UUID v7 generator for microcontrollers.
+## Further reading
+
+- [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562): the standard for UUIDs, including version 7.
