@@ -4,78 +4,87 @@ title: Continuous integration and delivery
 
 # Continuous integration and delivery
 
-Continuous Integration (CI) and Continuous Delivery (CD) are a cornerstone of modern development. They are about automating the boring, repetitive tasks so your team can focus on what matters: delivering value. In a multi-disciplinary team, that means more than building and testing code. It means checking every artefact, from firmware to documentation, and giving it a smooth, reliable path to customers.
+If you wash up after every meal, it takes five minutes. If you leave it for a month, you need a day and strong gloves.
 
-This guide outlines key considerations for designing a CI/CD pipeline, aligning with our core philosophy of structure without bureaucracy.
+Putting changes together works the same way. When six people work apart for a month and then join up their work, nothing fits. When they join it up every day, there's very little to sort out.
 
-## The Challenge of a Hybrid Pipeline
+Doing this every day, with a computer to check the result, is called **continuous integration**. Keeping the product ready to release at any time is called **continuous delivery**. You'll often see them written together as CI/CD.
 
-Just as with version control, a CI/CD pipeline for a multi-disciplinary product must handle different types of artifacts and validation needs.
+## What happens to a change
 
-* **Software and Firmware:** Requires rapid build, lint, and unit test cycles.
+```mermaid
+flowchart LR
+    A["Someone makes<br/>a small change"] --> B["The computer builds it<br/>and runs quick tests"]
+    B --> C["Another person<br/>looks at it"]
+    C --> D["It joins<br/>everyone's work"]
+    D --> E["Longer tests run"]
+    E --> F["Ready to release"]
+    B -->|"Something failed"| A
+```
 
-* **Hardware:** Can be validated through simulations, automated tests on physical hardware (Hardware-in-the-Loop or HIL), or even formal design checks.
+[[CAPTION:Figure]] The computer checks first, so that people can spend their time on what computers miss.
 
-* **Documentation:** Should be linted, built into a website, and published automatically.
+This line of steps is called a **pipeline**. Nobody has to remember it, and nobody can skip it on a busy Friday.
 
-The goal is to create a single, unified pipeline that provides fast feedback to every team member, regardless of their discipline.
+## What to check, and when
 
-## Key Considerations for Your Pipeline
+Put the quick checks first. If something is wrong, you want to know while you still remember what you did.
 
-A good CI/CD pipeline is about enabling flow and reducing friction. Here are some key principles to guide your design.
+| When | Check | Aim for |
+| --- | --- | --- |
+| Every change | It builds, the quick tests pass, and there are no obvious mistakes | A few minutes |
+| When it joins the rest | The parts work together | Under half an hour |
+| Every night | Slow tests, and tests on real equipment | By the morning |
+| Before a release | A last look by a person | As long as it needs |
 
-### 1. Shift Left and Fail Fast
+[[CAPTION:Table]] Quick checks often, slow checks less often.
 
-The best way to prevent problems is to find them as early as possible. Your pipeline should run a series of automated checks and tests at every stage, starting with the very first commit or pull request.
+It isn't only for software. The park team's pipeline also checks that the box's circuit board follows the maker's rules, and that the links in the instructions still work. Whatever you check by hand each time, ask whether a computer could do it.
 
-* **Continuous Integration (CI):** Every time a change is pushed to a feature branch, the CI pipeline should automatically build and test the code. This gives the developer immediate feedback and prevents them from introducing a bug that could block the entire team.
+The [testing guide](../hil-and-automated-testing/index.md) says more about tests on real equipment.
 
-* **Automated Checks:** Implement checks for code style, documentation quality, and security vulnerabilities. This ensures consistency and catches common errors before they are ever reviewed by a human.
+## When it goes red
 
-* **Decoupling Tests:** Separate your tests into different stages. A fast-running smoke test should run on every commit, while a longer, more comprehensive suite can run on merge requests or nightly builds. This gives your team fast feedback without sacrificing thoroughness.
+Most tools show a red mark when a check fails. Treat it as you would a smoke alarm. Stop, look, and put it right before you add anything else.
 
-### 2. Embrace Automation as an Enabler
+If you can't mend it in a few minutes, take the change out. The rest of the team can carry on, and you can look at it calmly.
 
-Automation is a force multiplier. It saves time, reduces human error, and ensures consistency.
+Some tests fail for no reason and pass when you try again. They do real harm. After a few weeks, everyone presses "try again" without looking, and one day it's a real fault. Repair the test, or remove it.
 
-* **Build Automation:** Automate the entire build process, from compiling code to generating an executable or a production-ready artefact. This eliminates the "works on my machine" problem.
+## Releasing without fear
 
-* **Automated Testing:** Run unit, integration, and end-to-end tests automatically. This gives you confidence that your changes haven't broken anything.
+If releasing is frightening, people put it off. The next release is then bigger, and more frightening. The way out feels wrong at first: release more often, with less in each one.
 
-* **Automated Deployment:** Automate the process of deploying your application to a staging or production environment. This ensures a consistent, repeatable process and reduces the risk of manual errors.
+It helps if you can:
 
-### 3. Integrate All Artifacts
+- **release it to a few people first,** and widen it if all is well
+- **go back quickly** to the version that worked
+- **switch a feature off** without a new release
+- **tell which version is running,** and exactly what went into it
 
-A CI/CD pipeline for a hybrid product should treat all artifacts as first-class citizens.
+Practise going back on a quiet day. A way back that nobody has tried is only a hope.
 
-* **Docs as Code:** When a developer updates documentation, the CI pipeline should automatically build the website and publish the changes.
+Some things are hard to call back. An update to a box on a post is one, because someone may have to drive there if it goes wrong. For those, go more slowly and test more first. The [fleet guide](../iot-fleet-operations/04-fleet-scale-ota-campaigns.md) covers this.
 
-* **Hardware Design Checks:** For hardware, your CI pipeline could run a check that validates a PCB layout against a set of design rules. This catches errors early and prevents costly manufacturing mistakes.
+## Getting started
 
-* **Artefact Traceability:** Ensure that every build artefact (e.g., a software binary, a PCB gerber file) is tagged with a unique version number and a link to the commit that generated it. This provides a clear audit trail and is essential for troubleshooting and compliance.
+You don't need all of this at once.
 
-## The Pipeline in Practice
+1. Have the computer build the product on every change.
+1. Add one test that matters.
+1. Stop changes from joining if that test fails.
+1. Each time a fault gets through, add a check that would have caught it.
+1. When it all feels dull, let the computer do the release as well.
 
-Let's imagine a pull request for a new feature.
+Look after the pipeline as you do the product. If it takes an hour, people will find ways round it. Keep passwords and keys out of it, in a store that's made for them.
 
-1. **Code Push:** A developer pushes a new commit. The CI pipeline is triggered.
+The [CI/CD primer](../../primers/cicd-pipelines.md) goes further into the tools, and the [Git guide](../git/02-branching-strategies.md) explains how to share changes.
 
-2. **Lint & Test:** The pipeline runs a linter to check for code style issues and then runs the unit tests. If anything fails, the developer is notified immediately, and the pipeline stops.
+## Before you move on
 
-3. **Peer Review:** The developer opens a pull request. A pull request is not just a code review; it's a review of the entire change, including documentation updates, architecture decisions, and tests.
-
-4. **Merge & Build:** Once reviewed, the code is merged into the `main` branch. The pipeline is triggered again, this time running a more comprehensive suite of tests and checks.
-
-5. **Deploy:** Once all tests pass, the artefact is automatically deployed to a staging environment for final validation.
-
-This process provides continuous feedback and ensures that the `main` branch is always in a releasable state, making a "release" a non-event.
-
-## Tips for Success
-
-* **Start Small:** Don't try to automate everything at once. Start by automating your build process, then add tests, and then work on deployment.
-
-* **Treat the Pipeline as Code:** Your CI/CD configuration should live in your repository alongside your code. This ensures it is version-controlled, auditable, and easily shared among your team.
-
-* **Focus on the Metrics:** Measure what matters. How long does it take for a pull request to be merged? How many bugs are making it to production? Use these metrics to continuously improve your process.
-
-* **Blameless Postmortems:** When something goes wrong in the pipeline, focus on what failed, not who. Use the failure as a learning opportunity to improve the process for everyone.
+- [ ] Everyone's work is joined up at least once a day.
+- [ ] A failed quick check shows up within a few minutes.
+- [ ] We put a red mark right before we do anything else.
+- [ ] No test fails for no reason.
+- [ ] We have practised going back to the last version.
+- [ ] We can say exactly what is in the version that people are using.

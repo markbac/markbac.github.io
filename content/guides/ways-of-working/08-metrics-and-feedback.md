@@ -4,190 +4,100 @@ title: Metrics and feedback
 
 # Metrics and feedback
 
-This guide defines how we use metrics and feedback to understand how delivery is really working and how we improve it over time.
+Suppose that you want to get fitter, so you weigh yourself every morning. The number goes up, and you feel bad. It goes down, and you feel good. But the scales can't tell you whether you can climb the stairs without stopping, and that was why you started.
 
-Metrics exist to support learning and decision-making. They are not targets, performance scores, or tools for individual judgement. Poorly used metrics damage trust and behaviour. Well-used metrics make problems visible early and create space to improve.
+Numbers about work have the same trouble. They're useful when they help you to ask a better question. They do harm when they become the aim.
 
-## Purpose
+## Start with a question
 
-Our approach to metrics aims to:
+Don't begin with what's easy to count. Begin with something that you want to know.
 
-* Make delivery health visible
-* Identify bottlenecks and risks early
-* Support continuous improvement
-* Provide evidence for decisions and trade-offs
-* Close the loop between intent and reality
+| Question | Something to look at | Take care |
+| --- | --- | --- |
+| How long do people wait for a change? | Days from "yes, let's do it" to people using it | One slow job can hide in an average |
+| Do we break things? | How many releases had to be corrected | Fewer releases also makes this fall |
+| How quickly do we recover? | Hours from "it's broken" to "it's working" | Count from when it broke, not from when you noticed |
+| Are we doing too much at once? | Jobs started and not finished | Waiting jobs count as well |
+| Is it helping? | Complaints, calls, and people who use it | Ask them too |
+| Can we keep this up? | Ask the team, every couple of weeks | Only works if it's safe to answer |
 
-If a metric does not inform action or learning, it should not be collected.
+[[CAPTION:Table]] Six questions that are worth asking. Three or four numbers are plenty.
 
-## Principles
+The last two are the easiest to leave out, because they're harder to count. They matter most.
 
-* Metrics are for teams, not individuals
-* Trends matter more than single data points
-* Context always beats raw numbers
-* Measure the system, not the people
-* Use the smallest useful set of metrics
+## Look at the change, not the number
 
-## Metric categories
+The park team takes nine days to finish a job. Is that good? Nobody can say. It depends on the job, the team and the week.
 
-We group metrics by what they tell us about the system.
-
-## Flow and delivery
-
-These metrics describe how work moves through the system.
-
-* Lead time: time from work starting to work delivered
-* Cycle time: time from work in progress to completion
-* Work in progress: number of active items
-* Throughput: completed items per time period
-
-These help answer:
-
-* Are we getting faster or slower?
-* Where is work queuing?
-* Are we overloading the system?
-
-## Quality
-
-These metrics describe how safe and reliable our output is.
-
-* Defect escape rate
-* Test coverage trends (not absolute targets)
-* Build and test pass rate
-* Flaky test frequency
-* Rollback or hotfix frequency
-
-These help answer:
-
-* Are we paying down or accumulating risk?
-* Where does quality break down?
-
-## Stability and operability
-
-These metrics describe how the system behaves in production.
-
-* Deployment frequency
-* Mean time to detect issues
-* Mean time to recover
-* Incident count and severity
-* Alert noise ratio
-
-These help answer:
-
-* How resilient is the system?
-* How disruptive are changes?
-
-## Predictability
-
-These metrics describe how well we meet expectations.
-
-* Planned versus completed work
-* Forecast accuracy over time
-* Scope change rate during delivery
-
-These help answer:
-
-* How reliable are our plans?
-* Where does uncertainty enter the system?
-
-## People and ways of working
-
-These signals are often qualitative rather than numeric.
-
-* Team sentiment from retrospectives
-* Onboarding feedback
-* Review turnaround times
-* Unplanned work frequency
-
-These help answer:
-
-* Is the way we work sustainable?
-* Where is friction emerging?
-
-## What we do not measure
-
-We explicitly avoid:
-
-* Individual productivity metrics
-* Lines of code
-* Story points as performance indicators
-* Rankings or comparisons between engineers
-
-These distort behaviour and reduce trust.
-
-## Feedback loops
-
-Metrics only matter if they feed back into action.
+But suppose that it was five days in spring, and has crept up ever since. Now there's something to talk about:
 
 ```mermaid
-flowchart TD
-  A[Work executed] --> B[Metrics and signals collected]
-  B --> C[Team reviews data]
-  C --> D[Insights identified]
-  D --> E[Actions agreed]
-  E --> F[Changes applied]
-  F --> A
+xychart-beta
+    title "Days to finish a job, on average"
+    x-axis ["Apr", "May", "Jun", "Jul", "Aug", "Sep"]
+    y-axis "Days" 0 --> 10
+    bar [5, 5, 6, 7, 8, 9]
 ```
 
-## Review cadence
+[[CAPTION:Figure]] One month tells you nothing. Six months tell you a story.
 
-Metrics should be reviewed at the right level and frequency.
+The chart doesn't say why. The team talks, and finds that every job now waits for one person to check it. They agree that two more people can check. Next month, they'll see whether it helped.
 
-* Daily: operational signals and blockers
-* Weekly: flow and quality trends
-* Sprint or iteration: improvement actions
-* Quarterly: systemic issues and investment decisions
+That is all that a number is for. It starts the talk, and then it tells you whether your idea worked.
 
-Avoid reviewing everything everywhere. Match cadence to decision type.
+## How numbers go wrong
 
-## Using metrics in retrospectives
+When a number becomes a target, people meet the target. They don't do it out of dishonesty. They do what they're asked.
 
-In retrospectives, metrics are used to:
+- Ask for more jobs finished, and the jobs get smaller.
+- Ask for fewer faults reported, and people stop reporting them.
+- Ask for more tests, and you get tests that check nothing.
 
-* Ground discussion in evidence
-* Validate or challenge perceptions
-* Identify experiments to try next
+So use numbers in pairs that pull against each other. Look at speed *and* at how often you had to correct something. If one gets better and the other gets worse, you haven't improved. You've moved the problem.
 
-They are not used to assign blame or justify pre-made decisions.
+## Never measure a person
 
-## Experiments and learning
+Don't count what each person produces, and never put names in a table.
 
-Improvements should be treated as experiments.
+It's unfair, because the person who spent a week helping others appears to have done nothing. It also stops people from helping, and from telling you the truth. Once that happens, all of your other numbers are wrong too.
 
-* State the hypothesis
-* Define what success looks like
-* Use metrics to observe impact
-* Keep or revert based on evidence
+If you're worried about how someone is getting on, talk to them.
 
-Small, frequent experiments beat large, risky changes.
+## Listen as well
 
-## Making metrics visible
+Some of the best signs aren't numbers. The same question comes up three times in a week. The tester sighs when a certain part is mentioned. A council says "it's fine" in a voice that means it isn't.
 
-Where possible:
+Ask the people who use your product what annoys them. Ask the newest person in the team what puzzled them. Write it down next to the numbers.
 
-* Dashboards are shared and accessible
-* Definitions are documented
-* Trends are shown over time
-* Context is captured alongside data
+## Do something about it
 
-A metric without explanation is a liability.
+Every two or three weeks, sit down together for an hour. It's often called a **retrospective**.
 
-## Common failure modes
+1. What went well?
+1. What got in the way?
+1. What one thing shall we try?
+1. How will we know whether it helped?
 
-Watch for:
+```mermaid
+flowchart LR
+    A["Notice<br/>something"] --> B["Talk about<br/>the cause"]
+    B --> C["Try one<br/>change"]
+    C --> D["Look again"]
+    D -->|"It helped"| E["Keep it"]
+    D -->|"It didn't"| B
+```
 
-* Too many metrics
-* Metrics collected but never discussed
-* Optimising one metric while damaging others
-* Using metrics to justify pressure rather than improvement
-* Loss of qualitative feedback
+[[CAPTION:Figure]] Treat each change as a trial. It's all right if it doesn't work.
 
-If you see these, reset.
+Begin each time with the last thing that you tried. If nothing ever comes of these talks, people will stop saying what they think, and you can't blame them.
 
-## Ownership and evolution
+Look for what let the mistake happen, not for who made it. "Anyone could have pressed that button" leads to a better button.
 
-* Metric definitions are owned by the team
-* Changes to metrics should be explicit
-* Retire metrics that no longer drive insight
+## Before you move on
 
-This guide should evolve as the team and system evolve.
+- [ ] Each number answers a question that we really have.
+- [ ] We look at a few numbers, over months.
+- [ ] Every number about speed has one about quality beside it.
+- [ ] No number is about a single person.
+- [ ] We ask people, as well as counting.
+- [ ] We can name the last thing that we changed, and say whether it helped.

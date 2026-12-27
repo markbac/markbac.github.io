@@ -4,203 +4,90 @@ title: Onboarding engineers
 
 # Onboarding engineers
 
-This guide exists to help new team members become effective quickly, safely, and confidently.
+Think of your first day at a new school. You didn't worry about the lessons. You worried about where to eat your lunch, and whether anyone would talk to you.
 
-Onboarding is not a single event or a checklist to rush through. It is a supported transition from outsider to trusted contributor, with clarity about expectations, systems, and ways of working.
+Starting a job feels much the same, even for someone with twenty years of experience. **Onboarding** is how a team helps a new person to go from "Where do I sit?" to "I can do that one".
 
-This playbook defines what *good onboarding* looks like for both the new starter and the team.
+## Before they arrive
 
-## Objectives
+A new person who has no laptop and no password spends the first day feeling in the way. Get these ready the week before:
 
-Effective onboarding should:
+- a computer, and any equipment that they'll need
+- their accounts and passwords, tested by somebody
+- one person who will look after them for the first month
+- a small, real job that they can do in the first week
+- a message that tells them where to go, when, and who will meet them
 
-* Reduce time to first meaningful contribution
-* Build understanding of the system, not just the code
-* Make expectations explicit
-* Avoid reliance on tribal knowledge
-* Establish trust and psychological safety early
+## The first day
 
-## Shared responsibility
+Aim for three things by the end of the day. They have met the people. They know who to ask. And they have seen the product do its job.
 
-Onboarding is a team responsibility.
+For the park team, that means a trip to a real park. Ten minutes beside a working box explains more than a morning of slides.
 
-### The new starter owns
+Don't expect any work on the first day. Don't explain everything, either. Nobody remembers the ninth introduction.
 
-* Asking questions early and often
-* Following the documented setup and guides
-* Making progress visible
-
-### The team owns
-
-* Providing time, context, and support
-* Answering questions without judgement
-* Keeping onboarding documentation accurate
-
-### The manager owns
-
-* Clear goals and priorities
-* Regular check-ins
-* Removing blockers
-
-## Before day one
-
-The following should be ready before the new starter arrives:
-
-* Laptop and required hardware provisioned
-* Accounts created (source control, CI, ticketing, documentation)
-* Access to repositories and environments
-* Onboarding buddy assigned
-* Calendar invites for key ceremonies
-
-If any of these are missing, fix that first. First impressions matter.
-
-## First day focus
-
-Day one is about orientation, not productivity.
-
-### Expected outcomes
-
-* Knows who is who and how to get help
-* Can access core systems
-* Understands what the team does and why
-* Feels welcome and supported
-
-### Do not expect
-
-* Code contributions
-* Deep technical understanding
-* Full context retention
-
-## First week focus
-
-The goal of the first week is *context building*.
-
-* High-level system overview
-* Walkthrough of repositories and services
-* Review of Ways of Working guides
-* Environment setup completed
-* Shadowing reviews, stand-ups, and planning
+## The first week
 
 ```mermaid
-flowchart TD
-  A[Start onboarding] --> B[System overview]
-  B --> C[Repo and tooling walkthrough]
-  C --> D[Ways of Working guides]
-  D --> E[Environment setup]
-  E --> F[Shadow team ceremonies]
+flowchart LR
+    A["Meet people<br/>and see the<br/>product"] --> B["Set up<br/>their computer"]
+    B --> C["Watch someone<br/>do a real job"]
+    C --> D["Do a small job<br/>with help"]
+    D --> E["See it<br/>go live"]
 ```
 
-## Tooling and access checklist
+[[CAPTION:Figure]] The first week should end with something real, however small.
 
-A new starter should be able to:
+The first job should be small, useful and hard to get badly wrong. Correcting a confusing message is a good one. The point isn't the message. It's that they've now been through every step once, and know that they can.
 
-* Clone repositories
-* Build and run the system locally (where applicable)
-* Run tests
-* Raise a pull request
-* View CI results
-* Access documentation and diagrams
+## The person who looks after them
 
-Any failure here is an onboarding defect, not a personal one.
+This isn't their manager. It's someone they can ask, "Is this a silly question?"
 
-## Ways of Working orientation
+Ask someone who wants to do it, and give them time for it. They will do less of their own work for a few weeks. They should ask how it's going every day at first, because many people will struggle for hours rather than interrupt.
 
-Every new starter should be explicitly pointed at:
+## The first three months
 
-* Process guide
-* Code Review Guide
-* Working Agreements & Team Norms
-* Git and branching strategy
-* CI/CD expectations
-* Documentation and modelling toolchain
+| By about | They can | You should |
+| --- | --- | --- |
+| The end of week 1 | Find people, and make a small change | Check in every day |
+| The end of month 1 | Do small jobs, and ask good questions | Talk each week about what's unclear |
+| The end of month 2 | Own a piece of work from start to finish | Let them do it their way |
+| The end of month 3 | Help someone else, and suggest changes | Ask what they'd change |
 
-Do not assume prior knowledge, even for experienced engineers.
+[[CAPTION:Table]] A rough guide, not a test. People and jobs differ.
 
-## First contribution
+Tell them about this at the start. Most new people think that they're behind, because they compare themselves with people who have been there for years.
 
-The first contribution should be:
+## Let them improve it
 
-* Small
-* Low risk
-* Clearly scoped
-* Reviewed with extra care and explanation
+A new person sees things that you stopped seeing long ago. They notice that the instructions miss a step, and that two teams use the same word for different things. This lasts for a few weeks, and then they get used to it as well.
 
-Examples:
+So ask them to keep a list of everything that puzzled them. When the instructions are wrong, let them put them right. The next person will have a better start, and the new one has made something better in their first week.
 
-* Documentation fix
-* Test improvement
-* Minor refactor
-* Small bug fix
+If they get stuck, the fault is in the instructions and not in them. Say so.
 
-The goal is learning the system and workflow, not proving competence.
+## People who work from home
 
-```mermaid
-flowchart TD
-  A[Identify starter task] --> B[Clarify scope and context]
-  B --> C[Implement change]
-  C --> D[Open pull request]
-  D --> E[Supportive review]
-  E --> F[Merge and celebrate]
-```
+Someone who works from home can't overhear anything. Plan the things that would otherwise happen by chance:
 
-## Onboarding buddy role
+- Ring them. Don't leave it all to messages.
+- Arrange a short chat with each person in the team.
+- Do some work together with a shared screen.
+- Ask "How are you finding it?" as well as "Is it done?"
 
-The buddy is not a manager.
+## When it goes wrong
 
-They are responsible for:
+- **Too much at once.** Five days of talks, and nothing to do.
+- **Too little.** "Read these documents, and shout if you need anything."
+- **It stops after a week.** The second month is often harder than the first, because everyone assumes that they're fine.
+- **Everything goes through one person.** Then that person goes on holiday.
 
-* Being the first point of contact
-* Explaining how things really work
-* Helping navigate unwritten conventions
-* Checking in regularly during the first few weeks
+## Before you move on
 
-This role should be explicit and time-boxed.
-
-## 30 / 60 / 90 day expectations
-
-### First 30 days
-
-* Comfortable with tooling and workflow
-* Understands system at a high level
-* Has made several small contributions
-
-### First 60 days
-
-* Owns small pieces of work end to end
-* Participates actively in reviews and discussions
-* Understands key architectural decisions
-
-### First 90 days
-
-* Delivers work with minimal supervision
-* Identifies improvement opportunities
-* Acts as a full team member
-
-## Check-ins and feedback
-
-Regular check-ins should cover:
-
-* What is clear
-* What is confusing
-* Where documentation or process failed
-* What support is missing
-
-Feedback from onboarding should feed back into improving this guide.
-
-## Common failure modes
-
-Watch for:
-
-* Overloading with information
-* Assuming prior context
-* Lack of clear starter tasks
-* Silent struggling
-* Treating onboarding as complete after week one
-
-If you see these, intervene early.
-
-## Evolution of this guide
-
-* This playbook is a living document
-* Changes should be proposed via pull request
-* Feedback from new starters is prioritised
+- [ ] Their computer and accounts work before they arrive.
+- [ ] One person has time set aside to look after them.
+- [ ] They see the real product on the first day.
+- [ ] They finish something small and real in the first week.
+- [ ] We tell them what to expect in the first three months.
+- [ ] They correct our instructions as they go.
