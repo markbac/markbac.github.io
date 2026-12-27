@@ -4,122 +4,119 @@ title: Secure firmware updates and OTA
 
 # Secure firmware updates and OTA
 
-Over-the-Air (OTA) firmware updates are the single most critical capability in connected systems engineering. Without reliable, secure OTA update mechanisms, a newly discovered zero-day vulnerability in an RTOS or crypto library renders an entire deployed fleet permanently exposed, potentially necessitating costly physical recalls.
+A car recall is slow and expensive, because each car has to come back to a garage. A connected product can be repaired where it stands. That is a great strength, and also a great risk, because whoever controls the repair controls every device you have sold.
 
-However, the update mechanism itself is often the most dangerous attack vector: an adversary who compromises the OTA pipeline can push malicious firmware to hundreds of thousands of devices simultaneously.
+So an update system has two jobs. It must always be able to deliver a repair, and it must never deliver anything else.
 
----
+This chapter covers keeping updates safe. For how to run a large rollout, see [fleet-scale update campaigns](../iot-fleet-operations/04-fleet-scale-ota-campaigns.md).
 
-## 1. Dual-Slot A/B Partition Architecture
+## What could go wrong?
 
-To guarantee high availability and prevent device bricking due to sudden power loss or corrupted downloads, production hardware must implement a symmetric dual-bank (A/B) flash partition layout.
+| Problem | Defence |
+| --- | --- |
+| Someone sends false software | The device checks a signature |
+| The power fails halfway through | The old version stays until the new one works |
+| The new version starts but can't connect | The device goes back by itself |
+| Someone sends an old version with a known weakness | The device refuses to go backwards |
+| A genuine update has a serious fault | Send it to a few devices first |
+| Someone steals the signing key | Guard it well, and plan how to replace it |
+
+[[CAPTION:Table]] Six problems, and the defence against each.
+
+## Sign every update
+
+A signature shows two things: who made the update, and that nobody has changed it since. The device holds a public key that can check signatures but can't create them. So nobody can learn how to sign an update by taking a device apart.
+
+Check the signature **on the device**, before installing. A protected download is not enough, because it only shows that the file came from your server. If someone breaks into the server, they can put a bad file there.
+
+Check, too, that the update is meant for this model. Genuine software for the wrong product can break a device just as thoroughly.
+
+### Look after the signing key
+
+The private signing key is the most valuable secret you have. Someone who steals it can write software that all of your devices will trust.
+
+- Keep it in a device or service made for the purpose, not in a file on a laptop or a build server.
+- Limit who can ask for a signature, and keep a record of each one.
+- Use a different key for test versions, and make sure finished products refuse it.
+- Put a second key in the device from the start, so that you can stop using the first.
+
+## Never leave the device without working software
+
+Keep two copies of the software. The device runs one while it downloads the next into the other space. If the power fails, the running copy is untouched.
 
 ```mermaid
 flowchart TD
-    subgraph Flash_Memory["Internal / External Flash Memory Layout"]
-        direction TB
-        BL["Bootloader Sector (Protected / Read-Only)"]
-        SlotA["Slot A (Active Running Firmware v2.1.0)"]
-        SlotB["Slot B (Candidate Staging Firmware v2.2.0)"]
-        Scratch["Scratch / Swap Buffer (Optional)"]
-        UserData["Encrypted Non-Volatile User Data (NVS)"]
-    end
-
-    BL -->|Checks Slot Validity| Decision{"Which Slot to Boot?"}
-    Decision -->|Slot A: Valid & Confirmed| RunA["Execute Slot A"]
-    Decision -->|Slot B: New Valid Staged Update| TestB["Execute Slot B in Trial Mode"]
+    A["Running version 1"] --> B["Download version 2<br/>into the spare space"]
+    B --> C{"Signed by us, for this<br/>model, and not too old?"}
+    C -->|No| A
+    C -->|Yes| D["Restart and try version 2"]
+    D --> E{"Does it work<br/>and connect?"}
+    E -->|Yes| F["Keep version 2"]
+    E -->|"No, or no answer in time"| G["Go back to version 1"]
 ```
 
-### Partition Sizing & Invalidation Rules
-- **Physical Isolation**: Slot A and Slot B must each be sized to accommodate 100% of the maximum allowable application binary size plus the crypto header.
-- **Power-Loss Atomicity**: Flash programming writes data sequentially. If power drops mid-transfer, Slot B remains in an invalid state. The bootloader detects this (via checksum or broken signature) and continues booting Slot A unimpeded.
+[[CAPTION:Figure]] A safe update. The device always has a version that is known to work.
 
----
+The last decision matters most. The new version starts on trial, and it must prove itself before the device keeps it. A good test asks:
 
-## 2. Cryptographic Signature Verification Flow
+1. Did all the parts start?
+1. Can it still do its main job?
+1. Can it reach the service **and ask for another update**?
 
-Every firmware update bundle must be signed offline in a secure build environment before distribution.
+The third point is easy to miss. If a new version does everything except update itself, you can never repair it.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Cloud as OTA Cloud Dispatcher
-    participant Device as Device OTA Agent
-    participant Bootloader as Secure Bootloader (MCUboot)
+If the software freezes, it can't decide to go back. A **watchdog** can. This is a separate timer that restarts the device when the software stops responding. See the [watchdog timers primer](../../primers/watchdog-timers.md).
 
-    Cloud->>Device: Update Manifest (Version 2.2.0, SHA-256 Hash, Ed25519 Signature, Size)
-    Note over Device: Validates Manifest Signature & Size
-    Device->>Cloud: Request Chunked Download (HTTPS / CoAP)
-    loop Stream Binary Chunks
-        Cloud->>Device: Transfer 4KB Chunk
-        Device->>Device: Write Chunk to Inactive Slot B & Accumulate SHA-256
-    end
-    Note over Device: Complete SHA-256 verification of Slot B
-    Device->>Device: Verify Ed25519 Signature with embedded Vendor Public Key
-    Device->>Device: Set Boot Flag: "Test Boot Slot B on next restart"
-    Device->>Device: Trigger Controlled System Reboot
-    
-    Note over Bootloader: Device Boots
-    Bootloader->>Bootloader: Inspect Boot Flag -> Sees Slot B Trial Mode
-    Bootloader->>Bootloader: Re-verify Slot B Crypto Signature & Anti-Rollback Counter
-    alt Signature & Counter OK
-        Bootloader->>Device: Launch Slot B Kernel (Trial Mode)
-        Note over Device: Device performs Self-Test (Network, Sensors, Cloud Checkin)
-        alt Self-Test Passed within 60s
-            Device->>Device: Mark Slot B as "CONFIRMED_PERMANENT"
-            Device->>Device: Increment Hardware Anti-Rollback eFuse
-        else Self-Test Failed or Watchdog Timeout
-            Device->>Bootloader: Hardware Watchdog Triggers Reset
-            Bootloader->>Device: Revert Boot Flag -> Boot Slot A (Fallback)
-        end
-    else Invalid Signature or Outdated Counter
-        Bootloader->>Device: Invalidate Slot B -> Boot Slot A
-    end
-```
+### If there is no room for two copies
 
----
+Two copies need more memory. Some devices keep a small recovery program instead, whose only job is to fetch new software. It costs less, but the device can't do its normal work while it recovers.
 
-## 3. Monotonic Anti-Rollback Counter Enforcement
+## Don't let it go backwards
 
-A **downgrade attack** occurs when an attacker intercepts a legitimate, authentically signed older firmware version that contains a known, patchable vulnerability and flashes it onto the target device. Because the old binary is signed by the manufacturer, simple signature checks will pass.
+Suppose version 5 had a serious weakness and version 6 fixed it. Version 5 is still genuinely signed by you. If an attacker can put it back, the weakness returns.
 
-### Silicon Monotonic Counters
-To defeat downgrade attacks, devices must track a hardware-enforced **Security Version Number (SVN)**:
+The answer is a **minimum version** that is stored where it can't be lowered. The device refuses anything older.
 
-1. **Firmware Header Declaration**: Each firmware header embeds a monotonically increasing integer (`security_version = 7`).
-1. **Hardware Counter Check**: During boot, the bootloader compares the binary's `security_version` against the silicon eFuse counter value ($C_{\mathrm{fuse}}$).
-   - If $\mathrm{security\_version} < C_{\mathrm{fuse}}$: **REJECT & HALT**. (Downgrade attack detected).
-   - If $\mathrm{security\_version} \ge C_{\mathrm{fuse}}$: **PERMIT**.
-1. **Fuse Burning on Confirmation**: Once the new firmware completes its post-boot self-tests and is confirmed stable, the device permanently burns additional eFuse bits to raise $C_{\mathrm{fuse}}$ to match the new security version.
+There is a catch. Once you raise the minimum, you can't go back either, even if the new version turns out to have a different fault. So:
 
----
+- raise it only when a release fixes a security weakness, not every time
+- raise it only after the new version has proved itself on the device
+- wait until the rollout has settled before you raise it everywhere
 
-## 4. Fault-Tolerant Trial Mode & Watchdog Timers
+## Send it to a few devices first
 
-A major risk in remote updates is a build that passes boot verification but fails 5 seconds later, for example by failing to connect to the cellular network. The device is then permanently unreachable.
+Tests won't find everything. Real devices have old batteries, weak signals and settings that nobody expected.
 
-### The Self-Test / Confirmation Pattern
-1. **Unconfirmed State**: When a new image boots for the first time, it enters state `STATE_TRIAL`.
-1. **Hardware Watchdog Countdown**: An internal hardware watchdog timer is primed for 120 seconds.
-1. **Connectivity Verification**: The application must:
-   - Initialise all hardware drivers without fault.
-   - Establish network connectivity.
-   - Complete an authenticated handshake with the cloud service.
-1. **Marking Permanent**: Only when all checks succeed does the application call `boot_set_confirmed()`.
-1. **Automatic Fallback**: If the application hangs, panics, or suffers an assert failure before confirming, the hardware watchdog resets the processor. On the subsequent boot, the bootloader observes that the trial image failed to confirm and automatically restores the previous working firmware in Slot A.
+Start with your own devices, then a small group, and then more. Before you start, write down what would make you stop. It is much harder to decide fairly halfway through, when everyone wants to finish.
 
----
+For the park, the plan might be:
 
-## 5. Fleet Deployment Strategies & Blast Radius Control
+| Step | Boxes | Wait | Stop if |
+| --- | --- | --- | --- |
+| Our own test boxes | 5 | 2 days | Anything fails |
+| One park | 20 | 1 week | Any box stops reporting |
+| Several parks | 100 | 1 week | More than 1 box goes back to the old version |
+| Everywhere | 400 | | More than 2 boxes go back to the old version |
 
-Never deploy a firmware update to 100% of an active fleet in a single batch. Deployments must follow a phased **Ring Deployment Model**:
+[[CAPTION:Table]] An example rollout plan. Choose numbers that suit your own product.
 
-| Phase / Ring | Target Audience | Fleet % | Soak Time | Gate Criteria |
-|:---|:---|:---|:---|:---|
-| **Ring 0: Canary Lab** | Internal test benches & automated hardware rigs | 0.1% (50 units) | 48 hours | Zero crash dumps, 100% test harness pass rate. |
-| **Ring 1: Internal Dogfood** | Internal company deployments & employee units | 1% (500 units) | 7 days | Battery drain metrics within ±3% of baseline. |
-| **Ring 2: Pilot Fleet** | Selected beta customers with low-impact workloads | 5% (2,500 units) | 14 days | Error log rate below 0.01% of transactions. |
-| **Ring 3: Staged Rollout** | General customer fleet partitioned by geographic timezone | 25% $\to$ 50% $\to$ 100% | 21 days | Continuous monitoring of cloud reconnection latencies. |
+Make stopping automatic if you can. An update can reach a lot of devices while people are asleep.
 
-> [!TIP]
-> Always implement an automated cloud **Emergency Pause Circuit-Breaker**. If the crash report rate for a candidate version exceeds a limit agreed beforehand (for example, 0.5% of targeted devices), the cloud OTA service must instantly halt all in-progress downloads across the fleet.
+## When a weakness is found
+
+Sooner or later, it will happen. Practise before you need it:
+
+1. **Know what is affected.** Keep a list of the parts in each version, so that you can search it.
+1. **Decide how urgent it is.** Can it be used from far away? Is somebody using it already?
+1. **Release the repair.** Use the normal route, only faster. A shortcut that you have never tested is a new risk.
+1. **Tell people.** Customers, and sometimes the authorities, need to know. The [next chapter](05-standards-and-compliance.md) covers the legal duties.
+1. **Check who has it.** Find the devices that have not updated, and find out why.
+
+## Before you launch
+
+- [ ] The device refuses an update that is unsigned, changed or meant for another model.
+- [ ] We have cut the power at many points during an update, and the device recovered each time.
+- [ ] A new version that can't connect goes back by itself.
+- [ ] The device refuses an old version with a known weakness.
+- [ ] We know who can sign an update, and what we would do if the key were stolen.
+- [ ] We have updated a device from the oldest version still in use.
