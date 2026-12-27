@@ -7,7 +7,7 @@ categories:
 slug: navigating-organisational-complexity
 ---
 
-# Navigating Organizational Complexity – Leading in Cross-Functional Teams
+# Navigating Organisational Complexity – Leading in Cross-Functional Teams
 
 As engineering leaders, we often find ourselves at the crossroads of multiple teams—product, business, design, and operations. **Success in this environment isn’t just about building great technology**. It’s about ensuring that technical decisions align with business objectives and that all teams are moving in the same direction.
 
@@ -22,14 +22,14 @@ Engineering isn’t just about shipping code—it’s about building **the right
 This requires **regular engagement with stakeholders** to ensure that engineering efforts align with **the broader vision**. The key is to move beyond **technical discussions** and frame solutions in terms of **business impact**:
 
 - ✅ **Adopting an API-first approach?** Tie it to **scalability and faster integrations**.
-- ✅ **Optimizing cloud infrastructure?** Show how it **reduces costs and improves efficiency**.
+- ✅ **Optimising cloud infrastructure?** Show how it **reduces costs and improves efficiency**.
 - ✅ **Refactoring legacy systems?** Explain how it **lowers maintenance overhead and supports growth**.
 
 Stakeholder alignment isn’t a one-time activity—it’s an **ongoing process**. Regular check-ins, shared roadmaps, and continuous feedback loops **keep expectations clear and projects on track**.
 
 ## Bridging the Gap Between Engineering and Other Departments
 
-Different teams **speak different languages**—engineering focuses on **performance, scalability, and technical excellence**, while product, marketing, and customer success prioritize **user experience, revenue growth, and retention**. The challenge? **Aligning these priorities without compromising quality.**
+Different teams **speak different languages**—engineering focuses on **performance, scalability, and technical excellence**, while product, marketing, and customer success prioritise **user experience, revenue growth, and retention**. The challenge? **Aligning these priorities without compromising quality.**
 
 A common friction point is the balance between **speed vs. stability**—product teams want features fast, while engineering wants to ensure robustness. As a leader, you act as **the translator**, ensuring that both sides understand each other’s challenges and constraints.
 
@@ -98,6 +98,6 @@ Leading in a cross-functional environment requires **a blend of technical expert
 - ✅ **Manage conflicting priorities effectively** while keeping long-term goals in mind.
 - ✅ **Empower teams to take ownership** of cross-functional challenges.
 
-Success in **navigating organizational complexity** isn’t about controlling every decision—it’s about **creating the right environment for teams to work together seamlessly**. When done right, **engineering becomes a key driver of business success**, not just a support function.
+Success in **navigating organisational complexity** isn’t about controlling every decision—it’s about **creating the right environment for teams to work together seamlessly**. When done right, **engineering becomes a key driver of business success**, not just a support function.
 
 That’s the kind of leadership that **truly scales.** 🚀

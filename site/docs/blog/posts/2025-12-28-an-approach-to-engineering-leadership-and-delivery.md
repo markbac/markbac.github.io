@@ -782,7 +782,7 @@ Its success depends on continuous learning, cultural evolution, and deliberate l
 * Peopleware – Tom DeMarco & Timothy Lister  
 * Waltzing with Bears: Managing Risk on Software Projects – Tom DeMarco & Timothy Lister  
 * Slack: Getting Past Burnout, Busywork, and the Myth of Total Efficiency – Tom DeMarco  
-* Software Architecture: The Hard Parts – Mark Richards & Neal Ford  
+* Software Architecture: The Hard Parts – Neal Ford, Mark Richards, Pramod Sadalage & Zhamak Dehghani  
 * Building Evolutionary Architectures – Ford, Parsons, Kua  
 * Fundamentals of Software Architecture – Mark Richards & Neal Ford  
 * A Philosophy of Software Design – John Ousterhout  
@@ -793,14 +793,14 @@ Its success depends on continuous learning, cultural evolution, and deliberate l
 * The Art of Scalability – Martin Abbott & Michael Fisher  
 * Managing the Design Factory – Donald G. Reinertsen  
 * Principles of Product Development Flow – Donald G. Reinertsen  
-* Docs as Code – Anne Gentle  
-* Communication Patterns – Brandenburg & Strohschneider  
+* Docs Like Code – Anne Gentle  
+* Communication Patterns – Jacqui Read  
 * The Agile Manifesto  
 * The Five Dysfunctions of a Team – Patrick Lencioni  
 * Radical Candor – Kim Scott  
 * The Manager’s Path – Camille Fournier  
 * An Elegant Puzzle: Systems of Engineering Management – Will Larson  
-* Team Geek – Ben Collins-Sussman, Brian Fitzpatrick, and Dan Pilone  
+* Team Geek – Brian W. Fitzpatrick & Ben Collins-Sussman  
 * Managing Humans – Michael Lopp  
 
 This approach exists to be adapted. What matters most is not following this document to the letter, but using it to ask better questions, design better systems, and deliver meaningful value to customers and the business over time.

@@ -14,8 +14,7 @@ At some point, most teams have had this experience. A new developer joins, or an
 
 <!-- more -->
 
-Or worse, a product manager asks what the **current requirements** are, and the response is,\
-*"Check ADO."*
+Or worse, a product manager asks what the **current requirements** are, and the response is, *"Check ADO."*
 
 Or Confluence. Or Trello. Or Asana. Or whatever tool your team uses to track work.
 

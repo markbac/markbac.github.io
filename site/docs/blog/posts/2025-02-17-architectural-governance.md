@@ -119,13 +119,13 @@ Architectural artefacts must be introduced at the right time to ensure a **logic
 ### Phase 5: Review, Feedback, and Continuous Improvement
 
 - Conduct **post-mortems and retrospectives** to identify **technical debt**.
-- Capture learnings in **new RFCs and ADR updates**.
+- Capture learnings in **new RFCs and new ADRs**. An old ADR stays as it was, marked as superseded.
 - Adjust the **Architecture Vision and Roadmap** based on evolving business needs.
 
 **Artefacts:**
 
 - ✅ Technical Debt Register
-- ✅ Updated ADRs
+- ✅ New ADRs that supersede old ones
 - ✅ Roadmap Adjustments
 
 ---

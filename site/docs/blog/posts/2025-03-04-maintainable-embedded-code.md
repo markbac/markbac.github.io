@@ -14,7 +14,7 @@ Embedded systems often have a **long lifespan**, with software that must be main
 
 <!-- more -->
 
-Here are **eight key principles** to ensure your embedded code remains **reliable, adaptable, and easy to maintain**.
+Here are **ten key principles** to ensure your embedded code remains **reliable, adaptable, and easy to maintain**.
 
 ***
 
@@ -26,7 +26,7 @@ Compilers optimise your code for execution; you should optimise it for **readabi
 * **Keep functions small and focused**—each should have a single responsibility.
 * **Avoid unnecessary complexity**—if a section of code is hard to follow, **it’s a sign it needs refactoring**.
 
-Good code is **self-documenting**—if a function needs excessive comments to explain what it does, its design probably needs improvement.
+If a function needs a lot of comments to explain **what** it does, its design probably needs improvement. It will still need some to explain **why**: see [Good Code Documents Itself](2025-03-04-good-code-documents-itself.md).
 
 ***
 
@@ -116,7 +116,7 @@ Well-structured code can be **unit tested in a simulator**, reducing the need fo
 
 ## 9. Document Intent, Not Just Implementation
 
-While **self-documenting code is ideal**, some decisions need **explicit documentation**, particularly in embedded systems where design choices impact long-term maintenance.
+Clear code shows **what** it does. It can’t show **why**, and that needs writing down, particularly in embedded systems where design choices impact long-term maintenance.
 
 * **Comment assumptions**—if a function expects a sensor to be pre-initialised, say so.
 * **Document hardware dependencies**—explain if a function relies on a specific hardware behaviour.
@@ -131,7 +131,7 @@ Future maintainers should be able to **understand your reasoning** without guess
 Codebases that **evolve over time** should be structured to accommodate new features **without major rewrites**.
 
 * **Use configuration files or compile-time options** to allow flexibility.
-* **Design with scalability in mind**—avoid fixed-size arrays or hardcoded limits where possible.
+* **Keep limits in one place**—with static memory your arrays have a fixed size, so give each size a name, define it once, and check it before you write.
 * **Write extensible APIs** so new functionality can be added without modifying existing code.
 
 Thinking ahead prevents the need for **massive code rewrites** when requirements change.

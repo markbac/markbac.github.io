@@ -7,223 +7,156 @@ categories:
 slug: rfc-deep-dive
 ---
 
-# Deep Dive into RFCs: Capturing Collaborative Design in Docs-as-Code
+# Deep Dive into RFCs: Agreeing a Design Before You Build It
 
-RFCs — Request for Comments — are one of the most powerful tools for teams trying to make better architecture and design decisions without descending into endless meetings or tribal knowledge.
+Design discussions tend to happen in chat, in email and in the corridor. A month later, nobody can remember what was agreed or why. An **RFC**, short for Request for Comments, gives the discussion one home. You write down what you'd like to do, and ask people to pick holes in it before anything is built.
 
 <!-- more -->
 
-Used properly, RFCs create space for exploration, debate, feedback, and consensus across engineering. They help us decide what to build, how to build it, and most importantly — **why** we're going that way, while documenting the alternative paths we left behind.
-
-In this deep dive, we’ll explore:
-
-- What an RFC is and why it’s different from an ADR
-- When to write one
-- The anatomy of a good RFC
-- Review and signoff processes that work
-- Tips to integrate RFCs into your daily flow
+This post covers when to write one, what goes in it, and how to get from a draft to a decision.
 
 ---
 
-## What is an RFC?
+## RFC or ADR?
 
-A Request for Comments is a **collaborative design artefact** that outlines a proposal for a significant technical or architectural change. It’s not a decision (yet) — it’s an open invitation to shape one.
+They're easy to mix up. An RFC is the **conversation**. An Architecture Decision Record (ADR) is the **answer**.
 
-It’s used to:
+| | RFC | ADR |
+| --- | --- | --- |
+| **When** | Before the decision | Once it's made |
+| **Says** | "Here's an idea. What have I missed?" | "We chose this, and here's why" |
+| **Changes** | Often, as comments come in | Rarely; a new ADR replaces an old one |
 
-- Share context and intent
-- Propose architectural options
-- Invite feedback
-- Document discussion history
-- Guide implementation and future reference
+Link them both ways. The ADR stays short, and anybody who wants the whole argument can follow the link.
 
 ---
 
-## When to Use an RFC
+## When to write one
 
-| Trigger | Example |
+| Situation | Example |
 |--------|---------|
-| New architectural direction | Replace monolith with microservices |
-| Significant refactor | Split telemetry handler from app logic |
-| Cross-team dependencies | Propose shared config service |
-| Ambiguity or conflict | Should we use Kafka or Redis Streams? |
-| Evaluation of 3rd-party tooling | SSO with Keycloak vs Auth0 |
+| A new direction | Split one large application into services |
+| Work that crosses teams | A shared configuration service |
+| A real disagreement | Kafka or Redis Streams? |
+| Choosing a product you'll be tied to | Which sign-in service to use |
+| A change that's hard to undo | Moving every customer to a new data format |
 
-If the outcome has long-lasting impact, or multiple stakeholders are involved — write an RFC.
+If one team can decide it, and undo it next week, just do it. You don't need an RFC to rename a function.
 
 ---
 
-## Structure of a Good RFC
+## What goes in it
 
 ```markdown
 ---
-title: "RFC-005: Redesign API Authentication"
+title: "RFC-005: Use gRPC between our own services"
 status: "draft"
 author: "team-api"
-component: "auth-gateway"
 created: "2025-05-01"
+comments-close: "2025-05-15"
 ---
 
 ## Summary
+Two or three sentences. What do you want to do?
 
-Short and clear explanation of the problem and proposed change.
+## Why
+What problem does this solve? What happens if we do nothing?
 
-## Motivation
+## Proposal
+How it would work, with a diagram if it helps.
 
-Why this matters. What problems are we solving?
+## Alternatives
+What else did you consider, and why not those?
 
-## Detailed Proposal
+## Costs and risks
+What gets worse? Who is affected?
 
-- Architecture sketch
-- Sequence diagrams
-- Service impact
-- Data model changes
+## Getting there
+The steps, and how to go back if it doesn't work.
 
-## Alternatives Considered
+## Open questions
+What aren't you sure about?
 
-What else did we explore and why were they rejected?
-
-## Impact Analysis
-
-What will change? Who needs to know? What risks exist?
-
-## Open Questions
-
-Things still under debate or to be validated.
-
-## Timeline and Rollout
-
-Rough implementation and adoption plan.
-
-## Feedback History
-
-Thread summaries or issue discussions linked here.
+## Decision
+Added at the end: what was decided, by whom, and why.
 ```
 
----
+**Alternatives** and **Open questions** are the two sections people skip, and the two that get the most useful comments.
 
-## Lifecycle of an RFC
-
-1. **Draft**: Initial writeup with team or squad
-2. **Discussion**: Shared with broader teams
-3. **Updates**: Revisions made as feedback lands
-4. **Approved**: Accepted and moved into roadmap
-5. **Abandoned / Rejected**: Closed with explanation
-6. **Archived**: Linked from ADR or historical reference
-
-Keep this flow lightweight but visible.
+There's a ready-made version to copy on the [RFC template page](../../templates/vision-and-architecture/rfc.md).
 
 ---
 
-## From RFC to ADR
+## A short example
 
-Once a decision has been made, convert the RFC’s selected option into a formal ADR.
+> **Summary.** Use gRPC for calls between our own services. Leave the public interface as it is.
+>
+> **Why.** Our services send each other large amounts of data as text, thousands of times a second. Measurements show that turning it into text and back takes a fifth of the response time.
+>
+> **Alternatives.** *Keep what we have, and send less data:* cheaper, and worth doing anyway, but it only solves part of the problem. *Use a message queue:* good for work that can wait, and these calls can't.
+>
+> **Costs and risks.** Web browsers can't call gRPC directly. Our monitoring needs changing. Two teams have never used it.
+>
+> **Getting there.** Start with the busiest pair of services. Measure for a month. Then decide whether to go on.
+>
+> **Open questions.** Does our load balancer support it?
 
-Link between them:
-
-- From RFC: “See ADR-014 for the adopted design”
-- From ADR: “Result of RFC-005”
-
-This preserves **exploration history** without muddying the final record.
-
----
-
-## Running Good RFC Reviews
-
-### 1. Open in PR, not email
-
-Use GitHub or Azure DevOps Pull Requests to review and comment
-
-### 2. Use tagging
-
-Assign reviewers by area or team
-
-### 3. Set a deadline
-
-Say: “Feedback closes Friday EOD”
-
-### 4. Accept dissent
-
-Summarise objections and why a direction was chosen anyway
-
-### 5. Link to real tickets
-
-Reference stories, features, tech debt cleanup
+Notice that it gives a measurement, says what gets worse, and starts small.
 
 ---
 
-## Linking RFCs to Your Work
+## From draft to decision
 
-- Jira/ADO: “This story is blocked by RFC-007”
-- README or repo docs: “See RFC-012 for legacy auth removal”
-- Test strategy: “Covers requirements from RFC-010”
-
----
-
-## RFC Template and Metadata
-
-```yaml
----
-title: "RFC-007: Unified Config Service"
-author: "infra-team"
-status: "proposed"
-component: "config-api"
-created: "2025-04-30"
-tags: ["config", "microservices", "refactor"]
+```mermaid
+flowchart LR
+    A[Draft] --> B[Discussion]
+    B --> C[Revise]
+    C --> B
+    B --> D{Decision}
+    D -->|Yes| E[Accepted: write the ADR]
+    D -->|No| F[Rejected: say why]
+    D -->|Not yet| G[Deferred: say what's missing]
 ```
 
-Track:
+1. **Draft.** Show it to one or two people first.
+2. **Discussion.** Open it to everyone affected, with a closing date.
+3. **Decision.** A named person decides, and writes down the reason.
+4. **Follow-up.** Link the work to the RFC. If the plan changes, add a note. Don't rewrite history.
 
-- Status: draft, discussion, accepted, rejected, superseded
-- Tags: for filtering and grouping
-- Created date and revision history
-
----
-
-## Folder Structure Example
-
-```plaintext
-docs/
-├── rfc/
-│   ├── rfc-001-initial-schema.md
-│   ├── rfc-007-unified-config.md
-├── adr/
-│   ├── adr-014-use-keycloak.md
-├── diagrams/
-│   ├── config-flow.mmd
-```
+Keep the rejected ones. "We looked at that in March, and here's why we didn't" saves a lot of time.
 
 ---
 
-## Common Pitfalls
+## Running the review
 
-| Pitfall | Fix |
+- **Comment in one place.** A pull request works well, because each comment sits beside the line it's about.
+- **Ask people by name.** "Any thoughts, everyone?" gets silence.
+- **Set a closing date.** One or two weeks is plenty for most.
+- **Say who decides.** Comments aren't votes.
+- **Write down the objections**, even when you go ahead anyway. It shows that you listened, and they may turn out to be right.
+
+---
+
+## When it goes wrong
+
+| Problem | Try this |
 |--------|-----|
-| No one reads them | Share in syncs, channels, reviews |
-| No follow-up | Assign owner to drive RFC forward |
-| Too verbose | Aim for clarity over formality |
-| Ends in limbo | Set review window, declare outcome |
+| Nobody reads them | Make them shorter. Two pages is a good limit |
+| It goes on for ever | Set a closing date, and keep to it |
+| It's already been built | Write the RFC sooner, or call it documentation |
+| Only the loudest people comment | Ask the quiet ones directly |
+| Everything needs one | Agree what doesn't |
 
 ---
 
-## Why RFCs Help Culture
+## Final thoughts
 
-- Create a record of thoughtful engineering
-- Invite multiple voices into decision-making
-- Build confidence in change
-- Improve trust between platform and feature teams
-- Teach juniors how architectural thinking works
+An RFC slows you down a little, at the point where slowing down is cheap. It also gives a new joiner, or a quiet colleague, the same chance to spot the flaw as the most senior person in the room.
 
----
+Start with one. Pick the next decision that people keep coming back to, write two pages, and set a date.
 
-## Final Thoughts
-
-RFCs aren’t red tape — they’re open space. They give teams the permission, format, and clarity to explore options together without endless Slack threads or whisper networks.
-
-Use them to slow down when it matters, to show your thinking, and to future-proof your system with historical context.
-
-Pair RFCs with ADRs, tag and trace them, and you’ll build a body of design knowledge your whole org can stand on.
+*This post now includes an older one, "Using RFCs to improve software design".*
 
 ---
 
-📘 Next in the series: [Writing a Software Design Specification (SDS) Using Docs-as-Code](2025-05-15-sds-docs-as-code.md)
+📘 Next in the series: [Writing a Software Design Specification](2025-05-15-sds-docs-as-code.md)

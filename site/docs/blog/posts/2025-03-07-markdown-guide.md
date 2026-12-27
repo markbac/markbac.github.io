@@ -80,10 +80,13 @@ Use `#` for headers (up to six levels).
 ~~Strikethrough~~
 ```
 
-🔹 **Rendered Output:**\
-*Italic text*\
-**Bold text**\
-~~Strikethrough~~\
+🔹 **Rendered Output:**
+
+*Italic text*
+
+**Bold text**
+
+~~Strikethrough~~
 
 ***
 
@@ -171,7 +174,8 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 
 🔹 **Rendered Output:**
 
-> 📌 **Note:** This is an important note.\
+> 📌 **Note:** This is an important note.
+>
 > ⚠️ **Warning:** Be careful with this setting.
 
 ***
@@ -184,7 +188,8 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 [Visit Google](https://www.google.com)
 ```
 
-🔹 **Rendered Output:**\
+🔹 **Rendered Output:**
+
 [Visit Google](https://www.google.com)
 
 #### Images (with Fixed Sizes)
@@ -193,7 +198,8 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="150px">
 ```
 
-🔹 **Rendered Output:**\
+🔹 **Rendered Output:**
+
 ![The Markdown mark](images/markdown-mark.svg){ width="150" }
 
 ***

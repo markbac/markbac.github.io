@@ -31,6 +31,21 @@ It’s **not** about creating bureaucracy. A good guild is a **forum for discuss
 
 ***
 
+## Who Should Be Involved?
+
+Not only architects. A design that suits the engineers can still be wrong for the product, the budget or the people who have to support it.
+
+| Who | What they bring |
+| --- | --- |
+| **Engineers and architects** | How it's built, and what's hard to change |
+| **Product managers** | What people need, and what matters most |
+| **Project managers** | What's coming, and what depends on what |
+| **Testers and security people** | How it could fail, or be attacked |
+
+If you widen it beyond design to the whole of making software, it's often called a **software guild**. The advice below is the same for both.
+
+***
+
 ## Setting Up an Architecture Guild That Works
 
 I’ve seen architecture guilds **thrive** and **fail spectacularly**. The difference often comes down to how they are structured and run. Here’s what works:
@@ -84,6 +99,8 @@ Nobody wants another standing meeting that achieves nothing. Guild meetings shou
 - ✔ Bringing **real problems** (not just theory)
 - ✔ Encouraging show-and-tell (e.g., "Here’s how we designed X")
 
+If it turns into status updates or a lecture, people will quietly stop coming.
+
 ***
 
 ### 5. Balance Strategy with Execution
@@ -116,3 +133,5 @@ On the flip side, the guild might need a rethink if it feels like a **talk shop*
 An architecture guild can be **one of the most powerful ways** to create technical alignment and grow engineering culture **without** introducing unnecessary process. The key is keeping it lightweight, inclusive, and focused on **helping teams, not controlling them**.
 
 If you’re struggling with architectural silos, knowledge gaps, or inconsistencies across teams, starting (or improving) your architecture guild could be one of the best moves you make.
+
+*This post now includes an older one about software guilds.*

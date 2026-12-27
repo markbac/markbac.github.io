@@ -9,7 +9,7 @@ slug: running-a-local-dns-and-dhcp-server-for-your-home-lab
 
 # Running a Local DNS and DHCP Server for Your Home Lab
 
-*Part 24 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 
 ## Introduction

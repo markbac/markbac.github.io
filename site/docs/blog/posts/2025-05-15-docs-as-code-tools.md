@@ -51,6 +51,7 @@ If your teams are React-fluent or you need versioning and i18n, Docusaurus is wo
 
 ```bash
 npx create-docusaurus@latest my-site classic
+cd my-site
 npm run start
 ```
 
@@ -159,7 +160,7 @@ Add this to pre-commit hooks or GitHub Actions for PR enforcement.
 Markdown-aware spell checker with support for project-specific dictionaries.
 
 ```bash
-cspell "**/*.md"
+npx cspell "**/*.md"
 ```
 
 Add ignored terms like protocol names or field IDs to `cspell.json`.
@@ -190,8 +191,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
       - run: pip install mkdocs-material
@@ -268,7 +269,7 @@ docs/
 | MkDocs         | Site generation          | Lightweight, fast, excellent UX   | ✅✅✅             |
 | Docusaurus     | Site generation          | Versioning, React-based sites     | ✅✅               |
 | Hugo           | Static site generator    | Speed, mixed content              | ✅✅               |
-| Mermaid        | Diagrams as code         | Markdown-native, C4 support       | ✅✅✅             |
+| Mermaid        | Diagrams as code         | Markdown-native, no extra tools       | ✅✅✅             |
 | PlantUML       | Diagrams as code         | Complex diagrams, detailed layout | ✅✅               |
 | Structurizr DSL| Architecture modelling   | Systematic C4 model integration   | ✅✅✅             |
 | markdownlint   | Linter                   | Style enforcement                 | ✅✅               |

@@ -45,9 +45,9 @@ Its most famous lesson? **Adding more people to a late project makes it later.**
 
 ### 4\. Communication Overhead Grows with Team Size
 
-- In a small team, communication is simple. As teams grow, coordination effort increases exponentially.
+- In a small team, communication is simple. As teams grow, the number of pairs who may need to talk grows much faster. Ten people make 45 pairs, and twenty make 190.
 - Too many people lead to **more meetings, more emails, and less actual work.**
-- A well-organized small team will often outperform a large, inefficient one.
+- A well-organised small team will often outperform a large, inefficient one.
 
 💡 **Practical takeaway:** Large teams **don’t** mean faster delivery—they often mean more wasted time.
 
@@ -63,6 +63,6 @@ Its most famous lesson? **Adding more people to a late project makes it later.**
 
 ## Why _The Mythical Man-Month_ Still Matters
 
-Despite being nearly 50 years old, Brooks’ insights remain **incredibly relevant** because companies still make the same mistakes—**underestimating complexity, overloading teams, and expecting more bodies to mean faster delivery.**
+Despite being more than 50 years old, Brooks’ insights remain **incredibly relevant** because companies still make the same mistakes—**underestimating complexity, overloading teams, and expecting more bodies to mean faster delivery.**
 
 If you’re in software development, **this book should be required reading.** Because understanding why projects fail is the first step to making them succeed.

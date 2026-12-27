@@ -81,7 +81,7 @@ Link to any RFCs, designs, test plans, or interface specs.
 ---
 title: "ADR-017: Use Kafka for Ingestion Buffer"
 owner: "platform-team"
-status: "active"
+status: "accepted"
 component: "data-ingestion"
 last-reviewed: "2025-05-01"
 ---
@@ -103,7 +103,7 @@ Adopt Apache Kafka as a buffered ingestion queue.
 ## Alternatives Considered
 
 - SQS: simpler, but less tooling for stream processing
-- Redis Streams: no native durability guarantees
+- Redis Streams: can save to disk, but the whole backlog has to fit in memory
 
 ## Related Artefacts
 
@@ -129,11 +129,12 @@ Adopt Apache Kafka as a buffered ingestion queue.
 
 - **Draft**: Being discussed or reviewed
 - **Proposed**: Ready for wider feedback
-- **Accepted**: Adopted and active
-- **Deprecated**: Superseded by another ADR
+- **Accepted**: Agreed, and in force
+- **Superseded**: Replaced by a newer ADR, which it links to
+- **Deprecated**: No longer applies, and nothing replaced it
 - **Rejected**: Considered but not adopted
 
-Manage state through status tags in frontmatter and folders (`adr/deprecated/`).
+Record the state in the frontmatter. Leave the file where it is, so that links to it keep working.
 
 ---
 
@@ -152,7 +153,7 @@ Manage state through status tags in frontmatter and folders (`adr/deprecated/`).
    - Add doc comments like `// See ADR-017 for context`
 
 5. **Review Annually or After Major Refactor**
-   - Update or retire
+   - If it’s no longer right, write a new ADR and mark this one superseded
 
 ---
 
@@ -210,4 +211,4 @@ Write them early, link them often, review them periodically. The cost is small �
 
 ---
 
-📘 Next in the series: [Deep Dive into RFCs: Capturing Collaborative Design in Docs-as-Code](2025-05-15-rfc-deep-dive.md)
+📘 Next in the series: [Deep Dive into RFCs: Agreeing a Design Before You Build It](2025-05-15-rfc-deep-dive.md)

@@ -42,7 +42,7 @@ No artefact should be anonymous. If no one owns it, no one updates it. Simple as
 ```yaml
 title: "ADR-013: Use JSON Schema for Config Validation"
 owner: "platform-team"
-status: "active"
+status: "accepted"
 scope: "product"
 last-reviewed: "2025-01-10"
 next-review: "2026-01-10"
@@ -61,7 +61,7 @@ Not all documents need constant updates. But without **intentional review**, the
 
 | Artefact Type   | Review Cadence   | Triggered By                         |
 |------------------|------------------|--------------------------------------|
-| ADRs             | Annually         | Major product refactor               |
+| ADRs (still right?) | Annually      | Major product refactor               |
 | Interface Specs  | Quarterly        | New consumer or integration          |
 | Context Diagrams | Bi-annually      | Product/platform scope changes       |
 | Support Runbooks | Quarterly or Post-Incident | Any major outage             |
@@ -134,7 +134,7 @@ Documentation should evolve with features and bugs.
 ```markdown
 ### Documentation
 
-- [x] Relevant ADR updated
+- [x] New ADR added, and any old one marked superseded
 - [ ] Interface spec changed (link here)
 - [x] Diagram updated and committed
 ```

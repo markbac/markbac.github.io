@@ -130,10 +130,10 @@ git commit --amend --no-edit
 
 🚨 **Warning:** If you already pushed the commit, amending will rewrite history!
 
-Push with **force** if necessary (⚠️ Be careful!):
+If the branch is yours alone, replace the pushed version with:
 
 ```sh
-git push --force
+git push --force-with-lease
 ```
 
 ***

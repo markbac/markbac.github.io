@@ -9,7 +9,7 @@ slug: authentication-authorisation-accounting-aaa
 
 # Authentication, Authorisation, Accounting (AAA)
 
-*Part 13 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 In the world of network security, AAA doesn't stand for "Amateur Athletes Association" or anything to do with batteries, but rather, it represents a foundational concept: Authentication, Authorisation, and Accounting. These three pillars are essential in ensuring secure access to networks and data, whether you're managing an enterprise network or setting up a secure home environment.
 
@@ -39,9 +39,9 @@ Authentication is like checking IDs at a club entrance. It's all about verifying
 
 - **Passwords**: The traditional method. Simple but prone to being compromised if not managed well (think of weak passwords as leaving the back door open).
 
-- **Certificates**: Digital certificates act like electronic passports, providing stronger security by encrypting communications.
+- **Certificates**: Digital certificates act like electronic passports. They prove who somebody is, and they’re much harder to steal by trickery than a password. They don’t encrypt anything themselves, though the same exchange is often used to set up an encrypted connection.
 
-- **Biometrics**: Fingerprints or facial recognition offer high-security levels but raise privacy concerns.
+- **Biometrics**: Fingerprints or facial recognition are quick and convenient, but you can’t change your fingerprint if a copy gets out.
 
 ```mermaid
 graph TD;

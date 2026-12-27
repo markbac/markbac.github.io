@@ -9,7 +9,7 @@ slug: encryption-basics-protecting-data-in-transit-and-at-rest
 
 # Encryption Basics: Protecting Data in Transit and at Rest
 
-*Part 14 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Ah, encryption. It's the secret sauce that keeps your data safe from prying eyes, much like a lock on your front door keeps out unwanted visitors. In this post, we'll take a stroll through the fundamental principles of encryption, touching on symmetric key methods, asymmetric encryption, and examples such as HTTPS and full-disk encryption. Whether you're new to this or just need a refresher, grab a brew, and let's dive in.
 

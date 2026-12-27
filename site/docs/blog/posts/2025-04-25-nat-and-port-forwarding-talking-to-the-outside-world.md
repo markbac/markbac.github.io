@@ -9,7 +9,7 @@ slug: nat-and-port-forwarding-talking-to-the-outside-world
 
 # NAT and Port Forwarding: Talking to the Outside World
 
-*Part 8 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Imagine your home as a bustling little village with a single post office (your router) that handles all incoming and outgoing mail (data). Now, each house in this village has its own address, but to the outside world, they only see one big address — the post office's. This is the basic premise of Network Address Translation (NAT).
 

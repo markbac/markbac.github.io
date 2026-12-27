@@ -47,7 +47,7 @@ Instead of saying:
 _“We’re moving to an event-driven architecture with Kafka and pub-sub because it decouples systems and improves scalability.”_
 
 Tell the story:  
-_“Right now, when a customer places an order, our system processes it in a sequential way. If there’s a failure at any point, everything stops. This leads to delays and unhappy customers. By moving to an event-driven approach, we make our system resilient—one failure doesn’t bring everything down. Amazon and Uber use this model to provide seamless customer experiences. We can do the same, reducing downtime and enabling faster feature development.”_
+_“Right now, when a customer places an order, our system processes it in a sequential way. If there’s a failure at any point, everything stops. This leads to delays and unhappy customers. By moving to an event-driven approach, we make our system resilient—one failure doesn’t bring everything down. That means less downtime, and faster feature development.”_
 
 A story like this makes the benefits tangible and aligns the technology with business goals.
 

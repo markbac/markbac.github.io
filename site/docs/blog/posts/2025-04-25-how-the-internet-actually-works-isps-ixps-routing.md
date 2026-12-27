@@ -9,7 +9,7 @@ slug: how-the-internet-actually-works-isps-ixps-routing
 
 # How the Internet Actually Works (ISPs, IXPs, Routing)
 
-*Part 17 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 ## Introduction
 
@@ -31,7 +31,7 @@ So grab your brew, settle in, and let's unravel the mystery of how the internet 
 
 Think of ISPs as the utility companies of the internet world. They provide the infrastructure that connects our homes and businesses to this massive network.
 
-- **Tier 1 ISPs:** These are the big players—global companies like AT&T or BT that own large portions of the internet's backbone. They don't pay for transit because they peer with each other.
+- **Tier 1 ISPs:** These are the big players—global companies like AT&T, Lumen or Arelion that own large portions of the internet's backbone. They don't pay for transit because they peer with each other.
   
 - **Tier 2 ISPs:** These often serve regional areas. They connect to Tier 1 networks and may peer with other Tier 2s to reduce costs.
   
@@ -63,10 +63,10 @@ By facilitating direct connections between networks, IXPs play a crucial role in
 
 ```mermaid
 graph TD;
-    A[Local Network] -->|Peering| B[ISP 1];
-    B --> C[IXP];
-    C -->|Transit| D[ISP 2];
-    D --> E[Global Internet];
+    A[Your Network] --> B[Your ISP];
+    B -->|Peering, at an IXP| C[Other ISPs and Big Websites];
+    B -->|Transit, paid for| D[Larger ISP];
+    D --> E[Rest of the Internet];
 ```
 
 ## Routing
@@ -107,7 +107,7 @@ AS1 <-- AS4 <-- AS5 <-- Source
 
 ## Traceroute
 
-### Visualizing the Path of Data
+### Visualising the Path of Data
 
 Traceroute is a handy tool that helps you see the path data takes from your computer to its destination—a bit like following bread crumbs through a forest.
 
@@ -130,8 +130,10 @@ When something goes wrong on your network excursion:
 
 Just like we have rules for driving on roads, there are organisations that set standards for how data travels over networks:
 
-- **ICANN (Internet Corporation for Assigned Names and Numbers):** Manages domain names and IP addresses.
+- **ICANN (Internet Corporation for Assigned Names and Numbers):** Looks after the top of the domain name system, and shares out large blocks of IP addresses to the regional registries.
   
+- **Regional registries**, such as RIPE NCC in Europe: Hand out IP addresses and AS numbers to networks.
+
 - **IETF (Internet Engineering Task Force):** Develops technical standards that ensure smooth communication between devices on different networks.
 
 ## Conclusion

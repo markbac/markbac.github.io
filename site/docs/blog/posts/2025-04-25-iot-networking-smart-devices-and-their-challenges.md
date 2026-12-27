@@ -9,7 +9,7 @@ slug: iot-networking-smart-devices-and-their-challenges
 
 # IoT Networking: Smart Devices and Their Challenges
 
-*Part 21 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 ## What is IoT (Internet of Things)?
 
@@ -19,7 +19,7 @@ Imagine your kettle talking to your fridge. No, it's not the start of a bad joke
 
 ## Growth and Impact of IoT Devices
 
-The growth of IoT has been monumental. From smart thermostats to industrial sensors, these devices are transforming how we live, work, and play. According to some estimates, there will be over 75 billion connected IoT devices by 2025. That's more than the number of cups of tea consumed in Britain each year!
+The growth of IoT has been monumental. From smart thermostats to industrial sensors, these devices are transforming how we live, work, and play. About [21 billion](https://iot-analytics.com/number-connected-iot-devices/) of them were connected in 2025. That's a lot, though far fewer than the 75 billion that was once forecast.
 
 But this growth comes with its fair share of challenges, especially when it comes to networking. Let's dive into how these devices connect and what hurdles they throw our way.
 

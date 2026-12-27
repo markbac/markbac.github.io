@@ -17,12 +17,12 @@ Here’s a look at some of their most important contributions beyond just Unix a
 
 ***
 
-## 1. The "K" in K\&R: Brian Kernighan’s Role in Popularizing C
+## 1. The "K" in K\&R: Brian Kernighan’s Role in Popularising C
 
 While Dennis Ritchie created **C**, it was **Brian Kernighan** who played a crucial role in making it **accessible and widely adopted**.
 
 * **"The C Programming Language" (K\&R Book)** – Co-authored by Kernighan and Ritchie, this book (first published in 1978) became **the** guide to C. Even today, many programmers still refer to it as the **gold standard** for learning C.
-* **C Style and Philosophy** – Kernighan emphasized **clarity, simplicity, and efficiency**, principles that have influenced coding styles across all languages.
+* **C Style and Philosophy** – Kernighan emphasised **clarity, simplicity, and efficiency**, principles that have influenced coding styles across all languages.
 
 Kernighan was also an early advocate for **practical programming**. He helped bridge the gap between **pure computer science theory and real-world software development**, shaping how programmers think about problem-solving.
 
@@ -30,7 +30,7 @@ Kernighan was also an early advocate for **practical programming**. He helped br
 
 ## 2. The Birth of Regular Expressions in Computing
 
-Ken Thompson played a key role in formalizing **regular expressions (regex)** in computing.
+Ken Thompson played a key role in formalising **regular expressions (regex)** in computing.
 
 * In the **1960s**, regex was mostly an academic concept used in formal language theory.
 * Thompson implemented one of the first practical regex engines in **QED (an early text editor)**, which later influenced **grep**—one of the most widely used Unix tools.
@@ -40,7 +40,7 @@ Ken Thompson played a key role in formalizing **regular expressions (regex)** in
 
 ## 3. Go: Thompson’s Influence on Modern Programming Languages
 
-Ken Thompson didn’t stop with C and Unix. Decades later, he co-created **Go (Golang)** at Google in 2009.
+Ken Thompson didn’t stop with C and Unix. Decades later, he created **Go** at Google with **Robert Griesemer and Rob Pike**. It was announced in 2009.
 
 * **Go** was designed to solve problems of modern large-scale software development: **concurrency, simplicity, and efficiency**.
 * It borrows Unix’s philosophy: **small, simple tools working together**, but applies it to a modern, cloud-centric world.
@@ -80,13 +80,13 @@ In an era where **cybersecurity threats** are everywhere, Thompson’s lesson on
 
 ## 6. UTF-8: The Encoding That Powers the Internet
 
-While developing **Plan 9** (a successor to Unix), **Ken Thompson invented UTF-8** in 1992.
+While developing **Plan 9** (a successor to Unix), **Ken Thompson and Rob Pike designed UTF-8** in 1992.
 
 * **UTF-8** is now the **dominant character encoding for the web**, ensuring global text compatibility.
 * Before UTF-8, handling **multilingual text** was a nightmare due to fragmented encoding schemes.
 * Today, almost every modern system, programming language, and database defaults to UTF-8.
 
-Thompson’s design philosophy—**simplicity, efficiency, and backward compatibility**—made UTF-8 a global standard.
+Their design philosophy—**simplicity, efficiency, and backward compatibility**—made UTF-8 a global standard.
 
 ***
 
@@ -111,8 +111,8 @@ If there’s one **unifying legacy** of Kernighan, Ritchie, and Thompson, it’s
 
 These principles didn’t just shape Unix and C; they influenced **how we build software today**:
 
-* The **Unix philosophy** inspired **microservices architecture**.
-* The **modularity** of C led to **object-oriented and functional programming** paradigms.
+* The **Unix philosophy** of small tools is often quoted by people who design **microservices**.
+* The **syntax** of C lives on in **C++, Java, C#, JavaScript and Go**. (Functional and object-oriented programming came first, with Lisp in 1958 and Simula in 1967.)
 * The **efficiency-first mindset** underpins everything from **embedded systems to cloud computing**.
 
 ***
@@ -124,7 +124,7 @@ It’s hard to overstate just how much **Brian Kernighan, Dennis Ritchie, and Ke
 Their work on **Unix and C** is legendary, but their influence extends far beyond that:
 
 * **Regular expressions, compilers, cybersecurity, encoding, distributed systems, cloud computing, and modern programming languages** all carry their fingerprints.
-* **Go, UTF-8, AWK, and even AI-driven NLP tools** owe a debt to their innovations.
+* **Go, UTF-8, and AWK** all came directly from them and their colleagues.
 
 Few technologists leave such a profound mark on computing. And yet, if you look closely, their principles—**clarity, simplicity, efficiency**—continue to **define how we build software today**.
 

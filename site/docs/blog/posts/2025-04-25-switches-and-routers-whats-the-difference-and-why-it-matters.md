@@ -9,7 +9,7 @@ slug: switches-and-routers-whats-the-difference-and-why-it-matters
 
 # Switches and Routers: What’s the Difference and Why It Matters
 
-*Part 3 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Welcome to the world of networking—a bit like plumbing, but for data. Whether you're setting up a home network or managing a corporate behemoth, understanding the roles of switches and routers is crucial. Much like how a football team needs both defenders and forwards to function correctly, your network depends on these trusty devices to keep data flowing smoothly.
 

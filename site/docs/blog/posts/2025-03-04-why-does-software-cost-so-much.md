@@ -54,7 +54,7 @@ The answer isn’t just "because software is complex"—it’s because **softwar
 ### 5. Quality is Cheaper Than Rework
 
 * Cutting corners in testing, design, or documentation doesn’t save money—it just defers costs.
-* Fixing bugs after release is exponentially more expensive than catching them early.
+* Fixing bugs after release usually costs more than catching them early.
 * Companies that prioritise speed over quality usually end up spending more in the long run.
 
 💡 **Practical takeaway:** **"We don’t have time to do it right" often turns into "We now have to make time to fix it."**

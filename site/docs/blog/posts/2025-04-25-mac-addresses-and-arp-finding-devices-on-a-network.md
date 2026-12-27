@@ -9,122 +9,97 @@ slug: mac-addresses-and-arp-finding-devices-on-a-network
 
 # MAC Addresses and ARP: Finding Devices on a Network
 
-*Part 6 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
-When you think of a MAC address, imagine it as the fingerprint of your device on a network. It's as unique as a bespoke football kit number, identifying each piece of kit in the field. While it's not the only factor that makes up your "team" (or network), it's crucial for determining who's who in the lineup.
+Every device on your network has two addresses. The **IP address** says where it is, and can change. The **MAC address** says which piece of equipment it is. This post explains how the two are matched up, and how that can be abused.
 
 <!-- more -->
 
-This blog post will take you on a journey through the fascinating world of MAC addresses and ARP (Address Resolution Protocol). By the end, you'll understand how devices are identified on a network, why ARP is essential, and the potential pitfalls lurking in this seemingly straightforward process.
+## MAC addresses
 
-## MAC Address Definition
+A MAC (Media Access Control) address belongs to a network connection. A laptop with both a cable socket and Wi-Fi has two.
 
-A **MAC address** (Media Access Control address) is often referred to as a physical address because it's hardwired into your device's network interface card (NIC). It's used to uniquely identify devices on a local network segment. Here's what you need to know:
+It's 48 bits long, and usually written as six pairs of characters:
 
-- **Uniqueness and Purpose**: Each MAC address is supposed to be unique across all network interfaces worldwide. This uniqueness ensures that data packets reach the correct destination within a local network.
-- **Analogy**: Think of a MAC address as the VIN (Vehicle Identification Number) of your car—unique to every vehicle and vital for identification.
+```text
+00-14-22-01-23-45
+└──┬───┘ └──┬───┘
+ maker    this one
+```
 
-## MAC Address Structure
+The first half normally tells you who made it. That's how a network scanner can say "Dell" beside a device.
 
-### 48-Bit Address
+**Many addresses aren't permanent any more.** Phones, and many laptops, now make up a different MAC address for each Wi-Fi network, so that shops and cafés can't follow them around. If your router shows an unknown device, it may be your own phone. If you've reserved an IP address for a phone, turn off the private address setting for your home network, or the reservation may stop working.
 
-A MAC address consists of 48 bits, typically represented as six pairs of hexadecimal digits. Imagine it like a postcode—it’s got its structure, and each part tells you something.
+## Why both are needed
 
-### OUI (Organizationally Unique Identifier)
+IP addresses get traffic across the world to your network. Inside your network, switches deliver by MAC address. So before one device can talk to another nearby, it has to ask: "which MAC address goes with this IP address?"
 
-The first three octets (24 bits) represent the **Organizationally Unique Identifier** (OUI). It identifies the manufacturer of the device. The rest is assigned by the manufacturer to ensure uniqueness. 
-
-- **Example**: In `00-14-22-01-23-45`, `00-14-22` is the OUI, indicating the manufacturer.
-
-## ARP (Address Resolution Protocol)
-
-With all these unique identifiers flying around, you might wonder why we need anything else. Enter ARP—the protocol that bridges IP addresses with MAC addresses.
-
-### Why ARP is Needed
-
-While IP addresses are great for routing traffic across different networks, they don't directly map to how data physically travels along wires or through switches in your local network. That's where ARP comes into play:
-
-- **Purpose**: Resolving an IP address to its corresponding MAC address, ensuring data packets reach their correct physical destination.
-  
-### ARP Request and Reply Process
-
-Here's how it works:
-
-1. **ARP Request**: A device broadcasts an ARP request packet asking, "Who has IP address X.X.X.X? Tell me your MAC."
-2. **ARP Reply**: The device with IP X.X.X.X responds with its MAC address.
+That question is **ARP**, the Address Resolution Protocol.
 
 ```mermaid
 sequenceDiagram
-    participant A as Device A
-    participant B as Device B
-    A->>B: Who has IP X.X.X.X?
-    B-->>A: I have IP X.X.X.X, my MAC is XX:XX:XX:XX:XX:XX
+    participant A as Laptop
+    participant N as Everyone on the network
+    participant B as Printer
+    A->>N: Who has 192.168.1.20?
+    B-->>A: I do. My MAC address is 00-14-22-01-23-45
+    A->>B: Here is the page to print
 ```
 
-### ARP Tables
+The question goes to everybody. Only the owner answers. The laptop then remembers the answer for a while in its **ARP table**. You can look at yours with `arp -a` on Windows, macOS and most Linux systems.
 
-Devices maintain an **ARP table**, a sort of contacts list mapping IP addresses to MAC addresses for quick reference—much like keeping a list of regular players and their positions in your favourite Sunday league team.
+ARP is for IPv4. IPv6 does the same job in a different way, called Neighbour Discovery.
 
-## Layer 2 Networking
+A **switch** keeps a list of its own, showing which MAC address is on which port. It learns this by watching traffic. That's how it sends each frame to the right place and not to everybody.
 
-Layer 2 is where networking rubber meets the road—here's how switches and MAC addresses interact:
+## ARP spoofing
 
-### Switches and MAC Address Forwarding
+ARP has a weakness: nobody checks the answer. Any device on the network can say "that's me".
 
-Switches use MAC addresses to forward data frames only to intended recipients within a local area network (LAN). They maintain a **MAC address table** which maps ports to MAC addresses, ensuring efficient delivery without unnecessary broadcasts.
+An attacker can tell your laptop that they're the router, and tell the router that they're your laptop. Your traffic then passes through them.
 
-### Broadcast Domains
+```mermaid
+flowchart LR
+    V[Your laptop] -->|thinks this is the router| X[Attacker]
+    X -->|passes it on| R[Real router]
+```
 
-A broadcast domain is the set of all devices that can reach each other by broadcast at layer 2. All devices on a single Ethernet switch share one broadcast domain unless VLANs are used.
+They can block it, or look at anything that isn't encrypted. They need to be on your network already, which is why shared networks are riskier than your own.
 
-## ARP Spoofing
+**What helps, most useful first:**
 
-Now for something more sinister—**ARP spoofing**, where attackers attempt to associate their own MAC address with an IP address belonging to another device on the network.
+1. **Encryption.** Nearly all websites and apps now use it. An attacker in the middle sees who you're talking to, but not what you say. If your browser warns you about a certificate, don't click past it.
+2. **A separate guest network**, so that visitors and smart devices aren't on the same network as your computers. See the [VLAN post](2025-04-25-virtual-lans-vlans-network-segmentation-101.md).
+3. **Dynamic ARP Inspection**, on managed switches that have it. The switch checks ARP answers against the addresses it knows were given out.
+4. **Watching for changes**, with a tool such as `arpwatch`.
 
-### What is ARP Spoofing?
+You can also fix an ARP entry by hand, so that it can't be changed. It works, but it's hard to keep up for more than a few devices.
 
-An attacker sends fake ARP messages onto the network, tricking devices into sending data meant for another IP address to them instead.
+## MAC filtering
 
-### Potential Consequences
+Many routers let you list the MAC addresses that are allowed on. It sounds like a lock, but it's closer to a name badge.
 
-- **Man-in-the-Middle Attacks**: Intercepted traffic allows attackers to eavesdrop or alter communication.
-- **Denial of Service**: Disrupts legitimate communication between devices.
+MAC addresses are sent in the open, even on encrypted Wi-Fi. Anybody nearby can see one that's allowed and copy it in seconds. Meanwhile, phones that change their address will be locked out.
 
-### Basic Mitigation Techniques
+Use a strong Wi-Fi password with WPA2 or WPA3 instead. That's the lock.
 
-- **Static ARP Entries**: Manually configure critical devices with fixed mappings.
-- **Use Secure Protocols**: Encrypt sensitive traffic using SSL/TLS or VPNs.
-  
-> [!Caution]
-> Despite being useful, static ARP entries can become cumbersome in large networks due to manual configuration complexity.
+## Network fingerprinting
 
-## MAC Filtering
+Devices give themselves away by how they behave. From the way a device answers, somebody can often work out which operating system it runs and which services are open. There are two ways to do it:
 
-Another layer of defence is **MAC filtering**, which controls access based on whether a device's MAC address appears on an allowed list.
+- **Active:** send it messages and look at the replies. Fast, and easy to notice. `nmap` works this way.
+- **Passive:** just listen. Slower, and very hard to notice.
 
-### How MAC Filtering Works
+It's useful for you too. Scanning your own network is a good way to find the thing you'd forgotten was plugged in. Only scan networks that are yours, or that you have permission to scan.
 
-Here's how it functions:
+There's no point in trying to hide completely. Keep things updated, turn off services you don't use, and a fingerprint won't tell anybody much that helps them.
 
-- Network hardware checks incoming frames against an allowed list before forwarding data.
-  
-### Limitations and Security Considerations
+## In short
 
-While helpful for basic security:
-  
-- **Spoofing Threats**: Attackers can spoof allowed MAC addresses.
-  
-> [!Tip]
-> Use in combination with other security measures like strong encryption and regular monitoring for best results.
+- IP addresses say where, and MAC addresses say which.
+- ARP matches them up, and trusts every answer.
+- Encryption is your best protection.
+- A MAC address isn't a password.
 
-## Conclusion
-
-As we've seen, understanding how MAC addresses and ARP work together is fundamental for managing and securing modern networks. Whether you're configuring your home IoT setup or managing enterprise-level infrastructure, awareness of these concepts helps prevent potential security issues.
-
-### Key Takeaways
-
-- **Essential Role**: MAC addresses are vital identifiers within local networks.
-- **ARP's Importance**: Bridges logical IP addressing with physical hardware locations.
-- **Security Awareness**: Stay vigilant against threats like ARP spoofing; consider layered security approaches including encryption and access control measures.
-
-By mastering these basics, you're better equipped to tackle both everyday networking tasks and more advanced challenges down the line—much like knowing both when to pass short in midfield and when to hoof it clear from defence on a rainy day at St James' Park!
+*This post now includes an older one about ARP spoofing and fingerprinting.*

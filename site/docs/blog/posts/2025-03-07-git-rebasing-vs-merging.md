@@ -80,7 +80,7 @@ git rebase main
 * You're working on a **personal branch** (not shared yet).
 * You need to **keep up-to-date with `main`** before merging.
 
-🚨 **Never rebase a branch that has already been pushed and shared** unless you know what you’re doing!
+🚨 **Never rebase a branch that other people are working on.** Your own branch is fine, even after you’ve pushed it.
 
 ***
 
@@ -95,7 +95,8 @@ git rebase main
 
 If there are conflicts, Git will pause the rebase and ask you to fix them manually.
 
-1️⃣ Resolve conflicts in the affected files.\
+1️⃣ Resolve conflicts in the affected files.
+
 2️⃣ Stage them with:
 
 ```sh
@@ -148,7 +149,7 @@ Git will then let you edit the commit message. Once done, save and exit to compl
 
 ## The Danger of Rebasing Shared Branches
 
-🚨 If you **rebase a branch that has already been pushed to a shared repository**, you will **rewrite history** for everyone.
+🚨 If you **rebase a branch that other people have based work on**, their copy no longer matches yours, and sorting it out is painful.
 
 For example, if you've rebased `feature-branch` and try to push:
 
@@ -156,18 +157,19 @@ For example, if you've rebased `feature-branch` and try to push:
 git push origin feature-branch
 ```
 
-Git will reject it because the remote branch has different commits. To **force push** (⚠️ dangerous!):
+Git will reject it because the remote branch has different commits. If the branch is yours alone, replace it with:
 
 ```sh
-git push --force
+git push --force-with-lease
 ```
 
-🔴 **Warning**: This will overwrite the remote branch and erase any changes made by others!
+This stops if the remote branch has commits that you haven’t fetched. Plain `git push --force` doesn’t check. It overwrites whatever is there, including other people’s work.
 
-✅ Instead, use **pull with rebase** to sync your branch safely:
+✅ If the branch is shared, don’t rebase it. Merge `main` into it instead:
 
 ```sh
-git pull --rebase origin main
+git switch feature-branch
+git merge main
 ```
 
 ***
@@ -198,8 +200,8 @@ git pull --rebase origin main
 | Continue rebase after conflict            | `git rebase --continue`                        |
 | Abort rebase                              | `git rebase --abort`                           |
 | Interactive rebase (e.g., last 3 commits) | `git rebase -i HEAD~3`                         |
-| Pull with rebase                          | `git pull --rebase origin main`                |
-| Push after rebase (⚠️ careful!)           | `git push --force`                             |
+| Update a shared branch                    | `git switch feature-branch && git merge main`  |
+| Push your own branch after a rebase       | `git push --force-with-lease`                  |
 
 ***
 

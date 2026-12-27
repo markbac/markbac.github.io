@@ -9,7 +9,7 @@ slug: cone-of-uncertainty
 
 # The Cone of Uncertainty: Why Your Estimates Are Always Wrong (And That’s Okay)
 
-If you’ve ever been asked, *“How long will this take?”* and immediately felt a wave of dread, you’re not alone. Estimating software projects—or any complex endeavor—is notoriously difficult. The reason? A concept called **The Cone of Uncertainty**.
+If you’ve ever been asked, *“How long will this take?”* and immediately felt a wave of dread, you’re not alone. Estimating software projects—or any complex endeavour—is notoriously difficult. The reason? A concept called **The Cone of Uncertainty**.
 
 <!-- more -->
 
@@ -27,9 +27,9 @@ Let’s dive in.
 
 The **Cone of Uncertainty** describes how the accuracy of estimates improves over time as more information becomes available. Early on, estimates can be off by as much as **4× higher or lower than reality**. But as a project progresses, new insights reduce uncertainty, making estimates more reliable.
 
-This concept was **first introduced by Barry Boehm in the 1980s** as part of his work on software engineering economics. It was later **popularized by Steve McConnell** in *Software Estimation: Demystifying the Black Art*. Since then, it’s become a fundamental part of how we understand software estimation.
+This concept was **first introduced by Barry Boehm in the 1980s** as part of his work on software engineering economics. It was later **popularised by Steve McConnell** in *Software Estimation: Demystifying the Black Art*. Since then, it’s become a fundamental part of how we understand software estimation.
 
-### Visualizing the Cone
+### Visualising the Cone
 
 Construx, Steve McConnell’s company, publishes a common [diagram of the cone](https://www.construx.com/uploadedImages/Construx/Construx_Content/Resources/Books/Cone01.jpg).
 
@@ -61,11 +61,11 @@ This transition is what shrinks the Cone of Uncertainty.
 
 Even the best engineers, project managers, and teams struggle with estimation. Why? Because at the beginning:
 
-1️⃣ **Unknown Unknowns Dominate** – As discussed above, you don’t know what you don’t know.\
-2️⃣ **Optimism Bias** – People (especially stakeholders) prefer best-case scenarios.\
-3️⃣ **Requirements Change** – The project rarely stays exactly as envisioned.\
-4️⃣ **Complexity and Dependencies** – One “small” issue can cascade into massive delays.\
-5️⃣ **Pressure to Commit** – Once an estimate is given, it often gets treated as a deadline.
+1. **Unknown Unknowns Dominate** – As discussed above, you don’t know what you don’t know.
+2. **Optimism Bias** – People (especially stakeholders) prefer best-case scenarios.
+3. **Requirements Change** – The project rarely stays exactly as envisioned.
+4. **Complexity and Dependencies** – One “small” issue can cascade into massive delays.
+5. **Pressure to Commit** – Once an estimate is given, it often gets treated as a deadline.
 
 This is why so many software projects are late, over budget, or need to be drastically re-scoped.
 

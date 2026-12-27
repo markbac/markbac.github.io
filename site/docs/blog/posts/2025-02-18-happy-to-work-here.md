@@ -9,7 +9,7 @@ slug: happy-to-work-here
 
 # Happy to Work Here: Creating a Workplace People Actually Enjoy
 
-Tom DeMarco, along with co-authors Peter Hruschka, Tim Lister, Suzanne Robertson, and James Robertson, wrote _Happy to Work Here_ as a follow-up to their classic _Peopleware_. The premise is simple: **great companies aren’t just productive—they create environments where people actually want to work.**
+_Happy to Work Here_ is by Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, Suzanne Robertson and James Robertson. The premise is simple: **great companies aren’t just productive—they create environments where people actually want to work.**
 
 <!-- more -->
 
@@ -29,11 +29,11 @@ Instead of obsessing over processes, metrics, or squeezing every last drop of ef
 
 ### 2\. People Stay Where They Feel Valued
 
-- Retention isn’t about salary—it’s about **feeling appreciated, having meaningful work, and being part of a great team.**
+- Fair pay matters, but it isn’t enough. People also stay for **feeling appreciated, having meaningful work, and being part of a great team.**
 - Toxic environments drive even the most loyal employees away.
 - People need **recognition, feedback, and a sense that their work matters.**
 
-💡 **Practical takeaway:** If good employees are leaving, **it’s not about pay—it’s about culture.**
+💡 **Practical takeaway:** If good employees are leaving, **check the pay, and then look hard at the culture.**
 
 ### 3\. Happiness at Work Comes from Purpose, Not Perks
 
@@ -47,14 +47,14 @@ Instead of obsessing over processes, metrics, or squeezing every last drop of ef
 
 - Companies that overwork their employees **don’t get more productivity—they get more turnover.**
 - A "crunch time" culture doesn’t lead to long-term success—it leads to exhaustion and mistakes.
-- The best leaders **prioritize sustainable workloads, not just short-term deadlines.**
+- The best leaders **prioritise sustainable workloads, not just short-term deadlines.**
 
 💡 **Practical takeaway:** If your team is constantly burning out, **the problem isn’t them—it’s leadership.**
 
 ### 5\. A Happy Team is a Productive Team
 
 - The best companies **create environments where people enjoy coming to work.**
-- That doesn’t mean "fun for fun’s sake" or forced team-building exercises—it means **removing frustration, pointless bureaucracy, and toxic behaviors.**
+- That doesn’t mean "fun for fun’s sake" or forced team-building exercises—it means **removing frustration, pointless bureaucracy, and toxic behaviours.**
 - When employees feel supported, trusted, and empowered, **they naturally do better work.**
 
 💡 **Practical takeaway:** If you want a high-performing team, **focus on creating a place where people actually want to work.**

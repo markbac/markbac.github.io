@@ -57,7 +57,7 @@ SemVer supports pre-releases using **hyphen notation**:
 **How they work in dependency management:**
 
 * If you specify `^1.2.3`, package managers **won’t** pull in `1.2.3-alpha.1`.
-* If you explicitly specify `1.2.3-alpha.*`, it will accept any alpha version of `1.2.3`.
+* In npm, `>=1.2.3-alpha.1 <1.2.3-beta` accepts any alpha version of `1.2.3` from the first one on. Other package managers write this differently.
 * If you specify `1.2.3-beta.2`, it will only match exactly that pre-release.
 
 ### Why Use Pre-releases?
@@ -82,7 +82,8 @@ SemVer also supports optional **metadata** using a **plus (`+`) notation**:
 
 * **Build numbers** → `1.2.3+20250305` (to track when a build was made).
 * **Git commit hashes** → `1.2.3+exp.sha.5114f85` (useful for CI/CD).
-* **Environment-specific versions** → `1.2.3+staging` or `1.2.3+prod`.
+
+Don’t use it for environments, such as `1.2.3+staging`. The build you tested should be the same one that you release.
 
 ### How Metadata Works in Dependency Resolution
 
@@ -101,7 +102,7 @@ You might think, *"I just need version numbers to go up. Why does it matter?"*
 Well, in the real world:
 
 * **APIs and libraries depend on predictable behaviour.**
-* **Package managers (npm, pip, Cargo, etc.) rely on SemVer to avoid breaking dependencies.**
+* **Package managers such as npm and Cargo rely on SemVer to avoid breaking dependencies.** Python’s pip has [its own rules](https://packaging.python.org/en/latest/specifications/version-specifiers/), which look similar.
 * **It builds trust with your users.**
 
 If you don’t follow SemVer properly, you’ll end up with confused users, broken dependencies, and a versioning mess.
@@ -128,7 +129,7 @@ SemVer states that *anything goes* before `1.0.0`, meaning breaking changes can 
 
 ### 5. Not Considering Dependencies
 
-If you upgrade a dependency and it introduces breaking changes, your project might need a **major version bump**—even if your own API stays the same.
+A breaking change in something you depend on isn’t always a breaking change for your users. If your own API and behaviour stay the same, a **minor or patch** version is enough. It’s a **major** change if your users can see it: for example, if you pass the dependency’s types through your own API, or they now need a newer version of the language.
 
 ***
 

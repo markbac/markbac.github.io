@@ -7,13 +7,13 @@ categories:
 slug: c4-structurizr-anti-patterns
 ---
 
-# Architecture Anti-Patterns: Common Pitfalls in C4 and Structurizr
+# Architecture Anti-Patterns, and How C4 Diagrams Help You Spot Them
 
 No one sets out to design a bad architecture. But over time, **poor decisions, evolving complexity, and lack of visibility** can introduce **anti-patterns** that undermine maintainability, scalability, and clarity.
 
 <!-- more -->
 
-Using the **C4 model** and **Structurizr** can help document and structure systems effectively, but **they aren’t magic bullets**—architecture can still go wrong if misapplied. This post explores **common anti-patterns**, why they happen, and how to **avoid them before they spiral out of control**.
+These are mistakes in the design, not in the diagrams. But a clear set of **C4** diagrams, drawn with a tool such as **Structurizr**, makes them easier to see. This post covers five of them, why they happen, and what to do.
 
 ***
 
@@ -30,14 +30,14 @@ A **single component or container** takes on too much responsibility, becoming a
 ### How It Happens
 
 * Early development phases favour a **quick-and-dirty** approach, leading to an all-in-one component.
-* Microservice-based architectures that **accidentally centralize** too much logic into one service.
+* Microservice-based architectures that **accidentally centralise** too much logic into one service.
 * A lack of **clear boundaries** in the **C4 model** leads to poorly defined responsibilities.
 
 ### How to Avoid It
 
 - ✅ **Follow the Single Responsibility Principle (SRP)** – Each component should **do one thing well**.
 - ✅ **Refactor aggressively** – If a component is growing beyond its intended scope, **split it** into smaller, focused components.
-- ✅ **Use Structurizr to visualize responsibilities** – Seeing dependencies clearly can help **identify bloated components early**.
+- ✅ **Use Structurizr to visualise responsibilities** – Seeing dependencies clearly can help **identify bloated components early**.
 
 ***
 
@@ -57,7 +57,7 @@ An architecture that starts structured but degrades into a **chaotic mess of tan
 
 - ✅ **Maintain clear separation of concerns** – Ensure containers and components in the **C4 model** are **defined and enforced**.
 - ✅ **Regular refactoring & architecture reviews** – Just like code needs cleanup, **architecture does too**.
-- ✅ **Keep architecture as code (Structurizr DSL)** – Maintain up-to-date diagrams **in sync with the evolving system**.
+- ✅ **Keep architecture as code (Structurizr DSL)** – A diagram that’s easy to edit is more likely to be kept true.
 
 ***
 
@@ -79,8 +79,8 @@ The architecture was well-defined at the start, but as the system evolves, **the
 
 ### How to Avoid It
 
-- ✅ **Use “Architecture as Code”** – Structurizr lets you **define architecture in code**, so diagrams evolve **alongside the system**.
-- ✅ **Integrate architecture into CI/CD** – Automatically **generate and update** C4 diagrams as the system changes.
+- ✅ **Use “Architecture as Code”** – Structurizr lets you **write the model as text beside the code**, so both can change in the same review.
+- ✅ **Integrate architecture into CI/CD** – **Redraw and publish** the C4 diagrams whenever the model’s text changes.
 - ✅ **Treat documentation as a living artefact** – Make it a habit to **update architecture alongside implementation**.
 
 ***
@@ -109,7 +109,7 @@ Overly complex systems designed to handle **every possible edge case**, introduc
 
 ### The Problem
 
-Hidden or **implicit dependencies** between components make systems fragile and **hard to understand**. Developers introduce changes **without realizing the impact** on interconnected parts of the system.
+Hidden or **implicit dependencies** between components make systems fragile and **hard to understand**. Developers introduce changes **without realising the impact** on interconnected parts of the system.
 
 ### How It Happens
 
@@ -120,7 +120,7 @@ Hidden or **implicit dependencies** between components make systems fragile and 
 ### How to Avoid It
 
 - ✅ **Use C4 model’s container and component diagrams** to explicitly document **all interactions**.
-- ✅ **Visualize dependencies with Structurizr** – Make sure **third-party integrations, APIs, and inter-service calls** are mapped out.
+- ✅ **Visualise dependencies with Structurizr** – Make sure **third-party integrations, APIs, and inter-service calls** are mapped out.
 - ✅ **Perform regular dependency audits** – Keep track of **which components rely on which external services**.
 
 ***

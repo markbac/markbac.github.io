@@ -9,7 +9,7 @@ slug: qos-prioritising-traffic-for-smooth-performance
 
 # QoS: Prioritising Traffic for Smooth Performance
 
-*Part 18 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Picture this: you're on an important video call, and suddenly, your screen freezes. Or maybe you're in the middle of a heated online game, and your character lags just as you're about to secure victory. Annoying, right? This is where Quality of Service (QoS) comes into play. It's the unsung hero working behind the scenes to ensure your critical network traffic gets the red-carpet treatment it deserves.
 

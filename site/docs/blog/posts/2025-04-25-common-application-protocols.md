@@ -9,7 +9,7 @@ slug: common-application-protocols
 
 # Common Application Protocols: HTTP, HTTPS, FTP, SMTP, IMAP
 
-*Part 11 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 ## Introduction
 

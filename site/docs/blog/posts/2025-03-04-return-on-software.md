@@ -7,7 +7,7 @@ categories:
 slug: return-on-software
 ---
 
-# Maximizing Software ROI: Lessons from *Return on Software*
+# Maximising Software ROI: Lessons from *Return on Software*
 
 In software development, it’s easy to get lost in the weeds—endless debates over tooling, methodologies, and frameworks. But at its core, software development is an **investment**, and like any investment, it should be judged by its return.
 
@@ -21,7 +21,7 @@ Let’s dive into some of Tockey’s key insights and how they apply in real-wor
 
 ## 1. Software is an Economic Activity
 
-At its core, software development is about **delivering value**, not just writing code. Tockey emphasizes that organizations should focus on **maximizing return on investment (ROI)** rather than getting caught up in technical perfection or developer preferences.
+At its core, software development is about **delivering value**, not just writing code. Tockey emphasises that organisations should focus on **maximising return on investment (ROI)** rather than getting caught up in technical perfection or developer preferences.
 
 ### Key Takeaways
 
@@ -37,7 +37,7 @@ Many software teams underestimate the **hidden costs of bad practices**. Tockey 
 
 ### Practical Considerations
 
-- 🚨 **Requirements matter more than you think.** Fixing a defect after release can be **100x more expensive** than catching it early.
+- 🚨 **Requirements matter more than you think.** A misunderstanding is usually cheaper to put right while it’s still words on a page than after release.
 - 🛠 **Maintenance dominates costs.** The bulk of a software system’s lifetime cost isn’t development—it’s keeping it running.
 - 🎯 **Quality isn’t a luxury.** Delivering buggy software fast doesn’t save money; it creates expensive rework later.
 
@@ -45,13 +45,13 @@ Many software teams underestimate the **hidden costs of bad practices**. Tockey 
 
 ## 3. The Myth of Efficiency vs. Effectiveness
 
-A common mistake in software development is **optimizing the wrong things**. Many teams focus on **developer efficiency** (velocity, lines of code written) rather than **effectiveness** (delivering real business value).
+A common mistake in software development is **optimising the wrong things**. Many teams focus on **developer efficiency** (velocity, lines of code written) rather than **effectiveness** (delivering real business value).
 
 ### Shifting the Mindset
 
 - 🔄 Instead of measuring success by **how much code is written**, measure it by **how much value is delivered**.
 - 👥 Favour **small, high-impact teams** over large, slow-moving development groups.
-- 🏗 **Architectural decisions should be ROI-driven**, not tech-driven. Pick the stack that maximizes long-term returns, not the one that’s popular today.
+- 🏗 **Architectural decisions should be ROI-driven**, not tech-driven. Pick the stack that maximises long-term returns, not the one that’s popular today.
 
 ***
 
@@ -61,7 +61,7 @@ Tockey argues that proper engineering practices—like **thorough requirements a
 
 ### Why This Matters
 
-- 💡 **Cutting corners early leads to exponential costs later.**
+- 💡 **Cutting corners early often costs more later.**
 - 🔍 **Code reviews, automated testing, and solid architectures improve long-term ROI.**
 - 🛡 **Good engineering doesn’t slow you down—it prevents you from sinking later.**
 
@@ -81,7 +81,7 @@ Tockey dismantles the belief that a single methodology, technology, or framework
 
 ## 6. Understanding the True Cost of Change
 
-Software is **never done**—it evolves. Tockey emphasizes that understanding the **cost of change** is crucial for long-term ROI.
+Software is **never done**—it evolves. Tockey emphasises that understanding the **cost of change** is crucial for long-term ROI.
 
 ### What This Means in Practice
 
@@ -93,25 +93,13 @@ Software is **never done**—it evolves. Tockey emphasizes that understanding th
 
 ## 7. The Importance of Measurement
 
-Tockey argues that **if you can’t measure it, you can’t manage it**. Too many organizations make **gut-feel decisions** without solid data.
+Tockey argues that **if you can’t measure it, you can’t manage it**. Too many organisations make **gut-feel decisions** without solid data.
 
 ### Actionable Insights
 
 - 📊 **Measure productivity by value delivered, not raw output.**
 - 🕰 **Track time spent on rework and maintenance—it’s often higher than expected.**
 - 📉 **Use data-driven decision-making, not assumptions.**
-
-***
-
-## 8. The Hidden Costs of Poor Requirements Gathering
-
-One of Tockey’s biggest points is that **bad requirements lead to expensive fixes later**.
-
-### Why This Matters
-
-- 🧩 **A missed requirement early on can cause months of rework later.**
-- ⚡ **Rushing into development without clear goals leads to wasted effort.**
-- 🔄 **Investing in upfront requirements saves money over the long run.**
 
 ***
 

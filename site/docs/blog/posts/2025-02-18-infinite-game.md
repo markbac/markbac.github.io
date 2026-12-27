@@ -9,7 +9,7 @@ slug: infinite-game
 
 # The Infinite Game: Why Playing to Win is a Losing Strategy
 
-Simon Sinek’s _The Infinite Game_ introduces a simple but powerful idea: business, leadership, and even life aren’t finite games with fixed rules and a clear endpoint. Instead, they’re ongoing, ever-evolving challenges where the goal isn’t to "win" but to keep playing and improving.
+Simon Sinek’s _The Infinite Game_ introduces a simple but powerful idea: business, leadership, and even life aren’t finite games with fixed rules and a clear endpoint. Instead, they’re ongoing, ever-evolving challenges where the goal isn’t to "win" but to keep playing and improving. The idea comes from James Carse’s 1986 book _Finite and Infinite Games_, which Sinek applies to business.
 
 <!-- more -->
 

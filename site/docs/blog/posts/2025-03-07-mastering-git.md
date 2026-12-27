@@ -55,7 +55,7 @@ Mistakes happen. This post will show you how to undo commits, recover lost chang
 
 ### Part 5: Remote Repositories and Working with Teams
 
-How does Git work in a collaborative environment? We’ll look at `push`, `pull`, `fetch`, handling conflicts, and different team workflows like GitFlow and trunk-based development.
+How does Git work in a collaborative environment? We’ll look at `push`, `pull`, `fetch`, handling conflicts, and working through forks and pull requests.
 
 ### Part 6: Git Best Practices – Writing Clean History
 

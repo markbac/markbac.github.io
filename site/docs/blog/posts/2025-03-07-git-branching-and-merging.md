@@ -29,7 +29,7 @@ By the end, you’ll be confidently using Git branches to organise your work and
 A **branch** in Git is like a separate timeline of your project. You can develop features, fix bugs, or experiment without affecting the main codebase until you’re ready.
 
 - 🔹 The **default branch** in Git is called `main` (or `master` in older projects).
-- 🔹 A **new branch** is a copy of the main branch at a given point.
+- 🔹 A **new branch** is only a label that points at a commit. Nothing is copied, so branches are quick and cheap. The label moves forward as you commit.
 - 🔹 You can **switch between branches** without affecting each other.
 - 🔹 Once a branch is complete, it can be **merged** back into `main`.
 
@@ -105,7 +105,7 @@ Once your branch is ready, you’ll want to merge it back into `main`.
 
 ### 1. Merging a Branch (Fast-Forward Merge)
 
-If no changes have been made to `main` since the branch was created, Git will perform a **fast-forward merge**, moving the `HEAD` pointer forward.
+If no changes have been made to `main` since the branch was created, Git will perform a **fast-forward merge**, moving the `main` label forward.
 
 ```sh
 git checkout main
@@ -136,8 +136,10 @@ If changes overlap in the same file, Git will **detect a conflict** and show:
 CONFLICT (content): Merge conflict in file.txt
 ```
 
-To resolve:\
-1️⃣ Open the conflicting file and manually edit the changes.\
+To resolve:
+
+1️⃣ Open the conflicting file and manually edit the changes.
+
 2️⃣ Once resolved, **stage the file** with:
 
 ```sh
@@ -164,13 +166,15 @@ git switch feature-branch
 git rebase main
 ```
 
-Then push with:
+If you’d already pushed the branch, push it again with:
 
 ```sh
-git push --force
+git push --force-with-lease
 ```
 
-🚨 **Warning:** Never rebase a shared branch in a team unless everyone understands rebasing!
+This refuses to overwrite commits that somebody else has pushed and you haven’t fetched.
+
+🚨 **Warning:** Only rebase a branch that you alone are using.
 
 More on this in **Part 3: Merging vs Rebasing – When and Why?**
 
@@ -178,21 +182,11 @@ More on this in **Part 3: Merging vs Rebasing – When and Why?**
 
 ## Best Practices for Branching and Merging
 
-✅ **Use descriptive branch names**\
-Bad: `new-branch`\
-Good: `feature/user-authentication`
-
-✅ **Keep branches small and focused**\
-Long-lived branches become hard to merge.
-
-✅ **Regularly pull changes from `main`**\
-Stay up to date to avoid big conflicts later.
-
-✅ **Delete merged branches**\
-Clean up old branches to keep your repo tidy.
-
-✅ **Use feature branches, not `main`**\
-Always develop in branches to keep `main` stable.
+- ✅ **Use descriptive branch names:** `feature/user-authentication`, not `new-branch`.
+- ✅ **Keep branches small and focused:** long-lived branches become hard to merge.
+- ✅ **Regularly bring in changes from `main`:** stay up to date to avoid big conflicts later.
+- ✅ **Delete merged branches:** clean up old branches to keep your repo tidy.
+- ✅ **Use feature branches, not `main`:** always develop in branches to keep `main` stable.
 
 ***
 

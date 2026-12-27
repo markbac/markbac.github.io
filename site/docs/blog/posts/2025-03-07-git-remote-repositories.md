@@ -52,7 +52,8 @@ git clone https://github.com/user/repo.git
 
 If you don’t have write access to a repository, you **fork** it (copy it to your own GitHub account) and then clone it.
 
-1️⃣ **Fork the repo on GitHub**\
+1️⃣ **Fork the repo on GitHub**
+
 2️⃣ **Clone your fork**
 
 ```sh
@@ -143,7 +144,8 @@ Their changes
 >>>>>>> origin/main
 ```
 
-2️⃣ Manually edit the file to keep the correct version.\
+2️⃣ Manually edit the file to keep the correct version.
+
 3️⃣ Stage the resolved file:
 
 ```sh
@@ -192,27 +194,21 @@ git merge upstream/main
 
 ## 6. Best Practices for Team Collaboration
 
-✅ **Pull the latest changes before pushing**\
-Run `git pull --rebase origin main` before making changes to avoid conflicts.
+✅ **Pull the latest changes before pushing.** Run `git pull --rebase origin main` before making changes to avoid conflicts.
 
-✅ **Use feature branches**\
-Never work directly on `main`. Use `git checkout -b feature-branch` for new changes.
+✅ **Use feature branches.** Never work directly on `main`. Use `git checkout -b feature-branch` for new changes.
 
-✅ **Write meaningful commit messages**\
-Avoid messages like "fixed stuff". Instead, use:
+✅ **Write meaningful commit messages.** Avoid messages like "fixed stuff". Instead, use:
 
 ```scss
 fix(auth): Corrected login validation issue
 ```
 
-✅ **Use Pull Requests (PRs) for code reviews**\
-Instead of pushing directly to `main`, submit a **Pull Request** (PR) for review.
+✅ **Use Pull Requests (PRs) for code reviews.** Instead of pushing directly to `main`, submit a **Pull Request** (PR) for review.
 
-✅ **Keep branches short-lived**\
-Don’t let feature branches last too long—merge them frequently.
+✅ **Keep branches short-lived.** Don’t let feature branches last too long—merge them frequently.
 
-✅ **Avoid force pushing (`git push --force`)**\
-This rewrites history and can overwrite teammates' work. Only use when necessary.
+✅ **Avoid force pushing (`git push --force`).** It can overwrite teammates' work. If you've rebased your own branch, use `git push --force-with-lease`.
 
 ***
 
