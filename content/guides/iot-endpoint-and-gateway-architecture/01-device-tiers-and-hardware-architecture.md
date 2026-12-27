@@ -4,100 +4,102 @@ title: Device tiers and hardware architecture
 
 # Device tiers and hardware architecture
 
-Selecting the appropriate silicon architecture, memory hierarchy, and peripheral interconnects forms the foundation of any connected device engineering programme. Inadequate compute capacity prevents future security updates, while over-specifying hardware inflates bill-of-materials (BOM) cost and accelerates battery drain.
+You wouldn't hire a lorry to post a letter. You also wouldn't send a cyclist to move a piano. Choosing the electronics for a device is the same sort of question: how much does it have to carry?
 
-This chapter establishes a systematic hardware categorization framework, contrasts modern silicon execution engines, details memory partitioning strategies, and provides architectural rules for robust peripheral bus integration.
+If you choose too little, you can't add a security fix three years from now. If you choose too much, you pay for it in every unit, and often in battery life too.
 
-## 1. Connected Device Classification Framework
+## Two very different kinds of computer
 
-Hardware architectures are categorized across four distinct performance and resource tiers, extending the IETF RFC 7228 classification to encompass modern edge gateways:
+Most connected devices use one of two kinds.
 
-| Tier | Typical Hardware | Volatile Memory (RAM) | Non-Volatile (Flash) | Operating Environment | Primary Functionality |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Class 0 (Sub-Constrained)** | 8-bit / 16-bit MCU, Cortex-M0+ | < 10 KB | < 100 KB | Bare-metal super-loop | Simple beacon, water leak detector, push button |
-| **Class 1 (Constrained Node)** | ARM Cortex-M0+/M3, RISC-V | ~10 KB to 32 KB | ~100 KB to 256 KB | Ultra-light RTOS (FreeRTOS) | Battery environmental sensor, BLE tracker |
-| **Class 2 (Connected Endpoint)**| ARM Cortex-M4F/M33, ESP32 | ~64 KB to 512 KB | ~512 KB to 4 MB | Full RTOS (Zephyr / FreeRTOS) | Cellular LPWAN sensor, asset tracker, smart valve |
-| **Tier 3 (Edge Gateway)** | ARM Cortex-A53 / A7, NXP `i.MX` | 512 MB to 4 GB | 4 GB to 32 GB eMMC | Embedded Linux / RT-Linux | Protocol translation, local CV/ML, container host |
+| | Microcontroller | Small Linux computer |
+| --- | --- | --- |
+| **Think of** | A washing machine's controls | A very small laptop |
+| **Starts in** | Less than a second | Several seconds or more |
+| **Runs on** | A small battery, sometimes for years | Mains, or a large battery |
+| **Runs** | One set of software, made for the job | Many separate programs |
+| **Loses power suddenly** | Copes well, if designed to | Needs care to avoid damaged files |
+| **Good for** | Sensors, locks, valves, controls | Gateways, cameras, screens |
 
-[[CAPTION:Table]] Taxonomy of connected device hardware tiers and capabilities.
+[[CAPTION:Table]] The two main choices for a connected device.
 
-Each tier passes its data on in a different way.
+In the park, the soil sensors use microcontrollers and the gateway is a small Linux computer. The pump sensor could be either. It has mains power, but its job is simple, so a microcontroller will do.
 
-```mermaid
-flowchart TD
-    subgraph Tiers["Connected Hardware Tiers"]
-        C0["Class 0: Bare-Metal Sensor Nodes (< 10 KB RAM)"]
-        C1["Class 1: Constrained Microcontrollers (~32 KB RAM)"]
-        C2["Class 2: Security-Hardened Endpoints (256-512 KB RAM)"]
-        T3["Tier 3: Multi-Core Edge Gateways (1-4 GB RAM)"]
-    end
-    C0 -.->|Sub-GHz / BLE| C2
-    C1 -->|BLE / Zigbee / Thread| T3
-    C2 -->|Cellular LPWAN / LoRaWAN| Cloud["Cloud Ingestion Platform"]
-    T3 -->|Ethernet / 4G LTE Cat-4| Cloud
-```
+## How small is small?
 
-[[CAPTION:Figure]] Interconnection topology across device tiers from ultra-constrained nodes to edge gateways.
+Among microcontrollers there is a huge range. An internet standard, RFC 7228, gives three handy names for the smallest devices:
 
-## 2. Silicon Architecture Evaluation
+| Name | Working memory | Program memory | What it can do |
+| --- | --- | --- | --- |
+| **Class 0** | Much less than 10 KB | Much less than 100 KB | Very little by itself. It needs a gateway's help to use the internet safely |
+| **Class 1** | About 10 KB | About 100 KB | Can use the internet, with methods made for small devices |
+| **Class 2** | About 50 KB | About 250 KB | Can use many of the same methods as larger computers |
 
-1. **ARM Cortex-M Series (M0+, M4F, M33)**: The de facto standard for low-power connected microcontrollers. The ARM Cortex-M33 incorporates **ARM TrustZone-M**, establishing hardware-enforced isolation between Secure and Non-Secure processing environments on a single core. This allows cryptographic keys and root-of-trust operations to execute in an isolated enclave shielded from application bugs.
-1. **RISC-V Architectures (RV32IMAC)**: Gaining widespread traction for vendor neutrality, low royalty costs, and custom hardware accelerators. Microcontrollers such as the ESP32-C3/C6 provide robust silicon options for wireless nodes combining Wi-Fi 6, BLE 5, and IEEE 802.15.4 (Thread/Zigbee).
-1. **ARM Cortex-A Multi-Core Application Processors**: Essential for Tier 3 Edge Gateways requiring full Linux operating systems, networking stacks, memory management units (MMU), and hardware cryptographic engines (ARM CryptoCell / CAAM).
+[[CAPTION:Table]] The classes of small device in RFC 7228. The sizes are rough guides.
 
-## 3. Memory Subsystem & Flash Partitioning
+Many chips sold today are larger than Class 2. The names are still useful, because they make you ask whether the device can protect its own connection or needs something else to help.
 
-Robust connected endpoints require explicit non-volatile memory layout partitioning to support atomic, fail-safe Firmware Over-The-Air (FOTA) updates and wear-leveled application storage.
+## Questions to ask before you choose
 
-```mermaid
-flowchart TD
-    subgraph FlashLayout["Primary SPI NOR Flash Memory Map (4 MB)"]
-        BL["0x0000_0000: Secure Bootloader (64 KB, Write-Protected)"]
-        NVS1["0x0001_0000: Non-Volatile Config / Keys (64 KB)"]
-        SlotA["0x0002_0000: Active Firmware Bank A (1792 KB)"]
-        SlotB["0x001E_0000: Candidate Firmware Bank B (1792 KB)"]
-        LFS["0x003A_0000: LittleFS Spool Storage (384 KB)"]
-    end
-```
+1. **What must it do, and how quickly?** Reading a soil sensor every 15 minutes is easy. Listening to a pump 10,000 times a second is not.
+1. **How is it powered?** A battery rules out a lot of choices straight away.
+1. **How long must it last?** Check how long the maker promises to supply the part.
+1. **How will you update it?** Safe updates usually need room for two copies of the software.
+1. **How will it keep a secret?** See [hardware security](../cybersecurity/02-hardware-and-silicon-security.md).
+1. **Does your team know it?** Good tools and familiar software can matter more than a faster chip.
 
-[[CAPTION:Figure]] Dual-bank flash partitioning layout for atomic A/B firmware updates.
+Then leave room to grow. Software gets bigger over a product's life, and security fixes are part of the reason. If the first version fills the memory, there may be no second version.
 
-### 3.1 Dual-Bank A/B Partitioning Rules
+## Sharing out the memory
 
-1. **Symmetric Bank Sizing**: Active Bank A and Candidate Bank B must possess identical capacity, each sufficient to store the maximum allowable compressed firmware binary.
-1. **Zero Overwrite During Ingestion**: Incoming FOTA chunks must be streamed and verified directly into the inactive candidate bank (Bank B) without touching active execution memory (Bank A).
-1. **Atomic Swap Pointer**: Switching from Bank A to Bank B must be executed through an atomic flag update in write-protected Non-Volatile Storage (NVS). If the candidate binary crashes during its trial run, the hardware watchdog forces a reset, and the bootloader automatically reverts to Bank A.
-
-## 4. Hardware Bus Topologies & Signal Integrity
-
-Microcontrollers coordinate local sensors, actuators, and communication transceivers through serial peripheral buses. Field reliability demands defensive electrical and firmware design:
+A device keeps its software and settings in **flash memory**, which remembers them when the power is off. Decide early how to divide it, because changing the layout in a device that you have already sold is risky.
 
 ```mermaid
 flowchart LR
-    MCU["Microcontroller (Master)"]
-    MCU -->|I2C: 100/400 kHz<br/>Pull-Ups Required| I2C_Dev["Temp/Humidity Sensor"]
-    MCU -->|SPI: Up to 50 MHz<br/>Dedicated CS Lines| Flash["External NOR Flash"]
-    MCU -->|UART: DMA Ring Buffer<br/>RTS/CTS Flow Control| Radio["Cellular LPWAN Modem"]
-    MCU -->|Isolated RS-485 / CAN| Bus["Industrial Equipment"]
+    A["Start-up<br/>program"] --- B["Settings<br/>and keys"] --- C["Software<br/>copy 1"] --- D["Software<br/>copy 2"] --- E["Saved<br/>readings"]
 ```
 
-[[CAPTION:Figure]] Peripheral bus interfaces linking microcontroller to transceivers and transducers.
+[[CAPTION:Figure]] A common way to share out a device's memory.
 
-### 4.1 I2C Bus Reliability and Bus-Lockup Clearance
+- **The start-up program** checks the software and chooses which copy to run. Keep it small and protect it, because it is the hardest part to replace.
+- **Settings and keys** need their own space, so that an update doesn't wipe them.
+- **Two copies of the software** mean that a failed update leaves a working version. Make both spaces the same size. See [secure updates](../cybersecurity/04-secure-firmware-updates-ota.md).
+- **Saved readings** fill whatever is left. [Storage](04-edge-storage-and-local-resilience.md) helps you to work out how much you need.
 
-I2C open-drain lines (SDA and SCL) are susceptible to bus lockups if a slave device experiences a power dip while holding the SDA line low. If SDA remains stuck low, the master cannot generate a START or STOP condition:
+## Connecting the parts inside
 
-> [!IMPORTANT]
-> Firmware must implement a hardware I2C recovery routine. Prior to initializing the hardware I2C peripheral, the MCU GPIO driver must inspect the SDA pin. If SDA is low, the master must manually toggle the SCL pin up to 9 consecutive clock cycles until the slave releases the SDA line, followed by asserting a valid STOP condition.
+Inside the box, the main chip talks to its sensors and radio over a few standard kinds of wiring. The names look alarming, but the choice is usually simple.
 
-### 4.2 UART Interconnects & DMA Ring Buffers
+| Name | Good for | Watch out for |
+| --- | --- | --- |
+| **I2C** | Several slow parts sharing two wires, such as temperature sensors | One stuck part can block the others |
+| **SPI** | Fast parts close to the chip, such as memory | Each part needs an extra wire |
+| **UART** | One part that sends a stream, such as a mobile modem | Data can be lost if the chip isn't ready for it |
+| **RS-485 and CAN** | Long cables in noisy places, such as a factory or vehicle | Needs extra parts, and care with the wiring |
 
-Communication between the application microcontroller and external cellular or satellite modems must use UART with **Hardware Flow Control (RTS/CTS)**:
-- High-speed cellular modems can burst several kilobytes of data when receiving network packets. Without hardware flow control, receiver buffer overruns cause silent packet loss.
-- Firmware must use **Direct Memory Access (DMA)** configured as a circular ring buffer to offload UART reception from the CPU, preventing dropped characters during high interrupt loads.
+[[CAPTION:Table]] Common ways to connect parts.
 
-### 4.3 Industrial Fieldbuses: RS-485 and CAN
+For cables that leave the box, plan for lightning, static and someone plugging in the wrong thing. That usually means protective parts at the socket.
 
-For Tier 3 gateways and industrial nodes interfacing with third-party factory machinery:
-- **RS-485 (Modbus RTU)**: Requires galvanic isolation (optocouplers or digital isolators) and differential termination resistors ($120\,\Omega$) to reject high-voltage ground loops and industrial electrical transients.
-- **CAN-FD (Controller Area Network Flexible Data-Rate)**: Provides deterministic arbitration, hardware cyclic redundancy checks (CRC), and automatic retransmission for critical machinery control.
+### When a part stops answering
+
+Sooner or later, a sensor will freeze. If the software waits for it for ever, the whole device freezes too. So:
+
+- set a time limit on every wait
+- have a way to restart the part, for example by switching its power off and on
+- carry on with the rest of the job, and report the fault
+- use a **watchdog**, a separate timer that restarts the device if the software stops. The [watchdog primer](../../primers/watchdog-timers.md) explains how
+
+A soil sensor that reports "moisture unknown, battery fine" is far more useful than one that goes silent.
+
+## Try before you commit
+
+Use a ready-made development board first. For a few pounds, you can test the chip, the radio and the software before anybody designs a circuit. Try the hardest part first, not the easiest. If you're worried about the radio reaching the hut, find out in the first week.
+
+## Before you choose
+
+- [ ] We have written down the job, how often it happens and how many years it must last.
+- [ ] There is room for two copies of the software, with space for them to grow.
+- [ ] We know how long the maker will supply the main parts.
+- [ ] We have tried the riskiest part on a development board.
+- [ ] We know what the device does when each sensor stops answering.

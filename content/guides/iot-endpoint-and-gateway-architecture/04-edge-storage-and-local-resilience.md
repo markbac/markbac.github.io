@@ -4,127 +4,110 @@ title: Edge storage and local resilience
 
 # Edge storage and local resilience
 
-Connected devices deployed across harsh field environments encounter unexpected power interruptions, dead battery cutoffs, network brownouts, and physical shocks. Microcontrollers cannot assume clean shutdowns. A device may lose power while committing a database record, writing a telemetry batch or applying a firmware update. Its non-volatile storage must then recover deterministically on reboot, without human intervention.
+Imagine rubbing out an old address before you write in the new one, and being called away halfway through. Now you have neither. If you write the new address first and then cross out the old one, you are never without an address.
 
-This chapter details embedded non-volatile memory architectures, copy-on-write storage engines, offline spooling priority queues, and crash dump persistence.
+Devices face this all the time. The power can go off at any instant, including the worst one. The connection can vanish for a week. A good device copes with both, and nobody has to visit.
 
-## 1. Storage Media Selection & Failure Modes
+## If the power goes off while saving
 
-Understanding physical storage failure modes is vital to preventing bricked devices in the field:
-
-```mermaid
-flowchart TD
-    subgraph StorageTypes["Embedded Storage Media"]
-        NOR["SPI NOR Flash<br/>- Sector Erase: 4 KB / 64 KB<br/>- Page Write: 256 Bytes<br/>- Endurance: 100k cycles<br/>- Zero Bad Blocks"]
-        NAND["SPI NAND Flash<br/>- Block Erase: 128 KB<br/>- Page Write: 2 KB<br/>- Endurance: 50k cycles<br/>- Bad Block Management Req."]
-        FRAM["FRAM / EEPROM<br/>- Byte Addressable<br/>- Zero Erase Latency<br/>- Endurance: 10^14 cycles<br/>- High Cost / Small Size"]
-    end
-```
-
-[[CAPTION:Figure]] Comparison of non-volatile storage media physical constraints.
-
-### 1.1 Physical Storage Hazards
-
-1. **Incomplete Sector Erase**: Erasing a 4 KB NOR flash sector takes 50 ms to 200 ms. If power collapses mid-erase, the sector contains invalid floating charge levels that fail future reads and writes.
-1. **Bit Rot & Charge Leakage**: Flash cells store electrons in isolated floating gates. Over years of thermal cycling, charge leaks, turning a programmed `0` bit back into an unprogrammed `1`. High-integrity filesystems must employ CRC32 or ECC (Error Correcting Code) checks on every block.
-1. **Write Disturb**: Programming data into one flash page can inadvertently stress adjacent unprogrammed cells in the same block, inducing silent bit flips.
-
-## 2. Power-Fail-Safe Filesystem: LittleFS
-
-Standard desktop filesystems (FAT, ext4) are unsuitable for raw microcontroller flash because they cache file allocation tables in RAM and update metadata in place. A power cut during a metadata update renders the entire partition unmountable.
-
-**LittleFS** is the mandated open-source filesystem for resource-constrained embedded systems:
+The safest habit is the one with the address book: **never change the only copy**. Write the new version somewhere else, check it, and then switch over in a single step.
 
 ```mermaid
 flowchart LR
-    subgraph CoW["Copy-on-Write Atomic Update"]
-        OldBlock["Original Block A<br/>(Contains Version 1)"]
-        NewBlock["Target Block B<br/>(Writes Version 2)"]
-        Ptr["Root Pointer Table"]
-    end
-    OldBlock -.->|1. Modify Data| NewBlock
-    NewBlock -->|2. Verify Integrity| Ptr
-    Ptr -->|3. Atomic Pointer Flip| NewBlock
+    A["Old copy<br/>still in use"] --> B["Write the new copy<br/>somewhere else"]
+    B --> C["Check it"]
+    C --> D["Switch to<br/>the new copy"]
+    B -.->|"Power fails"| A
+    C -.->|"Power fails"| A
 ```
 
-[[CAPTION:Figure]] LittleFS copy-on-write transaction ensuring atomic state commits.
+[[CAPTION:Figure]] Whenever the power fails, there is one complete copy to use.
 
-### 2.1 Core Architectural Guarantees of LittleFS
+You don't have to write this yourself. **LittleFS** is a free file system for small devices that works this way. On a Linux gateway, a good database does the same job.
 
-1. **Power-Loss Atomicity**: LittleFS uses a copy-on-write log-structured architecture. File modifications are written to freshly erased blocks. Once the new data is fully written and verified, the master metadata pointer is flipped atomically. If power fails at any point prior to the pointer flip, the filesystem cleanly mounts the preceding consistent version.
-1. **Wear levelling**: LittleFS writes to free blocks in turn, starting from a random place each time it is mounted. This spreads wear over the free blocks only. It does not count erases, and it does not move data that never changes. Leave plenty of free space, and work out the expected wear before you rely on it.
-1. **Zero Dynamic Allocation**: LittleFS operates using bounded static memory buffers, requiring less than 4 KB of RAM regardless of flash partition size.
+But using a safe file system doesn't make everything safe. If one setting depends on another, save them together. Otherwise, the device could start with a new pump speed and an old time limit.
 
-## 3. Disconnected Spooling & Priority Queues
+Test it by cutting the power at random moments, hundreds of times, while the device is busy saving. A cheap timer switch will do the job overnight.
 
-When cellular, satellite, or mesh connectivity is disrupted, endpoints must spool inbound events into local non-volatile queues:
+## Memory that wears out
 
-```mermaid
-flowchart TD
-    Event["Sensor / System Event"] --> Filter{"Severity Classification"}
-    Filter -->|Critical: Tamper / Fault / BOR| Q0["High Priority Queue (Guaranteed Delivery)"]
-    Filter -->|Routine: Periodic Telemetry| Q1["Standard FIFO Queue (Spool Buffer)"]
-    Filter -->|Trace: Verbose Debug Logs| Q2["Ephemeral Ring Buffer (Drop on Overflow)"]
+Flash memory can only be erased so many times. A common kind allows about 100,000 erases for each block. That sounds like plenty, but look at two ways of using it:
 
-    Q0 --> LittleFS["LittleFS Non-Volatile Storage"]
-    Q1 --> LittleFS
-    Q2 --> SRAM["SRAM Circular Buffer"]
+| What the device does | How long the block lasts |
+| --- | --- |
+| Erases the same block once a minute to update a counter | About 10 weeks |
+| Adds 64 bytes a minute, and only erases the 4 KB block when it is full | About 12 years |
 
-    LittleFS --> Dispatcher["Network Cloud Dispatcher"]
-```
+[[CAPTION:Table]] Two ways to save something every minute, using memory with 100,000 erases.
 
-[[CAPTION:Figure]] Prioritized spooling pipeline preventing critical alarm loss.
+Both save something every minute. The difference is that one erases 1,440 times a day, and the other about 22 times.
 
-### 3.1 Backpressure and Queue Eviction Rules
+- Collect small changes in working memory and save them together.
+- Save what changed, not everything.
+- Leave plenty of free space, so that wear can be spread around. LittleFS spreads it over the free blocks only.
+- Do the sum for the whole life of the product.
 
-When a network outage persists for weeks, local flash capacity will eventually be exhausted:
+There is a balance here. Anything still in working memory is lost if the power goes. Decide how many minutes of readings you can afford to lose.
 
-1. **Drop Ephemeral Traces First**: Diagnostic debug logs in Queue Q2 are discarded immediately.
-1. **Telemetry Downsampling**: When Queue Q1 exceeds 80% capacity, an automated background task consolidates 1-minute telemetry records into hourly aggregates (recording minimum, maximum, mean, and sample count), freeing up to 90% of occupied flash sectors.
-1. **Strict FIFO Tail Protection**: If downsampled storage still reaches 95% capacity, the oldest unacknowledged routine records in Queue Q1 are deleted (FIFO head drop). **Queue Q0 (critical security and fault alarms) must never be evicted under any condition**.
+## If the connection goes away
 
-## 4. Crash Reporting & Hardware Fault Persistence
+Keep the readings, and send them later. This is called **store and forward**. First, work out how long you can wait:
 
-When an unrecoverable runtime exception occurs (such as an ARM Cortex-M `HardFault`, Memory Management Fault, or Watchdog Timeout), the device must capture forensic diagnostic telemetry before executing a hardware reset.
+> One soil sensor sends 24 messages a day, and each needs about 50 bytes. That's 1,200 bytes a day. For all 60 sensors, the gateway needs about 72 KB a day, or a little over 2 MB for a month.
 
-```c
-// Embedded C: HardFault Forensic Context Dump
-typedef struct {
-    uint32_t r0;
-    uint32_t r1;
-    uint32_t r2;
-    uint32_t r3;
-    uint32_t r12;
-    uint32_t lr;  // Link Register (Return Address)
-    uint32_t pc;  // Program Counter (Fault Location)
-    uint32_t psr; // Program Status Register
-    uint32_t cfsr;// Configurable Fault Status Register
-    uint32_t hfsr;// HardFault Status Register
-    uint32_t mmfar; // Memory Management Fault Address
-    uint32_t bfar;  // Bus Fault Address
-} crash_dump_t;
+A month of readings from the whole park takes less room than one photograph. A camera would be a very different sum.
 
-void HardFault_Handler_C(uint32_t *hardfault_args) {
-    crash_dump_t dump;
-    dump.r0  = hardfault_args[0];
-    dump.r1  = hardfault_args[1];
-    dump.r2  = hardfault_args[2];
-    dump.r3  = hardfault_args[3];
-    dump.r12 = hardfault_args[4];
-    dump.lr  = hardfault_args[5];
-    dump.pc  = hardfault_args[6];
-    dump.psr = hardfault_args[7];
-    dump.cfsr = SCB->CFSR;
-    dump.hfsr = SCB->HFSR;
-    dump.mmfar = SCB->MMFAR;
-    dump.bfar  = SCB->BFAR;
+### What to keep when it's full
 
-    // Write crash dump to dedicated raw backup flash sector (bypassing RTOS / interrupts)
-    raw_flash_emergency_write(CRASH_SECTOR_ADDR, (uint8_t *)&dump, sizeof(dump));
+Space runs out eventually, so decide what goes first. If you don't decide, the device will simply keep whatever arrived first, or crash.
 
-    // Force system reboot
-    NVIC_SystemReset();
-}
-```
+| Kind of message | Example | When space runs short |
+| --- | --- | --- |
+| **Must arrive** | "The pump has overheated" | Keep it to the end, in its own space |
+| **Useful** | Hourly soil readings | Replace old readings with a daily summary |
+| **Nice to have** | Details for finding faults | Delete the oldest first |
 
-Upon subsequent reboot, the primary boot routine inspects the crash dump sector. If it finds a valid crash record, it formats the dump as an urgent diagnostic event. It uploads the event to the cloud observability platform on the first network connection, and marks the sector as acknowledged.
+[[CAPTION:Table]] Deciding in advance what matters most.
+
+Give the first kind its own reserved space. Otherwise, a month of soil readings could leave no room for the one message that matters.
+
+### When it comes back
+
+Reconnecting causes problems of its own.
+
+- **Everyone returns at once.** After a power cut, every device calls at the same moment and the service falls over. Make each one wait for a random time first.
+- **Messages arrive twice.** The device sends a reading, but the reply is lost, so it sends it again. Number each message, so that the service can ignore the second.
+- **Old news looks new.** Record when the reading was *taken*, not when it was sent. Send urgent messages first.
+- **Commands go stale.** "Turn on the pump" may be a bad idea two days later. Give commands a time limit.
+
+And don't delete a message until the service confirms that it has arrived. Sending it isn't enough.
+
+### Carry on without help
+
+The most important question is what the device does by itself. If the pump overheats while the network is down, it must stop. It can't wait for permission.
+
+Anything that keeps people or equipment safe should work with the cable pulled out.
+
+## If the software crashes
+
+"It restarted, and we don't know why" is a miserable fault report. Have the device leave itself a note:
+
+- why it restarted, such as a power cut, a crash or the watchdog timer
+- which version of the software it was running
+- where in the software it was at the time
+- how long it had been running
+
+Save the note before restarting, if you can, and send it when the connection returns. One crash is a puzzle. The same note from 40 devices is an answer.
+
+Check what the note contains before you send it. A copy of the device's memory may include keys or personal information.
+
+The [offline storage standard](../../standards/iot-edge-offline-storage.md) has more technical detail.
+
+## Before you launch
+
+- [ ] We have cut the power many times while the device was saving, and it recovered.
+- [ ] We have worked out how long the memory will last.
+- [ ] We know how many days the device can store, and what it deletes first.
+- [ ] We have disconnected the network for longer than that, then reconnected it.
+- [ ] Safety functions work with no connection at all.
+- [ ] After a crash, we can find out why.
