@@ -4,108 +4,125 @@ title: Transport and network security
 
 # Transport and network security
 
-Edge devices transmit mission-critical telemetry and receive remote actuation commands over public, unmonitored networks (cellular 4G/5G, Wi-Fi, Ethernet, LoRaWAN, satellite). Network communication must assume an untrusted transport medium vulnerable to eavesdropping, packet modification, and man-in-the-middle (MitM) interception.
+When a stranger phones and says they're from your bank, you shouldn't tell them your password. You don't know who they are. The bank has the same problem when you ring them, which is why they ask you security questions. Trust has to work in both directions.
 
----
+A connected device and its service are always strangers on the phone. Their messages cross networks that you don't own and can't see. So each side has to prove who it is, every time.
 
-## 1. Mutual TLS (mTLS 1.3) Architecture
+## Three things to protect
 
-Standard web TLS only authenticates the server to the client. In connected systems, **Mutual TLS (mTLS)** is mandatory: both the cloud ingress gateway and the edge device cryptographically prove their identities to each other before any application data is exchanged.
+| Promise | What it prevents | In the park |
+| --- | --- | --- |
+| **Nobody can read it** | Eavesdropping | A stranger learns when the gates are unattended |
+| **Nobody can change it** | Tampering on the way | "Water for 5 minutes" becomes "500 minutes" |
+| **Both ends are who they say they are** | Pretending | A laptop tells the boxes to open their valves |
+
+[[CAPTION:Table]] What a protected connection promises.
+
+People often think of the first and forget the third. But a perfectly private conversation with the wrong person is still a disaster.
+
+## Use TLS, and check both ends
+
+You don't need to design any of this. **TLS** is the protection behind the padlock in a web browser, and it makes all three promises. Its close relative, **DTLS**, does the same for networks that send separate messages instead of a steady stream.
+
+A web browser normally checks only the website. For devices, check both ends. This is called **mutual TLS**.
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant Device as Connected Edge Device
-    participant Gateway as Cloud IoT Ingress (mTLS)
-    participant PKI as Enterprise Device PKI / CA
-
-    Note over Device: Reads Device Leaf Cert & Private Key
-    Device->>Gateway: ClientHello (Supported Ciphers, TLS 1.3, KeyShare)
-    Gateway->>Device: ServerHello (KeyShare, Server Certificate, CertificateRequest)
-    Note over Device: Verifies Server Cert against embedded Root CA
-    Device->>Gateway: Certificate (Device X.509 Cert)
-    Device->>Gateway: CertificateVerify (Signed with Device Private Key)
-    Device->>Gateway: Finished
-    Note over Gateway: Verifies Device Cert against Intermediate Device CA
-    Gateway->>Device: Finished
-    Note over Device,Gateway: Handshake Complete: Ephemeral AES-256-GCM Session Key Established
-    Device->>Gateway: Encrypted Application Telemetry (MQTT/HTTP)
+    participant D as Watering controller
+    participant S as Web service
+    D->>S: Hello, I'd like to connect
+    S->>D: Here is my certificate. Please send yours
+    Note over D: Checks that it is the real service
+    D->>S: Here is mine, with proof that I hold its key
+    Note over S: Checks that it is one of our boxes
+    D->>S: Protected readings
+    S->>D: Protected settings
 ```
 
-### Why TLS 1.3 is Mandatory over TLS 1.2
-- **Zero Insecure Ciphers**: TLS 1.3 permanently eliminates vulnerable legacy algorithms (RC4, 3DES, CBC mode ciphers, MD5, SHA-1, static RSA key exchange).
-- **Mandatory Forward Secrecy**: Every connection negotiates ephemeral Diffie-Hellman keys (`ECDHE`). Even if a device's long-term private key is extracted years later, previously recorded network traffic cannot be decrypted.
-- **Faster Handshake**: Handshake overhead is reduced from two round trips (2-RTT) to one round trip (1-RTT), saving battery power and cellular bandwidth.
+[[CAPTION:Figure]] Mutual TLS in outline. Both sides prove who they are before anything useful is sent.
 
----
+Choose TLS 1.3 for new products. It is simpler than earlier versions, starts faster and leaves out the old methods known to be weak. TLS 1.2 is still acceptable if it is set up well. Turn off anything older.
 
-## 2. Public Key Infrastructure (PKI) for IoT Fleets
+Use a well-known library, and keep it up to date. The [TLS and DTLS primer](../../primers/tls-and-dtls.md) covers the detail.
 
-A scalable, secure X.509 Public Key Infrastructure requires strict hierarchical separation:
+### The mistake to look for
+
+During testing, somebody turns off the certificate check because the test service doesn't have a proper certificate. Then the product ships that way. Everything still works, and the traffic still looks scrambled, but the device will talk to anyone.
+
+Add a test that offers the device a false certificate, and make sure that it hangs up.
+
+## Give each device an identity
+
+A **certificate** is like a passport. It says who the holder is, and it is signed by someone that others trust. The signer is called a **certificate authority**.
+
+Don't use one signing key for everything. Keep the most important key offline and locked away, and use it only to approve others for daily work.
 
 ```mermaid
-graph TD
-    RootCA["Offline Root Certificate Authority (Self-Signed, 4096-bit RSA / P-384, Air-Gapped)"]
-    
-    SubCA1["Intermediate Device CA: Model X (Online HSM, Valid 5 Years)"]
-    SubCA2["Intermediate Cloud Server CA (Online HSM, Valid 2 Years)"]
-    
-    RootCA --> SubCA1
-    RootCA --> SubCA2
-    
-    Dev1["Device Leaf Cert: SN-0001 (Valid 3 Years, ECDSA P-256)"]
-    Dev2["Device Leaf Cert: SN-0002 (Valid 3 Years, ECDSA P-256)"]
-    
-    Server1["Cloud MQTT Endpoint: mqtt.iot.company.com"]
-    
-    SubCA1 --> Dev1
-    SubCA1 --> Dev2
-    SubCA2 --> Server1
+flowchart TD
+    Root["Main key<br/>Kept offline, rarely used"] --> Dev["Signing key for devices"]
+    Root --> Srv["Signing key for services"]
+    Dev --> D1["Box 001"]
+    Dev --> D2["Box 002"]
+    Srv --> S1["Web service"]
 ```
 
-### Key Provisioning Guidelines
-- **Never Share Private Keys**: Each device must generate or be injected with a unique, cryptographically distinct private key. Shared symmetric passwords across a fleet are strictly prohibited.
-- **ECC over RSA**: Use Elliptic Curve Cryptography (`secp256r1` or `ed25519`) instead of 2048/4096-bit RSA. A 256-bit ECC key delivers equivalent security to a 3072-bit RSA key with an 85% smaller payload, saving flash space and computational battery life.
-- **Air-Gapped Root CA**: The Root CA must never be directly connected to the internet. It exists exclusively to sign Intermediate CAs and CRLs, stored in tamper-proof Hardware Security Modules (HSMs).
+[[CAPTION:Figure]] If a daily signing key is stolen, you can replace it without starting again.
 
----
+The [PKI and certificates primer](../../primers/pki-and-certificates.md) explains certificates in more depth. For running them across a fleet, see [zero-touch onboarding](../iot-fleet-operations/01-zero-touch-device-onboarding.md).
 
-## 3. Automated Certificate Enrolment (EST & SCEP)
+### Plan for certificates to run out
 
-Manual certificate injection during field deployment does not scale and introduces human operational risks. Devices should leverage **Enrolment over Secure Transport (EST, RFC 7030)**:
+Certificates have an end date. Many outages have the same dull cause: one ran out and nobody noticed. Answer these questions before you launch:
 
-1. **Bootstrap Phase**: The factory injects an initial Manufacturer Device Identity certificate (IDevID, IEEE 802.1AR) tied to the hardware Root of Trust.
-1. **First Cloud Contact**: The device boots, connects to the provisioning server using its IDevID, and issues a Certificate Signing Request (CSR) via EST over HTTPS.
-1. **Operational Issuance**: The PKI validates the hardware identity, generates an operational Local Device Identity certificate (LDevID), and installs it securely on the device.
-1. **Automated Renewal**: Before certificate expiration (for example, 30 days remaining), the firmware automatically requests a renewed leaf certificate via EST without requiring manual physical servicing.
+- **How does a device get a new certificate?** It should ask by itself, well before the old one ends.
+- **What if it was switched off at the time?** A box stored for two years still needs a safe way back in.
+- **How does it know the date?** A device whose clock resets to 1970 will think every certificate is wrong.
+- **How do you block one device?** You need to be able to refuse a stolen box without affecting the others.
+- **What if the main key has to change?** Devices need a way to learn about its replacement.
 
----
+## Limit what each device may do
 
-## 4. Secure Application Protocols
+Proving who you are doesn't mean that you can do anything. A hotel key opens your room, not everyone's.
 
-### MQTT over TLS (Port 8883)
-MQTT is the dominant publish-subscribe protocol for resource-constrained edge telemetry.
+Many devices use **MQTT**, a messaging system in which messages are sent to named topics. It is easy to let every device use every topic, and then one stolen box can listen to all of them and send orders in their place. Set the rules on the service:
 
-| Feature | Standard (Unsafe) MQTT | Hardened Enterprise MQTT Standard |
-|:---|:---|:---|
-| **Port & Wire Security** | Port 1883 (Plaintext TCP) | Port 8883 (Encrypted mTLS 1.3) |
-| **Client Authentication** | Static username/password | Client X.509 certificate subject matching Common Name (UUID) |
-| **Topic Authorisation** | Unrestricted wildcards (`#`, `+`) | Fine-grained Access Control Lists (ACLs) per device UUID |
-| **Topic Namespace** | Global shared topics (`sensors/data`) | Isolated tenancy: `devices/{client_id}/telemetry` |
-| **Payload Integrity** | Unchecked raw bytes | Protobuf / JSON schema with optional HMAC-SHA256 signature |
+| Box 001 | May send | May receive |
+| --- | --- | --- |
+| Its own readings | Yes | No |
+| Its own settings | No | Yes |
+| Anything for box 002 | No | No |
 
-### CoAP over DTLS (RFC 7252 / RFC 7925)
-For extremely resource-constrained devices communicating over UDP, Constrained Application Protocol (CoAP) secured with Datagram Transport Layer Security (DTLS 1.2 / 1.3) provides:
-- Low-overhead binary message headers (4 bytes base header).
-- Connection ID (CID) support to survive network NAT rebinding and IP address changes without renegotiating full handshakes.
-- Pre-shared Key (PSK) or lightweight raw public key (RPK) cipher suites where full X.509 certificate chains exceed packet MTU limits.
+[[CAPTION:Table]] Simple rules for one device. The service applies them, so a stolen box can't change them.
 
----
+The service should take the device's name from its certificate, not from the message. Anyone can write "box 002" in a message.
 
-## 5. Network Microsegmentation & Zero Trust Edge
+## Leave fewer ways in
 
-Connected devices must operate under a **Zero Trust** architecture:
+- **Let the device make the call.** If it always connects outwards, it doesn't need to accept calls from strangers.
+- **Turn off what you don't use.** Test pages, old services and spare sockets are all ways in.
+- **Keep networks apart.** If a device joins two networks, it shouldn't pass traffic between them unless that is its job.
+- **Check what arrives.** Even a trusted service can send something wrong. "Water for minus five minutes" should be refused.
 
-1. **No Inbound Open Ports**: Devices must never listen on open public TCP/UDP ports (for example, Telnet or unauthenticated HTTP servers). All communication channels must be outbound connections initiated by the device toward cloud endpoints.
-1. **Local Interface Isolation**: If a device includes multiple network interfaces (for example, an Ethernet port for an industrial sensor bus and a cellular modem for cloud reporting), the interfaces must be strictly isolated via kernel network namespaces and packet filtering rules (`iptables` / `nftables`). Bridging or forwarding packets between untrusted local networks and enterprise networks is forbidden.
-1. **DNS-over-TLS (DoT) / DNSSEC**: Guard against DNS poisoning and redirect attacks by encrypting DNS lookups or using hardcoded, verified server public keys.
+## Very small devices
+
+Some devices have so little power or memory that a full TLS connection with certificates costs too much. You still have good choices:
+
+| Choice | What it saves | What to watch |
+| --- | --- | --- |
+| Resume an earlier connection | Most of the opening conversation | Decide how long an old connection stays valid |
+| Shared secret instead of a certificate | A lot of data | Each device needs a different one, and the service must guard them all |
+| Bare public key instead of a certificate | The bulk of the certificate | Both sides must know the other's key in advance |
+| Protect each message, not the connection (OSCORE) | Setting up a connection | Fewer libraries and people know it |
+
+[[CAPTION:Table]] Lighter ways to protect a small device's messages.
+
+Measure before you decide. A full connection once a day may cost less than you fear.
+
+## Before you launch
+
+- [ ] The device hangs up on a service with a false certificate.
+- [ ] The service refuses a device it doesn't know.
+- [ ] A device can't read or send another device's messages.
+- [ ] Certificates renew by themselves, and someone is warned if they don't.
+- [ ] We can block one device, and we have tried it.
+- [ ] Nothing is listening on the network that we can't explain.

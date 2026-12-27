@@ -4,53 +4,51 @@ title: Cyber security and threat modelling for connected systems
 
 # Cyber security and threat modelling for connected systems
 
+You lock your front door, but you probably don't have a bank vault in the hall. You chose a lock that suits what you own, where you live and who might try the handle. Securing a connected device works the same way. You decide what matters, work out what could go wrong, and spend your effort there.
 
-## Executive Summary
+Connected devices need extra thought for three reasons. They sit where strangers can touch them. They are expected to run for years. And one weakness is often repeated in every device you have sold.
 
-Connected devices, IoT edge nodes, and industrial telemetry systems operate in hostile physical and logical environments. Unlike traditional cloud microservices protected behind perimeter firewalls and managed data centers, edge hardware is subject to physical tampering, intermittent untrusted networks, constrained compute budgets, and multi-decade deployment lifecycles.
+This guide explains how to make those choices. It is for anyone who designs, builds or runs connected products, and you don't need to be a security specialist to use it.
 
-This guide establishes an end-to-end engineering standard and threat modelling methodology for architecting, building, and operating secure connected systems.
+## The example
+
+The chapters share one invented product: a **park watering controller**. It is a small box on a post in a public park. It opens water valves, measures soil moisture, and reports to a web service over the mobile network. The council owns 400 of them.
+
+It is an ordinary product, but there is plenty to go wrong. Someone could flood a flower bed, run up a water bill, or use one box to reach the other 399.
+
+## How the chapters fit together
 
 ```mermaid
-graph TD
-    A[Silicon & Hardware Layer] -->|Hardware Root of Trust| B[Boot & Firmware Layer]
-    B -->|Cryptographic Verification| C[Runtime & Edge Applications]
-    C -->|mTLS 1.3 & Zero Trust| D[Network & Ingress Telemetry]
-    D -->|Cloud Ingestion & Auth| E[Enterprise Cloud & Data Platform]
-    
-    style A fill:#e1f5fe,stroke:#0288d1
-    style B fill:#e8f5e9,stroke:#388e3c
-    style C fill:#fff3e0,stroke:#f57c00
-    style D fill:#ede7f6,stroke:#512da8
-    style E fill:#fce4ec,stroke:#c2185b
+flowchart LR
+    A["1. Decide what<br/>could go wrong"] --> B["2. Protect<br/>the device"]
+    A --> C["3. Protect<br/>the connection"]
+    A --> D["4. Keep it<br/>up to date"]
+    B --> E["5. Show that you<br/>meet the rules"]
+    C --> E
+    D --> E
 ```
 
----
+[[CAPTION:Figure]] Threat modelling comes first because it tells you how much of the rest you need.
 
-## Scope & Target Audience
+Each chapter answers one question.
 
-This guide applies across all connected systems and embedded software projects, serving:
+| Chapter | Question it answers |
+| --- | --- |
+| [Threat modelling](01-threat-modeling-foundations.md) | What could go wrong, and which problems matter most? |
+| [Hardware security](02-hardware-and-silicon-security.md) | What if somebody has the device in their hands? |
+| [Network security](03-transport-and-network-security.md) | How do the device and the service know they can trust each other? |
+| [Secure updates](04-secure-firmware-updates-ota.md) | How do we fix a weakness without creating a new one? |
+| [Standards and the law](05-standards-and-compliance.md) | What must we do, and how do we show that we did it? |
 
-- **System & Software Architects**: Designing trust boundaries, cryptosystems, and threat models.
-- **Embedded & Firmware Engineers**: Implementing secure boot, hardware RoT, memory protection, and OTA pipelines.
-- **DevOps & Cloud Engineers**: Managing public key infrastructure (PKI), device provisioning, and fleet telemetry.
-- **Security & Compliance Auditors**: Auditing products against ETSI EN 303 645, UK PSTI, NIST IR 8259, and EU CRA mandates.
+[[CAPTION:Table]] What each chapter helps you decide.
 
----
+## Four ideas to keep in mind
 
-## Guide Structure
+1. **Expect one device to be broken into.** Design so that it gives the attacker nothing that works on the others.
+1. **Don't rely on one defence.** If the network protection fails, the device should still refuse a bad update.
+1. **Make the safe way the normal way.** If security depends on someone remembering a step, one day they will forget it.
+1. **Plan to change it.** Keys expire, methods weaken and faults come to light. A device that can't be updated can't stay secure.
 
-| Chapter | Topic | Core Focus Areas |
-|:---|:---|:---|
-| **[01. Threat Modelling Foundations](01-threat-modeling-foundations.md)** | Methodology & Analysis | STRIDE framework, DREAD scoring, Trust Boundaries, Data Flow Diagrams (DFDs), and attack trees. |
-| **[02. Hardware & Silicon Security](02-hardware-and-silicon-security.md)** | Edge Device Hardening | Hardware Root of Trust (RoT), Secure Boot, eFuse/OTP, PUFs, crypto engines, JTAG lock, and side-channel defence. |
-| **[03. Transport & Network Security](03-transport-and-network-security.md)** | Secure Communications | Mutual TLS (mTLS 1.3), X.509 device certificates, automated enrolment (EST/SCEP), MQTT/TLS, and network isolation. |
-| **[04. Secure Firmware Updates & OTA](04-secure-firmware-updates-ota.md)** | Fleet Lifecycle Maintenance | Dual-slot A/B flash partitions, Ed25519/ECDSA signature verification, anti-rollback monotonic counters, and phased rollouts. |
-| **[05. Standards & Regulatory Compliance](05-standards-and-compliance.md)** | Governance & Certification | ETSI EN 303 645, UK PSTI Act 2022, NIST IR 8259, EU Cyber Resilience Act (CRA), and Vulnerability Disclosure Policies (VDP). |
+## If you only have an hour
 
-## Key Engineering Principles
-
-1. **Security by Design, Not by Patch**: Security controls must be embedded into silicon, hardware schematics, and protocol designs from day zero.
-1. **Assume Breach at the Edge**: Physical possession of a device must never compromise fleet-wide master secrets or cloud service credentials.
-1. **Defence in Depth**: Every layer (silicon, bootloader, RTOS, application, transport, cloud) must enforce independent security barriers.
-1. **Automated Cryptographic Agility**: Hardware and firmware architectures must accommodate key rotations, certificate renewals, and cipher suite upgrades over the full product lifetime.
+Read the first chapter and draw your own system with the people who build it. You will usually find at least one surprise, and you will know which of the other chapters to read next.
