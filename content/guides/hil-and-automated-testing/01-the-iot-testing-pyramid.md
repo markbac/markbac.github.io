@@ -4,66 +4,95 @@ title: The IoT testing pyramid
 
 # The IoT testing pyramid
 
-In traditional web development, testing takes place within standardized, homogeneous virtual machines or container environments. In embedded systems and IoT engineering, software execution is inextricably linked to analog electronics, peripheral bus timing, radio link instability, battery degradation, and environmental extremes.
+When you cook a big meal, you taste the sauce as you go. You don't wait until the guests are seated to find out that you used sugar instead of salt. But tasting the sauce won't tell you whether the table is big enough. You need different checks at different times.
 
-Attempting to run all tests on physical hardware leads to severe development bottlenecks: hardware benches are expensive, scarce, and fragile. Conversely, testing solely in software simulators results in defect escapes when code encounters real silicon errata.
+The idea of a **testing pyramid** is to have many quick, cheap checks at the bottom and a few slow, realistic ones at the top.
 
-This chapter introduces the **Four-Layer Embedded Testing Pyramid**, analyzes the economics of defect discovery, and establishes test execution allocations across the delivery lifecycle.
-
-## 1. The Four-Layer Embedded Testing Pyramid
-
-To maximise testing velocity while maintaining absolute hardware reliability, engineering teams must organise testing across four distinct layers:
+## Four layers
 
 ```mermaid
-flowchart TD
-    subgraph Pyramid["The Embedded Testing Pyramid"]
-        L1["Layer 1: Host-Native Unit Tests<br/>(Ceedling / Catch2 / GTest)<br/>Execution: Seconds | Cost: Minimal | Scope: 70%"]
-        L2["Layer 2: Emulated System Integration<br/>(QEMU / Renode)<br/>Execution: Minutes | Cost: Low | Scope: 20%"]
-        L3["Layer 3: Hardware-in-the-Loop (HIL) Racks<br/>(Real Silicon + SCPI Instruments)<br/>Execution: 15-60 Mins | Cost: Moderate | Scope: 8%"]
-        L4["Layer 4: Pre-Production Field Pilot<br/>(Canary Deployments in Real World)<br/>Execution: Days/Weeks | Cost: High | Scope: 2%"]
-    end
-    L1 --> L2
-    L2 --> L3
-    L3 --> L4
+flowchart TB
+    D["Real places<br/>A few devices, for weeks"]
+    C["Test bench<br/>Some tests, on real devices"]
+    B["Pretend device<br/>More tests, on a computer"]
+    A["Laptop<br/>Most tests, in seconds"]
+    D --- C --- B --- A
 ```
 
-[[CAPTION:Figure]] The four layers of the connected systems testing pyramid.
+[[CAPTION:Figure]] The four layers. The lower ones are quicker, and there are more of them.
 
-### 1.1 Layer Characteristics & Responsibilities
+Each layer finds problems that the others miss:
 
-| Test Layer | Execution Target | Execution Time | Infrastructure | Key Focus Areas |
-| :--- | :--- | :--- | :--- | :--- |
-| **Layer 1: Host Unit** | Developer x86/ARM host | < 30 seconds | Cloud CI runners | Business logic, state machines, math algorithms, CBOR/Protobuf serialization |
-| **Layer 2: Virtual Emulation**| QEMU / Renode emulator | 1 to 5 minutes | Cloud CI runners | RTOS scheduling, multi-task IPC, peripheral driver state machines, network stack |
-| **Layer 3: Physical HIL** | Real PCBA & Silicon | 15 to 60 minutes | Self-hosted hardware racks | Analog sensors, sleep currents, flash wear, power brownouts, conducted RF |
-| **Layer 4: Field Pilot** | Deployed canary fleet | 1 to 4 weeks | Real cellular/satellite links | Real-world coverage dead zones, roaming handovers, weather cycling |
+| Layer | It finds | It misses |
+| --- | --- | --- |
+| **Laptop** | Mistakes in thinking, such as watering for 50 minutes instead of 5 | Anything to do with the real device |
+| **Pretend device** | Parts of the software getting in each other's way | Electrical faults, exact timing, real radio |
+| **Test bench** | Too much power used, parts that freeze, faults in the wiring | Mud, frost, spiders and people |
+| **Real places** | The things that nobody imagined | Rare faults, unless you wait a long time |
 
-[[CAPTION:Table]] Characteristics of the four embedded testing layers.
+[[CAPTION:Table]] Every layer has a blind spot, so you need more than one.
 
-## 2. Shift-Left Economics of Embedded Defect Discovery
+## Why most tests belong at the bottom
 
-The later a firmware fault is found, the more people and equipment it takes to put right:
+A fault costs more the later you find it, because more people are involved. Take a mistake in the watering time:
+
+- **On a laptop,** one person sees it in seconds and fixes it before lunch.
+- **On the test bench,** it fails overnight. Someone has to work out whether the fault is in the software, the box or the bench.
+- **In a real park,** the flower bed floods. The council rings, someone drives out, and an update goes to every box.
+
+It's the same mistake each time. Only the bill changes.
+
+That doesn't mean that you should skip the top layers. A box that passes every laptop test can still flatten its battery in a week, because a laptop has no battery to flatten.
+
+## How many of each?
+
+You may see exact figures quoted, such as 70% in the bottom layer. Treat them as a rough shape, not a rule. A product that is mostly calculation needs more laptop tests. A product that is mostly motors and sensors needs more time on the bench.
+
+For each thing that could go wrong, ask two questions:
 
 ```mermaid
 flowchart LR
-    A["Unit test<br/>One developer, minutes"] --> B["Emulation<br/>A failed build"]
-    B --> C["Physical test bench<br/>Bench time and a new build"]
-    C --> D["Factory<br/>A stopped production line"]
-    D --> E["In the field<br/>Site visits or a recall"]
+    A{"How bad<br/>would it be?"} -->|"Serious"| B{"What is the lowest layer<br/>that could find it?"}
+    A -->|"Just annoying"| C["One quick test,<br/>or none"]
+    B --> D["Put the main tests there"]
+    D --> E["Add one or two<br/>higher up, to be sure"]
 ```
 
-[[CAPTION:Figure]] What a fault costs to fix, depending on where it is found.
+[[CAPTION:Figure]] Decide by what could go wrong, not by a target number.
 
-1. **Host Unit Level**: A developer identifies an integer overflow or buffer overrun within seconds via unit tests before pushing code.
-1. **Physical HIL Level**: An automated overnight test rack catches an I2C bus lockup or excessive sleep current prior to release candidate tagging.
-1. **Factory Production Level**: A defective bootloader slips past bench testing and halts contract manufacturing assembly lines, idling factory workers.
-1. **Field Deployment**: A sleep state deadlock drains batteries across 50,000 deployed units, requiring emergency on-site technician truck rolls or complete product recalls.
+Here is how that works for the watering box:
 
-## 3. Recommended Test Allocation Strategy
+| What could go wrong | Main tests | Check again |
+| --- | --- | --- |
+| The valve stays open too long | Laptop | Bench, with a real valve |
+| It crashes when a message arrives during watering | Pretend device | Bench |
+| The battery runs down too quickly | Bench | Real park, for a month |
+| It loses its settings in a power cut | Bench | |
+| Nobody can hear it through a hedge | Real park | |
 
-The split below is a starting point, not a measured rule. Keep the shape, with many fast tests and few slow ones, and adjust the numbers to suit your product:
+[[CAPTION:Table]] Matching each worry to a layer.
 
-- **70% of Tests in Layer 1 (Host Unit)**: Every algorithm, data structure, mathematical filter, and parser must execute on developer laptops and cloud CI runners without requiring physical microcontrollers.
-- **20% of Tests in Layer 2 (Emulation)**: Multi-threaded FreeRTOS task interactions and network protocol handshakes must run inside headless QEMU or Renode instances on every pull request.
-- **8% of Tests in Layer 3 (Physical HIL)**: Smoke test suites run on physical hardware test benches for pull requests; comprehensive electrical stress, power profiling, and fault injection suites run nightly.
-- **2% of Tests in Layer 4 (Field Pilot)**: New firmware release candidates bake on internal dogfood devices and pre-production customer pilot units before full fleet distribution.
+## When to run them
+
+- **While someone is writing code:** the laptop tests, every few minutes.
+- **When a change is ready to share:** the laptop tests and the pretend device.
+- **Every night:** the bench, with the long tests.
+- **Before a release:** everything, and then a few real places before the rest. The [fleet guide](../iot-fleet-operations/04-fleet-scale-ota-campaigns.md) explains how to widen a release safely.
+
+If the quick tests take more than a few minutes, people stop running them. Keep them quick, and move the slow ones up a layer.
+
+## How do you know it's working?
+
+Look at the faults that customers find. For each one, ask which layer should have caught it, and add a test there. Over time, your tests grow around the places where your product really fails.
+
+The number of tests tells you very little. A hundred tests of the easy parts are worth less than one good test of the valve.
+
+The [testing strategies primer](../../primers/testing-strategies.md) covers other kinds of test.
+
+## Before you move on
+
+- [ ] We have listed what could go wrong, with the worst first.
+- [ ] Each serious problem has a test in the lowest layer that could find it.
+- [ ] Each serious problem is checked once more, closer to real life.
+- [ ] The quick tests finish in a few minutes.
+- [ ] When a customer finds a fault, we add a test for it.

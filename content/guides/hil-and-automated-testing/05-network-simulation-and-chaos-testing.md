@@ -4,109 +4,94 @@ title: Network simulation and chaos testing
 
 # Network simulation and chaos testing
 
-Connected devices in the field face hostile physical and network conditions. Cellular towers drop connections without TCP FIN packets, and deep basements weaken radio signals to the noise floor. Ageing batteries produce large voltage dips during radio bursts. Testing firmware only under clean laboratory conditions guarantees catastrophic failures when deployed across thousands of customer sites.
+A fire drill doesn't happen because someone expects a fire on Tuesday. It happens because a real fire is a bad time to discover that the back door is locked.
 
-**Chaos Engineering for IoT** intentionally subjects devices to electrical transients, bus lockups, RF signal degradation, and transport-layer packet corruption on automated test benches.
+Your device needs fire drills too. In the real world, the signal drops, the battery sags and someone cuts through a cable. If you've only tested it on a good day, your customers will test it on the bad ones. Making things fail on purpose is sometimes called **chaos testing**, although a good drill is anything but chaotic.
+
+## Plan each drill
+
+1. **Decide what should happen.** "If the signal goes, keep watering and save the readings."
+1. **Break one thing.** Turn off the signal.
+1. **Watch.** Did it keep watering? Did it save the readings?
+1. **Put it right.** Turn the signal back on.
+1. **Check that it recovers by itself.** Did the readings arrive, once each and in the right order?
+
+People often forget the last step. Many devices survive the failure and then never quite come back.
+
+If you can't agree on step 1, stop there. You've found a gap in the design, which is worth more than the test.
+
+## What to break
+
+| Break this | Like real life when | It should |
+| --- | --- | --- |
+| The power, at any moment | Someone trips over the cable | Start again with its settings intact |
+| The voltage, slowly | A battery gets old | Shut down tidily, not flicker on and off |
+| The signal, completely | A mobile mast fails | Do its job, and save its readings |
+| The signal, partly | A van parks in front | Keep trying, without flattening the battery |
+| The reply, but not the message | A connection dies quietly | Notice, reconnect, and not report twice |
+| A sensor | Water gets into it | Say so, and do something safe |
+| The web service | You make a mistake | Wait, and return a few at a time |
+
+[[CAPTION:Table]] Seven drills for a connected device.
+
+Then try two together. The mast often fails *because* the power has gone.
+
+## Cutting the power
+
+If you only do one drill, do this one. The dangerous moment is while the box is saving something, and that lasts only for a few thousandths of a second. You won't hit it by pulling the plug a few times.
+
+So let the bench do it, at random moments, all night. Suppose that a fault shows itself in one power cut out of every hundred:
 
 ```mermaid
-flowchart TD
-    subgraph FaultEngine["Hardware Chaos & Impairment Engine"]
-        NetChaos["1. Transport Impairment<br/>(Latency, Jitter, Packet Drop via netem)"]
-        RFChaos["2. RF Signal Degradation<br/>(Dynamic Attenuation Sweeps: 0-90 dB)"]
-        PowerChaos["3. Electrical Brownouts<br/>(Pulsed Microsecond VCC Dips)"]
-        BusChaos["4. Physical Bus Faults<br/>(Relay-Induced I2C/SPI Line Shorts)"]
-    end
-    FaultEngine --> DUT["Device Under Test (DUT Silicon)"]
-    DUT --> Assert{"Verification: Zero Crash / Zero Data Loss"}
+xychart-beta
+    title "Chance of finding a fault that needs 100 tries on average"
+    x-axis ["10 cuts", "100 cuts", "500 cuts"]
+    y-axis "Per cent" 0 --> 100
+    bar [10, 63, 99]
 ```
 
-[[CAPTION:Figure]] Multi-domain chaos testing architecture for connected hardware resilience.
+[[CAPTION:Figure]] Ten power cuts prove very little. Five hundred are quite convincing.
 
-## 1. Network Impairment Simulation with Linux `netem`
+If each cut and restart takes 40 seconds, then 500 of them take about five and a half hours. That fits in a night, and nobody has to stay.
 
-When devices communicate with cloud endpoints through a local test gateway or Wi-Fi access point, the host can inject simulated wide-area network degradation using the Linux **Network Emulator (`netem`)**:
+Afterwards, check more than "it started". Are the settings right? Are any readings missing? Does it know that it lost power, and did it say so?
+
+## Making the network worse
+
+An office has a good network, so your device has probably never met a bad one. If its messages pass through a Linux computer on the way, that computer can spoil them:
 
 ```bash
-# Inject 250ms latency with 50ms jitter and 15% random packet loss on test bridge
-sudo tc qdisc add dev eth1 root netem \
-    delay 250ms 50ms distribution normal \
-    loss 15% \
-    corrupt 1%
+# Delay every message by about a quarter of a second, and lose 15% of them
+sudo tc qdisc add dev eth1 root netem delay 250ms 50ms loss 15%
+
+# Put it back to normal
+sudo tc qdisc del dev eth1 root
 ```
 
-### 1.1 Test Scenarios & Pass Criteria
+Use this on a test network, not on the one that your colleagues are using.
 
-| Injected Network Fault | Simulated Real-World Event | Pass / Fail Acceptance Criteria |
-| :--- | :--- | :--- |
-| **50% Packet Loss** | Rain fade / marginal RF cell edge | Device backs off retransmissions cleanly; buffers unsent records in LittleFS. |
-| **Silent Socket Severance**| Cellular tower drops NAT table without RST/FIN | TCP keepalive timeout fires; socket is cleanly closed and reopened without memory leak. |
-| **3-Second Packet Latency**| Satellite NTN backhaul delay | Protocol timers do not trigger prematurely; transactions complete without duplicate processing. |
+For the radio itself, put the device in a metal box that blocks outside signals. Then feed it a signal through a part that can make it weaker. You can take it from "next to the mast" to "under a car park" without leaving your chair.
 
-[[CAPTION:Table]] Network impairment simulation test matrix.
+Watch the battery as well as the messages. A device that shouts all night because nobody answers may pass every test and be flat by the weekend.
 
-## 2. RF Fading & Coverage Enhancement (CE) Sweeps
+## Letting it run
 
-Using automated RF programmable step attenuators (such as Mini-Circuits USB attenuators), the HIL bench simulates a device moving through varying signal conditions or being installed deep underground:
+Some faults need time, not violence. A little memory is lost each day, or a counter fills up after a month. Leave a few boxes running for weeks, doing ordinary work.
 
-```python
-def test_rf_attenuation_sweep_and_reconnection(attenuator, dut_console):
-    """Sweeps RF attenuation from 10 dB to 85 dB to verify link adaptation."""
-    # Start with ideal signal
-    attenuator.set_attenuation(10.0) # 10 dB loss (RSRP ~ -75 dBm)
-    time.sleep(2.0)
-    assert dut_console.get_current_rsrp() > -85
+You can speed some of this up. Send a month of messages in a day, or start the counter just below its limit. But keep a few running at normal speed, because you can't hurry everything.
 
-    # Ramp attenuation down to cell-edge limit
-    for loss_db in [30, 50, 70, 85]:
-        attenuator.set_attenuation(loss_db)
-        time.sleep(5.0)
-        rsrp = dut_console.get_current_rsrp()
-        print(f"Loss: {loss_db} dB -> Measured RSRP: {rsrp} dBm")
+## From the bench to real life
 
-    # At 85 dB loss, device should adapt to CE Level 2 (repetition coding)
-    ce_level = dut_console.get_coverage_enhancement_level()
-    assert ce_level in [1, 2], f"Expected CE Level 1 or 2 under heavy attenuation, got {ce_level}"
+Start on the bench, where nobody is relying on the device. Once it does well there, you can try some drills on your own devices in real places. Tell people first, choose a quiet time, and be ready to stop.
 
-    # Return signal and confirm telemetry delivers cleanly
-    attenuator.set_attenuation(10.0)
-    time.sleep(5.0)
-    assert dut_console.wait_for_telemetry_ack(timeout=30)
-```
+You don't need to break customers' devices to learn from them. Real life breaks some every day. When it does, find out what happened, and add that drill to the bench.
 
-## 3. Electrical Brownout Fault Injection
+## Before you release
 
-The most dangerous field condition occurs when a depleted battery encounters a high-power radio burst, causing supply voltage to collapse momentarily:
-
-```mermaid
-sequenceDiagram
-    participant Bench as Automated HIL Bench
-    participant PSU as Programmable Power Supply
-    participant DUT as Embedded Device (NOR Flash)
-
-    Note over Bench,DUT: Firmware begins writing 256-byte sector to LittleFS
-    DUT->>DUT: Assert SPI Flash Write Command
-    Bench->>PSU: Inject Microsecond Voltage Dip (3.3V -> 1.8V for 25 ms)
-    Note over DUT: Microcontroller Brownout Detector (BOR) triggers!
-    DUT->>DUT: Hardware Core Reset Held Low
-    Bench->>PSU: Restore Voltage to 3.3V
-    Note over DUT: System Reboots from Reset Vector
-    DUT->>DUT: Mount LittleFS Filesystem
-    Bench->>DUT: Verify LittleFS Mount Status & Checksum
-    Note over Bench: Filesystem mounted cleanly! Zero sector corruption.
-```
-
-[[CAPTION:Figure]] Automated brownout injection during active flash writes validating LittleFS copy-on-write resilience.
-
-### 3.1 Brownout Verification Rules
-
-1. **Zero Filesystem Corruption**: The filesystem must mount without errors upon reboot. Any torn writes must be rolled back to the last atomic commit.
-1. **Zero Watchdog Lockup**: The microcontroller must not lock into an undefined high-current draw state when voltage hovers near the minimum logic threshold.
-1. **Crash Reason Recorded in Flash**: Upon reboot, the boot routine must read the MCU reset flags (`RCC_CSR` or equivalent) and log that the reset was caused by a Brownout Reset (BOR) event rather than a clean power-on reset.
-
-## 4. Hardware Chaos Scorecard & Gating
-
-Before a firmware binary is signed for production fleet release, it must execute the complete automated chaos matrix:
-
-1. **100 Consecutive Power Brownout Injections**: Device must achieve 100% recovery with zero unrecoverable flash corruption.
-1. **100 I2C Bus Lockup Events**: Hardware recovery routine must release the bus within 9 clock cycles without requiring a system reboot.
-1. **24-Hour Continuous Network Chaos Run**: Device must maintain 100% telemetry accounting (all records buffered offline and delivered upon network restoration).
+- [ ] For each drill, we agreed what should happen before we tried it.
+- [ ] We have cut the power hundreds of times while it was busy.
+- [ ] It does its main job with no connection.
+- [ ] It recovers by itself, and no reading is lost or counted twice.
+- [ ] A bad signal doesn't flatten the battery.
+- [ ] A few boxes have run for weeks without help.
+- [ ] Every failure that a customer had is now a drill.
