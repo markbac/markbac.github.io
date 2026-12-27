@@ -1,5 +1,6 @@
 ---
 title: Primers
+book_title: Primers
 author: Mark Bacon
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Guidelines
+book_title: Guidelines
 author: Mark Bacon
 ---
 

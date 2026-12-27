@@ -1,5 +1,6 @@
 ---
 title: Templates & Checklists
+book_title: Templates & Checklists
 author: Mark Bacon
 description: Checklists for reviews and quality gates, and templates for engineering records, for embedded and connected-product teams.
 ---

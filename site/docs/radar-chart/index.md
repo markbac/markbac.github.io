@@ -72,17 +72,17 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
     <div id="radar-svg-wrapper" class="radar-svg-container">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="auto" style="width: 100%; max-width: 800px; height: auto; aspect-ratio: 1 / 1; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; display: block; margin: 0 auto;">
         <defs>
-          <radialGradient id="grad-adopt" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4CAF50" stop-opacity="0.18"/><stop offset="100%" stop-color="#4CAF50" stop-opacity="0.08"/></radialGradient>
-          <radialGradient id="grad-trial" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2196F3" stop-opacity="0.15"/><stop offset="100%" stop-color="#2196F3" stop-opacity="0.06"/></radialGradient>
-          <radialGradient id="grad-assess" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF9800" stop-opacity="0.15"/><stop offset="100%" stop-color="#FF9800" stop-opacity="0.06"/></radialGradient>
-          <radialGradient id="grad-hold" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F44336" stop-opacity="0.12"/><stop offset="100%" stop-color="#F44336" stop-opacity="0.05"/></radialGradient>
+          <radialGradient id="grad-adopt" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color: var(--nt-p-mint)" stop-opacity="0.18"/><stop offset="100%" style="stop-color: var(--nt-p-mint)" stop-opacity="0.08"/></radialGradient>
+          <radialGradient id="grad-trial" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color: var(--nt-p-sky)" stop-opacity="0.15"/><stop offset="100%" style="stop-color: var(--nt-p-sky)" stop-opacity="0.06"/></radialGradient>
+          <radialGradient id="grad-assess" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color: var(--nt-p-peach)" stop-opacity="0.15"/><stop offset="100%" style="stop-color: var(--nt-p-peach)" stop-opacity="0.06"/></radialGradient>
+          <radialGradient id="grad-hold" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color: var(--nt-p-rose)" stop-opacity="0.12"/><stop offset="100%" style="stop-color: var(--nt-p-rose)" stop-opacity="0.05"/></radialGradient>
           <filter id="blip-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.25"/></filter>
         </defs>
         <rect class="radar-svg-bg" width="800" height="800" rx="16" />
-        <circle cx="400" cy="400" r="350" fill="url(#grad-hold)" stroke="#ef9a9a" stroke-width="1.5" stroke-dasharray="4,4"/>
-        <circle cx="400" cy="400" r="270" fill="url(#grad-assess)" stroke="#ffe082" stroke-width="1.5" stroke-dasharray="4,4"/>
-        <circle cx="400" cy="400" r="190" fill="url(#grad-trial)" stroke="#90caf9" stroke-width="1.5" stroke-dasharray="4,4"/>
-        <circle cx="400" cy="400" r="110" fill="url(#grad-adopt)" stroke="#a5d6a7" stroke-width="2"/>
+        <circle cx="400" cy="400" r="350" fill="url(#grad-hold)" style="stroke: var(--nt-p-rose)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <circle cx="400" cy="400" r="270" fill="url(#grad-assess)" style="stroke: var(--nt-p-peach)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <circle cx="400" cy="400" r="190" fill="url(#grad-trial)" style="stroke: var(--nt-p-sky)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <circle cx="400" cy="400" r="110" fill="url(#grad-adopt)" style="stroke: var(--nt-p-mint)" stroke-width="2"/>
         <line class="radar-grid-line" x1="45" y1="400" x2="755" y2="400" stroke-width="2" />
         <line class="radar-grid-line" x1="400" y1="45" x2="400" y2="755" stroke-width="2" />
         <text class="radar-ring-label ring-adopt" x="400" y="380" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1.5">ADOPT</text>
@@ -95,464 +95,464 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
         <text class="radar-quad-title" x="745" y="775" text-anchor="end" font-size="15" font-weight="800">4. METHODS &amp; PATTERNS</text>
         <g class="radar-blip" id="blip-1" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="446.9" cy="410.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="446.9" cy="410.8" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="446.9" y="414.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">1</text>
+          <circle cx="446.9" cy="410.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="446.9" y="414.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">1</text>
           <title>#1 ADRs (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-2" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="461.4" cy="419.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="461.4" cy="419.3" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="461.4" y="422.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">2</text>
+          <circle cx="461.4" cy="419.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="461.4" y="422.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">2</text>
           <title>#2 Agile (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-3" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="410.8" cy="446.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="410.8" cy="446.9" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="410.8" y="450.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">3</text>
+          <circle cx="410.8" cy="446.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="410.8" y="450.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">3</text>
           <title>#3 arc42 (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-4" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="478.6" cy="418.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="478.6" cy="418.1" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="478.6" y="421.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">4</text>
+          <circle cx="478.6" cy="418.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="478.6" y="421.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">4</text>
           <title>#4 AsyncAPI (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-5" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="492.4" cy="429.0" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="492.4" cy="429.0" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="492.4" y="432.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">5</text>
+          <circle cx="492.4" cy="429.0" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="492.4" y="432.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">5</text>
           <title>#5 Barr Group Coding Guidelines (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-6" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="337.9" cy="362.7" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="337.9" cy="362.7" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="337.9" y="366.2" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">6</text>
+          <circle cx="337.9" cy="362.7" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="337.9" y="366.2" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">6</text>
           <title>#6 C# (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-7" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="312.1" cy="366.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="312.1" cy="366.3" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="312.1" y="369.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">7</text>
+          <circle cx="312.1" cy="366.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="312.1" y="369.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">7</text>
           <title>#7 C++ (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-8" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="352.5" cy="381.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="352.5" cy="381.8" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="352.5" y="385.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">8</text>
+          <circle cx="352.5" cy="381.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="352.5" y="385.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">8</text>
           <title>#8 C (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-9" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="458.1" cy="427.7" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="458.1" cy="427.7" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="458.1" y="431.2" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">9</text>
+          <circle cx="458.1" cy="427.7" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="458.1" y="431.2" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">9</text>
           <title>#9 C4 Model (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-10" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="444.9" cy="417.2" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="444.9" cy="417.2" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="444.9" y="420.7" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">10</text>
+          <circle cx="444.9" cy="417.2" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="444.9" y="420.7" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">10</text>
           <title>#10 C4 (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-11" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="204.2" cy="279.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="204.2" cy="279.3" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="204.2" y="282.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">11</text>
+          <circle cx="204.2" cy="279.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="204.2" y="282.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">11</text>
           <title>#11 CertC (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-12" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="475.3" cy="428.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="475.3" cy="428.9" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="475.3" y="432.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">12</text>
+          <circle cx="475.3" cy="428.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="475.3" y="432.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">12</text>
           <title>#12 CICD (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-13" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="562.6" cy="237.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="562.6" cy="237.4" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="562.6" y="240.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">13</text>
+          <circle cx="562.6" cy="237.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="562.6" y="240.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">13</text>
           <title>#13 CloudEvents (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-14" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="279.3" cy="595.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="279.3" cy="595.8" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="279.3" y="599.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">14</text>
+          <circle cx="279.3" cy="595.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="279.3" y="599.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">14</text>
           <title>#14 Coverity (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-15" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="592.9" cy="474.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="592.9" cy="474.1" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="592.9" y="477.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">15</text>
+          <circle cx="592.9" cy="474.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="592.9" y="477.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">15</text>
           <title>#15 CQRS (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-16" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="442.1" cy="423.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="442.1" cy="423.3" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="442.1" y="426.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">16</text>
+          <circle cx="442.1" cy="423.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="442.1" y="426.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">16</text>
           <title>#16 Diátaxis (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-17" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="423.8" cy="349.0" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="423.8" cy="349.0" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="423.8" y="352.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">17</text>
+          <circle cx="423.8" cy="349.0" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="423.8" y="352.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">17</text>
           <title>#17 Docker (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-18" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="470.5" cy="439.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="470.5" cy="439.1" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="470.5" y="442.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">18</text>
+          <circle cx="470.5" cy="439.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="470.5" y="442.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">18</text>
           <title>#18 Docs as code (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-19" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="453.7" cy="435.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="453.7" cy="435.5" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="453.7" y="439.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">19</text>
+          <circle cx="453.7" cy="435.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="453.7" y="439.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">19</text>
           <title>#19 DoD (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-20" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="480.8" cy="453.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="480.8" cy="453.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="480.8" y="456.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">20</text>
+          <circle cx="480.8" cy="453.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="480.8" y="456.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">20</text>
           <title>#20 Domain-driven design (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-21" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="597.1" cy="518.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="597.1" cy="518.5" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="597.1" y="522.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">21</text>
+          <circle cx="597.1" cy="518.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="597.1" y="522.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">21</text>
           <title>#21 DoR (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-22" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="487.5" cy="441.6" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="487.5" cy="441.6" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="487.5" y="445.1" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">22</text>
+          <circle cx="487.5" cy="441.6" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="487.5" y="445.1" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">22</text>
           <title>#22 DRY (Don't Repeat Yourself) (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-23" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="448.3" cy="442.6" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="448.3" cy="442.6" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="448.3" y="446.1" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">23</text>
+          <circle cx="448.3" cy="442.6" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="448.3" y="446.1" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">23</text>
           <title>#23 Edge Architectures for IoT (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-24" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="438.4" cy="429.0" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="438.4" cy="429.0" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="438.4" y="432.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">24</text>
+          <circle cx="438.4" cy="429.0" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="438.4" y="432.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">24</text>
           <title>#24 ETSI EN 303 645 (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-25" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="441.9" cy="448.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="441.9" cy="448.9" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="441.9" y="452.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">25</text>
+          <circle cx="441.9" cy="448.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="441.9" y="452.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">25</text>
           <title>#25 Event-Driven Architecture (EDA) (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-26" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="464.4" cy="448.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="464.4" cy="448.5" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="464.4" y="452.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">26</text>
+          <circle cx="464.4" cy="448.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="464.4" y="452.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">26</text>
           <title>#26 Event Driven (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-27" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="636.5" cy="490.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="636.5" cy="490.8" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="636.5" y="494.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">27</text>
+          <circle cx="636.5" cy="490.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="636.5" y="494.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">27</text>
           <title>#27 Event Sourcing (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-28" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="434.0" cy="434.0" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="434.0" cy="434.0" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="434.0" y="437.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">28</text>
+          <circle cx="434.0" cy="434.0" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="434.0" y="437.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">28</text>
           <title>#28 Event storming (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-29" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="472.6" cy="464.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="472.6" cy="464.1" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="472.6" y="467.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">29</text>
+          <circle cx="472.6" cy="464.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="472.6" y="467.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">29</text>
           <title>#29 Event Streaming (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-30" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="455.0" cy="330.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="455.0" cy="330.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="455.0" y="333.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">30</text>
+          <circle cx="455.0" cy="330.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="455.0" y="333.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">30</text>
           <title>#30 FreeRTOS (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-31" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="347.5" cy="420.2" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="347.5" cy="420.2" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="347.5" y="423.7" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">31</text>
+          <circle cx="347.5" cy="420.2" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="347.5" y="423.7" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">31</text>
           <title>#31 gcc (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-32" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="359.4" cy="369.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="359.4" cy="369.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="359.4" y="372.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">32</text>
+          <circle cx="359.4" cy="369.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="359.4" y="372.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">32</text>
           <title>#32 Go (golang) (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-33" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="439.8" cy="360.2" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="439.8" cy="360.2" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="439.8" y="363.7" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">33</text>
+          <circle cx="439.8" cy="360.2" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="439.8" y="363.7" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">33</text>
           <title>#33 Google Cloud Platform (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-34" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="350.6" cy="347.0" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="350.6" cy="347.0" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="350.6" y="350.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">34</text>
+          <circle cx="350.6" cy="347.0" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="350.6" y="350.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">34</text>
           <title>#34 GraphQL (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-35" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="410.1" cy="463.6" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="410.1" cy="463.6" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="410.1" y="467.1" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">35</text>
+          <circle cx="410.1" cy="463.6" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="410.1" y="467.1" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">35</text>
           <title>#35 gRPC (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-36" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="565.1" cy="524.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="565.1" cy="524.4" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="565.1" y="527.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">36</text>
+          <circle cx="565.1" cy="524.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="565.1" y="527.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">36</text>
           <title>#36 ISO 30141 (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-37" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="324.8" cy="343.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="324.8" cy="343.3" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="324.8" y="346.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">37</text>
+          <circle cx="324.8" cy="343.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="324.8" y="346.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">37</text>
           <title>#37 JSON (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-38" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="463.0" cy="473.6" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="463.0" cy="473.6" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="463.0" y="477.1" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">38</text>
+          <circle cx="463.0" cy="473.6" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="463.0" y="477.1" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">38</text>
           <title>#38 Kanban (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-39" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="457.0" cy="457.0" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="457.0" cy="457.0" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="457.0" y="460.5" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">39</text>
+          <circle cx="457.0" cy="457.0" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="457.0" y="460.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">39</text>
           <title>#39 KISS (Keep It Simple, Stupid) (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-40" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="429.0" cy="438.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="429.0" cy="438.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="429.0" y="441.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">40</text>
+          <circle cx="429.0" cy="438.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="429.0" y="441.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">40</text>
           <title>#40 Layered Architecture (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-41" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="434.6" cy="454.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="434.6" cy="454.3" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="434.6" y="457.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">41</text>
+          <circle cx="434.6" cy="454.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="434.6" y="457.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">41</text>
           <title>#41 Lightweight Architecture Evaluations (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-42" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="369.4" cy="359.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="369.4" cy="359.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="369.4" y="362.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">42</text>
+          <circle cx="369.4" cy="359.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="369.4" y="362.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">42</text>
           <title>#42 Markdown (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-43" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="379.8" cy="452.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="379.8" cy="452.5" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="379.8" y="456.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">43</text>
+          <circle cx="379.8" cy="452.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="379.8" y="456.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">43</text>
           <title>#43 Mermaid (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-44" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="292.2" cy="507.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="292.2" cy="507.8" r="10" fill="#1565c0" stroke="#ffffff" stroke-width="1.5" />
-          <text x="292.2" y="511.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">44</text>
+          <circle cx="292.2" cy="507.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-sky-ink); stroke: var(--nt-surface)" />
+          <text x="292.2" y="511.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">44</text>
           <title>#44 Mermaid Diagrams (TRIAL)</title>
         </g>
         <g class="radar-blip" id="blip-45" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="452.1" cy="481.7" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="452.1" cy="481.7" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="452.1" y="485.2" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">45</text>
+          <circle cx="452.1" cy="481.7" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="452.1" y="485.2" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">45</text>
           <title>#45 Microservices (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-46" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="279.3" cy="204.2" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="279.3" cy="204.2" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="279.3" y="207.7" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">46</text>
+          <circle cx="279.3" cy="204.2" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="279.3" y="207.7" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">46</text>
           <title>#46 MISRA C++ (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-47" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="448.5" cy="464.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="448.5" cy="464.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="448.5" y="467.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">47</text>
+          <circle cx="448.5" cy="464.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="448.5" y="467.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">47</text>
           <title>#47 MISRA C (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-48" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="423.3" cy="442.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="423.3" cy="442.1" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="423.3" y="445.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">48</text>
+          <circle cx="423.3" cy="442.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="423.3" y="445.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">48</text>
           <title>#48 Modular Monolith (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-49" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="475.5" cy="353.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="475.5" cy="353.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="475.5" y="356.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">49</text>
+          <circle cx="475.5" cy="353.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="475.5" y="356.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">49</text>
           <title>#49 MQTT (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-50" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="418.1" cy="478.6" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="418.1" cy="478.6" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="418.1" y="482.1" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">50</text>
+          <circle cx="418.1" cy="478.6" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="418.1" y="482.1" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">50</text>
           <title>#50 oauth2 (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-51" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="354.3" cy="476.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="354.3" cy="476.1" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="354.3" y="479.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">51</text>
+          <circle cx="354.3" cy="476.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="354.3" y="479.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">51</text>
           <title>#51 OpenAPI (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-52" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="426.8" cy="458.6" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="426.8" cy="458.6" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="426.8" y="462.1" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">52</text>
+          <circle cx="426.8" cy="458.6" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="426.8" y="462.1" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">52</text>
           <title>#52 OWASP (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-53" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="439.1" cy="470.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="439.1" cy="470.5" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="439.1" y="474.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">53</text>
+          <circle cx="439.1" cy="470.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="439.1" y="474.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">53</text>
           <title>#53 PEP 8 (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-54" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="366.1" cy="444.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="366.1" cy="444.9" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="366.1" y="448.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">54</text>
+          <circle cx="366.1" cy="444.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="366.1" y="448.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">54</text>
           <title>#54 PlantUML (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-55" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="386.2" cy="328.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="386.2" cy="328.8" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="386.2" y="332.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">55</text>
+          <circle cx="386.2" cy="328.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="386.2" y="332.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">55</text>
           <title>#55 protobuf (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-56" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="367.1" cy="335.4" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="367.1" cy="335.4" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="367.1" y="338.9" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">56</text>
+          <circle cx="367.1" cy="335.4" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="367.1" y="338.9" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">56</text>
           <title>#56 Python (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-57" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="440.3" cy="488.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="440.3" cy="488.1" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="440.3" y="491.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">57</text>
+          <circle cx="440.3" cy="488.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="440.3" y="491.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">57</text>
           <title>#57 REST (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-58" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="556.9" cy="568.2" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="556.9" cy="568.2" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="556.9" y="571.7" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">58</text>
+          <circle cx="556.9" cy="568.2" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="556.9" y="571.7" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">58</text>
           <title>#58 RFC9457 (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-59" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="443.9" cy="625.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="443.9" cy="625.8" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="443.9" y="629.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">59</text>
+          <circle cx="443.9" cy="625.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="443.9" y="629.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">59</text>
           <title>#59 rRPC (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-60" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="343.3" cy="324.8" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="343.3" cy="324.8" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="343.3" y="328.3" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">60</text>
+          <circle cx="343.3" cy="324.8" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="343.3" y="328.3" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">60</text>
           <title>#60 Rust (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-61" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="417.2" cy="444.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="417.2" cy="444.9" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="417.2" y="448.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">61</text>
+          <circle cx="417.2" cy="444.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="417.2" y="448.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">61</text>
           <title>#61 Scrum (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-62" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="602.3" cy="552.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="602.3" cy="552.5" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="602.3" y="556.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">62</text>
+          <circle cx="602.3" cy="552.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="602.3" y="556.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">62</text>
           <title>#62 SEI ATAM (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-63" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="524.4" cy="565.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="524.4" cy="565.1" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="524.4" y="568.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">63</text>
+          <circle cx="524.4" cy="565.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="524.4" y="568.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">63</text>
           <title>#63 SEI CBAM (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-64" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="451.0" cy="376.2" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="451.0" cy="376.2" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="451.0" y="379.7" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">64</text>
+          <circle cx="451.0" cy="376.2" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="451.0" y="379.7" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">64</text>
           <title>#64 Serverless (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-65" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="504.4" cy="604.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="504.4" cy="604.9" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="504.4" y="608.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">65</text>
+          <circle cx="504.4" cy="604.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="504.4" y="608.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">65</text>
           <title>#65 SOA (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-66" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="335.1" cy="460.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="335.1" cy="460.5" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="335.1" y="464.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">66</text>
+          <circle cx="335.1" cy="460.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="335.1" y="464.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">66</text>
           <title>#66 SQLite (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-67" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="204.2" cy="520.7" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="204.2" cy="520.7" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="204.2" y="524.2" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">67</text>
+          <circle cx="204.2" cy="520.7" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="204.2" y="524.2" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">67</text>
           <title>#67 Structurizr (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-68" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="418.3" cy="461.7" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="418.3" cy="461.7" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="418.3" y="465.2" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">68</text>
+          <circle cx="418.3" cy="461.7" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="418.3" y="465.2" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">68</text>
           <title>#68 TOGAF (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-69" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="428.9" cy="475.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="428.9" cy="475.3" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="428.9" y="478.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">69</text>
+          <circle cx="428.9" cy="475.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="428.9" y="478.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">69</text>
           <title>#69 UML Modeling (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-70" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="552.5" cy="602.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="552.5" cy="602.3" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="552.5" y="605.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">70</text>
+          <circle cx="552.5" cy="602.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="552.5" y="605.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">70</text>
           <title>#70 V-Model (ASSESS)</title>
         </g>
         <g class="radar-blip" id="blip-71" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="320.9" cy="440.3" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="320.9" cy="440.3" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="320.9" y="443.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">71</text>
+          <circle cx="320.9" cy="440.3" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="320.9" y="443.8" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">71</text>
           <title>#71 Visual Studio Code (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-72" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="355.1" cy="433.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="355.1" cy="433.9" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="355.1" y="437.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">72</text>
+          <circle cx="355.1" cy="433.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="355.1" y="437.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">72</text>
           <title>#72 VS code (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-73" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="622.7" cy="622.7" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="622.7" cy="622.7" r="10" fill="#c62828" stroke="#ffffff" stroke-width="1.5" />
-          <text x="622.7" y="626.2" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">73</text>
+          <circle cx="622.7" cy="622.7" r="10" stroke-width="1.5" style="fill: var(--nt-p-rose-ink); stroke: var(--nt-surface)" />
+          <text x="622.7" y="626.2" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">73</text>
           <title>#73 Waterfall (HOLD)</title>
         </g>
         <g class="radar-blip" id="blip-74" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="427.6" cy="492.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="427.6" cy="492.9" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="427.6" y="496.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">74</text>
+          <circle cx="427.6" cy="492.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="427.6" y="496.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">74</text>
           <title>#74 YAGNI (You Aren’t Gonna Need It) (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-75" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="381.8" cy="352.5" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="381.8" cy="352.5" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="381.8" y="356.0" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">75</text>
+          <circle cx="381.8" cy="352.5" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="381.8" y="356.0" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">75</text>
           <title>#75 YAML (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-76" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="486.9" cy="382.1" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="486.9" cy="382.1" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="1.5" />
-          <text x="486.9" y="385.6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">76</text>
+          <circle cx="486.9" cy="382.1" r="10" stroke-width="1.5" style="fill: var(--nt-p-mint-ink); stroke: var(--nt-surface)" />
+          <text x="486.9" y="385.6" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">76</text>
           <title>#76 Yocto Project (ADOPT)</title>
         </g>
         <g class="radar-blip" id="blip-77" filter="url(#blip-shadow)" style="touch-action: manipulation; cursor: pointer;">
           <circle cx="474.1" cy="592.9" r="24" fill="transparent" pointer-events="all" class="touch-target" />
-          <circle cx="474.1" cy="592.9" r="10" fill="#e65100" stroke="#ffffff" stroke-width="1.5" />
-          <text x="474.1" y="596.4" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">77</text>
+          <circle cx="474.1" cy="592.9" r="10" stroke-width="1.5" style="fill: var(--nt-p-peach-ink); stroke: var(--nt-surface)" />
+          <text x="474.1" y="596.4" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--nt-surface)">77</text>
           <title>#77 Zachman Framework (ASSESS)</title>
         </g>
       </svg>
@@ -618,10 +618,10 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   }
 
   const ringStyles = {
-    'adopt': { color: '#2e7d32', bg: '#e8f5e9', border: '#a5d6a7', label: 'Adopt', darkColor: '#81c784', darkBg: 'rgba(76, 175, 80, 0.22)', darkBorder: '#388e3c' },
-    'trial': { color: '#1565c0', bg: '#e3f2fd', border: '#90caf9', label: 'Trial', darkColor: '#64b5f6', darkBg: 'rgba(33, 150, 243, 0.22)', darkBorder: '#1976d2' },
-    'assess': { color: '#e65100', bg: '#fff3e0', border: '#ffe082', label: 'Assess', darkColor: '#ffb74d', darkBg: 'rgba(255, 152, 0, 0.22)', darkBorder: '#f57c00' },
-    'hold': { color: '#c62828', bg: '#ffebee', border: '#ef9a9a', label: 'Hold', darkColor: '#e57373', darkBg: 'rgba(244, 67, 54, 0.22)', darkBorder: '#d32f2f' }
+    'adopt': { color: 'var(--nt-p-mint-ink)', bg: 'var(--nt-p-mint-bg)', border: 'var(--nt-p-mint)', label: 'Adopt' },
+    'trial': { color: 'var(--nt-p-sky-ink)', bg: 'var(--nt-p-sky-bg)', border: 'var(--nt-p-sky)', label: 'Trial' },
+    'assess': { color: 'var(--nt-p-peach-ink)', bg: 'var(--nt-p-peach-bg)', border: 'var(--nt-p-peach)', label: 'Assess' },
+    'hold': { color: 'var(--nt-p-rose-ink)', bg: 'var(--nt-p-rose-bg)', border: 'var(--nt-p-rose)', label: 'Hold' }
   };
 
   let activeRing = 'all';
@@ -676,18 +676,16 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
     const modalTags = document.getElementById('modal-tags');
     const modalBodyText = document.getElementById('modal-body-text');
     const modalLinkContainer = document.getElementById('modal-link-container');
-
-    const dark = isDarkMode();
-    const style = ringStyles[blip.ring] || { color: '#333', bg: '#eee', border: '#cbd5e1', label: blip.ring, darkColor: '#cbd5e1', darkBg: '#334155', darkBorder: '#475569' };
+    const style = ringStyles[blip.ring];
 
     modalId.textContent = blip.id;
     modalId.style.background = style.color;
     modalTitle.textContent = blip.title;
     
     modalRingBadge.textContent = style.label;
-    modalRingBadge.style.color = dark ? (style.darkColor || style.color) : style.color;
-    modalRingBadge.style.background = dark ? (style.darkBg || style.bg) : style.bg;
-    modalRingBadge.style.border = '1px solid ' + (dark ? (style.darkBorder || style.border) : style.border);
+    modalRingBadge.style.color = style.color;
+    modalRingBadge.style.background = style.bg;
+    modalRingBadge.style.border = '1px solid ' + style.border;
 
     modalQuadrant.textContent = 'Quadrant: ' + blip.quadrant_name;
 
@@ -772,15 +770,14 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
         });
         btn.classList.add('active-ring-btn');
         const st = ringStyles[activeRing];
-        const dark = isDarkMode();
         if (st) {
-          btn.style.background = dark ? st.darkBg : st.bg;
-          btn.style.color = dark ? st.darkColor : st.color;
-          btn.style.borderColor = dark ? st.darkBorder : st.border;
+          btn.style.background = st.bg;
+          btn.style.color = st.color;
+          btn.style.borderColor = st.border;
         } else {
-          btn.style.background = dark ? '#14B8A6' : '#003C64';
-          btn.style.color = '#ffffff';
-          btn.style.borderColor = dark ? '#14B8A6' : '#003C64';
+          btn.style.background = 'var(--nt-accent)';
+          btn.style.color = 'var(--nt-on-accent)';
+          btn.style.borderColor = 'var(--nt-accent)';
         }
         applyFilters();
       };
@@ -875,11 +872,9 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
         const item = document.createElement('div');
         item.id = 'radar-item-' + b.id;
         item.className = 'radar-blip-item-card';
-        
-        const dark = isDarkMode();
-        const style = ringStyles[b.ring] || { color: '#333', bg: '#eee', darkColor: '#cbd5e1', darkBg: '#334155' };
-        const ringBg = dark ? (style.darkBg || style.bg) : style.bg;
-        const ringColor = dark ? (style.darkColor || style.color) : style.color;
+        const style = ringStyles[b.ring];
+        const ringBg = style.bg;
+        const ringColor = style.color;
         item.innerHTML = '<div class="blip-item-left">' +
           '<span class="blip-item-num" style="background: ' + style.color + ';">' + b.id + '</span>' +
           '<span class="blip-item-title">' + escapeHtml(b.title) + '</span>' +
@@ -914,19 +909,18 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
         if (m.attributeName === 'data-md-color-scheme') {
           renderCardsGrid();
           const ringBtns = document.querySelectorAll('.ring-filter-btn');
-          const dark = isDarkMode();
           ringBtns.forEach(b => {
             if (b.classList.contains('active-ring-btn')) {
               const r = b.getAttribute('data-ring');
               const st = ringStyles[r];
               if (st) {
-                b.style.background = dark ? (st.darkBg || st.bg) : st.bg;
-                b.style.color = dark ? (st.darkColor || st.color) : st.color;
-                b.style.borderColor = dark ? (st.darkBorder || st.border) : st.border;
+                b.style.background = st.bg;
+                b.style.color = st.color;
+                b.style.borderColor = st.border;
               } else {
-                b.style.background = dark ? '#14B8A6' : '#003C64';
-                b.style.color = '#ffffff';
-                b.style.borderColor = dark ? '#14B8A6' : '#003C64';
+                b.style.background = 'var(--nt-accent)';
+                b.style.color = 'var(--nt-on-accent)';
+                b.style.borderColor = 'var(--nt-accent)';
               }
             } else {
               b.style.background = '';
@@ -974,18 +968,18 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   font-size: 0.85rem;
   font-weight: 700;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #475569;
+  border: 1px solid var(--nt-border-strong);
+  background: var(--nt-subtle);
+  color: var(--nt-muted);
   cursor: pointer;
   min-height: 44px;
   touch-action: manipulation;
 }
 
 .mobile-tab-btn.active-tab {
-  background: #003C64;
-  color: #ffffff;
-  border-color: #003C64;
+  background: var(--nt-accent);
+  color: var(--nt-on-accent);
+  border-color: var(--nt-accent);
 }
 
 .radar-toolbar {
@@ -996,8 +990,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   justify-content: space-between;
   margin-bottom: 1rem;
   padding: 12px 16px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--nt-subtle);
+  border: 1px solid var(--nt-border);
   border-radius: 10px;
 }
 
@@ -1009,7 +1003,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 .radar-search-box input {
   width: 100%;
   padding: 9px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--nt-border-strong);
   border-radius: 6px;
   font-size: 0.9rem;
   outline: none;
@@ -1026,16 +1020,16 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 .radar-label {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--nt-muted);
   text-transform: uppercase;
 }
 
 .radar-quad-filter select {
   padding: 8px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--nt-border-strong);
   border-radius: 6px;
   font-size: 0.85rem;
-  background: #fff;
+  background: var(--nt-surface);
   cursor: pointer;
   min-height: 42px;
 }
@@ -1056,9 +1050,9 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 .ring-filter-btn {
   padding: 6px 12px;
   border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #334155;
+  border: 1px solid var(--nt-border-strong);
+  background: var(--nt-subtle);
+  color: var(--nt-text);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -1074,12 +1068,9 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   width: 100%;
   margin-top: 6px;
   padding-top: 8px;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed var(--nt-border);
 }
 
-[data-md-color-scheme="slate"] .radar-tag-filter {
-  border-top-color: #334155;
-}
 
 .tag-btn-group {
   display: flex;
@@ -1092,9 +1083,9 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   font-size: 0.78rem;
   font-weight: 600;
   border-radius: 12px;
-  border: 1px solid #cbd5e1;
-  background: #f1f5f9;
-  color: #475569;
+  border: 1px solid var(--nt-border-strong);
+  background: var(--nt-subtle);
+  color: var(--nt-muted);
   cursor: pointer;
   transition: all 0.15s ease;
   touch-action: manipulation;
@@ -1102,32 +1093,18 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 }
 
 .tag-filter-chip:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: var(--nt-inset);
+  color: var(--nt-text);
 }
 
 .tag-filter-chip.active-tag-chip {
-  background: #003C64;
-  color: #ffffff;
-  border-color: #003C64;
+  background: var(--nt-accent);
+  color: var(--nt-on-accent);
+  border-color: var(--nt-accent);
 }
 
-[data-md-color-scheme="slate"] .tag-filter-chip {
-  background: #1e293b;
-  border-color: #475569;
-  color: #94a3b8;
-}
 
-[data-md-color-scheme="slate"] .tag-filter-chip:hover {
-  background: #334155;
-  color: #f8fafc;
-}
 
-[data-md-color-scheme="slate"] .tag-filter-chip.active-tag-chip {
-  background: #14B8A6;
-  color: #0f172a;
-  border-color: #14B8A6;
-}
 
 .radar-canvas-card {
   position: relative;
@@ -1136,8 +1113,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   margin: 0 auto;
   text-align: center;
   border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--nt-surface);
+  border: 1px solid var(--nt-border);
   box-shadow: 0 4px 16px rgba(0,0,0,0.06);
   padding: 10px;
   box-sizing: border-box;
@@ -1162,7 +1139,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 
 .radar-hint-note {
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--nt-muted);
   margin-top: 8px;
 }
 
@@ -1173,7 +1150,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 
 .radar-blip:hover circle:not(.touch-target) {
   stroke-width: 2.5;
-  stroke: #ffeb3b;
+  stroke: var(--nt-accent-2);
 }
 
 /* Modal Popup */
@@ -1194,7 +1171,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 }
 
 .radar-modal-container {
-  background: #ffffff;
+  background: var(--nt-surface);
   width: 100%;
   max-width: 600px;
   max-height: 85vh;
@@ -1211,8 +1188,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   justify-content: space-between;
   align-items: flex-start;
   padding: 18px 22px;
-  border-bottom: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-bottom: 1px solid var(--nt-border);
+  background: var(--nt-subtle);
 }
 
 .modal-id-badge {
@@ -1222,8 +1199,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #003C64;
-  color: #ffffff;
+  background: var(--nt-accent);
+  color: var(--nt-on-accent);
   font-weight: 800;
   font-size: 0.85rem;
 }
@@ -1232,7 +1209,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   margin: 0;
   font-size: 1.35rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--nt-text);
 }
 
 .modal-meta-row {
@@ -1254,7 +1231,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 
 .modal-quadrant-text {
   font-size: 0.8rem;
-  color: #475569;
+  color: var(--nt-muted);
   font-weight: 600;
 }
 
@@ -1262,7 +1239,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   background: transparent;
   border: none;
   font-size: 1.8rem;
-  color: #64748b;
+  color: var(--nt-muted);
   cursor: pointer;
   min-width: 44px;
   min-height: 44px;
@@ -1288,8 +1265,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 }
 
 .modal-tag-chip {
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--nt-subtle);
+  color: var(--nt-muted);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 8px;
@@ -1300,7 +1277,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 .modal-body-content {
   font-size: 0.95rem;
   line-height: 1.65;
-  color: #334155;
+  color: var(--nt-text);
 }
 
 .modal-body-content p {
@@ -1309,8 +1286,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 
 .radar-modal-footer {
   padding: 14px 22px;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border-top: 1px solid var(--nt-border);
+  background: var(--nt-subtle);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1321,7 +1298,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #003C64;
+  color: var(--nt-accent);
   font-weight: 700;
   font-size: 0.85rem;
   text-decoration: none;
@@ -1329,12 +1306,12 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 
 .modal-dismiss-btn {
   padding: 8px 18px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--nt-border-strong);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--nt-surface);
   font-size: 0.85rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--nt-text);
   cursor: pointer;
   min-height: 38px;
   touch-action: manipulation;
@@ -1349,7 +1326,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   font-size: 1.3rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  color: #003C64;
+  color: var(--nt-accent);
 }
 
 .radar-cards-grid {
@@ -1359,8 +1336,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 }
 
 .radar-quad-col {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--nt-subtle);
+  border: 1px solid var(--nt-border);
   border-radius: 10px;
   padding: 14px;
   display: flex;
@@ -1371,8 +1348,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   margin: 0 0 10px 0;
   font-size: 1rem;
   font-weight: 700;
-  color: #003C64;
-  border-bottom: 2px solid #cbd5e1;
+  color: var(--nt-accent);
+  border-bottom: 2px solid var(--nt-border-strong);
   padding-bottom: 6px;
 }
 
@@ -1390,8 +1367,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--nt-surface);
+  border: 1px solid var(--nt-border);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1401,8 +1378,8 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 }
 
 .radar-blip-item-card.blip-hovered {
-  border-color: #003C64;
-  background: #f1f5f9;
+  border-color: var(--nt-accent);
+  background: var(--nt-subtle);
 }
 
 .blip-item-left {
@@ -1418,7 +1395,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  color: #fff;
+  color: var(--nt-surface);
   font-size: 0.75rem;
   font-weight: bold;
 }
@@ -1426,7 +1403,7 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 .blip-item-title {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--nt-text);
 }
 
 .blip-item-ring {
@@ -1504,150 +1481,23 @@ Welcome to our **Interactive Technology Radar**. This responsive living map visu
 
 /* --- Dark Mode (Slate Palette) Adaptive Styling --- */
 .radar-svg-bg {
-  fill: #ffffff;
+  fill: var(--nt-surface);
   transition: fill 0.3s ease;
 }
 .radar-grid-line {
-  stroke: #b0bec5;
+  stroke: var(--nt-border-strong);
   transition: stroke 0.3s ease;
 }
 .radar-quad-title {
-  fill: #003C64;
+  fill: var(--nt-text);
   transition: fill 0.3s ease;
 }
-.radar-ring-label.ring-adopt { fill: #2e7d32; }
-.radar-ring-label.ring-trial { fill: #1565c0; }
-.radar-ring-label.ring-assess { fill: #e65100; }
-.radar-ring-label.ring-hold { fill: #c62828; }
+.radar-ring-label.ring-adopt { fill: var(--nt-p-mint-ink); }
+.radar-ring-label.ring-trial { fill: var(--nt-p-sky-ink); }
+.radar-ring-label.ring-assess { fill: var(--nt-p-peach-ink); }
+.radar-ring-label.ring-hold { fill: var(--nt-p-rose-ink); }
 
-[data-md-color-scheme="slate"] .radar-svg-bg {
-  fill: #1e293b;
-}
-[data-md-color-scheme="slate"] .radar-grid-line {
-  stroke: #475569;
-}
-[data-md-color-scheme="slate"] .radar-quad-title {
-  fill: #94a3b8;
-}
-[data-md-color-scheme="slate"] .radar-ring-label.ring-adopt { fill: #81c784; }
-[data-md-color-scheme="slate"] .radar-ring-label.ring-trial { fill: #64b5f6; }
-[data-md-color-scheme="slate"] .radar-ring-label.ring-assess { fill: #ffb74d; }
-[data-md-color-scheme="slate"] .radar-ring-label.ring-hold { fill: #e57373; }
 
-[data-md-color-scheme="slate"] .radar-canvas-card {
-  background: #1e293b;
-  border-color: #334155;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
-}
-[data-md-color-scheme="slate"] .radar-hint-note {
-  color: #94a3b8;
-}
-[data-md-color-scheme="slate"] .radar-toolbar {
-  background: #1e293b;
-  border-color: #334155;
-}
-[data-md-color-scheme="slate"] .radar-label {
-  color: #94a3b8;
-}
-[data-md-color-scheme="slate"] .radar-search-box input {
-  background: #0f172a;
-  color: #f1f5f9;
-  border-color: #334155;
-}
-[data-md-color-scheme="slate"] .radar-search-box input::placeholder {
-  color: #64748b;
-}
-[data-md-color-scheme="slate"] .radar-quad-filter select {
-  background: #0f172a;
-  color: #f1f5f9;
-  border-color: #334155;
-}
-[data-md-color-scheme="slate"] .ring-filter-btn {
-  background: #0f172a;
-  color: #cbd5e1;
-  border-color: #334155;
-}
-[data-md-color-scheme="slate"] .ring-filter-btn:hover {
-  background: #1e293b;
-  border-color: #475569;
-}
-[data-md-color-scheme="slate"] .radar-list-title {
-  color: #e2e8f0;
-}
-[data-md-color-scheme="slate"] .radar-quad-col {
-  background: #1e293b;
-  border-color: #334155;
-}
-[data-md-color-scheme="slate"] .radar-quad-col-title {
-  color: #94a3b8;
-  border-bottom-color: #334155;
-}
-[data-md-color-scheme="slate"] .radar-blip-item-card {
-  background: #0f172a;
-  border-color: #334155;
-}
-[data-md-color-scheme="slate"] .radar-blip-item-card.blip-hovered {
-  border-color: #14B8A6;
-  background: #14202e;
-}
-[data-md-color-scheme="slate"] .blip-item-title {
-  color: #e2e8f0;
-}
-[data-md-color-scheme="slate"] .mobile-tab-btn {
-  background: #0f172a;
-  color: #94a3b8;
-  border-color: #334155;
-}
-[data-md-color-scheme="slate"] .mobile-tab-btn.active-tab {
-  background: #14B8A6;
-  color: #ffffff;
-  border-color: #14B8A6;
-}
 
 /* Modal Slate Dark Theme */
-[data-md-color-scheme="slate"] .radar-modal-container {
-  background: #1e293b;
-  color: #f1f5f9;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-}
-[data-md-color-scheme="slate"] .radar-modal-header {
-  background: #0f172a;
-  border-bottom-color: #334155;
-}
-[data-md-color-scheme="slate"] .modal-title-text {
-  color: #f8fafc;
-}
-[data-md-color-scheme="slate"] .modal-quadrant-text {
-  color: #94a3b8;
-}
-[data-md-color-scheme="slate"] .modal-close-button {
-  color: #94a3b8;
-}
-[data-md-color-scheme="slate"] .modal-close-button:hover {
-  background: #334155;
-  color: #ffffff;
-}
-[data-md-color-scheme="slate"] .modal-tag-chip {
-  background: #334155;
-  color: #cbd5e1;
-}
-[data-md-color-scheme="slate"] .modal-body-content {
-  color: #cbd5e1;
-}
-[data-md-color-scheme="slate"] .radar-modal-footer {
-  background: #0f172a;
-  border-top-color: #334155;
-}
-[data-md-color-scheme="slate"] .modal-guideline-link {
-  color: #14B8A6;
-}
-[data-md-color-scheme="slate"] .modal-dismiss-btn {
-  background: #334155;
-  color: #e2e8f0;
-  border-color: #475569;
-}
-[data-md-color-scheme="slate"] .modal-dismiss-btn:hover {
-  background: #475569;
-  color: #ffffff;
-}
 </style>

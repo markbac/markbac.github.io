@@ -1,5 +1,6 @@
 ---
 title: Glossary
+book_title: Glossary
 author: Mark Bacon
 ---
 

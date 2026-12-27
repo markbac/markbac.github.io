@@ -1,5 +1,6 @@
 ---
 title: Tech Radar
+book_title: Tech Radar
 author: Mark Bacon
 ---
 
