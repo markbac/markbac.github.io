@@ -24,6 +24,8 @@ The 23 principles are organised into four architectural categories:
 
 [[CAPTION:Table]] Categorisation of the 23 fundamental software architecture principles.
 
+The groups build on each other.
+
 ```mermaid
 flowchart TD
     subgraph Reliability["Pragmatic Engineering & Reliability"]
