@@ -2,15 +2,6 @@
 title: Metrics and feedback
 ---
 
----
-
-title: Metrics & Feedback Loop
-status: draft
-version: 0.1
-owner: Engineering
-last_updated: 2026-01-05
-------------------------
-
 # Metrics and feedback
 
 This guide defines how we use metrics and feedback to understand how delivery is really working and how we improve it over time.

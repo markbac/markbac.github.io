@@ -2,15 +2,6 @@
 title: Architecture and design documentation
 ---
 
----
-
-title: Architecture & Design Documentation
-status: draft
-version: 0.1
-owner: Engineering
-last_updated: 2026-01-05
-------------------------
-
 # Architecture and design documentation
 
 This guide defines how we document architecture and design decisions so systems remain understandable, evolvable, and safe to change over time.
