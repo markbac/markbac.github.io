@@ -4,224 +4,185 @@ title: API design and error handling
 
 # API design and error handling
 
-This guideline defines the engineering standards for designing robust, discoverable Application Programming Interfaces (APIs) and implementing systematic error management across cloud microservices, IoT edge gateways, and client applications.
+An API is a promise. Once other people's programs depend on it, you can't change it without breaking them. So a little care at the start is worth a lot.
 
-## Purpose and Scope
+This page is about web APIs that use HTTP and JSON. The aim is that somebody who has used one of your APIs can guess how the next one works.
 
-Distributed systems communicate through interconnected network interfaces. Inconsistent endpoint design, ambiguous status codes, and unstandardised error responses hinder cross-team integration and complicate production troubleshooting.
+## The short version
 
-This standard applies to:
-- Public and partner-facing RESTful HTTP APIs.
-- Internal microservice APIs deployed within cloud and on-premises environments.
-- Edge-to-cloud device integration APIs and API gateways.
+- Addresses name things. Methods say what to do with them.
+- Use the ordinary status codes, and never report a failure as `200`.
+- All errors have the same shape.
+- Every list has pages, and every call has a time limit.
+- Add things freely. Never remove or change them without a new version.
 
-## 1. RESTful Resource Design Standards
+## Addresses
 
-All HTTP APIs MUST adhere to standard REST architectural constraints:
+| Rule | Do | Don't |
+| --- | --- | --- |
+| Name things, not actions | `/devices/42` | `/getDevice?id=42` |
+| Use plurals | `/devices` | `/device` |
+| Small letters and hyphens | `/sensor-readings` | `/sensorReadings` |
+| Put things inside what they belong to | `/devices/42/readings` | `/readings-for-device/42` |
+| Filter and sort after the question mark | `/devices?status=active` | `/devices/active` |
 
-### 1.1 URI Structure and Naming Conventions
+[[CAPTION:Table]] Naming addresses.
 
-URIs represent resources, not actions. HTTP verbs define the operations performed upon those resources:
+Don't go deeper than two levels. `/sites/3/devices/42/readings/7` is hard to use, and if the device moves to another site, the address is wrong.
 
-| Rule | Requirement | Compliant Example | Non-Compliant Example |
-| :--- | :--- | :--- | :--- |
-| **Resource Nouns** | Use plural nouns for collections and entities; avoid action verbs. | `/devices`, `/devices/{id}` | `/getDevice`, `/createDevice` |
-| **Kebab-Case** | Use lowercase characters and hyphens for multi-word paths. | `/sensor-readings` | `/sensor_readings`, `/sensorReadings` |
-| **Hierarchical Subresources** | Nest subordinate resources to denote ownership or containment. | `/devices/{id}/telemetry` | `/getTelemetryForDevice?id=12` |
-| **Query Parameters** | Use query parameters exclusively for filtering, sorting, and pagination. | `/devices?status=active&page=2` | `/devices/active/page2` |
+Never put a password, a token or personal details in an address. Addresses end up in logs.
 
-[[CAPTION:Table]] REST URI structure and naming conventions.
+## Methods
 
-### 1.2 HTTP Method Semantics
+| Method | Use it to | Safe to repeat? | If it works |
+| --- | --- | --- | --- |
+| `GET` | Read | Yes. It must never change anything | `200` |
+| `POST` | Create something, or start some work | **No** | `201` or `202` |
+| `PUT` | Replace the whole thing | Yes | `200` or `204` |
+| `PATCH` | Change part of it | Not always | `200` or `204` |
+| `DELETE` | Remove it | Yes | `204` |
 
-APIs MUST adhere strictly to the idempotency and safety guarantees defined in RFC 9110:
+[[CAPTION:Table]] What each method means.
 
-| Method | Safety | Idempotency | Typical Operational Usage | Expected Success Status |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | Safe | Idempotent | Retrieve a resource or collection representation. | `200 OK` |
-| `POST` | Unsafe | Non-idempotent | Create a new subordinate resource or execute an operation. | `201 Created` or `202 Accepted` |
-| `PUT` | Unsafe | Idempotent | Replace the target resource in its entirety with the payload. | `200 OK` or `204 No Content` |
-| `PATCH` | Unsafe | Non-idempotent | Apply partial modifications to the target resource. | `200 OK` or `204 No Content` |
-| `DELETE` | Unsafe | Idempotent | Remove the target resource. | `200 OK` or `204 No Content` |
+"Safe to repeat" matters more than it seems. If the connection drops, the caller doesn't know whether the request arrived. With `PUT` they can send it again. With `POST` they might order two of something.
 
-[[CAPTION:Table]] HTTP method safety, idempotency, and operational semantics.
+If a `POST` mustn't happen twice, let the caller send a unique key with it. If you see the same key again, give the same answer, and don't do the work again.
 
-## 2. Comprehensive HTTP Status Code Reference
+## Status codes
 
-HTTP status codes are standardised three-digit integers informing clients of the outcome of their request. APIs MUST NOT return generic `200 OK` responses containing application-level error codes inside the response body.
+The first digit is the most important: 2 is success, 4 means that the caller did something wrong, and 5 means that you did.
 
-### 2.1 1xx Informational Codes
+| Code | Meaning | Use it when |
+| --- | --- | --- |
+| `200` | OK | It worked, and here's the answer |
+| `201` | Created | You made something. Say where it is in the `Location` header |
+| `202` | Accepted | You'll do it later. Say where to look for the result |
+| `204` | No Content | It worked, and there's nothing to say |
+| `206` | Partial Content | Here's the part of the file that you asked for |
+| `304` | Not Modified | What you already have is still right |
+| `308` | Permanent Redirect | It has moved for good |
+| `400` | Bad Request | The request can't be understood |
+| `401` | Unauthorized | You don't know who's asking |
+| `403` | Forbidden | You know who's asking, and they may not |
+| `404` | Not Found | It isn't here |
+| `409` | Conflict | It clashes with how things are now. For example, somebody else changed it first |
+| `413` | Content Too Large | The request is too big |
+| `422` | Unprocessable Content | It's readable, but a value is wrong |
+| `429` | Too Many Requests | They should slow down. Say for how long in `Retry-After` |
+| `500` | Internal Server Error | Something broke, and it's your fault |
+| `502`, `504` | Bad Gateway, Gateway Timeout | A service behind you gave a bad answer, or none |
+| `503` | Service Unavailable | You're too busy or being repaired. Say when to try again |
 
-- **`100 Continue`**: Indicates the server has received request headers and the client should proceed to send the request body (useful for large file or firmware uploads).
-- **`101 Switching Protocols`**: The server agrees to switch protocols requested by the client Upgrade header (for example, upgrading from HTTP/1.1 to WebSocket).
+[[CAPTION:Table]] The codes that most APIs need.
 
-### 2.2 2xx Success Codes
+- **Never send `200` with an error inside.** Every tool that watches your service will think that all is well.
+- **Sometimes `404` is better than `403`.** If a stranger mustn't know that something exists, say that you can't find it.
 
-| Code | Name | Semantic Definition and Usage |
-| :--- | :--- | :--- |
-| **`200`** | OK | Standard response for successful `GET`, `PUT`, or `PATCH` operations. Response body contains the resource representation. |
-| **`201`** | Created | The request succeeded and a new resource was created. The response MUST include a `Location` header containing the URI of the newly created resource. |
-| **`202`** | Accepted | The request has been accepted for asynchronous processing (for example, batch firmware provisioning). Processing is incomplete. |
-| **`204`** | No Content | The server fulfilled the request successfully and there is no additional content to send in the response body (typical for `DELETE`). |
-| **`206`** | Partial Content | The server is delivering only part of the resource due to a `Range` header sent by the client (essential for resumable firmware updates). |
+## Errors
 
-[[CAPTION:Table]] 2xx Success status codes.
-
-### 2.3 3xx Redirection Codes
-
-| Code | Name | Semantic Definition and Usage |
-| :--- | :--- | :--- |
-| **`301`** | Moved Permanently | The target resource has been assigned a new permanent URI. Clients MUST update bookmarks and caches to the URI in the `Location` header. |
-| **`304`** | Not Modified | Indicates that the resource has not been modified since the version specified in request headers (`If-None-Match` or `If-Modified-Since`). Saves network bandwidth. |
-| **`307`** | Temporary Redirect | The request should be repeated with another URI, but future requests should continue to use the original URI. The request method MUST NOT be changed. |
-| **`308`** | Permanent Redirect | The target resource is now permanently located at another URI. Unlike 301, the request method MUST NOT change upon redirection. |
-
-[[CAPTION:Table]] 3xx Redirection status codes.
-
-### 2.4 4xx Client Error Codes
-
-Client error codes indicate that the client appears to have erred (for example, malformed syntax, unauthenticated request, or invalid parameter).
-
-| Code | Name | Semantic Definition and Usage |
-| :--- | :--- | :--- |
-| **`400`** | Bad Request | The server cannot process the request due to malformed request syntax, invalid query parameters, or deceptive routing. |
-| **`401`** | Unauthorized | Authentication is required and has failed or has not yet been provided. The response MUST include a `WWW-Authenticate` header. |
-| **`403`** | Forbidden | The server understood the request, but the authenticated identity lacks necessary permissions or scope to access the resource. |
-| **`404`** | Not Found | The server cannot find the requested resource at the specified URI. |
-| **`405`** | Method Not Allowed | The HTTP method used is not supported for the target resource (for example, `POST` on a read-only endpoint). Response MUST include `Allow` header. |
-| **`408`** | Request Timeout | The server timed out waiting for the client to complete transmission of the request. |
-| **`409`** | Conflict | The request could not be completed due to a conflict with the current state of the target resource (for example, optimistic locking collision). |
-| **`410`** | Gone | The target resource is no longer available at the origin server and no forwarding address is known. Permanently removed. |
-| **`413`** | Payload Too Large | The request payload exceeds the size ceiling accepted by the server or API gateway. |
-| **`415`** | Unsupported Media Type | The format of the request payload (`Content-Type`) is not supported by the endpoint (for example, receiving XML on a JSON-only endpoint). |
-| **`422`** | Unprocessable Content | The request syntax is well-formed, but semantic validation errors exist (for example, an invalid email address format or out-of-range sensor calibration). |
-| **`429`** | Too Many Requests | The client has sent too many requests in a given time window. The response SHOULD include a `Retry-After` header indicating seconds to wait. |
-
-[[CAPTION:Table]] 4xx Client Error status codes.
-
-### 2.5 5xx Server Error Codes
-
-Server error codes indicate that the server encountered an unexpected condition that prevented it from fulfilling the valid request:
-
-| Code | Name | Semantic Definition and Usage |
-| :--- | :--- | :--- |
-| **`500`** | Internal Server Error | An unhandled exception or critical runtime failure occurred within the application code. |
-| **`501`** | Not Implemented | The server does not support the functionality required to fulfill the request. |
-| **`502`** | Bad Gateway | The server, while acting as a gateway or proxy, received an invalid response from an inbound upstream server. |
-| **`503`** | Service Unavailable | The server is currently unable to handle the request due to temporary overload or scheduled maintenance. Response SHOULD include `Retry-After`. |
-| **`504`** | Gateway Timeout | The server, while acting as a gateway or proxy, did not receive a timely response from the upstream back-end service. |
-
-[[CAPTION:Table]] 5xx Server Error status codes.
-
-## 3. Standardised Error Representation: RFC 9457 Problem Details
-
-All error responses (4xx and 5xx) returned by HTTP APIs MUST use the RFC 9457 standard (`application/problem+json`). Custom, ad-hoc JSON error structures are prohibited.
-
-### 3.1 Problem Details Schema
-
-An RFC 9457 error document consists of standard top-level fields:
-- `type` (string): A URI reference identifying the specific error type. Defaults to `about:blank` if no specialised document exists.
-- `title` (string): A short, human-readable summary of the problem type. MUST NOT change between occurrences of the error.
-- `status` (integer): The HTTP status code generated by the origin server for this occurrence.
-- `detail` (string): A human-readable explanation specific to this occurrence of the problem.
-- `instance` (string): A URI reference that identifies the specific occurrence of the problem (for example, an audit log identifier or tracing correlation ID).
-
-### 3.2 RFC 9457 Payload Example
+Use one shape for every error. There's a standard for it, [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), so you don't have to invent one. Send it as `application/problem+json`:
 
 ```json
 {
-  "type": "https://api.example.com/errors/validation-error",
-  "title": "Unprocessable Content",
+  "type": "https://api.example.com/problems/invalid-settings",
+  "title": "Some settings aren't valid",
   "status": 422,
-  "detail": "Device configuration parameters failed schema verification.",
-  "instance": "/errors/txn-9843-f8a1",
-  "timestamp": "2026-09-20T12:00:00Z",
-  "invalidParams": [
+  "detail": "The device wasn't changed. Correct these settings and send them again.",
+  "instance": "/problems/9843-f8a1",
+  "errors": [
     {
-      "name": "sample_interval_sec",
-      "reason": "Value must be between 10 and 3600 seconds.",
-      "rejectedValue": 5
-    },
-    {
-      "name": "reporting_mode",
-      "reason": "Must be one of ['periodic', 'on_change', 'alarm'].",
-      "rejectedValue": "continuous"
+      "pointer": "#/sampleInterval",
+      "detail": "It must be between 10 and 3600 seconds."
     }
   ]
 }
 ```
-[[CAPTION:Figure]] RFC 9457 compliant error payload with validation extensions.
 
-## 4. Resilience and Distributed Error Management
+| Field | What it's for |
+| --- | --- |
+| `type` | An address that names the kind of problem. Programs look at this. Ideally there's a page there that explains it |
+| `title` | The kind of problem, in a few words. Always the same for the same `type` |
+| `status` | The status code again |
+| `detail` | What happened this time, and what to do about it |
+| `instance` | This one occurrence. Use it to find the entry in your logs |
 
-When microservices and edge gateways communicate across unreliable networks, error management must encompass automated retry and isolation patterns.
+[[CAPTION:Table]] The standard fields. You can add your own, such as `errors` above.
+
+Report all the wrong values at once, not one at a time. And don't show how your system works inside: no database messages, file names or stack traces. Write those in your log, with the same number.
+
+## Lists
+
+A list that's short today will be long one day, so give it pages from the start.
+
+- **Pages by number** (`?page=3`) are simple. But if something is added while somebody is reading, they'll see an item twice or miss one.
+- **Pages by position** (`?after=abc123&limit=50`) don't have that problem, and they're faster on big lists. This is usually the better choice.
+
+Set a greatest page size, and tell callers how to get the next page.
+
+## Changing it
+
+You can safely add a new address, a new optional setting or a new field in an answer. Tell callers to ignore fields that they don't know.
+
+These changes break people: removing or renaming something, changing its type or its unit, and making something required.
+
+If you have to break something, make a new version. A number in the address (`/v2/devices`) is the easiest to see and to test. Run both for a while, tell people when the old one stops, and check who still uses it before you turn it off.
+
+## When the network fails
+
+It will. Callers need a plan.
 
 ```mermaid
-flowchart TD
-    A[Client Request] --> B[API Gateway / Service Client]
-    B --> C{Circuit Breaker State}
-    C -- OPEN --> D[Immediate Fail Fast: 503 / Cached Fallback]
-    C -- CLOSED / HALF-OPEN --> E[Send Request to Upstream Service]
-    E --> F{Response Received?}
-    F -- 2xx OK --> G[Return Success to Client]
-    F -- 4xx Client Error --> H[Return RFC 9457 Problem Details]
-    F -- 5xx / Network Timeout --> I{Retry Limit Reached?}
-    I -- No --> J[Exponential Backoff with Full Jitter]
-    J --> E
-    I -- Yes --> K["Send Message to Dead Letter Queue (DLQ)"]
-    K --> L[Trip Circuit Breaker to OPEN]
-    L --> D
+flowchart LR
+    A["Send the<br/>request"] --> B{"What<br/>came back?"}
+    B -->|"2xx"| C["Done"]
+    B -->|"Most 4xx"| D["Stop. It won't work<br/>next time either"]
+    B -->|"429, 5xx<br/>or nothing"| E{"Safe to repeat,<br/>and tries left?"}
+    E -->|Yes| F["Wait, longer<br/>each time"]
+    F --> A
+    E -->|No| G["Report it"]
 ```
-[[CAPTION:Figure]] End-to-end distributed error handling and resilience flow.
 
-### 4.1 Exponential Backoff with Jitter
+[[CAPTION:Figure]] When to try again, and when not to.
 
-Client libraries MUST NOT retry immediately in a tight loop. Immediate retries create "thundering herd" problems that overwhelm recovering upstream servers.
+**Always set a time limit.** Without one, a slow service can hold up everything that depends on it.
 
-Clients MUST use exponential backoff calculated with randomized full jitter:
-
-$$\mathrm{Sleep\ Time} = \mathrm{random}(0, \min(T_{\max}, T_{\mathrm{base}} \times 2^{\mathrm{attempt}}))$$
+**Wait longer after each failure, and add some chance.** If a thousand devices all try again after exactly ten seconds, they'll knock the service over again.
 
 ```python
 import random
 import time
 
-def execute_with_retry(operation, max_attempts=5, base_delay_sec=0.5, max_delay_sec=10.0):
-    for attempt in range(max_attempts):
+
+def call_with_retries(operation, attempts=5, first_wait=0.5, longest_wait=10.0):
+    """Only use this for something that's safe to repeat."""
+    for attempt in range(attempts):
         try:
             return operation()
-        except (ConnectionError, TimeoutError) as exc:
-            if attempt == max_attempts - 1:
-                raise exc
-            # Calculate exponential backoff with full jitter
-            ceiling = min(max_delay_sec, base_delay_sec * (2 ** attempt))
-            sleep_duration = random.uniform(0.0, ceiling)
-            time.sleep(sleep_duration)
+        except (ConnectionError, TimeoutError):
+            if attempt == attempts - 1:
+                raise
+            limit = min(longest_wait, first_wait * 2**attempt)
+            time.sleep(random.uniform(0, limit))
 ```
-[[CAPTION:Figure]] Exponential backoff implementation with full jitter in Python.
 
-### 4.2 Circuit Breaker Pattern
+**Stop asking when it's clearly down.** After many failures in a row, don't call for a while. Then let one request through, and if that works, carry on as normal. This is called a circuit breaker. It gives the other service a chance to recover, and your users get a quick answer.
 
-To protect downstream services from cascading failure, distributed clients MUST implement a Circuit Breaker with three operating states:
-1. **Closed**: All requests flow normally. The circuit records failed calls. If the failure rate exceeds a threshold (for example, 50% over 10 seconds), the circuit trips to *Open*.
-2. **Open**: Requests fail immediately without attempting upstream network communication, returning HTTP `503 Service Unavailable` or a cached fallback.
-3. **Half-Open**: After a cooldown period, a single probe request is permitted through. If it succeeds, the circuit resets to *Closed*. If it fails, the circuit returns to *Open*.
+**Put aside what you can't process.** With message queues, one bad message can block all the others. After a few tries, move it to a separate queue, called a dead-letter queue, together with the reason. Make sure that somebody looks there.
 
-### 4.3 Dead-Letter Queue (DLQ) Pattern
+## Before you publish it
 
-For asynchronous event-driven architectures (MQTT, Kafka, AMQP), messages that fail processing after exhausting all configured retry policies MUST be routed to a Dead-Letter Queue (DLQ).
+1. Is it described in [OpenAPI](https://www.openapis.org/), and is the description checked against the real thing?
+2. Has somebody outside the team tried it, with only the documentation?
+3. Does every address check who's asking, and whether they may see this particular thing?
+4. Do all errors have the same shape?
+5. What happens if a request is sent twice?
+6. Does every list have pages?
 
-DLQ payloads MUST include:
-- The original unmutated message payload.
-- Error diagnostic headers (exception type, error message, stack trace summary).
-- Ingestion timestamp and total retry attempt count.
-- The originating service identifier.
+## Related pages
 
-## Related Documents
-
-- [Software Detailed Specification Standard](../guides/software-design-specification.md)
-- [LwM2M Objects Specification](lwm2m-objects.md)
-- [Architecture Review Board (ARB) Guide](../guides/architecture-review-board.md)
-- [Architecture Review Checklist](../templates/architecture-review-checklist.md)
-- [Fundamental Software Architecture Principles](software-architecture-principles.md)
-- [Defect Management and Systematic Debugging Guide](../guides/defect-management-and-debugging.md)
+- [Software design specifications](../guides/software-design-specification.md)
+- [Designing LwM2M objects and resources](lwm2m-objects.md)
+- [Architecture review boards](../guides/architecture-review-board.md)
+- [Architecture review checklist](../templates/architecture-review-checklist.md)
+- [Software architecture principles](software-architecture-principles.md)
+- [Finding and fixing defects](../guides/defect-management-and-debugging.md)

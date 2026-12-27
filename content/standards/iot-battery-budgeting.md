@@ -4,152 +4,148 @@ title: Battery budgeting and power profiling
 
 # Battery budgeting and power profiling
 
-## 1. Executive Summary & Purpose
+"How long will the battery last?" is one of the first questions about any wireless product, and often one of the last to be answered properly. By then the case is made and there's no room for a bigger battery.
 
-Connected devices in remote, industrial, commercial and outdoor settings often run on non-rechargeable primary batteries or energy-harvesting hybrids. They are expected to last from 5 to 15 years. Premature battery exhaustion in the field causes severe economic loss, necessitates emergency physical truck rolls, and degrades service-level agreements.
-
-This standard sets the engineering practices for battery energy budgets, deterministic low-power state machines and the choice of cell chemistry. It also covers passivation, and measuring current consumption in every phase of firmware development.
+You can get a useful answer in an afternoon, before there's any hardware. Then you measure, and keep correcting it.
 
 ```mermaid
 flowchart LR
-    A["1. Chemistry & Cell Sizing"] --> B["2. Firmware State Machine"]
-    B --> C["3. Dynamic Duty-Cycling"]
-    C --> D["4. Empirical Power Profiling"]
-    D --> E["5. Lifetime Verification"]
+    A["Estimate<br/>on paper"] --> B["Choose<br/>the battery"]
+    B --> C["Design the hardware<br/>and software to sleep"]
+    C --> D["Measure<br/>real devices"]
+    D -->|"Correct the estimate"| A
 ```
 
-[[CAPTION:Figure]] End-to-end battery budgeting and power verification workflow.
+[[CAPTION:Figure]] The budget is never finished. Update it whenever you learn something.
 
-## 2. Mathematical Battery Budget Modelling
+## The sum
 
-Every battery-powered IoT hardware and firmware development programme must maintain an audited, version-controlled mathematical energy budget model prior to hardware schematic sign-off.
+A device spends its life in a few states: asleep, measuring, sending. For each one you need two numbers: how much current it uses, and for how long each day.
 
-### 2.1 The Discrete Operational Energy Formula
+**Charge used in a day = current × time, added up for every state.**
 
-The device's total energy use is modelled as the sum of its operating states over an evaluation period $T_{cycle}$. It is then scaled for operating temperature and self-discharge:
+Take a sensor that measures every 5 minutes and sends 4 times a day:
 
-$$Q_{cycle} = \sum_{k=1}^{n} \left( I_k \times t_k \right)$$
+| State | Current | Time in a day | Charge in a day |
+| --- | --- | --- | --- |
+| Asleep | 0.005 mA | 24 hours | 0.12 mAh |
+| Measuring | 4 mA | 288 times, 0.03 s each | 0.01 mAh |
+| Sending | 150 mA | 4 times, 8 s each | 1.33 mAh |
+| **Total** | | | **1.46 mAh** |
 
-Where:
+[[CAPTION:Table]] An example budget. These numbers are made up, but they're typical.
 
-- $I_k$ is the average current draw during operational state $k$ (in milliamperes or microamperes).
-- $t_k$ is the duration spent in operational state $k$ per cycle (in seconds or hours).
-- $Q_{cycle}$ is the total electrical charge consumed during one complete cycle (in milliampere-hours, $\mathrm{mAh}$).
+```mermaid
+pie showData
+    title Charge used in a day (mAh)
+    "Sending" : 1.33
+    "Asleep" : 0.12
+    "Measuring" : 0.01
+```
 
-The projected device operating lifespan in years, $L_{years}$, is determined by:
+[[CAPTION:Figure]] Now you know where to work. Making the measurement faster would change nothing.
 
-$$L_{years} = \frac{C_{nom} \times \eta_{temp} \times \eta_{voltage} \times (1 - S_{annual})^{L_{years}}}{I_{avg\_annual} \times 8760}$$
+**Life in days = charge you can really use ÷ charge used in a day.**
 
-Where:
+A battery marked 2,600 mAh won't give you all of that. Cold weather, age and the voltage your chips need all take a share. Suppose that you get 70%, which is 1,820 mAh:
 
-- $C_{nom}$ is the manufacturer nominal battery capacity at +20°C (in $\mathrm{mAh}$).
-- $\eta_{temp}$ is the environmental temperature de-rating efficiency factor (ranging from $0.60$ at -20°C to $1.0$ at +20°C).
-- $\eta_{voltage}$ is the usable capacity factor dictated by the minimum operating cutoff voltage of the microcontroller and radio.
-- $S_{annual}$ is the annual self-discharge rate of the cell chemistry (typically 1% to 2% per year for lithium chemistries).
-- $I_{avg\_annual}$ is the time-weighted average continuous current consumption across all operational modes.
+- Sending 4 times a day: 1,820 ÷ 1.46 is about 1,250 days, or **3.4 years**.
+- Sending once a day: the total falls to 0.46 mAh, and the battery lasts **more than 10 years**.
 
-### 2.2 Peukert's Effect and High-Pulse Current Derating
+One question to the customer, "Do you need it four times a day?", did more than any engineering could.
 
-Batteries exhibit non-linear capacity reduction when subjected to high-current discharge pulses. While an MCU in sleep consumes $3\,\mu\mathrm{A}$, a cellular radio transmitter burst draws between $150\,\mathrm{mA}$ and $400\,\mathrm{mA}$. Drawing high peak currents increases internal $I^2R$ resistive heating inside the cell and causes instantaneous voltage drop:
+## What the label doesn't tell you
 
-$$V_{terminal} = V_{OCV} - I_{pulse} \times R_{internal}$$
+- **Cold.** Many batteries give much less at -20 °C than at room temperature. Look at the curves in the datasheet.
+- **Age.** A battery loses a little every year, even on a shelf. Over ten years it adds up.
+- **Voltage.** When the voltage falls below what your chips need, the battery is finished for you, even if there's charge left in it.
+- **Short, high currents.** When the radio starts, the voltage dips. If it dips too far, the device restarts, tries to send again, and restarts again. It can empty the battery in days.
 
-If $V_{terminal}$ drops below the brownout reset (BOR) threshold of the microcontroller or radio module (typically 2.2 V to 2.8 V), the system resets uncontrollably, resulting in a reboot loop and catastrophic battery depletion.
+The last one gets worse with cold and age. So it often appears in the second winter, and never in the lab.
 
-## 3. Battery Chemistry Selection Matrix
+## Choosing a battery
 
-Selecting the appropriate primary battery chemistry requires balancing energy density, operating temperature ranges, peak pulse capability, and chemical shelf-life:
+| Type | Voltage | Good at | Take care |
+| --- | --- | --- | --- |
+| **Lithium thionyl chloride** (Li-SOCl₂) | 3.6 V | Ten years or more, and very cold or hot places | Bad at short, high currents without help |
+| **Lithium manganese dioxide** (Li-MnO₂) | 3.0 V | Higher currents, small sizes | Holds less |
+| **Lithium iron phosphate** (LiFePO₄) | 3.2 V | Recharging, for example with solar | Don't charge it below freezing |
+| **Alkaline** | 1.5 V | Cheap, and sold everywhere | Weak in the cold, and it can leak |
 
-| Chemistry | Nominal Voltage | Energy Density | Pulse Capability | Temperature Range | Self-Discharge / yr | Typical Applications |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **$Li-SOCl_2$ (Lithium Thionyl Chloride)** | 3.6 V | Very High (up to 650 Wh/kg) | Low (Needs HLC / Supercap) | -60°C to +85°C | < 1.0% | 10+ year outdoor environmental sensors |
-| **$Li-MnO_2$ (Lithium Manganese Dioxide)** | 3.0 V | High (up to 300 Wh/kg) | High (Continuous pulses) | -40°C to +70°C | < 1.5% | Asset trackers, smart home devices |
-| **$LiFePO_4$ (Lithium Iron Phosphate)** | 3.2 V | Medium (Rechargeable) | Very High (10C discharge) | -20°C to +60°C | ~2.0% | Solar-harvested edge gateways |
-| **Alkaline ($Zn-MnO_2$)** | 1.5 V | Low (up to 140 Wh/kg) | Moderate (Drops rapidly) | -10°C to +50°C | ~2.0% to 5.0% | Low-cost consumer indoor sensors |
+[[CAPTION:Table]] Common batteries for connected devices. The datasheet of your battery is what counts.
 
-[[CAPTION:Table]] Primary battery chemistry comparison for autonomous IoT devices.
+Think about more than electricity. Can people buy it? Can they change it without tools? What do the rules say about sending it by air?
 
-### 3.1 Mitigating Passivation in Lithium Thionyl Chloride ($Li-SOCl_2$) Cells
+### Batteries that go to sleep
 
-$Li-SOCl_2$ cells achieve decade-long shelf lives because an internal insulating passivating film of lithium chloride ($LiCl$) forms across the lithium anode, halting chemical self-discharge. However, this passivation layer dramatically increases internal cell impedance. When the radio attempts an RF transmission burst after months of sleep, the instantaneous voltage drops sharply until the layer is mechanically and electrochemically broken down.
+Lithium thionyl chloride batteries last so long because a thin layer forms inside them that stops them losing charge. After months of rest, that layer also stops them giving a high current. The first time the radio starts, the voltage can fall far enough to restart the device.
+
+The usual answer is a capacitor next to the battery. The battery fills it slowly, and it gives the short burst that the radio needs.
 
 ```mermaid
 flowchart LR
-    subgraph CellSolution["Hybrid Pulse Architecture"]
-        Cell["Li-SOCl2 Primary Cell<br/>(High Capacity, High Impedance)"]
-        Cap["Hybrid Layer Capacitor (HLC) / Supercapacitor<br/>(Low Impedance, High Pulse Burst)"]
-    end
-    Cell -->|"Trickle Recharges (1-5 mA)"| Cap
-    Cap -->|Delivers 250-500 mA Peak Bursts| Radio["Cellular / Satellite RF Radio"]
+    B["Battery<br/>lots of charge,<br/>slow to give it"] -->|"a little,<br/>all the time"| C["Capacitor<br/>little charge,<br/>fast to give it"]
+    C -->|"a lot,<br/>for a moment"| R["Radio"]
 ```
 
-[[CAPTION:Figure]] Hybrid layer capacitor parallel topology buffering high-current radio pulses.
+[[CAPTION:Figure]] The battery stores the energy, and the capacitor delivers it.
 
-Engineering requirements for $Li-SOCl_2$ systems:
+Capacitors lose some charge too, so put that in the budget. If a device may have been in a warehouse for a year, let it draw a small current for a few seconds before the first time it sends. The battery's maker can tell you how much.
 
-1. **Parallel Pulse Buffer**: Hardware designs must incorporate a Hybrid Layer Capacitor (HLC) or pulse capacitor in parallel with the primary cell to supply peak transmission bursts without stressing the chemical cell.
-1. **Firmware Depassivation Routine**: Devices waking from prolonged storage must execute an active depassivation cycle by turning on a controlled resistive load (or MCU core at full clock frequency) for 10 to 30 seconds before asserting radio power rails.
+## Making it sleep
 
-## 4. Firmware Low-Power State Machine Architecture
-
-Firmware must be architected as an event-driven state machine that enforces aggressive duty-cycling. The system must spend greater than 99.5% of its operating life in the lowest achievable sleep state.
+Most devices should be asleep more than 99% of the time. The software should wake up, do its job, and go back to sleep.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> DeepSleep: Power Applied / Reset
-    DeepSleep --> RTCWake: RTC Alarm / GPIO Interrupt
-    RTCWake --> SensorSample: Enable Peripherals
-    SensorSample --> ProcessData: Read ADC / I2C Bus
-    ProcessData --> RadioBurst: Threshold Exceeded / Interval Met
-    ProcessData --> DeepSleep: Value Normal & Buffer Unfilled
-    RadioBurst --> NetworkAck: Transmit Payload (Uplink)
-    NetworkAck --> DeepSleep: Acknowledged / Timeout
+    direction LR
+    [*] --> Asleep
+    Asleep --> Measuring: timer or event
+    Measuring --> Asleep: nothing to send
+    Measuring --> Sending: time to send
+    Sending --> Asleep: done, or took too long
 ```
 
-[[CAPTION:Figure]] Firmware power-state lifecycle transitioning between sleep, acquisition, and transmission.
+[[CAPTION:Figure]] Every path leads back to sleep, including the ones where something fails.
 
-### 4.1 Power State Characteristics
+1. **Limit how long anything can take.** If the sensor doesn't answer or there's no signal, give up and sleep. A device that waits for ever is dead in a day or two.
+2. **Wait longer after each failure.** With no signal, trying again every minute empties the battery.
+3. **Turn off what you don't need.** A sensor chip that you forgot about can use more than the processor. If a part can't sleep well, let the software cut its power.
+4. **Don't leave pins unconnected.** An input that floats can waste current. Set unused pins to a known state.
+5. **Stop the regular tick.** Many small operating systems wake up a thousand times a second to look at the clock. Most have a "tickless" setting that doesn't.
+6. **Send less often, and more at once.** Connecting usually costs more than the data.
+7. **Be careful when you turn off voltage protection.** It saves a little current while asleep. But without it, a device can behave strangely as the battery dies.
 
-| State | Nominal Current | Typical Duration | Peripherals Enabled | Actions Executed |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Deep Sleep (PSM)** | 2.5 $\mu\mathrm{A}$ to 5 $\mu\mathrm{A}$ | 300 s to 86400 s | Low-frequency RTC (32.768 kHz), Backup RAM | Retain RAM state; core logic unpowered |
-| **2. Sensor Sample** | 1.5 mA to 4.0 mA | 15 ms to 50 ms | High-speed internal RC clock, I2C/SPI bus, ADC | Read environmental transducers; power down sensors |
-| **3. Processing & Flash** | 8.0 mA to 15.0 mA | 5 ms to 20 ms | Flash memory controller, crypto engine | Filter readings; write to wear-leveled storage |
-| **4. Radio Sync / TX** | 120 mA to 350 mA | 1.5 s to 8.0 s | Cellular / Satellite / Sub-GHz PA transceiver | Modulate RF carrier; transmit encrypted telemetry |
-| **5. Network RX Window** | 15 mA to 45 mA | 500 ms to 2000 ms | Baseband receiver, LNA | Listen for cloud downlinks and acknowledgments |
+## Measuring it
 
-[[CAPTION:Table]] Electrical parameters across operational firmware states.
+The estimate tells you what should happen. Measure to see what does.
 
-### 4.2 Critical Low-Power Firmware Design Rules
+You need an instrument that can see both microamps and hundreds of milliamps, and switch between them quickly. An ordinary meter can't: it misses the short bursts, and it may disturb the device. Power profilers and power analysers are made for this.
 
-1. **Eliminate Floating GPIO Lines**: Unconnected or floating microcontroller pins oscillate randomly due to ambient electrical noise, consuming tens of microamperes per pin through CMOS input buffers. All unused pins must be configured in firmware as Analog Input mode or pulled to a deterministic rail (Pull-up or Pull-down).
-1. **Disable Internal Brownout Detectors in Deep Sleep**: While brownout protection is mandatory during active execution, standard BOR circuits consume continuous quiescent current. Use ultra-low-power pulsed BOR or switch BOR off during deep sleep where hardware sequencing is safe.
-1. **Employ Tickless RTOS Scheduling**: In standard RTOS configurations, a system timer interrupt fires every millisecond (1 kHz sys-tick), preventing the processor from remaining in deep sleep. The firmware must implement tickless idle, calculating the exact sleep interval until the next scheduled software timer and reprogramming the low-power hardware timer accordingly.
-1. **Cut Off Peripheral Power Rails via P-Channel MOSFETs**: External sensors, operational amplifiers, and flash chips frequently leak current in standby. The hardware must place high-side load switches on peripheral power rails, allowing firmware to isolate external circuits completely during sleep.
+- **Measure whole days, not only one cycle.** Look for things that you didn't expect.
+- **Measure with a bad signal.** The radio uses more power and takes longer. Do this in a shielded box, so that you can repeat it.
+- **Measure hot and cold.** Sleep current often rises when it's hot, and batteries suffer when it's cold.
+- **Measure several devices.** Parts differ.
+- **Remove the debugger.** It often keeps the processor awake.
 
-## 5. Empirical Power Profiling Methodology
+## Before each release
 
-Calculated energy models must be validated against real hardware silicon across all operating temperatures (-20°C, +25°C, +60°C) using precision laboratory instrumentation.
+A software change can double the power use, and nobody will notice for a year. So check this every time:
 
-```mermaid
-flowchart LR
-    Host["Analysis PC<br/>(Keysight / Keithley Software)"] --> Analyzer["DC Power Analyzer / Joulescope<br/>(Dynamic Range: 10 nA to 2 A)"]
-    Analyzer -->|"Controlled Voltage (3.6 V)"| DUT["Device Under Test (DUT)<br/>(Production PCB in RF Box)"]
-    DUT -->|Debug Serial Log| Host
-```
+| Check | Pass if |
+| --- | --- |
+| Current while asleep | No more than 10% above the budget |
+| Charge used in a normal day | Within the budget |
+| Lowest voltage when sending, in the cold, with an old battery | Still safely above the level where the device restarts |
+| No signal for a day | Within the budget for a bad day |
+| A sensor that doesn't answer | The device goes back to sleep in time |
 
-[[CAPTION:Figure]] Instrumentation topology for empirical dynamic power profiling.
+[[CAPTION:Table]] A power check for each release. Use your own limits.
 
-### 5.1 Required Instrumentation
+Do the first two automatically if you can, on the same bench as your other hardware tests.
 
-1. **Dynamic Current Measurement**: Instruments must feature seamless auto-ranging across 6 decades of dynamic current range (from 10 nA to 2 A) with sampling rates of at least 100 kSa/s (such as the Keysight N6705C DC Power Analyzer or Joulescope JS220). Standard multimeters cannot capture microsecond transmission current spikes and will corrupt measurements through burden voltage drops.
-1. **RF Isolation**: Radio profiling must take place inside a sealed RF shielding enclosure to ensure reproducible cellular link conditions and prevent the radio from ramping up transmission power unpredictably.
+## In the field
 
-### 5.2 Verification Checklist & Acceptance Criteria
+Have each device report its battery voltage, how often it sent, and how long it was awake. Compare that with the budget. You'll find the bad locations and the bad releases while there's still time to do something.
 
-Every firmware release candidate must pass the following empirical power gates:
-
-1. **Quiescent Deep Sleep Gate**: The physical current draw in deep sleep must not exceed 110% of the calculated component quiescent limit ($I_{sleep} \le 5.5\,\mu\mathrm{A}$).
-1. **Transient Peak Gate**: Maximum peak current during RF transmission must not exceed the maximum rating of the parallel capacitor / HLC ($I_{peak} < 450\,\mathrm{mA}$).
-1. **Brownout Margin Gate**: Under worst-case cold temperature (-20°C) and maximum transmission pulse, the terminal voltage at the microcontroller VCC rail must remain at least $300\,\mathrm{mV}$ above the hardware BOR reset threshold.
-1. **Runaway Watchdog Gate**: If an external sensor or radio module fails to respond over I2C/SPI/UART, a hardware timer must abort the transaction within 500 ms and force the device back to sleep, preventing permanent battery drain.
+Voltage alone is a poor guide for lithium batteries. It stays almost level for years and then falls quickly. Counting the charge used is better.

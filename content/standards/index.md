@@ -5,7 +5,7 @@ author: Mark Bacon
 
 # Standards
 
-Technical standards for the code and the devices: how C and Python are written, how interfaces and identifiers are designed, and what a field-deployed connected device must do.
+Rules and advice for writing code, designing interfaces and building connected devices. They're general, so take what helps and change what doesn't fit your team.
 
 The [Guidelines](../guidelines/index.md) say how the engineering is run, and require a coding standard for each language ([EG-013](../guidelines/coding-standard.md)). These pages are those standards, and the device and interface standards that sit alongside them. The [Guides](../guides/index.md) go into depth, and the [Primers](../primers/index.md) introduce the topics.
 
@@ -15,9 +15,9 @@ The [Guidelines](../guidelines/index.md) say how the engineering is run, and req
 
 | Standard | Covers |
 | --- | --- |
-| [C coding standard](c-coding-standard.md) | Layout, naming, declarations, statements and comments for C, with a focus on embedded firmware |
-| [MISRA C](misra-c.md) | What MISRA C is, how to approach violations and deviations, and how it fits the workflow |
-| [Python for supporting tools](python.md) | Style, type hints, docstrings, errors, structure and tooling for build scripts and other supporting tools |
+| [C coding standard](c-coding-standard.md) | The rules that prevent bugs, and layout, names, functions and comments. Mostly for firmware |
+| [MISRA C](misra-c.md) | What MISRA C is for, what to do with a warning, and when it's fine to break a rule |
+| [Python for supporting tools](python.md) | Writing scripts that somebody else can read, with one to copy |
 
 ## Design and interfaces
 
@@ -25,10 +25,10 @@ The [Guidelines](../guidelines/index.md) say how the engineering is run, and req
 
 | Standard | Covers |
 | --- | --- |
-| [Software architecture principles](software-architecture-principles.md) | Component, SOLID and package principles, and the simplicity principles behind them |
-| [API design and error handling](api-design.md) | Resource design, status codes, problem details (RFC 9457), versioning and pagination |
-| [Unique identifiers](unique-identifiers.md) | Choosing and storing UUIDs and their time-ordered alternatives, and the effect on database indexes |
-| [Designing LwM2M objects and resources](lwm2m-objects.md) | Grouping data into objects, choosing resource types and access, and when to split an object |
+| [Software architecture principles](software-architecture-principles.md) | 23 well-known ideas, each with a reason and a warning |
+| [API design and error handling](api-design.md) | Addresses, methods, status codes, errors, lists, versions and trying again |
+| [Unique identifiers](unique-identifiers.md) | Choosing between counters, UUIDs and the others, and why order matters |
+| [Designing LwM2M objects and resources](lwm2m-objects.md) | What goes in an object, and who may read, write or start things |
 
 ## Connected devices
 
@@ -36,8 +36,8 @@ The [Guidelines](../guidelines/index.md) say how the engineering is run, and req
 
 | Standard | Covers |
 | --- | --- |
-| [IoT device architecture principles](iot-device-architecture-principles.md) | Principles for field-deployed devices in seven pillars, with device tiers and review checks |
-| [Battery budgeting and power profiling](iot-battery-budgeting.md) | Energy budgets, low-power state machines, battery chemistry and current profiling |
-| [Constrained binary payloads](constrained-binary-payloads.md) | When and how to use CBOR and Protocol Buffers on constrained networks |
-| [Offline storage and synchronisation](iot-edge-offline-storage.md) | Flash storage, wear levelling, buffering and synchronising data when a device has been offline |
-| [Serialisation, provisioning and factory test](device-serialisation-and-factory-test.md) | Device identities, key injection, hardware locking and automated factory test |
+| [IoT device architecture principles](iot-device-architecture-principles.md) | 47 principles for a whole device, each with a way to check it |
+| [Battery budgeting and power profiling](iot-battery-budgeting.md) | Working out how long a battery lasts, and then measuring it |
+| [Constrained binary payloads](constrained-binary-payloads.md) | Sending the same facts in fewer bytes, with CBOR or Protocol Buffers |
+| [Offline storage and synchronisation](iot-edge-offline-storage.md) | Keeping data safe while a device is offline, and catching up afterwards |
+| [Serialisation, provisioning and factory test](device-serialisation-and-factory-test.md) | Giving each device an identity and a key, testing it and locking it |

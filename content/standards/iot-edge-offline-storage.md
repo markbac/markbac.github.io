@@ -4,137 +4,115 @@ title: Offline storage and synchronisation
 
 # Offline storage and synchronisation
 
-## 1. Executive Summary & Problem Statement
-
-Connected devices deployed in the field experience unpredictable network connectivity due to severe weather, cellular coverage dead zones, gateway reboots, and planned sleep cycles. Despite continuous or extended connectivity outages, connected devices must capture mission-critical sensor telemetry, system audit events, and tamper alarms without data loss. 
-
-However, non-volatile solid-state storage such as NOR and NAND flash has physical limits. Flash blocks wear out with repeated write-erase cycles, and writing needs a block erase first. A sudden power loss during a write can corrupt the storage structures.
-
-This guideline establishes mandatory architectures for embedded storage hierarchy selection, wear-leveling filesystem implementation, offline FIFO priority queuing, and reliable cloud synchronization.
+Devices lose their connection. It may be for a minute or for three weeks. A good device keeps working, remembers what happened, and catches up later without losing anything or sending it twice.
 
 ```mermaid
 flowchart LR
-    Sensor["Sensors & Events"] --> RingBuffer["Priority Spooling Engine<br/>(LittleFS / Flash Ring)"]
-    RingBuffer --> Memory["Non-Volatile Flash<br/>(Wear-Leveled Sectors)"]
-    Memory --> SyncEngine{"Cloud Sync Engine"}
-    SyncEngine -->|Online & Connected| Transmit["Idempotent Chunk Upload"]
-    SyncEngine -->|Offline Outage| Buffer["Accumulate in FIFO Buffer"]
-    Buffer --> Memory
+    A["Something<br/>is measured"] --> B["Save it<br/>in the device"]
+    B --> C{"Connected?"}
+    C -->|No| D["Keep it"]
+    D --> C
+    C -->|Yes| E["Send it"]
+    E --> F{"Did the server<br/>say yes?"}
+    F -->|No| D
+    F -->|Yes| G["Now it<br/>can go"]
 ```
 
-[[CAPTION:Figure]] Edge offline storage and synchronization lifecycle.
+[[CAPTION:Figure]] Save first and send second. Only let go when the server confirms it.
 
-## 2. Embedded Non-Volatile Storage Hierarchy
+## How long must it last?
 
-Selecting the appropriate storage technology depends on write frequency, endurance requirements, and system cost:
+Start with numbers:
 
-| Memory Technology | Erase Granularity | Write Endurance | Write Speed | Standby Power | Typical Use Case |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **SPI NOR Flash** | Sector (4 KB / 64 KB) | 100,000 cycles / block | Moderate (~1 MB/s) | Ultra-low (< 1 $\mu\mathrm{A}$) | Firmware images, telemetry queues, LittleFS |
-| **SPI NAND Flash** | Block (128 KB - 256 KB) | 10,000 - 100,000 cycles | High (~10-50 MB/s) | Low (~10 $\mu\mathrm{A}$) | Edge gateways, multi-megabyte logging |
-| **I2C/SPI EEPROM** | Byte or Page (32-64 B) | 1,000,000+ cycles | Slow (~100 KB/s) | Ultra-low (< 1 $\mu\mathrm{A}$) | Device calibration, serial numbers, boot counters |
-| **FRAM (Ferroelectric)**| Byte | $10^{14}$ (Virtually unlimited) | High (Bus speed) | Ultra-low (< 1 $\mu\mathrm{A}$) | High-frequency telemetry write buffers |
-| **eMMC / SD Card** | Internal controller | Variable (Managed) | Fast (50+ MB/s) | Medium (~100 $\mu\mathrm{A}$) | Linux edge gateways, video/audio caching |
+1. How big is one record, and how often do you make one?
+2. How long might the device be offline? Ask people who've used similar devices, not only the ones who wrote the specification.
+3. What do you do when it's full?
 
-[[CAPTION:Table]] Non-volatile memory technology comparison for IoT devices.
+For example, 64 bytes every minute is 90 KB a day. Two weeks is about 1.3 MB. Now you know what size of memory to buy, and it's much better to know before the board is made.
 
-## 3. Flash Memory Physics and Wear Leveling
+## Choosing the memory
 
-Unlike volatile RAM, solid-state flash memory cannot overwrite existing data in place. Storage must be erased in large blocks (typically 4 KB sectors or 64 KB blocks) before individual pages (256 bytes) can be programmed from `1`s to `0`s.
+| Memory | How often you can write to it | Good for |
+| --- | --- | --- |
+| **NOR flash** | About 100,000 erases for each block | Firmware, settings and small logs. The usual choice |
+| **NAND flash** | Fewer. Often 10,000 to 100,000 | Lots of data. It needs software that handles bad blocks |
+| **EEPROM** | A million or more | A few small values, such as calibration |
+| **FRAM** | Almost no limit | Values that change all the time |
+| **eMMC and SD cards** | It depends. The card manages it | Devices that run Linux |
 
-```mermaid
-flowchart TD
-    subgraph EraseEndurance["Flash Block Degradation"]
-        Block0["Block 0 (100,000 Erase Limit)"]
-        Block1["Block 1 (100,000 Erase Limit)"]
-        BlockN["Block N (100,000 Erase Limit)"]
-    end
-    Controller["Wear Leveling Engine (LittleFS)"] -->|Spreads Erases Over Free Blocks| EraseEndurance
-```
+[[CAPTION:Table]] Typical numbers. Always use the ones in the datasheet of your part.
 
-[[CAPTION:Figure]] Wear leveling engine distributing write-erase cycles across physical flash blocks.
+## Flash wears out
 
-### 3.1 Flash Wear-Out Calculations
+You can't change a byte in flash and leave the rest alone. You have to erase a whole block first, often 4 KB. Each block only survives so many erases.
 
-Repeated oxide breakdown during high-voltage erase cycles eventually causes flash cells to leak charge, leading to unrecoverable bit-flips.
+It matters a great deal how you use it. Take one 4 KB block that lasts 100,000 erases:
 
-Consider a device recording a 64-byte telemetry record every 60 seconds directly to a fixed 4 KB flash sector:
-- Writes per day: $1,440$ records.
-- Erases required per day: $\frac{1440 \times 64\,\mathrm{B}}{4096\,\mathrm{B}} = 22.5\mathrm{erases/day}$.
-- Total sector lifespan without wear leveling: $\frac{100,000\mathrm{cycles}}{22.5\mathrm{erases/day}} \approx 4,444\mathrm{days} \approx 12.1\mathrm{years}$.
+| What you do every minute | Erases a day | The block lasts |
+| --- | --- | --- |
+| Add a 64-byte record, and erase when the block is full | 22.5 | About 12 years |
+| Erase the block to change one 4-byte counter | 1,440 | About 10 weeks |
 
-However, if firmware updates a single 4-byte counter in place by erasing the entire 4 KB sector each minute:
-- Lifespan: $\frac{100,000}{1440} \approx 69.4\mathrm{days}$. The flash chip is physically destroyed in under ten weeks.
+[[CAPTION:Table]] The same block, and nearly the same data. The second product fails before its first birthday.
 
-### 3.2 Filesystem Standard: LittleFS Mandate
+So add to the end rather than changing things in place, and spread the work over many blocks.
 
-For microcontroller firmware with external or internal SPI NOR flash, **LittleFS** is the mandatory embedded filesystem:
+## Use a file system made for flash
 
-1. **Power-Loss Resilience**: LittleFS uses a copy-on-write architecture with atomic pointer updates. If power is interrupted mid-write, the filesystem rolls back cleanly to the last consistent state without sector corruption.
-1. **Wear levelling**: LittleFS writes to free blocks in turn, starting from a random place each time it is mounted. This spreads wear over the free blocks only. It does not count erases, and it does not move data that never changes. Leave plenty of free space, and work out the expected wear before you rely on it.
-1. **Bounded RAM Footprint**: LittleFS does not cache full filesystem trees in RAM, operating with fixed buffer pools (< 4 KB RAM).
+[LittleFS](https://github.com/littlefs-project/littlefs) is a good default for a small processor with NOR flash. It survives losing power in the middle of a write, and it uses little memory. It also spreads writes over the free blocks.
 
-> [!NOTE]
-> Legacy filesystems such as FAT12/FAT16/FAT32 or raw SPIFFS are strictly prohibited on raw SPI NOR flash: FAT relies on fixed-location File Allocation Tables that wear out rapidly, and SPIFFS suffers from non-deterministic garbage collection latency.
+It has limits. It doesn't count erases, and it doesn't move data that never changes, so a nearly full disk wears out faster. Leave plenty of free space, and do the sum above for your product.
 
-## 4. Edge Buffer Architecture & Backpressure Management
+Don't use FAT directly on a flash chip. It writes to the same place again and again, and losing power at the wrong moment can damage all of it. On an SD card the wear is handled for you, but the second problem remains.
 
-Devices must separate volatile memory logging from persistent flash spooling through a multi-tiered priority queue:
+## Not everything is equally important
 
-```mermaid
-flowchart TD
-    In["Incoming Events & Telemetry"] --> Classify{"Priority Classifier"}
-    Classify -->|Critical: Tamper / Brownout| P0["Queue P0: High Priority Flash Spool"]
-    Classify -->|Standard: Periodic Telemetry| P1["Queue P1: Standard Flash FIFO"]
-    Classify -->|Diagnostic: Verbose Trace| P2["Queue P2: Ephemeral RAM Buffer"]
+| What | Where | When there's no room |
+| --- | --- | --- |
+| **Alarms and security events** | Flash, in a space of their own | Keep them to the very end |
+| **Normal readings** | Flash | Combine old ones, then drop the oldest |
+| **Debug messages** | Memory only | Drop them first |
 
-    P0 --> Flash["Persistent Flash Partition"]
-    P1 --> Flash
-    P2 --> RAM["Volatile RAM Ring Buffer"]
+[[CAPTION:Table]] Decide this early. When the memory is full, it's too late to think about it.
 
-    Flash --> SyncEngine["Cloud Synchronizer"]
-```
+Combining works well for readings. Sixty readings from an hour can become one record with the lowest, the highest and the average. Mark the record, so that nobody mistakes it for the real thing.
 
-[[CAPTION:Figure]] Multi-tier priority queue segregating critical alarms from periodic telemetry.
+Keep a count of what you dropped, and send it. A gap that you know about is much better than one that you don't.
 
-### 4.1 Backpressure Policies During Extended Outages
+## Sending it later
 
-When connectivity is lost for days or weeks, the persistent flash storage buffer will eventually approach capacity. The firmware must execute deterministic backpressure strategies:
+**Number every record.** Use a counter that never goes backwards, even after a restart. Then the server can see what's missing.
 
-1. **Priority Eviction**: Diagnostic traces (Queue P2) are dropped immediately. 
-1. **Telemetry Downsampling**: Standard periodic telemetry (Queue P1) is downsampled or aggregated (for example, converting 1-minute samples into hourly minimum, maximum, and average records).
-1. **Oldest-Record Dropping**: If flash utilization exceeds 95%, the oldest unacknowledged routine telemetry records must be discarded first (FIFO drop-head). High-priority alarms (Queue P0) must never be evicted.
-
-## 5. Reliable Cloud Synchronization Protocol
-
-Reconnecting after a multi-day network outage can cause a flood of buffered data that overwhelms cellular bandwidth or cloud ingestion endpoints. The synchronization subsystem must adhere to the following protocol rules:
-
-### 5.1 Cursor-Based Checkpointing
-
-Data must be retrieved and uploaded using monotonic cursor offsets rather than deleting files immediately upon sending:
+**Send in batches, and move forward only when the server agrees.**
 
 ```mermaid
 sequenceDiagram
-    participant Edge as Edge Device (Flash)
-    participant Cloud as Cloud Ingest Service
+    participant D as Device
+    participant S as Server
 
-    Edge->>Edge: Read Chunk from Flash (Cursor: 12000 to 14000)
-    Edge->>Cloud: POST /telemetry/batch (Records, BatchID: 42, Range: 12000-14000)
-    alt Upload Successful
-        Cloud-->>Edge: HTTP 200 OK / MQTT ACK (BatchID: 42 confirmed)
-        Edge->>Edge: Advance Commit Cursor to 14000, then Release Flash Blocks
-    else Connection Interrupted
-        Note over Edge,Cloud: Timeout / Socket Drop
-        Edge->>Edge: Keep Commit Cursor at 12000, then Retry upon reconnect
-    end
+    D->>S: Records 101 to 150
+    S-->>D: Got them
+    Note over D: Remember 150.<br/>The space is free again.
+    D->>S: Records 151 to 200
+    Note over D,S: The connection drops
+    D->>S: Records 151 to 200, again
+    S-->>D: Got them
 ```
 
-[[CAPTION:Figure]] Cursor-based transaction checkpointing ensuring zero data loss during sync failures.
+[[CAPTION:Figure]] The device remembers how far it got.
 
-### 5.2 Idempotency and Deduplication
+**Expect duplicates.** If the connection drops after the server saved a batch but before the device heard, the device sends it again. The server should recognise the device and the record number, and store it once. It should still answer "got it", or the device will never stop.
 
-Because network connections may drop immediately after the server receives a batch but before the device receives the acknowledgment, duplicate deliveries will occur.
+**Don't all come back at once.** When a big outage ends, thousands of devices connect in the same second. Make each wait a random time first, and wait longer after each failure.
 
-1. Every telemetry record must contain a unique device-scoped monotonic sequence number and UTC epoch timestamp.
-1. The cloud ingestion pipeline must implement an idempotent deduplication window (using Redis or DynamoDB keys) to suppress retransmitted batches without failing the upload pipeline.
-1. Uplink batch sizes must be capped to fit within standard transport MTUs (for example, 512 bytes to 1024 bytes per cellular transmission burst) to prevent fragmented packet retransmissions.
+**Send what matters first.** Today's alarm should go before last week's temperatures.
+
+**Remember that clocks can be wrong.** A device that started without a connection may not know the time. Record how long it had been running, and work out the real time when you know it.
+
+## Try it
+
+1. Pull out the power while it's writing. Do this hundreds of times, with a machine if you can.
+2. Fill the memory completely, and see what it drops.
+3. Leave it offline for longer than you planned.
+4. Cut the connection halfway through a batch, and look for missing and repeated records.
+5. Reconnect many devices at the same moment.
