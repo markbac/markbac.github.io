@@ -27,18 +27,29 @@ Think of it like fixing a leaking pipe.
 
 ### A Common Example: The Cast "Fix"
 
-MISRA flags an implicit integer-to-pointer conversion. You might be tempted to fix it by just adding a cast:
+Your compiler warns about turning an integer into a pointer. You might be tempted to fix it by just adding a cast:
 
 ```c
 uint32_t value = 0xDEADBEEF;
-void* ptr = (void*)value; // "Fixes" the MISRA error, but... 
+void* ptr = (void*)value; // Quiet compiler, but still a MISRA violation
 ```
 
-The warning disappears, but you've **masked a fundamental issue**—potentially breaking portability or alignment rules. The real question is:
+The compiler goes quiet, but MISRA C:2012 doesn't. Rule 11.6 covers a cast between an integer and a `void` pointer, whether you write it out or not. You've also **hidden a fundamental issue**: the address may not be valid, or not aligned, on another processor. The real questions are:
 
-* Should `ptr` even be holding an integer value?
-* Is there a safer way to structure the code?
-* Should a union be used instead?
+* Why is an address being kept in an integer at all?
+* Could the code point to a real, named object instead?
+* If this is a hardware register, does the chip maker's header already define it?
+
+Often the first question removes the problem:
+
+```c
+static uint8_t buffer[64];
+uint8_t *ptr = buffer; /* No conversion, so nothing to excuse */
+```
+
+Some code, such as a driver, does have to turn a fixed address into a pointer. Keep that in one small place, and record it as a deviation.
+
+Don't reach for a union to get round the cast. Rule 19.2 advises against unions, and it only moves the problem somewhere harder to see.
 
 By focusing on the **cause**, not just the **symptom**, you end up with **better, more robust code**.
 
@@ -83,7 +94,7 @@ Instead of treating MISRA as an annoyance, use it as a tool to make your code **
 4. **Document Decisions**
 
    * If you *do* suppress a warning, explain *why* in the code comments.
-   * Use **Architecture Decision Records (ADRs)** or commit messages to document why a rule was waived.
+   * Record it as a formal **deviation**: which rule, where, why, and who agreed. MISRA expects this, and a commit message alone is not enough.
 
 5. **Focus on Code Quality, Not Just Metrics**
 

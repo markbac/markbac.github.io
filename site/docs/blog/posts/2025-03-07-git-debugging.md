@@ -37,7 +37,7 @@ git reflog
 
 🔹 Example output:
 
-```pgsql
+```text
 abc123 HEAD@{0}: reset: moving to HEAD~1
 def456 HEAD@{1}: commit: Fixed API bug
 ghi789 HEAD@{2}: commit: Added login feature
@@ -47,14 +47,24 @@ If you **accidentally deleted a commit**, you can recover it!
 
 ### B. Recovering a Lost Commit
 
-1️⃣ Find the commit hash in `git reflog`\
-2️⃣ Reset your branch to that commit:
+1️⃣ Find the commit you lost. The top line, `abc123`, is where the reset **left** you. The work you want is the line below it, `def456`.
+
+2️⃣ Give that commit a branch, so that you can look before you change anything:
 
 ```sh
-git reset --hard abc123
+git branch rescued def456
+git log --oneline rescued
 ```
 
-✅ **Use case:** You did a **hard reset** and need to recover changes.
+3️⃣ If it's what you wanted, bring it back into the branch you're on:
+
+```sh
+git merge rescued
+```
+
+✅ **Use case:** You did a **hard reset** and need a commit back.
+
+🚨 **Note:** This only finds work that you had committed. Changes that you never committed are lost after a hard reset. The list is also kept only on your own computer, and Git clears out old entries in time.
 
 ***
 
@@ -182,10 +192,10 @@ git reset --hard HEAD~1
 2️⃣ Force push (⚠️ **dangerous, use with caution!**):
 
 ```sh
-git push --force
+git push --force-with-lease
 ```
 
-🚨 **Warning:** This rewrites history—only use on personal branches.
+🚨 **Warning:** This rewrites history—only use on personal branches. `--force-with-lease` refuses if someone else has pushed since you last looked; plain `--force` would delete their work.
 
 ✅ **Use case:** You pushed something by mistake and need to undo it.
 
@@ -212,7 +222,7 @@ git push origin main
 | --------------------- | -------------------------------- |
 | View Git history      | `git log --oneline`              |
 | View all Git actions  | `git reflog`                     |
-| Restore a lost commit | `git reset --hard <commit-hash>` |
+| Restore a lost commit | `git branch rescued <commit-hash>` |
 
 ***
 
@@ -249,7 +259,7 @@ git push origin main
 
 | Action                                  | Command                                       |
 | --------------------------------------- | --------------------------------------------- |
-| Undo last push (⚠️ force push required) | `git reset --hard HEAD~1 && git push --force` |
+| Undo last push (⚠️ force push required) | `git reset --hard HEAD~1 && git push --force-with-lease` |
 | Revert a pushed commit safely           | `git revert <commit-hash> && git push`        |
 
 ***

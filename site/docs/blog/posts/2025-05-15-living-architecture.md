@@ -86,13 +86,19 @@ Even with owners, things get missed. CI automation is your friend here.
 ### Simple CI check using Bash
 
 ```bash
-find docs/ -name '*.md' | while read file; do
-  next_review=$(grep 'next-review:' $file | cut -d ':' -f2 | tr -d ' ')
-  if [[ "$(date +%Y-%m-%d)" > "$next_review" ]]; then
+today=$(date +%Y-%m-%d)
+
+find docs/ -name '*.md' | while read -r file; do
+  next_review=$(grep -m1 '^next-review:' "$file" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')
+  if [[ -z "$next_review" ]]; then
+    echo "❔  No review date: $file"
+  elif [[ "$today" > "$next_review" ]]; then
     echo "⚠️  Review overdue: $file (next-review: $next_review)"
   fi
 done
 ```
+
+It lists pages with no review date separately, so they aren't mixed up with the ones that are late.
 
 Run this nightly or as part of a pre-release check. Add alerts to Slack or ADO dashboards.
 
@@ -109,7 +115,7 @@ Versioning diagrams is critical for traceability.
 - **Structurizr DSL**: Best for C4 model, component views, and layering
 
 ```dsl
-container delivery-api {
+deliveryApi = container "Delivery API" {
   technology "Go + REST"
   description "Handles telemetry ingestion"
 }

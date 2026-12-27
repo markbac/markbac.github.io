@@ -92,8 +92,11 @@ For gaming enthusiasts wanting friends to join their hosted games:
 
 ### Remote Access to Devices
 
-Want remote access to a home security camera?
-- Forward its specific management port so you can monitor it from anywhere with an internet connection.
+Want to see a home security camera while you're out? **Don't forward a port to it.** Anyone on the internet could then reach the camera's login page, and cameras are often slow to get security updates.
+
+Use a VPN instead. You connect to your home network first, and then open the camera as if you were indoors. Many routers and NAS boxes have a VPN built in, and [the VPN post](2025-04-25-vpns-secure-tunnels-for-remote-access-and-privacy.md) explains how they work.
+
+The same goes for anything with a login that only you use, such as a NAS, a router or a remote desktop.
 
 ## Double NAT
 

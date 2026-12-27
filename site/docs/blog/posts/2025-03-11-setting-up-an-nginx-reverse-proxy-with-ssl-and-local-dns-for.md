@@ -32,7 +32,7 @@ For this setup, we assume the following hardware:
 | Device                     | IP Address         | Role                                |
 | -------------------------- | ------------------ | ----------------------------------- |
 | **Synology NAS**           | `192.0.2.203`      | Nginx Proxy Manager (Reverse Proxy) |
-| **Home Assistant**         | `192.0.2.101`      | Home automation                     |
+| **Home Assistant**         | `192.0.2.101:8123` | Home automation                     |
 | **Heimdall Dashboard**     | `192.0.2.203:5050` | Service launcher                    |
 | **Pi-hole (Raspberry Pi)** | `192.0.2.10`       | Local DNS                           |
 
@@ -64,12 +64,13 @@ Pi-hole ensures `*.home.example` resolves correctly inside your network.
 3. **Add your internal services:**
    ```
    nas.home.example → 192.0.2.203
-   ha.home.example → 192.0.2.101
+   ha.home.example → 192.0.2.203
    heim.home.example → 192.0.2.203
    ```
+   Every name points at the **NAS**, because that's where the proxy runs. The proxy then passes each request to the right device.
 4. **Save changes**.
 
-Now, any device using Pi-hole will resolve `*.home.example` to the correct local IP.
+Now, any device using Pi-hole will find the proxy when it asks for one of these names.
 
 ***
 
@@ -102,20 +103,13 @@ Since we’re not using Unbound, **Pi-hole needs an external resolver for non-lo
    45.90.30.0
    ```
 
-   * If using **DNS-over-HTTPS (DoH)**:
+These lookups aren't encrypted. To use your own NextDNS settings, you also need to link your home's internet address on the NextDNS setup page.
 
-     ```sh
-     sudo apt install cloudflared -y
-     ```
+**To encrypt the lookups instead**, you need a small helper program, because Pi-hole can't send DNS over HTTPS by itself:
 
-     * Add this config to `/etc/dnsmasq.d/02-cloudflared.conf`:
-       ```ini
-       server=https://dns.nextdns.io/YOUR_NEXTDNS_ID
-       ```
-     * Restart Pi-hole:
-       ```sh
-       sudo systemctl restart pihole-FTL
-       ```
+* Install the [NextDNS command-line program](https://github.com/nextdns/nextdns/wiki) on the Raspberry Pi, and give it your NextDNS ID.
+* Set it to listen on a spare local port, such as `127.0.0.1:5055`. Pi-hole already uses port 53.
+* In Pi-hole, make `127.0.0.1#5055` the only upstream server.
 
 Now, **Pi-hole resolves local domains (`*.home.example`) and forwards external lookups to NextDNS.**
 
@@ -163,18 +157,19 @@ Now, NPM will listen on:
 * **`http://NAS_IP:8080`** instead of `80`.
 * **`https://NAS_IP:8443`** instead of `443`.
 
+This means that you **add `:8443` to each address** when you use it, as in `https://nas.home.example:8443`. Without it, you reach the NAS's own login page, because DSM still answers on the normal port.
+
 ***
 
 ## **6⃣ Configure Let’s Encrypt SSL with Cloudflare API**
 
 ### **6.1 Get a Cloudflare API Token**
 
-1. **Go to** [Cloudflare Dashboard]().
-2. **Select your domain (`home.example`)**.
-3. **Go to "API Tokens" → "Create Token".**
-4. **Select "Edit Zone DNS"** as the permission scope.
-5. **Restrict it to `home.example`**.
-6. **Generate and copy the token**.
+1. **Go to** [API Tokens in the Cloudflare dashboard](https://dash.cloudflare.com/profile/api-tokens).
+2. **Choose "Create Token".**
+3. **Select "Edit Zone DNS"** as the template.
+4. **Restrict it to `home.example`**.
+5. **Generate and copy the token**.
 
 ### **6.2 Add SSL Certificate in NPM**
 
@@ -199,9 +194,12 @@ Now, NPM will listen on:
    * **Domain**: `nas.home.example`
    * **Forward IP**: `192.0.2.203`
    * **Forward Port**: `5000`
-   * **Force SSL**
+   * **SSL certificate**: the wildcard certificate from section 6
+   * Leave **Force SSL** off. It sends people to the normal port, which is DSM's.
 
-3. **Repeat for other services**.
+3. **Repeat for other services**, with their own address and port.
+
+4. **For Home Assistant**, also turn on **Websockets Support** here, and list the NAS under `trusted_proxies` in Home Assistant's `http` settings. It refuses requests from a proxy that it doesn't know.
 
 ***
 
@@ -211,7 +209,7 @@ Now, NPM will listen on:
 | -------------------------------- | ---------------------------------------- |
 | **Synology DSM**                 | Uses ports **80 & 443**                  |
 | **Nginx Proxy Manager (Docker)** | Now runs on **8080 & 8443**              |
-| **Synology Reverse Proxy**       | Routes **80 → 8080 & 443 → 8443**        |
+| **What you type**                | `https://nas.home.example:8443`          |
 | **Pi-hole (Raspberry Pi)**       | Runs on **192.0.2.10 (port 53 for DNS)** |
 
 ✅ **No port conflicts with Synology NAS.**\

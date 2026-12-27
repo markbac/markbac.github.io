@@ -81,8 +81,9 @@ Here’s how you can set up Dnsmasq:
 3. **Set Up Local DNS Records**:
    - Add entries like:
      ```
-     address=/myserver.local/192.168.1.10
+     address=/myserver.home.arpa/192.168.1.10
      ```
+   - Use `home.arpa`, which is set aside for home networks. Avoid `.local`: many devices use it for finding each other, and the two can clash.
 
 4. **Restart Dnsmasq**:
    ```bash
@@ -125,7 +126,7 @@ Route container traffic through your local DNS for consistent naming conventions
 
 Enhance your NAS capabilities by integrating it with your local DNS setup for better file sharing and application hosting.
 
-### Pi-hole on a Raspberry Pi (Given Your Setup!)
+### Pi-hole on a Raspberry Pi
 
 A Raspberry Pi running Pi-hole is like having a mini server that keeps everything tidy while sipping tea quietly in the corner.
 

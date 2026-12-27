@@ -11,7 +11,7 @@ slug: markdown-guide
 
 ## Introduction to Markdown
 
-**Markdown** is a **lightweight markup language** that makes formatting text simple, readable, and easy to write. It was created by [John Gruber]() in 2004 as a cleaner alternative to HTML.
+**Markdown** is a **lightweight markup language** that makes formatting text simple, readable, and easy to write. It was created by [John Gruber](https://daringfireball.net/projects/markdown/) in 2004 as a cleaner alternative to HTML.
 
 <!-- more -->
 
@@ -25,7 +25,7 @@ Unlike traditional word processors, Markdown allows you to **write formatted tex
 
 ***
 
-# **Why Use Markdown?**
+## Why Use Markdown?
 
 ### Simple & Readable
 
@@ -49,7 +49,7 @@ Unlike traditional word processors, Markdown allows you to **write formatted tex
 
 ***
 
-# **Markdown Syntax Cheat Sheet**
+## Markdown Syntax Cheat Sheet
 
 This section covers **everything Markdown can do**, including **basic formatting, advanced features, and hidden tricks**.
 
@@ -68,19 +68,7 @@ Use `#` for headers (up to six levels).
 ###### Heading 6
 ```
 
-🔹 **Rendered Output:**
-
-# Heading 1
-
-## Heading 2
-
-### Heading 3
-
-#### Heading 4
-
-##### Heading 5
-
-###### Heading 6
+🔹 **Rendered Output:** the title of this page is a level 1 heading, and "Headers (Titles & Subtitles)" above is level 2. Each level is smaller than the one before. Use level 1 once, for the title.
 
 ***
 

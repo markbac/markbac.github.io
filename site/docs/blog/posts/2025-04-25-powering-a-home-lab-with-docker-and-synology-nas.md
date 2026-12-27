@@ -79,10 +79,6 @@ Once it's running:
 - Access Portainer via `http://<your_nas_ip>:9000`.
 - Follow setup wizard to link it with your Docker environment.
 
-![Portainer Dashboard](https://via.placeholder.com/150)
-
-*Placeholder for an image showing Portainer's dashboard.*
-
 ## Home Lab Use Cases
 
 Now that we're set up, let’s look at some practical uses for Docker on your Synology NAS.

@@ -58,6 +58,8 @@ A bit like having an insurance policy for your data:
 - **Automated Backups:** Scheduled backups mean no more manual saving.
 - **Versioning & Snapshots:** Recover previous versions if you make a mess of something.
 
+The NAS is one copy, not the whole plan. Anything that exists only on the NAS isn't backed up yet.
+
 ## Storage Protocols
 
 Understanding some of the lingo here helps when setting things up.
@@ -116,12 +118,15 @@ RAID isn't just about avoiding traffic jams:
 - **RAID 0:** Speed boost but no redundancy—like driving fast with no seatbelt.
 - **RAID 1:** Mirroring for redundancy—two drives holding identical data.
   
-Mermaid Diagram:
 ```mermaid
 graph LR
     A[Single Disk] -->|No Redundancy| B(RAID 0)
     A -->|Redundancy| C(RAID 1)
 ```
+
+> **RAID is not a backup.** It keeps you going when one drive fails. It won't help if you delete a file by mistake, if ransomware scrambles it, or if the NAS is stolen or damaged. Both drives will faithfully hold the same loss.
+
+Keep at least one more copy somewhere else, such as a USB drive in another building or an online backup. Then try getting a file back from it, so you know that it works.
 
 ### Network Connectivity
 
@@ -162,6 +167,7 @@ A NAS is like having your own private server without the faff of running one. It
 
 1. **Centralised Storage & Sharing**: Keep all digital assets in one place while ensuring easy access across devices.
 2. **Versatile Use Cases**: From media servers to personal cloud storage—even small business solutions.
-3. **Cost & Security**: Mindful investment with attention towards security settings will pay dividends in peace of mind.
+3. **Backups**: RAID isn't one. Keep another copy somewhere else.
+4. **Cost & Security**: Mindful investment with attention towards security settings will pay dividends in peace of mind.
 
 There you have it—a comprehensive look at why a NAS might be worth considering next time you're pondering how best to manage your digital life. Grab yourself a brew and mull it over!

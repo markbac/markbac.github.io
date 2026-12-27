@@ -13,7 +13,7 @@ Every Docs-as-Code journey starts with good intentions. But without structure, e
 
 <!-- more -->
 
-This post answers those questions with a practical starter kit: templates, metadata schemas, diagrams, and CI scripts to help you scale Docs-as-Code cleanly and consistently. It’s written for dev teams either spinning up a fresh documentation setup, or trying to bring discipline to an evolving tangle of artefacts.
+This post answers those questions with templates, metadata schemas, diagrams, and CI steps to help you scale Docs-as-Code cleanly and consistently. It’s written for dev teams either spinning up a fresh documentation setup, or trying to bring discipline to an evolving tangle of artefacts.
 
 Let’s get you scaffolding with confidence.
 
@@ -164,7 +164,7 @@ last-reviewed: "2025-02-05"
 
 ## Frontmatter Metadata Schema
 
-Common fields used in our starter kit:
+Common fields:
 
 ```yaml
 title: "Document Title"
@@ -203,7 +203,7 @@ sequenceDiagram
 ### C4 via Structurizr DSL
 
 ```dsl
-container auth-service {
+authService = container "Auth Service" {
     technology "Node.js"
     description "Handles token issuance"
 }
@@ -252,7 +252,7 @@ python scripts/check_review_dates.py --threshold 365
 
 ---
 
-## Folder Structure and Starter Repo
+## Folder Structure
 
 ```plaintext
 docs/
@@ -273,18 +273,15 @@ docs/
 │   ├── check_review_dates.py
 ```
 
-We bundle the above into a GitHub repo with:
+You don't have to write the templates yourself. The [templates page](../../templates/index.md) has ready-made ones for decision records, RFCs, risk registers, visions, interfaces and more.
 
-- Starter templates
-- Python lint/validate/export scripts
-- CI workflows (`.github/workflows/docs.yml`)
-- Example rendered site (via MkDocs)
+The two scripts are examples of what to write for your own project. [Living Architecture](2025-05-15-living-architecture.md) has a short one that finds pages overdue for review.
 
 ---
 
 ## Adoption Playbook for Teams
 
-1. **Clone starter kit**
+1. **Copy the templates you need**
 2. Add project or system-specific folders
 3. Define CODEOWNERS
 4. Tailor templates per domain
@@ -308,7 +305,7 @@ We bundle the above into a GitHub repo with:
 
 ## Final Thoughts
 
-Templates aren’t about rigidity — they’re about repeatability. With a solid starter kit, teams spend less time worrying about structure and more time capturing what matters. **Why decisions were made, how systems work, and how to keep them running**.
+Templates aren’t about rigidity — they’re about repeatability. With good templates, teams spend less time worrying about structure and more time capturing what matters. **Why decisions were made, how systems work, and how to keep them running**.
 
 Pair that with metadata and CI, and you’ve got documentation that scales — without becoming stale.
 

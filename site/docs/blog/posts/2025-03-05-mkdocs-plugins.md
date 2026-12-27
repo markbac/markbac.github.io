@@ -55,8 +55,7 @@ The **`mkdocs.yml`** file defines the structure and behaviour of your documentat
 
 ```yaml
 site_name: My Project Documentation
-site_url: https://docs.myproject.com
-repo_url: https://github.com/myproject/docs
+site_url: https://docs.example.com
 theme:
   name: material  # Using Material for MkDocs theme
   palette:
@@ -66,36 +65,41 @@ theme:
     - navigation.sections
     - navigation.instant
 
-plugins:
-  - search  # Enables full-text search
-  - toc:  # Table of contents plugin
-      permalink: true
+plugins:  # Extra programs, each installed with pip
+  - search  # Full-text search, built in
   - autorefs  # Cross-references across pages
   - macros  # Jinja-like templating
-  - plantuml  # UML diagrams support
-  - codehilite  # Syntax highlighting for code blocks
-  - pdf-export  # Generate PDF versions of docs
-  - admonition  # Callouts and highlights
-  - mermaid2  # Mermaid.js diagrams
   - awesome-pages  # Custom navigation control
 
 extra:
   version: "1.2.3"  # Custom variables for reuse
 
-markdown_extensions:
-  - toc:
+markdown_extensions:  # Extra Markdown features
+  - admonition  # Callouts for warnings, notes, etc.
+  - toc:  # Table of contents
       permalink: true
-  - admonition  # Adds callouts for warnings, notes, etc.
-  - pymdownx.highlight  # Advanced syntax highlighting
-  - pymdownx.superfences  # Code block support
+  - pymdownx.highlight  # Syntax highlighting
   - pymdownx.details  # Expandable content sections
+  - pymdownx.superfences:  # Code blocks, and Mermaid diagrams
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+```
+
+**Plugins and Markdown extensions are different things**, and they go in different lists. A plugin changes how the site is built. An extension adds something that you can write on a page. If you put one in the wrong list, the build stops with an error.
+
+To install everything in this example:
+
+```sh
+pip install mkdocs-material mkdocs-autorefs mkdocs-macros-plugin mkdocs-awesome-pages-plugin
 ```
 
 ***
 
-## Essential MkDocs Plugins
+## Useful Additions
 
-While MkDocs is powerful on its own, **plugins supercharge its capabilities**. Here are some of the best ones I use:
+MkDocs works well by itself. These are the additions I use most. The first is a theme, the next three are Markdown extensions, and the last two are plugins.
 
 ### 1. mkdocs-material
 
@@ -116,24 +120,37 @@ While MkDocs is powerful on its own, **plugins supercharge its capabilities**. H
     name: material
   ```
 
-### 2. mkdocs-admonition
+### 2. Admonitions
 
 * Adds **callouts** like warnings, notes, and tips.
+* Comes with MkDocs, so there's nothing to install. Add `admonition` to `markdown_extensions`.
 * Example:
   ```markdown
   !!! note
       This is an important note.
+
   !!! warning
       Be careful with this setting.
   ```
-* Install:
-  ```sh
-  pip install mkdocs
+
+### 3. Syntax highlighting
+
+* Adds **colour to code blocks**, using Pygments.
+* Comes with Material for MkDocs. Add `pymdownx.highlight` and `pymdownx.superfences` to `markdown_extensions`.
+
+### 4. Table of contents
+
+* Builds a **table of contents** from your headings, which MkDocs does already.
+* Add this to give each heading a link that people can copy:
+  ```yaml
+  markdown_extensions:
+    - toc:
+        permalink: true
   ```
 
-### 3. mkdocs-plantuml
+### 5. PlantUML diagrams
 
-* Enables **UML diagrams** using PlantUML.
+* Draws **UML diagrams** from text.
 
 * Example usage:
 
@@ -148,41 +165,27 @@ While MkDocs is powerful on its own, **plugins supercharge its capabilities**. H
 
 * Install:
   ```sh
-  pip install mkdocs-plantuml
+  pip install mkdocs_puml
   ```
 
-### 4. mkdocs-codehilite
-
-* Improves **syntax highlighting** for code snippets.
-* Works with **Pygments**, adding colour-coded code blocks.
-* Install:
-  ```sh
-  pip install mkdocs
-  ```
-
-### 5. mkdocs-toc
-
-* Generates a **table of contents** automatically.
-* Adds permalinks to each section header.
-* Example:
+* Enable it, and say which PlantUML server should draw the diagrams:
   ```yaml
-  markdown_extensions:
-    - toc:
-        permalink: true
-  ```
-* Install:
-  ```sh
-  pip install mkdocs
+  plugins:
+    - plantuml:
+        puml_url: https://www.plantuml.com/plantuml/
+        puml_keyword: plantuml  # The label on your code blocks
   ```
 
-### 6. mkdocs-pdf-export
+* That address is a public server, so your diagrams are sent to it. Run your own server for anything private.
 
-* Allows exporting the entire documentation as a **PDF file**.
-* Useful for offline access or generating printable manuals.
+### 6. PDF export
+
+* Exports the whole site as **one PDF file**, for reading offline or printing.
 * Install:
   ```sh
   pip install mkdocs-with-pdf
   ```
+* Enable it by adding `with-pdf` to `plugins`. It relies on WeasyPrint, which needs some extra system libraries.
 
 ***
 
@@ -205,9 +208,12 @@ This pushes the built documentation to **GitHub Pages**, making it instantly ava
 
 If you’re still managing documentation with **outdated wikis, scattered Markdown files, or proprietary tools**, it's time to consider MkDocs.
 
-✅ **Simple to write and manage**\
-✅ **Version-controlled and automated**\
-✅ **Highly customisable with plugins**\
+✅ **Simple to write and manage**
+
+✅ **Version-controlled and automated**
+
+✅ **Highly customisable with plugins**
+
 ✅ **Works seamlessly with CI/CD pipelines**
 
 Whether you're documenting **APIs, software architectures, or internal processes**, MkDocs + Material Theme is a **lightweight yet powerful** solution that scales effortlessly.

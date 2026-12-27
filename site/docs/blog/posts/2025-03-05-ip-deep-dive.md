@@ -206,4 +206,4 @@ IP is the **foundation of the internet**, handling addressing, routing, and deli
 - ✅ **IP fragmentation allows large packets to be transmitted.**
 - ✅ **IP works closely with TCP, UDP, and ICMP for full functionality.**
 
-Every time you send an email, stream a
+Every time you send an email, stream a film or open a web page, IP is finding the way there and back.

@@ -150,7 +150,7 @@ This shows **all recent actions**, including resets and hard resets.
 
 🔹 Example output:
 
-```pgsql
+```text
 abc123 HEAD@{0}: reset: moving to HEAD~1
 def456 HEAD@{1}: commit: Added new feature
 ghi789 HEAD@{2}: commit: Fixed bug
