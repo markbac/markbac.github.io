@@ -95,9 +95,9 @@ This creates a local copy of the repository on your machine.
 
 Once Git is tracking your project, the typical workflow involves three steps:
 
-1️⃣ **Add changes to the staging area**\
-2️⃣ **Commit the changes with a message**\
-3️⃣ **Push the commit to a remote repository (e.g., GitHub, GitLab)**
+1. **Add changes to the staging area**
+2. **Commit the changes with a message**
+3. **Push the commit to a remote repository (e.g., GitHub, GitLab)**
 
 ### 1. Checking the Status of Your Repository
 

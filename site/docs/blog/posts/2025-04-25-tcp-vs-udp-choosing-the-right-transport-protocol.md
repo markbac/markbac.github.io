@@ -9,7 +9,7 @@ slug: tcp-vs-udp-choosing-the-right-transport-protocol
 
 # TCP vs UDP: Choosing the Right Transport Protocol
 
-*Part 9 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 In the world of networking, choosing the right transport protocol is a bit like picking the ideal vehicle for your journey. Need to transport delicate goods across town? Perhaps a well-sprung van would do. Racing against time? A nimble motorbike might be your best bet. Similarly, when it comes to data transmission over networks, TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are our two trusty steeds.
 

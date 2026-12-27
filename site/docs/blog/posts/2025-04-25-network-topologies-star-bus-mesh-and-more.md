@@ -9,7 +9,7 @@ slug: network-topologies-star-bus-mesh-and-more
 
 # Network Topologies: Star, Bus, Mesh and More
 
-*Part 2 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 So, you're curious about network topologies. Fair enough—it's the kind of topic that can seem as tangled as a football club's finances. But once you get your head around it, you'll see it's not just about connecting computers; it's about choosing the right structure to keep data flowing smoothly. Let's dig in.
 

@@ -17,7 +17,7 @@ In this post, we’ll cover:
 
 - ✅ How to structure commits properly
 - ✅ Writing meaningful commit messages
-- ✅ Keeping a linear history with `rebase`
+- ✅ Tidying your own branch with `rebase`
 - ✅ Using `.gitignore` to keep repositories clean
 
 By the end, you’ll know how to **write clean Git history** that makes future debugging, collaboration, and project maintenance painless.
@@ -68,7 +68,7 @@ refactor: Extracted auth logic into separate function
 
 **Rule of Thumb:**
 
-* ✅ **One feature = One commit**
+* ✅ **One change = One commit** (a feature often takes several)
 * ✅ **One bug fix = One commit**
 * ✅ **One refactor = One commit**
 
@@ -119,15 +119,15 @@ docs(readme): Update installation instructions
 
 ***
 
-## 3. Keeping a Linear History with Rebase
+## 3. Tidying Your Branch with Rebase
 
-Instead of creating unnecessary merge commits, use `rebase` to keep history clean.
+Before you ask for a review, you can use `rebase` to put your own commits neatly on top of the latest `main`. The branch still goes into `main` in the usual way, normally through a pull request. [Part 3](2025-03-07-git-rebasing-vs-merging.md) covers when to use which.
 
 🔹 **Messy history (with merges):**
 
 ```sql
 *   Merge branch 'feature-branch' into main
-|\
+|\ 
 | * Commit 3 from feature-branch
 | * Commit 2 from feature-branch
 | * Commit 1 from feature-branch
@@ -143,29 +143,20 @@ Instead of creating unnecessary merge commits, use `rebase` to keep history clea
 * Previous commit in main
 ```
 
-### Using Rebase Instead of Merge
-
-Instead of:
-
-```sh
-git checkout main
-git merge feature-branch
-```
-
-Use:
+### Bringing Your Branch up to Date
 
 ```sh
 git checkout feature-branch
 git rebase main
 ```
 
-Then push:
+If you’d already pushed the branch, push it again:
 
 ```sh
-git push --force
+git push --force-with-lease
 ```
 
-🚨 **Warning:** Never use `git push --force` on shared branches!
+🚨 **Warning:** Only do this on a branch that you alone are using.
 
 ***
 
@@ -211,6 +202,8 @@ git add .
 git commit -m "Updated .gitignore"
 ```
 
+The files stay in the history. If one of them held a password, change the password.
+
 ***
 
 ## 5. Best Practices for Writing Clean Git History
@@ -233,7 +226,7 @@ git checkout -b feature-branch
 git commit -m "feat(api): Add user authentication"
 ```
 
-✅ **Use `git rebase` instead of `merge` to keep history clean**
+✅ **Rebase your own branch before you ask for a review**
 
 ```sh
 git rebase main
@@ -251,9 +244,7 @@ git rebase -i HEAD~3
 echo "node_modules/" >> .gitignore
 ```
 
-✅ **Avoid unnecessary force pushes on shared branches**
-
-🚨 **Only use `git push --force` if absolutely necessary!**
+✅ **Never force push a shared branch.** On your own branch, use `--force-with-lease`.
 
 ***
 

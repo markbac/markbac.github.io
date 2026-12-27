@@ -7,130 +7,95 @@ categories:
 slug: why-some-companies-struggle
 ---
 
-# Why Some Companies Struggle with Software Development (When They Really Shouldn’t)
+# Why Some Companies Struggle with Software Development
 
-It’s always baffling when you see a company—well-funded, packed with smart people—**consistently struggling to deliver software effectively**. We’re not talking about under-resourced startups here; these are **established organisations** that somehow keep making the same mistakes.
+Some companies have money, time and clever people, and still struggle to deliver software. They're not short of advice either. Fred Brooks wrote _The Mythical Man-Month_ in 1975, and most of what he warned about still happens every day.
 
 <!-- more -->
 
-This isn’t because the knowledge isn’t out there. We have **decades of best practices, frameworks, and proven methodologies** to guide software development. The real issue? Many companies either **don’t realise they exist, dismiss them as unnecessary, or think they can cut corners**.
+The usual story is that the people are the problem. I don't think so. Most of the time, good people are working inside habits that make good work hard. The hopeful part is that habits can be changed.
 
-The result?
+```mermaid
+flowchart LR
+    A[Hurry to hit the date] --> B[Cut corners]
+    B --> C[Every change gets slower]
+    C --> D[Experienced people leave]
+    D --> E[Lessons are forgotten]
+    E --> A
+```
 
-* **Inefficiency and slow delivery** 🚶‍♂️💨
-* **Mounting technical debt** 🏗️💸
-* **Demoralised teams** 😩
-* **Software that’s a nightmare to maintain and scale** 🤯
+## "We're different"
 
-And the worst part? **It’s all preventable.**
+Every struggling project looks familiar from the outside: a date nobody believes, a design nobody had time to think about, and warnings that nobody passed on. From the inside, it feels unique. "That won't happen here" is a comfortable thought, and it stops people from learning from everybody else.
 
-***
+**What helps:** before a big project starts, ask what went wrong on the last three like it, here or elsewhere. Then ask what will be different this time. "Better people" isn't an answer.
 
-## The Leadership Gap
+## Decisions are made far from the work
 
-One of the biggest reasons companies get software development wrong is **misalignment at the leadership level**.
+The person choosing the date, the tool or the supplier often isn't the person who'll live with it. That's not foolishness. They've been asked for an answer, and nobody has shown them what it will cost.
 
-Decisions about **how software should be built** are often made by **people without a software engineering background**. They might be great leaders in other areas, but **software development isn’t something you can “figure out as you go”**. It requires an understanding of engineering principles, technical debt, and long-term maintainability.
+It also happens when software is run like a building project, with a fixed plan and a fixed price. A building's design is mostly settled before work starts. With software, you learn what you need partly by making it.
 
-Would you put a **chef in charge of a manufacturing plant**? No. But in software, it happens **all the time**.
+**What helps:**
 
-### How This Plays Out
+- Bring experienced engineers into the decision, not only into the delivery.
+- Give estimates as a range, and update them as you learn.
+- When a late project needs rescuing, cut what it has to do before you add people. Brooks's point still holds: new people need teaching, and the people who teach them are the ones doing the work.
 
-* Leadership focuses on **deadlines over quality**, treating software like a production line rather than an evolving system.
-* They **throw tools at problems** instead of fixing the root causes—leading to bloated JIRA boards, endless meetings, and an illusion of control.
-* They **don’t invest in foundational engineering practices** (CI/CD, test automation, architecture reviews), leading to a house of cards **that collapses under its own weight**.
+## Short-term wins, long-term costs
 
-### The Fix
+Moving fast feels good at the start. Then each new feature breaks something else, releases become frightening, and nobody is quite sure how it all fits together. "We'll fix it later" is a promise with no date on it.
 
-- ✔ **Hire or consult experienced engineering leaders** who understand how to **balance delivery with long-term sustainability**.
-- ✔ **Trust technical experts**—let engineers shape the software processes, not just project managers and execs.
-- ✔ **Measure success beyond just “on-time delivery”**—prioritise maintainability, scalability, and developer experience.
+Some shortcuts are sensible. The trouble is the ones that nobody wrote down.
 
-***
+**What helps:**
 
-## Short-Term Wins, Long-Term Costs ⏳
+- Ask what a shortcut will cost in a year's time, and who will pay.
+- Write it down as a debt, with a date to look at it again.
+- Put the basics in early: automated tests, small releases, and somebody else reading each change.
 
-Many companies fall into the **trap of short-term thinking**.
+## Rituals without the reasons
 
-They rush to deliver **the first release, then the next**—momentum feels great… **until it doesn’t**.
+A team can have daily stand-ups, two-week sprints and a wall of coloured cards, and still work exactly as it did before. Agile doesn't mean "no plan", and it doesn't mean "no documents". When a team is judged on how many points it finishes, it will finish a lot of points.
 
-Over time, cracks appear:
+**What helps:** for each meeting and report, ask what would go wrong without it. If nobody can say, stop it for a month and see.
 
-* Every **new feature breaks something else**.
-* Deployments become **painful and risky**.
-* Development **slows to a crawl** because no one understands how the system actually works anymore.
+## The wrong things get rewarded
 
-By prioritising **immediate speed over sustainable development**, these companies **doom themselves to long-term failure**.
+People tend to do what they're rewarded for. In many places, launching something big gets noticed, and keeping something running quietly doesn't. New features find a budget more easily than repairs do.
 
-### How to Avoid This Trap
+**What helps:** measure what happens after the launch as well. Is it reliable? Is it cheap to change? Do people still want it a year later? Then thank the people who made that true.
 
-- ✅ Ask **“What will this decision cost us a year from now?”** before cutting corners.
-- ✅ Establish **engineering standards early**—CI/CD, automated testing, and clean architecture **pay off massively in the long run**.
-- ✅ Shift focus from **“just ship it” to “ship it sustainably”**.
+## Bad news travels slowly
 
-***
+If the person who raises a problem gets the blame for it, problems stop being raised. Projects are renamed instead of reviewed, and the same mistake is made again by a new team.
 
-## Culture Over Process
+**What helps:** review what went wrong without looking for somebody to blame. Write down what you'd do differently, in a page that the next team will really read. Leaders can go first, by saying what _they_ got wrong.
 
-A company’s **culture** plays a far bigger role in software success than any **framework or methodology**.
+## Good people leave
 
-A **command-and-control culture**, where **decisions are made top-down** without engineering input, **kills innovation and efficiency**. Developers become order-takers, and any sense of ownership disappears.
+Good engineers want to build good things. They'll try to fix what's broken. If they're heard, things improve. If they aren't, they go, and they take what they know with them.
 
-On the flip side, companies that **value learning, autonomy, and iteration** thrive. They **don’t just “do Agile” or “do DevOps” for the sake of it**—they actually **embrace** continuous improvement.
+**What helps:** when somebody good leaves, find out why, and tell the people who can change it. Better still, ask the ones who haven't left yet.
 
-### The Signs of a Dysfunctional Culture
+## Where to start
 
-- ❌ Leadership **dictates solutions** instead of working with engineers to find the best approach.
-- ❌ Developers **aren’t trusted to make technical decisions**—everything is micro-managed.
-- ❌ Failure is **punished, not learned from**, leading to a risk-averse and innovation-stifling environment.
+You don't need a transformation programme. Pick the one problem your team complains about most, and change one habit:
 
-### The Fix
+| If you hear this… | Try this first |
+| --- | --- |
+| "We never hit our dates" | Give a range, and show what changed since the last one |
+| "Every release is scary" | Release something small every week |
+| "Nobody knows how this works" | Have two people work on it, then write one page |
+| "We said this would happen" | Review one past project, without blame |
+| "Nobody listens to the engineers" | Put one in the room before the next big decision |
 
-- ✔ **Give teams autonomy**—let engineers **own their solutions** rather than just implementing top-down decisions.
-- ✔ **Encourage experimentation and learning**—mistakes should **inform better processes, not create fear**.
-- ✔ **Build a feedback loop**—regular retrospectives, architecture reviews, and learning sessions should be **part of the process, not an afterthought**.
+Look again after a month. If it helped, keep it and pick the next one.
 
-***
+*Three older posts on the same subject are now combined in this one.*
 
-## The Talent Trap
+## Further reading
 
-Great engineers **want to build great software**. If they join a company **full of dysfunction and resistance to change**, they’ll try to **fix it**.
-
-If leadership listens, **things improve**.
-
-If leadership **ignores them or pushes back**, they leave. And when they do, they take **knowledge, experience, and potential solutions with them**.
-
-**The revolving door begins.**
-
-### The Talent Drain Effect
-
-1️⃣ **Experienced engineers leave** because they’re tired of fighting the same battles.\
-2️⃣ The company replaces them with **less experienced hires**, who inherit the same broken processes.\
-3️⃣ Without strong mentorship, **bad practices get reinforced** instead of improved.\
-4️⃣ More engineers leave. **Rinse and repeat.**
-
-### How to Stop It
-
-- ✅ **Create an environment where experienced engineers want to stay.**
-- ✅ **Listen to their concerns and act on them.**
-- ✅ **Invest in mentorship and internal growth**—build a system where **people level up instead of burning out**.
-
-***
-
-## The Fix: It’s Not Rocket Science
-
-The good news? **These problems are fixable.**
-
-- ✅ **Admit there’s an issue** – Leadership needs to acknowledge when software development is broken and **be open to change**.
-- ✅ **Hire the right people** – Bring in **experienced engineering leaders** who understand how to balance **delivery, quality, and maintainability**.
-- ✅ **Prioritise sustainable development** – Think **beyond the next release**—ask how today’s decisions **affect the next 5 years**.
-- ✅ **Build a culture of continuous improvement** – Not just by **adopting Agile or DevOps**, but by **truly embracing the mindset behind them**.
-- ✅ **Trust engineers** – If your best engineers **keep leaving**, **ask why**—and actually listen to their answers.
-
-**Building software well isn’t a mystery.** There’s an entire ecosystem of **patterns, practices, and frameworks** that have been tested over decades. The companies that **get it right** are the ones that **embrace them**—instead of **reinventing the wheel (or worse, ignoring the wheel altogether)**.
-
-If your organisation feels stuck, **stop throwing more process at the problem**.
-
-Take a step back. **Ask the hard questions.** Bring in the right people. **Build a culture that values learning, sustainable development, and continuous improvement.**
-
-🚀 Do that, and you’ll be amazed at **how quickly things turn around.**
+- Fred Brooks, _The Mythical Man-Month_ (1975)
+- Tom DeMarco and Tim Lister, _Peopleware_ (1987)
+- Gene Kim, Kevin Behr and George Spafford, _The Phoenix Project_ (2013)

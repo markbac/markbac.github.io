@@ -9,7 +9,7 @@ slug: ip-addresses-and-subnetting-demystified
 
 # IP Addresses and Subnetting Demystified
 
-*Part 5 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Networking can seem a bit like trying to understand the offside rule in football: it sounds simple until you try to explain it. Yet, just like mastering the offside trap, getting your head around IP addresses and subnetting is crucial for anyone dabbling in networking. So, grab a brew and let’s break down these concepts into digestible chunks.
 

@@ -9,7 +9,7 @@ slug: what-is-a-network-lan-wan-pan-explained-simply
 
 # What Is a Network? (LAN, WAN, PAN Explained Simply)
 
-*Part 1 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Pull up a chair, grab a brew, and let's have a chat about something that's basically the backbone of our modern world: networks. No, not the social media kind; I'm talking about the unseen web of connections that lets your computer talk to your printer, or your phone stream football results without missing a beat.
 

@@ -256,33 +256,33 @@ stateDiagram-v2
 
 This section describes any software features, modes, or behaviours specifically included to support factory testing, provisioning, or calibration.
 
-## Why It Matters
+### Why It Matters
 
 These features are often critical for volume deployment but easily forgotten or misunderstood later. If not documented, changes made for manufacturing (e.g. skipping init steps, ignoring CRCs, bypassing security checks) can leak into field code or be misunderstood in audits.
 
-## Suggested Contents
+### Suggested Contents
 
-### Manufacturing Modes
+#### Manufacturing Modes
 
 - Does the firmware support a dedicated mode? (e.g. “factory mode”, “golden image boot”)
 - How is it triggered? (pin strapping, serial command, fuse setting)
 
-### Test Points / Interfaces
+#### Test Points / Interfaces
 
 - Special I/O exposed for boundary scan, serial diagnostics, or sensor calibration?
 - UART/I2C debug protocols used?
 
-### Provisioning Workflows
+#### Provisioning Workflows
 
 - How are serial numbers, keys, or config data written?
 - Describe use of factory fixtures, scripts, or host tools.
 
-### Bypass Logic
+#### Bypass Logic
 
 - Does manufacturing mode skip watchdogs, boot validation, or timers?
 - Any backdoors enabled for engineering use (should be removed or gated in release builds)?
 
-### Logs / Confirmation Output
+#### Logs / Confirmation Output
 
 - What signals a “pass” vs “fail”?
 - Where are results logged — UART, EEPROM, test jig?
@@ -372,7 +372,7 @@ Where possible, include:
 - Links to components that exemplify each pattern
 - Notes about when a pattern *shouldn’t* be used
 
-> ⚠️ This section helps encode institutial knowledge, it shoudl evolve over time.
+> This section records what the team has learned. Keep adding to it.
 
 ## Task Model (`task-model.md`)
 
@@ -831,7 +831,7 @@ MkDocs also supports rendering **inline Mermaid diagrams**, something Pandoc can
 
 #### Example MkDocs Configuration
 
-Here’s a real-world example of an SDS-friendly `mkdocs.yml` setup:
+Here’s an example `mkdocs.yml` for an SDS:
 
 ```yaml
 site_name: SDS Documentation
@@ -871,17 +871,10 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - toc:
       permalink: true
-  - codehilite
+  - pymdownx.highlight
   - admonition
-  - plantuml_markdown:
-      server: https://www.plantuml.com/plantuml/svg/
-
-extra_javascript:
-  - https://unpkg.com/mermaid@10.4.0/dist/mermaid.min.js
 
 plugins:
-  - gen_nav:
-      enabled: true
   - search
   - with-pdf:
       cover: true
@@ -897,7 +890,6 @@ To export the entire SDS as a styled PDF:
 ```bash
 pip install mkdocs mkdocs-material mkdocs-with-pdf
 mkdocs build
-mkdocs with-pdf export
 ```
 
 ### Alternative: Pandoc
@@ -921,7 +913,6 @@ pandoc sds/index.md -o SoftwareDesignSpec_v1.2.docx
 - name: Export SDS as PDF using MkDocs
   run: |
     mkdocs build
-    mkdocs with-pdf export
 ```
 
 Alternatively, for Pandoc:

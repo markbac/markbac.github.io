@@ -24,11 +24,12 @@ In this post, I’ll cover:
 
 ### **What is PiStats?**
 
-PiStats is a **lightweight monitoring tool** designed for Raspberry Pi devices. It provides real-time stats on:\
-✅ CPU usage\
-✅ Temperature\
-✅ Memory & storage usage\
-✅ Uptime
+PiStats is a **lightweight monitoring tool** designed for Raspberry Pi devices. It provides real-time stats on:
+
+- ✅ CPU usage
+- ✅ Temperature
+- ✅ Memory & storage usage
+- ✅ Uptime
 
 It’s a great alternative to setting up **Grafana & Prometheus**, which, while powerful, can be overkill for basic monitoring needs.
 

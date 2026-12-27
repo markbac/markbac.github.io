@@ -13,7 +13,7 @@ In the fast-moving world of technology, businesses often struggle to stay ahead 
 
 <!-- more -->
 
-I maintain a personal [Technology Radar](https://tarf.co.uk/TechRadar/) to track trends and technologies relevant to my areas of interest. But the same concept can be incredibly useful for **organisations looking to align their technology strategy with their business goals**.
+I keep a [Technology Radar](../../radar/index.md) of my own to track trends and technologies relevant to my areas of interest. But the same concept can be incredibly useful for **organisations looking to align their technology strategy with their business goals**.
 
 ***
 
@@ -39,19 +39,23 @@ Technical debt is inevitable, but a Radar helps businesses **track legacy depend
 
 ## How to Structure a Business Technology Radar
 
-A Technology Radar typically consists of **four quadrants**:
+Most radars follow the layout that [Thoughtworks](https://www.thoughtworks.com/radar) made popular. It has **four sections**, called quadrants:
 
-1. **Languages & Frameworks** – Programming languages, libraries, and frameworks used in software development.
-2. **Tools & Platforms** – DevOps tools, cloud providers, IDEs, and deployment strategies.
-3. **Techniques & Practices** – Architectural approaches, coding standards, and methodologies.
-4. **Infrastructure & Deployment** – Cloud-native strategies, serverless computing, edge computing, and CI/CD pipelines.
+1. **Techniques** – Ways of working and designing, such as trunk-based development.
+2. **Tools** – Things you use to build and run software, such as a linter or a build system.
+3. **Platforms** – Things you build on, such as a cloud service, an operating system or a database.
+4. **Languages & Frameworks** – What you write the software with.
 
-Each item falls into one of **four categories**:
+You can rename them to suit. What matters is that everybody knows where to look.
 
-* **Adopt** – Proven, recommended technologies with clear business benefits.
-* **Trial** – Emerging technologies worth experimenting with in controlled environments.
-* **Assess** – Promising but unproven technologies requiring further research.
-* **Hold** – Technologies that should be phased out or avoided due to risks or obsolescence.
+Each item then goes in one of **four rings**:
+
+* **Adopt** – Use it. We know that it works for us.
+* **Trial** – Try it on a real project that can stand the risk.
+* **Assess** – Worth reading about and playing with.
+* **Hold** – Don’t start anything new with it.
+
+[My own radar](../../radar/index.md) works this way, and there’s an [interactive chart](../../radar-chart/index.md). Zalando publishes a good one too:
 
 ![The Zalando Tech Radar](images/zalando-tech-radar.png)
 

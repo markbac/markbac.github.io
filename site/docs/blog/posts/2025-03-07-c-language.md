@@ -15,7 +15,7 @@ In the vast landscape of programming languages, few have had the staying power a
 
 ## The Birth of C: A Practical Necessity
 
-The story of C begins at **Bell Labs**, the same breeding ground for Unix. In the late 1960s, programmers were grappling with **low-level assembly languages**, which were cumbersome and tightly coupled to specific hardware. At the same time, high-level languages like **ALGOL** were too abstract for system programming.
+The story of C begins at **Bell Labs**, the same breeding ground for Unix. In the late 1960s, programmers were grappling with **low-level assembly languages**, which were cumbersome and tightly coupled to specific hardware. At the same time, few high-level languages of the time suited system programming.
 
 Enter **Dennis Ritchie**. Inspired by an earlier language called **B** (itself a stripped-down version of BCPL), Ritchie set out to create something more **powerful yet portable**. By **1972**, he had developed **C**, a language that struck a balance between **hardware control** and **high-level abstraction**.
 
@@ -24,7 +24,7 @@ Enter **Dennis Ritchie**. Inspired by an earlier language called **B** (itself a
 C wasn’t just another language—it was a **game-changer**. Here’s why:
 
 * **Portability** – Unlike assembly, C wasn’t tied to a specific machine. This made it possible to write software that could run on different systems with minimal changes.
-* **Efficiency** – C is a compiled language that produces fast, optimized machine code, making it ideal for system-level programming.
+* **Efficiency** – C is a compiled language that produces fast, optimised machine code, making it ideal for system-level programming.
 * **Direct Memory Access** – Unlike higher-level languages, C gives developers fine-grained control over memory, making it well-suited for operating systems and embedded development.
 * **Structured Yet Flexible** – While C introduced structured programming concepts (like loops and functions), it retained enough flexibility to manipulate low-level hardware when needed.
 
@@ -36,12 +36,14 @@ Unix’s rapid adoption across academia and industry helped propel C into the ma
 
 ## The Standardization of C
 
-By the 1980s, C had taken on a life of its own, with various organizations adopting their own versions. To bring some order, the **American National Standards Institute (ANSI)** stepped in, leading to **ANSI C (C89)** in 1989. This standard ensured that C code would be portable across different compilers and architectures.
+By the 1980s, C had taken on a life of its own, with various organisations adopting their own versions. To bring some order, the **American National Standards Institute (ANSI)** stepped in, leading to **ANSI C (C89)** in 1989. This standard ensured that C code would be portable across different compilers and architectures.
 
 Later refinements followed, including:
 
 * **C99** – Introduced features like inline functions and variable-length arrays.
 * **C11** – Added better support for multithreading and improved standard libraries.
+* **C17** – Fixed mistakes in the text of C11. It has no new features.
+* **C23** – Added `nullptr`, made `bool`, `true` and `false` part of the language, and allowed binary numbers such as `0b1010`. It was published in 2024.
 
 ## C’s Lasting Influence
 

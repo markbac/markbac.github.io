@@ -9,7 +9,7 @@ slug: nas-what-it-is-and-why-you-might-want-one
 
 # NAS: What It Is and Why You Might Want One
 
-*Part 20 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Ah, Network Attached Storage, or NAS for short. It's one of those techy terms that sounds like it belongs in a sci-fi novel but is actually quite down-to-earth and incredibly useful. Whether you’re looking to keep your family photos safe, stream your favourite films across the house, or share files with your small business team without shouting across the office, a NAS might just be your new best friend.
 

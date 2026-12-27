@@ -58,8 +58,7 @@ Pi-hole ensures `*.home.example` resolves correctly inside your network.
 
 ### **2.2 Set Up Local DNS Records in Pi-hole**
 
-1. Open the **Pi-hole Admin Panel**:\
-   `http://pi.hole/admin`
+1. Open the **Pi-hole Admin Panel**: `http://pi.hole/admin`
 2. Go to **Settings → Local DNS → DNS Records**.
 3. **Add your internal services:**
    ```
@@ -212,6 +211,6 @@ This means that you **add `:8443` to each address** when you use it, as in `http
 | **What you type**                | `https://nas.home.example:8443`          |
 | **Pi-hole (Raspberry Pi)**       | Runs on **192.0.2.10 (port 53 for DNS)** |
 
-✅ **No port conflicts with Synology NAS.**\
-✅ **Wildcard SSL auto-renewal via Cloudflare API.**\
-✅ **All services accessible with `*.home.example` and HTTPS.**
+- ✅ **No port conflicts with Synology NAS.**
+- ✅ **Wildcard SSL auto-renewal via Cloudflare API.**
+- ✅ **All services accessible with `*.home.example` and HTTPS.**

@@ -9,6 +9,8 @@ slug: architecture-flashcards
 
 # Architecture Flashcards
 
+Thirty short sets of questions to ask about a design. Pick a few that matter for the system in front of you. For a review, use the shorter [architecture review checklist](../../templates/checklists/architecture-review-checklist.md).
+
 <!-- more -->
 
 ## **1\. Problem Definition**

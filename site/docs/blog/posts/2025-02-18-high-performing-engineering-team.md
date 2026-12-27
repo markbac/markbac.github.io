@@ -51,11 +51,12 @@ Providing **timely, constructive feedback** is one of the most effective ways to
 
 The key to effective feedback? **Make it about the work, not the person.** Focus on **actions, behaviors, and outcomes**, and always provide **a clear path for improvement**.
 
-🔄 **Constructive feedback loop:**\
-1️⃣ Identify the specific issue or improvement area.\
-2️⃣ Provide context—why does it matter?\
-3️⃣ Offer a solution or path forward.\
-4️⃣ Follow up to support growth.
+🔄 **Constructive feedback loop:**
+
+1. Identify the specific issue or improvement area.
+2. Provide context—why does it matter?
+3. Offer a solution or path forward.
+4. Follow up to support growth.
 
 On the flip side, **recognition matters just as much**. Celebrating successes—whether it’s shipping a major feature, solving a tricky bug, or improving a process—**reinforces positive behaviors** and keeps morale high.
 

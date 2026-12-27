@@ -9,7 +9,7 @@ slug: wired-vs-wireless-ethernet-and-wi-fi-compared
 
 # Wired vs Wireless: Ethernet and Wi-Fi Compared
 
-*Part 4 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 ## Introduction
 
@@ -59,15 +59,19 @@ Ethernet shines in scenarios where reliability is non-negotiable:
 
 Wi-Fi has its own bunch of standards. It’s like football leagues; different levels for different needs:
 
-- **802.11a/b/g/n/ac/ax (Wi-Fi 6)**: The alphabets represent various versions with increasing speed and efficiency.
-- Wi-Fi 6 (802.11ax) is the latest, offering better performance in crowded environments—like playing five-a-side on a crowded pitch.
+- **Wi-Fi 5 (802.11ac)**: Older, and still fine for most homes.
+- **Wi-Fi 6 (802.11ax)**: Copes better when a lot of devices are connected at once. **Wi-Fi 6E** is the same thing with the 6 GHz band added.
+- **Wi-Fi 7 (802.11be)**: The newest you can commonly buy. It’s faster, and can use more than one band at the same time.
+
+You only get the benefit when both the router and the device support it.
 
 ### Frequency Bands
 
-Wi-Fi operates over two primary frequency bands:
+Wi-Fi uses three frequency bands:
 
 - **2.4 GHz**: Longer range but lower speed, akin to a long-distance runner.
 - **5 GHz**: Faster but shorter range—think of it as a sprinter.
+- **6 GHz**: The newest and least crowded, with the shortest range. It needs Wi-Fi 6E or Wi-Fi 7.
 
 ### Range and Obstacles
 
@@ -102,7 +106,7 @@ Here's how Ethernet and Wi-Fi stack up against each other:
 
 | Feature       | Ethernet                | Wi-Fi                     |
 |---------------|-------------------------|---------------------------|
-| Speed         | Up to 10 Gbps           | Up to 9.6 Gbps (Wi-Fi 6)  |
+| Speed         | 1 to 10 Gbps, shared with nobody | Often 200 Mbps to 1 Gbps in practice, shared by everyone |
 | Reliability   | High                    | Variable                  |
 | Cost          | Generally cheaper       | Equipment can be pricey   |
 | Mobility      | Limited (tethered)      | Excellent                 |

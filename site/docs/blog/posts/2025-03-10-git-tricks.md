@@ -132,7 +132,9 @@ Merging branches and dealing with conflicts is **annoying**. If you already know
   git merge branch-A -X ours
   ```
 
-💡 **Use case:** When merging **long-lived branches** and you want to avoid manually resolving conflicts.
+💡 **Use case:** Files that you know should come from one side, such as generated ones.
+
+⚠️ **Take care:** Git won’t show you what it threw away. Wherever both sides changed the same lines, the other side’s work is dropped without a word. Look at the result with `git diff HEAD~1` before you push.
 
 ***
 
@@ -205,8 +207,16 @@ This lets you quickly test **if a bug was present at that time** without manuall
 
 ```sh
 git checkout HEAD@{2.days.ago}
-git checkout HEAD@{3.months.ago}
+git checkout HEAD@{3.weeks.ago}
 ```
+
+⚠️ **Take care:** This means where **your copy** was at that time, not what the project looked like. It comes from a local log, the reflog, which is empty in a fresh clone and is tidied up after about 90 days. To find what was on `main` at a date, use:
+
+```sh
+git checkout $(git rev-list -1 --before="3 months ago" main)
+```
+
+Both leave you on a detached `HEAD`. Run `git switch -` to go back.
 
 ***
 
@@ -229,7 +239,7 @@ Example output:
 20  Charlie  
 ```
 
-✅ **Use case:** See who contributed the most to a project!
+✅ **Use case:** See who has worked on a project, and who to ask about it. It counts commits, not how much anybody did.
 
 ***
 

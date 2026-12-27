@@ -7,154 +7,99 @@ categories:
 slug: home-network-design-tips-from-a-real-setup
 ---
 
-# Home Network Design: Tips from a Real Setup
+# Home Network Design: A Worked Example
 
-*Part 19 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
-## Importance of a Well-Designed Home Network
-
-Imagine your home network as the plumbing in a house. If it's well-designed, everything flows smoothly, and you hardly notice it. But if it's poorly planned, you'll constantly be dealing with blockages and leaks. In today's connected world, where everything from your fridge to your light bulbs might be online, having a robust and efficient home network is as important as having good electrics or central heating.
+Most home networks aren't designed. They grow. A router arrives in the post, then a doorbell, then a box of smart bulbs, and one day the video call freezes and nobody knows why. An hour with a pencil avoids most of that.
 
 <!-- more -->
 
-## Overview of My Home Network Setup
+This post plans a network for an imaginary house. Two adults work from home, and there are two teenagers. There are a dozen smart devices, a shared box of files, and visitors who want the Wi-Fi.
 
-In this post, I'll give you a peek into my own home network setup. It's not just a bunch of cables and blinking lights; it's a carefully planned architecture that supports advanced features like VLANs, ad-blocking, and local DNS. I'll walk you through my choices and share some nuggets of wisdom I’ve picked up along the way.
+## 1. List what you have
 
-## Network Components
+Write down every device, and give each one a group:
 
-Let's start by looking at the key players in my network lineup:
+| Group | Examples | What it needs |
+| --- | --- | --- |
+| **Fixed and busy** | Desktop, television, games console | Speed, all the time |
+| **Moving about** | Phones, laptops, tablets | Good Wi-Fi everywhere |
+| **Smart devices** | Bulbs, plugs, thermostat, doorbell | Very little speed, and a short leash |
+| **Services** | File storage, home automation, ad blocker | To be always on, at an address that doesn't change |
+| **Visitors** | Friends' phones | The internet, and nothing else |
 
-### Asus BT8 Router
-
-- **Role:** This is the backbone of my network. It handles routing, DHCP, and basic firewall duties.
-- **Why I Chose It:** Solid performance and reliability. Plus, it supports advanced features like VLANs out of the box.
-
-### Synology 723+ NAS
-
-- **Role:** Storage and service hub.
-- **Why I Chose It:** Versatile with great software support for Docker, making it ideal for running various services.
-
-### Raspberry Pi Devices
-
-- **Pi-hole:** This acts as my network-wide ad blocker.
-- **Home Assistant:** Manages all my home automation tasks.
-  
-These little Pis are like Swiss Army knives — small but incredibly handy.
-
-## Network Architecture
-
-Now, let’s dive into the architecture — the blueprint that ensures everything works seamlessly together.
-
-### VLANs for Segmentation
-
-Think of VLANs (Virtual LANs) as invisible fences within your network. They keep different types of traffic separate:
-
-- **Guest Network:** Isolated from your main devices for security.
-- **IoT Devices:** Kept on their own VLAN to prevent any dodgy fridge from snooping on your PC.
-
-### Wired and Wireless Setup
-
-A mix of wired connections for speed-critical devices (e.g., PCs, NAS) and wireless for convenience (e.g., phones, tablets).
+## 2. Draw it
 
 ```mermaid
-graph TD;
-    A[Internet] --> B[Asus BT8 Router];
-    B --> C[VLAN 1 - Main Devices];
-    B --> D[VLAN 2 - IoT Devices];
-    B --> E[VLAN 3 - Guest Network];
-    C --> F[Synology 723+ NAS];
-    C --> G[Raspberry Pi - Pi-hole];
-    C --> H[Raspberry Pi - Home Assistant];
+flowchart LR
+    I[Internet] --> R[Router and firewall]
+    R --> S[Switch]
+    S --> D[Fixed devices, by cable]
+    S --> V[Services, by cable]
+    S --> W[Wi-Fi access points]
+    W --> P[Phones and laptops]
+    W --> H[Smart devices]
+    W --> G[Visitors]
 ```
 
-## Key Services
+Three rules cover most of it:
 
-Let’s talk about the services that make my network tick.
+- **Use a cable for anything that doesn't move.** It's faster, steadier, and leaves more Wi-Fi for everything else.
+- **Put Wi-Fi where the people are**, not where the phone line comes in. In a larger house, two access points joined by cable beat one powerful router.
+- **Connect the access points by cable** if you can. A mesh system that uses only Wi-Fi spends some of its speed talking to itself.
 
-### Pi-hole for Ad-blocking
+## 3. Decide what to keep apart
 
-- **Function:** Blocks ads network-wide.
-- **Benefit:** Cleaner browsing experience without needing browser plugins.
+Visitors and smart devices don't need to see your computers. The simplest way is the **guest network** that most routers have. For more control, use [VLANs](2025-04-25-virtual-lans-vlans-network-segmentation-101.md), if your equipment supports them.
 
-### Home Assistant for Home Automation
+In our example, there are three networks:
 
-This is like having a butler who never sleeps:
+| Network | Who's on it | What it can reach |
+| --- | --- | --- |
+| Home | Computers, phones, services | Everything |
+| Smart devices | Bulbs, plugs, doorbell | The internet, and the home automation service |
+| Visitors | Friends | The internet only |
 
-- **Capabilities:** Controls smart lights, thermostats, even the coffee maker.
-- **Integration:** Works with almost any smart device out there.
+## 4. Plan the addresses
 
-### Synology NAS for Storage and Services
+Leave space, and be consistent. For the home network, that might be:
 
-Not just a storage box:
+| Addresses | For |
+| --- | --- |
+| `192.168.10.1` | The router |
+| `192.168.10.2` to `.49` | Services, which keep the same address |
+| `192.168.10.100` to `.250` | Everything else, given out automatically |
 
-- **Docker & Portainer:** Run various containers for different services. Portainer makes managing them easy.
-- **Heimdall Dashboard:** Acts as a homepage for all services — think of it as a digital control panel.
+Set fixed addresses on the router, as DHCP reservations. Then they're all in one place. The [DHCP post](2025-04-25-how-devices-join-the-network-dhcp-explained.md) explains how.
 
-## Setup and Configuration
+## 5. Add services slowly
 
-Here’s where we get our hands dirty configuring things.
+You don't need any of these for a good network. If you'd like some, a sensible order is:
 
-### Router Configuration
+1. **Backups** of the files that you'd hate to lose.
+2. **Shared storage**, such as a [NAS](2025-04-25-nas-what-it-is-and-why-you-might-want-one.md).
+3. **An ad blocker**, such as Pi-hole, which also gives your own services names.
+4. **Home automation**, such as Home Assistant.
 
-Set up basic networking rules:
+If the ad blocker answers all your DNS requests, the internet will seem broken whenever it's off. Know how to switch the router back before you depend on it.
 
-- Assign static IPs to key devices.
-- Configure port forwarding for external access to selected services.
+## 6. Make it safe
 
-### VLAN Setup
+- **Change the router's admin password**, and turn on automatic updates.
+- **Use WPA3**, or WPA2 if something old can't manage it.
+- **Don't open ports to reach things from outside.** Use a [VPN](2025-04-25-vpns-secure-tunnels-for-remote-access-and-privacy.md).
+- **Turn off UPnP** unless something you need stops working. It lets devices open ports without asking.
+- **Replace things that no longer get updates**, starting with the router.
 
-Involves setting up different networks within your router:
+## 7. Write it down
 
-1. Define VLAN IDs in the router settings.
-2. Assign devices to appropriate VLANs based on their role.
+One page is enough: the drawing, the address table, where the passwords are kept, and how to put things back to normal. Print it. You'll need it on the day the network isn't working.
 
-### Service Integration
+It's also for whoever is at home when you aren't.
 
-Ensure all services can communicate where necessary:
+## If you only do three things
 
-- Connect Home Assistant with other devices using MQTT or similar protocols.
-- Use Pi-hole's DNS capabilities to streamline service discovery.
-
-## Tips and Best Practices
-
-Let's touch on some practical advice that can save you headaches down the line.
-
-### Security Considerations
-
-Just like locking your doors at night:
-
-- Use strong passwords everywhere.
-- Enable firewall rules to block unwanted traffic.
-
-> **Tip**: Regularly update firmware/software to patch vulnerabilities.
-
-### Performance Optimisation
-
-Make sure your network runs like a well-oiled machine:
-
-- Prioritise bandwidth for critical devices using QoS (Quality of Service).
-- Monitor network performance regularly to spot bottlenecks early.
-
-### Expansion and Future-Proofing
-
-Plan ahead like you're building an extension on your house:
-
-- Leave room in your IP address range for new devices.
-- Consider future technologies like Wi-Fi 6 or mesh networks.
-
-## Conclusion
-
-Having a customised home network isn't just about bragging rights; it brings real benefits:
-
-- Enhanced security by isolating devices with VLANs.
-- Improved user experience through ad-blocking and streamlined device management.
-- Flexibility to add new technology without overhauling everything.
-
-Setting up an advanced home network might seem daunting at first, but breaking it down into manageable steps makes it achievable. With careful planning and consideration, you can create a setup that not only meets current needs but also adapts to whatever the future throws at it. Now put the kettle on – you've earned it!
-
----
-
-**Takeaway Summary**
-
-A well-planned home network is crucial for seamless connectivity in today's tech-driven homes. By strategically using components like routers, NAS systems, and Raspberry Pi devices, along with implementing VLANs for segmentation, you can achieve both high performance and robust security. Always plan with an eye towards future expansion and keep security practices up-to-date.
+1. Put a cable to anything that doesn't move.
+2. Put visitors and smart devices on a separate network.
+3. Write it down.

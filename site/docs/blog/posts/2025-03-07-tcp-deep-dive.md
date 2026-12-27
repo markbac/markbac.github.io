@@ -58,9 +58,9 @@ sequenceDiagram
 
 ### Step-by-step explanation
 
-1️⃣ **SYN (Synchronise)**: The client sends a TCP packet with the **SYN flag** set, indicating it wants to establish a connection. It also includes an **Initial Sequence Number (ISN)**.\
-2️⃣ **SYN-ACK (Synchronise-Acknowledge)**: The server responds with **SYN-ACK**, acknowledging the client's sequence number and sending its own ISN.\
-3️⃣ **ACK (Acknowledge)**: The client sends an **ACK** to confirm the connection is established.
+1. **SYN (Synchronise)**: The client sends a TCP packet with the **SYN flag** set, indicating it wants to establish a connection. It also includes an **Initial Sequence Number (ISN)**.
+2. **SYN-ACK (Synchronise-Acknowledge)**: The server responds with **SYN-ACK**, acknowledging the client's sequence number and sending its own ISN.
+3. **ACK (Acknowledge)**: The client sends an **ACK** to confirm the connection is established.
 
 After this exchange, the connection is established, and data transfer can begin.
 
@@ -79,8 +79,8 @@ A TCP packet consists of a **header** and a **data section**. The header contain
 | Sequence Number       | 32          | Position of the first byte in the segment  |
 | Acknowledgment Number | 32          | The next expected byte from the other side |
 | Data Offset           | 4           | TCP header length                          |
-| Reserved              | 3           | Reserved for future use                    |
-| Flags                 | 9           | Control flags (SYN, ACK, FIN, etc.)        |
+| Reserved              | 4           | Reserved for future use                    |
+| Flags                 | 8           | Control flags (SYN, ACK, FIN, etc.)        |
 | Window Size           | 16          | Flow control mechanism                     |
 | Checksum              | 16          | Ensures data integrity                     |
 | Urgent Pointer        | 16          | Marks urgent data                          |
@@ -101,10 +101,12 @@ sequenceDiagram
     participant Sender
     participant Receiver
 
-    Sender->>Receiver: Packet 1 (Seq=100, Ack=200)
-    Sender->>Receiver: Packet 2 (Seq=200, Ack=300)
-    Receiver->>Sender: ACK (Seq=300, Ack=400)
+    Sender->>Receiver: 100 bytes (Seq=100)
+    Sender->>Receiver: 100 bytes (Seq=200)
+    Receiver->>Sender: Ack=300
 ```
+
+The numbers count bytes, not packets. The first packet carries bytes 100 to 199, and the second carries 200 to 299. `Ack=300` means "I have everything before 300, so send 300 next".
 
 Each TCP segment includes:
 
@@ -133,10 +135,14 @@ sequenceDiagram
     participant Sender
     participant Receiver
 
-    Sender->>Receiver: Send 4 packets (Seq 100-400, Window = 4)
-    Receiver->>Sender: ACK (Seq=400, Window = 2) 
-    Sender->>Receiver: Send 2 more packets (Seq 400-600, Window = 2)
+    Note over Receiver: Window = 400 bytes
+    Sender->>Receiver: 4 packets of 100 bytes (Seq=100, 200, 300, 400)
+    Receiver->>Sender: Ack=500, Window=200
+    Sender->>Receiver: 2 packets of 100 bytes (Seq=500, 600)
+    Receiver->>Sender: Ack=700, Window=400
 ```
+
+The receiver was getting full, so it asked for only 200 bytes next time. Once it had caught up, it opened the window again.
 
 This mechanism prevents overwhelming the receiver while keeping the pipeline full for **efficient throughput**.
 
@@ -178,12 +184,12 @@ sequenceDiagram
 
 ### Step-by-step explanation
 
-1️⃣ **FIN** – The client sends a **FIN (Finish)** packet.\
-2️⃣ **ACK** – The server acknowledges the FIN.\
-3️⃣ **FIN** – The server sends its own FIN packet.\
-4️⃣ **ACK** – The client acknowledges and the connection closes.
+1. **FIN** – The client sends a **FIN (Finish)** packet.
+2. **ACK** – The server acknowledges the FIN.
+3. **FIN** – The server sends its own FIN packet.
+4. **ACK** – The client acknowledges and the connection closes.
 
-After termination, TCP enters a **TIME\_WAIT** state to ensure all packets have been properly handled before releasing resources.
+The side that closes first then waits in a **TIME\_WAIT** state to ensure all packets have been properly handled before releasing resources.
 
 ***
 

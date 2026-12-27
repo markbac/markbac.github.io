@@ -9,7 +9,7 @@ slug: how-devices-join-the-network-dhcp-explained
 
 # How Devices Join the Network: DHCP Explained
 
-*Part 7 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Imagine you're setting up a small farm, and you need to make sure each animal has its own space. You could manually assign spots, but that’s a faff, especially as the herd grows. Instead, you use a system that automatically assigns each one a spot based on what's available. This is basically what DHCP does for your network devices.
 

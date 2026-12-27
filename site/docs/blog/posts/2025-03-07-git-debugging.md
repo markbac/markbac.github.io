@@ -86,7 +86,8 @@ Their changes here
 
 ### B. Resolving a Merge Conflict
 
-1️⃣ Open the file and **manually edit** the conflicting sections.\
+1️⃣ Open the file and **manually edit** the conflicting sections.
+
 2️⃣ **Stage the resolved file** with:
 
 ```sh

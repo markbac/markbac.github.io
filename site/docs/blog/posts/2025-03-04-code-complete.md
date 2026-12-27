@@ -19,19 +19,19 @@ Even though it was first published decades ago, its principles remain just as re
 
 ## 1. Software Construction Matters More Than You Think
 
-Software development is often treated as a mix of **design, coding, and debugging**. But McConnell emphasizes that **software construction—the act of writing code itself—dominates the process**. If done well, it reduces the complexity of design and debugging.
+Software development is often treated as a mix of **design, coding, and debugging**. But McConnell emphasises that **software construction—the act of writing code itself—dominates the process**. If done well, it reduces the complexity of design and debugging.
 
 ### Key Takeaways
 
 - ✅ **Good construction makes debugging easier.** Well-structured code minimizes the need for extensive bug-fixing.
-- ✅ **Code is written once but read many times.** Prioritize readability over clever tricks.
+- ✅ **Code is written once but read many times.** Prioritise readability over clever tricks.
 - ✅ **High-level design isn’t enough.** Solid low-level coding practices **directly impact** project success.
 
 ***
 
 ## 2. Writing Clean, Readable Code is Non-Negotiable
 
-McConnell argues that **code should be optimized for humans first, not just for machines**. Readable code is easier to debug, maintain, and extend.
+McConnell argues that **code should be optimised for humans first, not just for machines**. Readable code is easier to debug, maintain, and extend.
 
 ### Best Practices for Readable Code
 

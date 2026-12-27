@@ -29,7 +29,7 @@ This post explains:
 
 A Git repository is not just a list of file versions—it’s a **graph of commits**. Specifically, a **directed acyclic graph (DAG)**, which means:
 
-* **Directed** → Every commit has one or more parents, forming a directional link.
+* **Directed** → Every commit except the first points to one or more parents.
 * **Acyclic** → Commits never loop back; history always moves forward.
 
 Each commit is a **node** in this graph, and the links between commits define how the history is structured.
@@ -37,13 +37,15 @@ Each commit is a **node** in this graph, and the links between commits define ho
 ### Example DAG structure of a Git repository
 
 ```mermaid
-graph TD;
-    A[Commit A] --> B[Commit B];
-    B --> C[Commit C];
-    C --> D[Commit D];
-    B --> E[Commit E];
-    E --> F[Commit F];
+flowchart RL
+    D[Commit D] --> C[Commit C]
+    C --> B[Commit B]
+    B --> A[Commit A]
+    F[Commit F] --> E[Commit E]
+    E --> B
 ```
+
+The arrows point backwards, because each commit records its parent. A commit doesn’t know what came after it.
 
 Here:
 
@@ -120,13 +122,12 @@ graph TD;
 
 ## 4. Are File Changes Stored as Deltas or Full Copies?
 
-A common misunderstanding is that Git stores **only differences (deltas)** when you change a file.\
-**This is not true.**
+Both, at different times.
 
-* **Each new file version is stored as a completely new blob**.
-* **Git does NOT store deltas** between versions in its object database.
+* **When you add a file**, Git stores the whole new version as a new blob. It’s compressed, but it’s complete.
+* **Later**, Git gathers blobs into a **packfile**. It does this when you push or fetch, or when it tidies up (`git gc`). Inside a packfile, similar blobs are stored as one full copy and a set of **deltas**, which are the differences.
 
-However, Git **compresses objects** using **delta compression** during garbage collection (`git gc`).
+The packing is only about saving space. To every Git command, a commit is still a complete snapshot.
 
 ### Example: How Git stores versions of a file
 
@@ -136,17 +137,17 @@ However, Git **compresses objects** using **delta compression** during garbage c
 4. Git creates a completely new **blob**.
 5. The new commit references the new tree and blob.
 
-This is why **binary files** (which change frequently) are problematic—Git stores every full version, leading to massive repository sizes.
+**Binary files** such as videos are a problem, because they’re already compressed. Two versions have little in common, so the deltas save very little.
 
 ***
 
 ## 5. Why Git is Bad for Binary Files & How to Handle Them
 
-Since Git **stores a full copy** of a file when it changes, **binary files** (e.g., images, videos, PDFs) can **quickly bloat a repository**.
+Since the deltas hardly help, every new version of a **binary file** (e.g., images, videos, PDFs) adds nearly its full size, and can **quickly bloat a repository**.
 
 ### Why is this a problem?
 
-* **Large files bloat history** → Every change creates a new **full copy**.
+* **Large files bloat history** → Every change adds nearly the **whole file** again.
 * **Delta compression is less effective** on binary files.
 * **Cloning becomes slow** → Large repositories take longer to fetch.
 
@@ -169,8 +170,7 @@ Since Git **stores a full copy** of a file when it changes, **binary files** (e.
 
 ## 6. What Do Git Hashes Represent?
 
-Every object in Git (blobs, trees, commits) is **identified by a SHA-1 hash**.\
-This ensures:
+Every object in Git (blobs, trees, commits) is **identified by a SHA-1 hash**. This ensures:
 
 * **Content integrity** → You can’t modify history without changing the hash.
 * **Efficient storage** → Same content = same hash (no duplicates).
@@ -212,7 +212,7 @@ Now that you understand Git’s structure, common commands make more sense.
 | `git commit`   | Creates a **commit object** pointing to the new tree.                 |
 | `git branch`   | Creates a **new reference** (pointer) to a commit.                    |
 | `git checkout` | Moves HEAD to a different commit/branch.                              |
-| `git merge`    | Creates a **new commit with multiple parents**.                       |
+| `git merge`    | Creates a **commit with two or more parents**, or moves the branch forward. |
 | `git rebase`   | Rewrites history by **recreating commits with new parents**.          |
 
 ***

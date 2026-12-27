@@ -166,9 +166,9 @@ sequenceDiagram
 
 If a packet is **too large** for a network’s **Maximum Transmission Unit (MTU)**, it gets **fragmented**.
 
-1️⃣ Sender breaks the packet into smaller **fragments**.\
-2️⃣ Each fragment is **sent separately**.\
-3️⃣ The receiver **reassembles** the fragments.
+1. Sender breaks the packet into smaller **fragments**.
+2. Each fragment is **sent separately**.
+3. The receiver **reassembles** the fragments.
 
 🔹 **Fragmentation overhead makes IPv6 avoid it entirely**, relying on **Path MTU Discovery** instead.
 

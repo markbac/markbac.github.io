@@ -7,63 +7,64 @@ categories:
 slug: architecture-as-code
 ---
 
-# Architecture as Code (AAC): Building Better Systems Through Code-Driven Architecture
+# Architecture as Code: Keeping the Design Beside the Code
 
-As software systems grow in complexity, ensuring that architecture aligns closely with implementation is becoming more critical than ever. In traditional approaches, architectural diagrams and documents are often maintained separately from the codebase, leading to discrepancies between design intentions and actual implementations. Enter **Architecture as Code (AAC)**, a concept that helps bridge this gap by treating architecture documentation as part of the codebase itself. In this post, we'll explore why and how to approach architecture this way, particularly in the context of modern software systems.
+Architecture diagrams often live in a slide deck that nobody has opened since the project started. The code moves on and the slides don't. **Architecture as code** means writing the design down as text, and keeping it in the same place as the code. When one changes, the other can change with it.
 
 <!-- more -->
 
-## What is Architecture as Code (AAC)?
+## What it means
 
-Architecture as Code means expressing your architecture through code, treating it just like any other part of your software system. Instead of having a separate set of diagrams and documents, you write your architectural descriptions as executable code. It is checked into version control and maintained alongside your product code. This enables a continuous feedback loop, where the architecture evolves with the code and vice versa.
+Three kinds of thing go into version control next to the software:
 
-In AAC, architectural decisions aren’t just written in static documents; they are embedded in your codebase, versioned, and tested just like functional code. The architecture isn’t something that is only understood by architects; it's something that all developers can interact with, understand, and evolve.
+| What | Usual form | What it answers |
+| --- | --- | --- |
+| **The model** | Text that a tool turns into diagrams, such as Structurizr, PlantUML or Mermaid | What are the parts, and how do they fit together? |
+| **The decisions** | Short decision records in Markdown | Why is it like this? |
+| **The rules** | Automated checks | Is the code still keeping to what we agreed? |
 
-## Why Architecture as Code?
+```mermaid
+flowchart LR
+    A[Change the code] --> B[Change the model and decisions]
+    B --> C[One review for both]
+    C --> D[Checks run]
+    D --> E[Diagrams are redrawn]
+```
 
-There are several reasons why shifting to an AAC approach is beneficial, especially in modern development environments:
+It's a close relative of _infrastructure as code_, where servers and networks are described in text with tools such as Terraform. That describes what to set up. Architecture as code describes how the whole thing is meant to work.
 
-1. **Consistency Across Teams**: When your architecture is part of the codebase, it becomes a shared resource that all developers and architects can easily access. This consistency ensures that everyone is on the same page, and that architectural decisions are visible to anyone working on the code.
-    
-2. **Automatic Validation and Testing**: By integrating architecture into your CI/CD pipeline, you can continuously validate that the architecture aligns with the actual implementation. For example, tools like **Structurizr** allow you to create architecture diagrams from your codebase, enabling automatic validation of structure and design.
-    
-3. **Maintainability**: As your system evolves, so should your architecture. With AAC, keeping your architecture up-to-date becomes much easier since any changes to the codebase naturally prompt changes to architectural documentation. There's no need to worry about outdated documents or diagrams falling out of sync.
-    
-4. **Improved Collaboration**: Architects, developers, and ops teams often work in silos. AAC helps foster collaboration because architectural decisions are now code artifacts. Developers can participate in architectural discussions, propose changes, and review updates directly in the code repository.
-    
-5. **Documentation as First-Class Citizen**: By treating architecture as part of the development process, architecture documentation no longer feels like a second-class citizen. It becomes integrated into the flow of the project, with clear ownership and responsibility from the same team that owns the code.
-    
+## Why it's worth doing
 
-## How to Implement Architecture as Code
+- **You can see what changed.** The history shows when a part was added, by whom, and why.
+- **The people who write the code see the design.** A change to the design is reviewed like any other change, by the people it affects.
+- **One change updates every diagram.** With a modelling tool, you rename a service once and every picture follows.
+- **Some rules can check themselves.** A tool such as ArchUnit can fail the build if, for example, the display code calls the database directly.
 
-Implementing AAC involves a few key steps, which I'll outline below. But first, let's talk about the tools that make it easier to embrace this approach.
+## What it doesn't do
 
-### Key Tools for AAC
+This is where the idea is often oversold.
 
-1. **Structurizr**: A key tool in the AAC ecosystem, Structurizr uses the C4 model to describe software architecture through code. It allows you to define your architecture using a domain-specific language (DSL), and from that DSL, it generates live diagrams that reflect the current state of your system.
-    
-2. **PlantUML**: A widely used tool for creating diagrams from code. PlantUML can be integrated into build processes, enabling automatic updates of architectural diagrams whenever your system’s structure changes.
-    
-3. **Model-Driven Development Tools**: Tools like **Sparx Systems Enterprise Architect** or **Archi** help in the model-driven approach. Many of them now integrate with codebases or work alongside version control systems.
-    
-4. **Graph Databases**: Graph databases like **Neo4j** can help map the relationships between your components. These tools provide visualisation options to explore dependencies in the system architecture, giving you insight into how everything fits together.
-    
+- **The model isn't drawn from your code.** Somebody writes it, and somebody has to keep it true. Being in the same place makes that easier. It doesn't make it automatic.
+- **Checks don't replace a review.** They catch broken rules. They can't tell you that the rule was wrong, or that the design doesn't suit the problem.
+- **It isn't for everybody.** People outside the team may never open the repository, so publish the diagrams somewhere they'll look.
 
-### Steps to Get Started
+## How to start
 
-1. **Choose a Framework**: The first step in implementing AAC is to choose an appropriate framework for documenting your architecture. The **C4 model** is a great starting point because it provides a clear, scalable way to model your system from high-level contexts down to detailed component diagrams.
-    
-2. **Define Your Architectural Views**: Based on your needs, define the various views that reflect different perspectives of your system. This might include system context diagrams, container diagrams, component diagrams, and even detailed class or sequence diagrams, depending on the level of detail required.
-    
-3. **Embed the Architecture in Code**: Use a tool like Structurizr to define the architecture in code. These definitions should be stored in your version control system and treated as first-class citizens in the development process. Over time, as your system evolves, these architecture definitions should be updated to reflect the changes made in the code.
-    
-4. **Automate and Integrate**: Once you’ve set up your architecture-as-code framework, the next step is automation. Integrate tools like Structurizr into your CI/CD pipeline so that whenever a new version of your code is deployed, the corresponding architectural diagrams are automatically updated.
-    
-5. **Collaboration and Governance**: Finally, make sure that all stakeholders—developers, architects, and even product managers—are involved in the process. Architecture as code makes it easier to involve everyone in design discussions, ensuring that the architecture continues to evolve in line with your business and technical needs.
-    
+1. **Draw one diagram as text.** A [C4](2025-02-18-c4-model.md) context diagram is a good first one: your system, its users, and what it talks to.
+2. **Put it in the repository**, beside the code it describes.
+3. **Write down the next real decision** as a short record. Don't go back and write up old ones.
+4. **Ask about it in reviews.** "Does this change the diagram?" is enough.
+5. **Add one automated check**, for the rule that people break most often.
+6. **Publish the diagrams automatically**, so there's one place to find the current ones.
 
-## Conclusion
+Stop there until it's a habit. A small model that's true is worth more than a full one that isn't.
 
-Architecture as Code is a powerful approach to software architecture that brings significant benefits in terms of consistency, maintainability, and collaboration. By embedding architectural decisions directly into the codebase, it ensures that the architecture evolves with the system and stays aligned with the development process. This approach is particularly beneficial in agile environments where frequent changes are the norm. It also offers a way for developers to take an active role in the architecture of the system they’re building.
+## What can go wrong
 
-In the next post, we’ll dive deeper into the **C4 model**, which pairs perfectly with the concept of Architecture as Code. By using the C4 model, we can create clear, scalable architectural views that are easily integrated into the codebase. Stay tuned!
+- **Too much detail.** If the model lists every class, it will be wrong by Friday. Leave that level to the code.
+- **One keeper.** If only the architect can edit it, it's a slide deck with extra steps.
+- **Tools before habits.** Changing tool won't help if nobody updates the diagram.
+
+[The Structurizr post](2025-02-18-structurizr.md) shows a model in text. For a comparison of the tools, see [Docs, diagrams and architecture as code](../../guides/deep-dives/docs-diagrams-and-architecture-as-code.md).
+
+*Two older posts on this subject are now combined in this one.*

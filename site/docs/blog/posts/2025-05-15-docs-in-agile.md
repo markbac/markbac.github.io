@@ -100,7 +100,7 @@ docs/adr/* @techleads
 docs/rfc/* @architects
 ```
 
-📌 Tip: Don’t let docs block merges, but make comments mandatory. “Add link to related ADR” is a valid comment.
+📌 Tip: Hold up a merge when a document that others rely on is missing or wrong, such as an interface or a decision. Don’t hold it up for wording. That can be a follow-up.
 
 ---
 
@@ -195,7 +195,7 @@ This is especially useful for:
 | Sprint Planning| Assign doc scaffolding for features (ADR, canvas)         |
 | Daily Standup  | “Working on RFC for messaging layer refactor”             |
 | Sprint Review  | Include published site or doc links in demo notes         |
-| Retrospective  | Capture lessons in `/lessons/` or add notes to an ADR     |
+| Retrospective  | Capture lessons in `/lessons/` or start a new ADR          |
 | Backlog Grooming | Link artefacts to features as part of triage            |
 
 This builds habits. And once the habit is there, Docs-as-Code doesn’t feel like “extra work”.

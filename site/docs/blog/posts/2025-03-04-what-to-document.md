@@ -161,4 +161,6 @@ The best documentation answers **why things are the way they are**—so develope
 
 Bad documentation leads to wasted time, frustration, and costly mistakes. If you’ve ever spent hours figuring out something that could have been **explained in five minutes**, you already know why documentation matters.
 
+For the details, see the [documentation standards](../../guides/engineering-practice/ways-of-working/05-documentation-standards.md).
+
 So document the **right things**, and do it well. Future-you (and your team) will thank you.

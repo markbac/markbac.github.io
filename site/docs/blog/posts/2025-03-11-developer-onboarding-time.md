@@ -14,7 +14,7 @@ Bringing a new developer onto a project—especially something as complex as an 
 
 <!-- more -->
 
-Let’s break this down.
+This is my own rule of thumb. For the steps themselves, see the [onboarding guide](../../guides/engineering-practice/ways-of-working/02-onboarding.md).
 
 ***
 
@@ -123,10 +123,10 @@ A messy codebase can turn onboarding into a nightmare. A few things that help:
 
 Instead of throwing a new developer into the deep end, they should work through **progressively more complex tasks**:
 
-1️⃣ **First task:** Run and debug the software. Fix a trivial bug or tweak something simple.\
-2️⃣ **Next:** Fix a small but meaningful bug.\
-3️⃣ **Then:** Add a minor feature, ensuring it’s tested properly.\
-4️⃣ **Finally:** Handle something more complex (e.g., a non-trivial bug or refactoring task).
+1. **First task:** Run and debug the software. Fix a trivial bug or tweak something simple.
+2. **Next:** Fix a small but meaningful bug.
+3. **Then:** Add a minor feature, ensuring it’s tested properly.
+4. **Finally:** Handle something more complex (e.g., a non-trivial bug or refactoring task).
 
 Each of these should be **manageable without deep system knowledge**, allowing them to get familiar with the code **without relying on experienced engineers too much**.
 
@@ -140,7 +140,7 @@ While new developers should be **self-sufficient for basic onboarding**, experie
 * **Guidance on Architectural Decisions** – Helping them understand the deeper trade-offs in the system.
 * **Debugging Help (if truly needed)** – Some embedded issues (timing bugs, memory corruption) **aren’t obvious and need experience** to solve.
 
-However, **mentorship should not mean babysitting**—if they can’t figure out **basic** things on their own, that suggests the documentation and onboarding process need improvement.
+New people should always feel able to ask. If several of them ask the **same basic question**, that’s useful: the documentation or the onboarding process needs improving.
 
 ***
 

@@ -11,7 +11,7 @@ slug: sommerville-software-engineering
 
 ![Cover of Software Engineering, 8th edition](images/sommerville-software-engineering-8.png)
 
-If you’ve spent any time in software development or academia, you’ve probably come across *Software Engineering* by Ian Sommerville. Now in its 8th edition (at the time of writing), this book remains one of the most comprehensive resources on software engineering principles. Whether you're a student, a professional, or an architect looking for a solid reference, Sommerville's work provides an excellent foundation.
+If you’ve spent any time in software development or academia, you’ve probably come across *Software Engineering* by Ian Sommerville. This post is about the 8th edition, from 2006, which is the one I know. The newest is the 10th, from 2015, and it’s the one to buy. The book remains one of the most comprehensive resources on software engineering principles. Whether you're a student, a professional, or an architect looking for a solid reference, Sommerville's work provides an excellent foundation.
 
 <!-- more -->
 
@@ -40,4 +40,4 @@ The book takes a structured approach to software engineering, breaking it down i
 
 ## Final Thoughts
 
-*Software Engineering (8th Edition)* by Ian Sommerville is an essential read for anyone serious about software development. Whether you're learning the ropes or refining your approach, this book provides the necessary grounding in software engineering principles that stand the test of time. If you haven’t read it yet, it’s well worth adding to your collection.
+*Software Engineering* by Ian Sommerville is an essential read for anyone serious about software development. Whether you're learning the ropes or refining your approach, this book provides the necessary grounding in software engineering principles that stand the test of time. If you haven’t read it yet, it’s well worth adding to your collection.

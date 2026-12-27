@@ -9,9 +9,9 @@ slug: vpns-secure-tunnels-for-remote-access-and-privacy
 
 # VPNs: Secure Tunnels for Remote Access and Privacy
 
-*Part 16 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
-Ah, VPNs—those mysterious things that techies rave about and adverts promise will make you invisible online. But what are they really? Let's dive into the world of Virtual Private Networks (VPNs) and see how they work, why they matter, and how you can use them to boost your security and privacy.
+Ah, VPNs—those mysterious things that techies rave about and adverts promise will make you invisible online. (They won’t.) But what are they really? Let's dive into the world of Virtual Private Networks (VPNs) and see how they work, why they matter, and how you can use them to boost your security and privacy.
 
 <!-- more -->
 
@@ -28,7 +28,7 @@ A Virtual Private Network (VPN) is like a secret tunnel through the chaotic worl
 
 ### Privacy
 
-- **Online Anonymity**: Your internet service provider (ISP) or government may track your online activity. A VPN hides your IP address and encrypts your traffic.
+- **Hiding From the Local Network and Your ISP**: They see that you’re using a VPN, but not which sites you visit. The VPN company can see that instead, so you’re choosing who to trust.
 - **Bypass Geographical Restrictions**: Want to watch content not available in your region? A VPN allows you to appear as if you're browsing from another location.
 
 ## VPN Types
@@ -57,9 +57,9 @@ graph LR
     B --> C[Internet]
 ```
 
-### Encryption and Tunneling
+### Encryption and Tunnelling
 
-Encryption is like turning your data into gibberish that only authorised parties can read. Tunneling encapsulates this data in a secure 'tunnel', protecting it during its journey across the internet.
+Encryption is like turning your data into gibberish that only authorised parties can read. Tunnelling encapsulates this data in a secure 'tunnel', protecting it during its journey across the internet.
 
 ## VPN Use Cases
 
@@ -69,11 +69,13 @@ Imagine being able to access files and printers at work while sipping coffee at 
 
 ### Protecting Privacy Online
 
-A bit like wearing a cloak of invisibility, a VPN shields your online identity from trackers, advertisers, and nosy governments.
+A VPN changes the IP address that websites see. It doesn’t make you anonymous. Websites and advertisers mostly know you from cookies, from your browser, and from the accounts you’re signed in to, and a VPN changes none of those.
 
-### Securing Home Networks and IoT Devices
+### Reaching Home Safely From Outside
 
-Your smart fridge might be handy, but it's also vulnerable. By securing your home network with a VPN, you add an extra layer of protection against cyber threats.
+This is the best use at home. Run a VPN **server** on your router or NAS, and you can reach your files and cameras from anywhere without opening each of them to the internet.
+
+It doesn’t protect the devices themselves. A smart fridge with a security hole still has it. For that, keep devices updated and put them on [their own network](2025-04-25-virtual-lans-vlans-network-segmentation-101.md).
 
 ## Setting up a VPN
 
@@ -86,7 +88,7 @@ Setting up involves configuring both ends—the server (endpoint receiving reque
 
 ### Router-based VPNs
 
-Some routers support built-in VPN capabilities. Configuring these can secure all devices on your home network with minimal fuss.
+Some routers support built-in VPN capabilities. Check which way round it works. A VPN **server** lets you in from outside. A VPN **client** sends everybody’s traffic out through a VPN company.
 
 ### VPNs on NAS (e.g., Synology)
 
@@ -102,7 +104,7 @@ Like choosing between fish & chips or pie & peas, picking the right VPN requires
   
 ### Security
 
-- **Encryption Strength**: Look for AES-256 encryption for robust security.
+- **Protocol**: Choose WireGuard, OpenVPN or IPsec. All three use strong encryption. Avoid PPTP, which was broken years ago.
   
 ### Trust and Provider Selection
 
@@ -116,11 +118,11 @@ VPNs have become essential tools in our digital toolkit. Whether it's securing r
 
 ## TL;DR - Key Takeaways
 
-- **What is a VPN?** A secure tunnel for internet traffic ensuring privacy.
-- **Why use one?** For secure remote access and enhanced online privacy.
+- **What is a VPN?** An encrypted tunnel between your device and a server.
+- **Why use one?** Mostly to reach a private network safely, and to protect your traffic on networks you don’t trust.
 - **Types:** Remote access and site-to-site.
 - **Protocols:** IPsec, OpenVPN, WireGuard offer various features.
-- **Use Cases:** Essential for remote work, privacy protection, IoT security.
+- **Use Cases:** Remote work, and reaching your home network from outside.
 - **Setup:** Requires server-client configuration; consider router or NAS options.
 - **Considerations:** Balance performance with security; choose trusted providers. 
 

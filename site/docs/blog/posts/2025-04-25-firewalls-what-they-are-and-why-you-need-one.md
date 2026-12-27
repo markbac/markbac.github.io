@@ -9,7 +9,7 @@ slug: firewalls-what-they-are-and-why-you-need-one
 
 # Firewalls: What They Are and Why You Need One
 
-*Part 12 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 Picture this: your network is like a bustling football stadium. You’ve got fans coming in and out, each with their own agenda. Some just want to enjoy the match (your regular traffic), while others might be up to no good (malicious actors). The firewall is your security team, checking tickets and ensuring only the right people get through. Without it, chaos reigns supreme.
 

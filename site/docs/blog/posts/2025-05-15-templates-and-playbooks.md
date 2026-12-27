@@ -44,7 +44,7 @@ Templates give teams a **shared language and a clear starting point**. Instead o
 ---
 title: "ADR-001: Use MQTT for Ingestion"
 owner: "platform-team"
-status: "active"
+status: "accepted"
 component: "telemetry-ingestion"
 last-reviewed: "2025-02-01"
 ---

@@ -43,7 +43,7 @@ Frontmatter is metadata embedded at the top of a Markdown file. It can be used t
 title: "ADR-014: Migrate to JSON Schema"
 owner: "platform-team"
 component: "config-service"
-status: "active"
+status: "accepted"
 last-reviewed: "2025-02-01"
 next-review: "2026-02-01"
 tags: ["adr", "validation", "schema", "json"]
@@ -75,23 +75,27 @@ Static site generators support rich layouts that improve readability without blo
 
 ```markdown
 ??? note "Why we deprecated CoAP"
-    CoAP lacked TLS support and had poor observability.
+    Our monitoring tools couldn't read it, and the team already ran an MQTT broker.
 ```
 
 ### Reusable Shortcodes
 
-Define a template for callouts or blocks and reuse across pages. In MkDocs:
+Define a value once and reuse it across pages. In MkDocs, install `mkdocs-macros-plugin`, then add this to `mkdocs.yml`:
 
 ```yaml
-macros:
-  variables:
-    owner: "Platform Team"
+plugins:
+  - search
+  - macros
+
+extra:
+  owner: "Platform Team"
 ```
 
 Then in your Markdown:
 
 ```markdown
 !!! info "Owned by {{ owner }}"
+    Ask in their channel before you change this page.
 ```
 
 📌 Improves consistency and keeps docs DRY.
@@ -170,10 +174,19 @@ stateDiagram-v2
 
 ### Structurizr DSL
 
-```dsl
-container config-service {
-    technology "Go"
-    description "Validates and stores configuration"
+```plaintext
+workspace {
+    model {
+        platform = softwareSystem "Device platform" {
+            config = container "Config service" "Checks and stores configuration" "Go"
+        }
+    }
+    views {
+        container platform {
+            include *
+            autolayout lr
+        }
+    }
 }
 ```
 
@@ -234,7 +247,7 @@ component: "device-gateway"
 title: "ADR-015: Use MQTT v3.1.1 for Field Comms"
 owner: "firmware-team"
 component: "field-device"
-status: "active"
+status: "accepted"
 tags: ["mqtt", "communication", "protocol"]
 ---
 

@@ -80,10 +80,6 @@ It works well for artefacts such as:
 - Interface specifications (API, hardware, data)
 - Operational runbooks and test strategies
 
-...
-
-
-
 ---
 
 ## When It Doesn’t Work (and That’s Okay)
@@ -151,7 +147,7 @@ This stack works for firmware, applications, system-level integration, and custo
    A diagram without text is noise. Context is everything. Embed diagrams in the documents they belong to.
 
 4. **Skipping reviews**  
-   Docs should be reviewed just like code. No review? No merge.
+   Docs should be reviewed just like code. If a page that others rely on is wrong, fix it before you merge. Wording can wait.
 
 5. **Letting them rot**  
    Put ownership and review dates in frontmatter. Schedule doc reviews alongside sprint planning or release prep.

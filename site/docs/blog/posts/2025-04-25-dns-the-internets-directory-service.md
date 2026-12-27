@@ -9,7 +9,7 @@ slug: dns-the-internets-directory-service
 
 # DNS: The Internet's Directory Service
 
-*Part 10 of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
+*Part of the [networking and home lab series](2025-04-25-networking-and-home-lab-series.md).*
 
 ## Introduction - What is DNS? (Domain Name System)
 
