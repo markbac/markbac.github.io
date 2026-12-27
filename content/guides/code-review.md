@@ -4,642 +4,181 @@ title: Reviewing code
 
 # Reviewing code
 
-**How to think about code, how to read it, and how to give feedback that makes the code and the team better**
+A code review is one person reading another person's change before it goes in. Done well, it finds mistakes, spreads knowledge and makes the next change easier. Done badly, it's slow, and people dread it.
 
-> [!NOTE] Companion Checklist
-> This document teaches the **Philosophy, Mindset, and Reading Technique** for peer review. For the concrete, itemised checklist to verify pull requests against (Functionality, Style, Architecture, Concurrency, Safety), see the companion [Code review checklist](../templates/code-review-checklist.md).
+This guide is about how to read a change and how to talk about it. For the list of things to check, use the [code review checklist](../templates/code-review-checklist.md).
 
-## Roles and responsibilities
+## What a review is for
 
-### Author (PR owner)
-You own:
-- Scope and clarity of the PR
-- Tests and evidence
-- Addressing comments (or explicitly disagreeing with a reason)
-- Keeping it small enough to review
+You're not there to catch somebody out. You're asking three questions:
 
-### Reviewer
-You own:
-- Reading it properly (not rubber-stamping)
-- Identifying risk and asking the right questions
-- Being specific and constructive
-- Replying promptly (or saying when you can’t)
+1. **Is it right?** Does it do what was wanted, including when things go wrong?
+2. **Can we live with it?** Could somebody else understand it, and change it safely, in two years?
+3. **What could it break?** Which parts are risky, and has anybody tested them?
 
-### Maintainer / Approver (if different)
-You own:
-- Merge decisions
-- Enforcing repo quality gates
-- Making sure the change fits the roadmap/architecture
+Finding faults isn't the only benefit. When Alberto Bacchelli and Christian Bird studied reviews at Microsoft, they found that people expected to find defects. What they also got was shared knowledge, more awareness of each other's work, and better solutions.
 
-## A Code Review is Not a Hunt for Faults
+## Who does what
 
-Bad reviews are driven by:
+| Role | What they look after |
+| :--- | :--- |
+| **Author** | A small change, a clear description, and tests. Answers each comment, or says why not |
+| **Reviewer** | Reads it properly, looks for risk, and replies soon |
+| **Maintainer** | Decides when it goes in, and keeps the team's standards |
 
-> “I am here to point out mistakes.”
+[[CAPTION:Table]] The three roles in a review. On a small team, the reviewer is often the maintainer too.
 
-Good reviews start from:
+## Before you ask for a review
 
-> “I’m here to understand the intent, help improve the design, and make the product safer.”
+If you're the author, most of the work of a good review happens before anybody else sees it.
 
-**You are reviewing *with* the author**, not *against* them.\
-Think “pair-design-audit”, not “police investigation”.
+- **Keep it small.** Split a large change into steps that each make sense alone.
+- **Say why.** What's the problem, what did you choose, and what did you decide against? Use the [pull request template](../templates/pull-request-and-commits.md).
+- **Point to the hard part.** "I'm least sure about what happens when the connection drops" saves the reviewer an hour.
+- **Read it yourself first.** You'll find the leftover debug line before anybody else does.
+- **Let the tools go first.** Formatting and simple mistakes are a job for the computer.
 
-A code review has three goals:
+## Read it from the outside in
 
-1. Correctness: does it do what was intended?
-1. Maintainability: can someone else understand and change it safely later?
-1. Risk reduction: are we introducing hidden technical debt, regressions, timing issues?
+Most people start at the first changed line and work down. It's the hardest way, because you see the pieces before you know what they're for.
 
-Note: **you are not judging the developer**, you are judging the **future cost** of the change.
+```mermaid
+flowchart LR
+    A["Why?<br>Read the<br>description"] --> B["Shape<br>Is this the<br>right design?"]
+    B --> C["Edges<br>What goes in,<br>what comes out?"]
+    C --> D["Inside<br>The difficult<br>parts"]
+    D --> E["Checklist<br>What did<br>I miss?"]
+```
+[[CAPTION:Figure]] Start with the reason for the change, and finish with the checklist.
 
-The best reviewers are calm, curious, and collaborative.
+1. **Why.** What problem does it solve? If the description doesn't tell you, stop and ask. A review isn't a guessing game.
+2. **Shape.** Is it in the right place? Is there a simpler way? If the design is wrong, say so now. There's no point in discussing names in code that's going to change.
+3. **Edges.** Look at each function from the outside. What does it promise? What happens if it fails?
+4. **Inside.** Read the difficult logic, the error handling, and anything that runs at the same time as something else.
+5. **Checklist.** Use it last, as a safety net. It catches what you forgot, but it can't do the thinking.
 
-## Don’t Read Code — Understand It
+The list of changed lines hides what's around them. If a change isn't tiny, open the whole file.
 
-We are all taught to **read code line by line**.\
-This is the slowest and least effective way to review.
+## Spend your time where the risk is
 
-Great reviewers **start at the top**:
+You can't give every line the same attention, and you shouldn't try.
 
-### Start with Context
+| Look hard at | Look quickly at |
+| :--- | :--- |
+| What happens when something fails | Formatting |
+| Security, passwords and keys | Renamed variables |
+| Anything shared between threads or interrupts | Small private helpers |
+| Timing, memory and hardware registers | Generated files |
+| Software updates, and anything that's hard to undo | Text changes |
+| Old code that has no tests | Code that's well tested already |
 
-Before looking at the first line, ask:
+[[CAPTION:Table]] Where mistakes cost the most, and where they cost the least.
 
-- What is the problem being solved?
-- What requirement or bug is this linked to?
-- What is the design intent?
-- Where does this fit in the architecture?
-- Is this a new behaviour, a change, or a refactor?
+A good way to find problems is to try to break it in your head. What if the number is zero? What if the message arrives twice, or late, or not at all? What if the battery dies halfway through? If there's no test for it, ask for one.
 
-If you cannot answer those **without opening the diff**, the PR isn’t ready.
+## Know when to stop
 
-A clear PR description saves hours:
+Reading code closely is tiring, and tired people miss things. SmartBear studied reviews at Cisco, and suggests these limits:
 
-- Why this change exists
-- What the solution approach is
-- What was considered and rejected
-- Any known limitations
-- What needs special attention
+- no more than 200 to 400 lines at a time
+- no faster than 500 lines an hour
+- no more than about 60 minutes without a break.
 
-> **Tip:** If you don’t understand the intent after reading the PR description, stop. The review isn’t a guessing game.
+If a change is too big for that, the answer isn't to try harder. Ask the author to split it.
 
-## Read the Code as a Story, Not as Text
+Stop, too, if the design is wrong. Talk about that first, and come back to the lines later.
 
-Good reviewers read code **in layers**:
+## Say it so that people can use it
 
-### Layer 1 — High-Level Design
+The same point can start an argument or start a conversation.
 
-Look at:
+| Instead of | Try |
+| :--- | :--- |
+| "This is wrong." | "If the pointer is null here, I think we'd crash. Could we check it first?" |
+| "Why didn't you use a state machine?" | "Would a state machine make this easier to follow? The one in the pump code is similar." |
+| "This makes no sense." | "I got lost at the second loop. What does it do?" |
+| "You don't handle bad data." | "Could we add a test for when the sensor returns rubbish?" |
+| "Fix your formatting." | Nothing. Let the tool do it. |
 
-- the data flow
-- the abstractions
-- module boundaries
-- the decisions in the PR description
+[[CAPTION:Table]] The same comments, said two ways.
 
-Ask:
+A useful comment says what you saw, why it matters, and what might help. Four habits make it work:
 
-- Is this solution **simple and obvious**, or **clever and mysterious**?
-- Are there obvious alternative shapes that are more readable?
+- **Assume that there was a reason.** Often there was, and you'll learn it.
+- **Say how much it matters.** Start with "Must fix", "Suggestion" or "Question". Otherwise the author has to guess.
+- **Put the big things first.** One comment about the design will be lost among twenty about spaces.
+- **Say what's good.** People repeat what gets noticed.
 
-If you disagree with the **shape**, don’t bother nitpicking variable names — fix the foundation first.
+If you've gone back and forth three times, talk to each other. Then write down what you decided, so that it isn't lost.
 
-### Layer 2 — Interfaces and Contracts
+## Let go of your own taste
 
-Check **function boundaries**, not internals:
+You'll often see code that you'd have written differently. If it's right, clear and safe, let it in. "I'd have done it the other way, but this is fine" is a perfectly good comment.
 
-- What goes in?
-- What comes out?
-- What is guaranteed?
-- What happens in errors?
-- How are side effects handled?
+Clever code is different. If it saves four lines and takes ten minutes to understand, ask for the plain version. Somebody will have to fix it one night, in a hurry, without the author there. Speak up for that person.
 
-**Great design is visible at the interfaces.**
-
-### Layer 3 — Internal Logic
-
-Only **after** you understand the shape, examine key branches:
-
-- difficult logic
-- multi-step algorithms
-- error paths
-- concurrency primitives
-
-This is where bugs hide.
-
-Avoid reading **every line** unless the change is tiny.
-
-> **Practitioner rule:** You don’t need to read everything — you need to read the **right 15%**.
-
-## Mindset: Curious, Not Cynical
-
-Poor reviews are full of statements:
-
-> “This is wrong.”\
-> “Why did you do it like this?”
-
-Good reviews ask:
-
-> “What trade-off made this the right solution?”\
-> “Help me understand why we avoid approach X?”\
-> “Is there a simpler way?”
-
-Assume the author did the **best they could** with the information at the time.
-
-Treat the review like a **joint investigation**, not an exam.
-
-## The Soft Skills Matter More Than the Code
-
-The **best reviewers**:
-
-- ask questions
-- explain reasoning
-- avoid sarcasm or power plays
-- propose alternatives
-- leave final editorial decisions to the owner (unless safety is involved)
-
-Example good phrasing:
-
-- “Would we gain clarity if we extracted this loop?”
-- “This reminds me of pattern X — could we use it?”
-- “If we hit error here, does it leak resources?”
-- “I don’t fully understand the boundary conditions — can we add one more test?”
-
-Example bad phrasing:
-
-- “This is wrong.”
-- “Why didn’t you use pattern X? Everyone knows that.”
-- “Looks ugly.”
-
-Feedback is **instruction + reasoning**, not judgement.
-
-## Think in Terms of Risk
-
-A big mistake in reviews is treating everything as equal.
-
-Not all lines carry the same risk.
+## When to say yes
 
 Ask yourself:
 
-- Could this cause a crash?
-- Could this silently corrupt data?
-- Could this break timing or deadlines?
-- Could this cause a security issue?
-- Could this cause later maintenance pain?
+- Do I understand what it does, and why it's done this way?
+- Would I be happy to look after it?
+- Do I know what happens when it fails?
 
-Review time is **finite**. You must **spend it where risk matters**.
+Three yeses mean that you should approve it. It doesn't have to be perfect, only better than what was there. If one of them is a no, help the author to get it there.
 
-Examples of **high-risk areas**:
+## Agree on this as a team
 
-- cryptography
-- error paths
-- time-critical code
-- concurrency primitives
-- memory allocation
-- FOTA upgrade logic
-- state machines
-- hardware register access
-- untested legacy paths
-- safety logic
+It's much easier to review well if everybody expects the same things. Copy these, and change what doesn't suit you.
 
-Examples of **low-risk**:
+1. We review the code, not the person.
+2. We reply within a day, even if it's only to say when we'll look.
+3. We keep changes small.
+4. We say why, and we say how much it matters.
+5. If the design is wrong, we stop and talk.
+6. We don't argue about style. We agree on a tool, and let it decide.
+7. Everybody reviews, and everybody gets reviewed.
 
-- formatting
-- naming style
-- unimportant internal helper changes
+## If you're reviewing embedded code
 
-Correctness > Maintainability > Cleanliness.
+The same approach works, with some extra places to look:
 
-Fix **critical things** first.
+- values shared with an interrupt
+- counters that overflow and start again at zero
+- state machines that can get stuck
+- how much memory and time it uses in the worst case
+- what the watchdog does if this code hangs
+- whether an update that fails halfway leaves a working device.
 
-## Know Your Cognitive Limits
+The [checklist](../templates/code-review-checklist.md) has sections for timing, memory and hardware.
 
-Your brain tires quickly doing deep code analysis.\
-Most people can review **60–90 minutes total per day** before quality drops.
+## Further reading
 
-SmartBear’s research shows:
+### Studies of code review
 
-- defect discovery rate falls sharply after \~500 LOC per review session
-- small reviews catch more serious bugs
-
-So:
-
-- prefer small PRs
-- review in short bursts
-- never push through fatigue
-
-If a PR is **too big** to understand comfortably, that’s a **process failure**, not a reviewer failure.
-
-## Avoid Reading the Code in Diff Mode First
-
-Diffs ruin your brain.\
-They show changes **out of context**, and your eyes chase **red/green noise**.
-
-Ideal order:
-
-1. PR description
-1. Design/architecture doc snippet (if provided)
-1. Browse whole files (understand shape)
-1. Only then read the diff
-
-You are here to **understand**, not mechanically inspect edits.
-
-## Look for Intent Signals
-
-In good code, you can answer:
-
-- What is this doing?
-- Why is it this shape?
-- What are the trade-offs?
-- What if it fails halfway?
-
-Look for signals of intention:
-
-- clear names
-- limits checked
-- error paths defined
-- tests that show prescribed behaviour
-
-If intention is unclear, request a comment that explains **why**, not **what**.
-
-Example good comment:
-
-> “We use polling here instead of interrupts because the hardware module is unstable during self-test.”
-
-## Embed Test Thinking
-
-When you read code, **imagine how you would break it**:
-
-- what if input is zero?
-- what if message arrives out of order?
-- what if timer triggers early?
-- what if the UART drops bytes?
-- what if pointer is NULL?
-- what if config is wrong?
-- what if battery drops during FOTA?
-
-If the author hasn’t tested these scenarios, note it.
-
-Great review feedback:
-
-> “Can we add a test for when the sensor returns invalid data?”
-
-Not:
-
-> “Your code doesn’t handle invalid data.”
-
-(Same point, very different reception.)
-
-## Separate Design Feedback from Style Feedback
-
-If you mix:
-
-- architectural critique and
-- formatting nitpicks
-
-in the same message stream, the important stuff gets lost.
-
-Order your feedback:
-
-1. design issues
-1. correctness issues
-1. edge cases
-1. style and clarity
-
-If you start with “spacing”, your mindset is in the wrong place.
-
-## Favour Simplicity Over Cleverness
-
-If you see clever patterns that save 4 lines but add 4 hours of future debugging, change them.
-
-The reviewer’s job is to represent the **future reader**, not the current author.
-
-Quote from *Clean Code*:
-
-> “Always code as if the person who ends up maintaining your code is a violent psychopath who knows where you live.”
-
-Funny, but true — in embedded work, somebody will debug your code in 2 years under pressure with poor tools.
-
-Make it easy for them.
-
-## Don’t Force Your Preferences
-
-You will see code that **isn’t how you would write it**, but is still correct, clear, and safe.
-
-If it’s **different, but good enough**, let it go.
-
-Reserve push-back for:
-
-- correctness
-- clarity
-- maintainability
-- risk
-- safety
-
-Not personal taste.
-
-Good review comment:
-
-> “I prefer A, but B is fine and safe — no change required.”
-
-## Ask for Tests When They Matter
-
-When reading tricky logic, ask:
-
-- Where is the test for the pathological case?
-- Where is the test for invalid input?
-- Where is the test for low battery?
-- Where is the test for overflow?
-
-In embedded projects, **unit tests cannot cover everything**, but they must cover **logic**, not **hardware access**.
-
-Encourage **state-based tests**, **table-based tests**, and **simplifying flags** that drive behaviour.
-
-## Use the Checklist as a Safety Net
-
-Once you’ve done the **thinking part**, use your checklist to check you haven’t missed subtle issues.
-
-Your checklist is excellent for this purpose.\
-(Referencing the user’s checklist here)\
-The checklist gives the **mechanical completeness check**, not the **thinking**.
-
-Example:\
-**Did we check that every input is validated?**\
-→ Checklist confirms.
-
-But the **insight** comes from the reviewer’s **mental model**.
-
-Checklist is the **seatbelt**, not the **driver**.\
-[Code review checklist](../templates/code-review-checklist.md)-code\_review\_checklist
-
-## Adopt a Review Routine
-
-Here’s a **5-step routine** that builds skill:
-
-1. Read the PR description
-1. Trace the feature from requirement → code\
-   understand intent
-
-1. Review high-level design
-1. Drill into key logic paths
-1. Run the checklist pass
-
-This **separates thinking from checking**.
-
-## Recognise When to Stop
-
-If design is wrong at the architectural level:
-
-- stop reviewing line-by-line
-- request design update first
-
-Example:\
-re-implementing a state machine in multiple places.\
-No amount of formatting will save that.
-
-## Your Role is to Raise Awareness, Not Demand Perfection
-
-Sometimes you find an issue that **could** be improved, but does not block correctness, safety, or clarity.
-
-In those cases:
-
-- raise it
-- explain your reasoning
-- leave decision to author
-
-This builds trust and encourages review participation.
-
-## Build a Positive Culture
-
-Good review habits in teams:
-
-- thank people for thoughtful feedback
-- praise good patterns explicitly
-- acknowledge improvements
-- model behaviour for juniors
-- ask questions more than give orders
-- treat review as **mentoring**, not policing
-
-Review should feel like **a technical conversation**, not an interrogation.
-
-## Conclusion – The Reviewer’s Mindset
-
-At the end of a review, ask yourself:
-
-- Do I understand what this code does?
-- Do I understand why it is shaped this way?
-- Would I be comfortable owning this code?
-- If I modify this in six months, would I be safe?
-- Would I bet the product on this behaviour?
-
-If the answer is yes on all, approve.
-
-If the answer is no:
-
-- help the author close the gap.
-
-## Practical Advice Summary
-
-- Start at the **design**, not the diff
-- Understand **intent** before nitpicking
-- Review in **layers**
-- Think **risk-based**
-- Work in **short sessions**
-- Use the **checklist last**
-- Ask questions instead of accusing
-- Optimise for **future readability**
-- Keep **personal style** separate from quality
-- Encourage **tests where logic demands it**
-- Focus feedback on **behaviour**, not **style**
-
-## Pull request descriptions
-
-Give reviewers the context before they read a line of code. Use the [pull request template](../templates/pull-request-and-commits.md) in the Templates section, and keep it in the repository as `.github/pull_request_template.md` or your host's equivalent.
-
-## Example Comments (Good vs Bad)
-
-This teaches the **tone** and **behaviour** expected.
-
-### Bad Comments
-
-Author will feel judged, not supported:
-
-- “This is wrong.”
-- “Why didn’t you just follow X pattern?”
-- “This makes no sense.”
-- “Fix your formatting.”
-- “We always use approach Y.”
-- “You don’t understand state machines.”
-
-### Good Comments
-
-Same outcome, better communication:
-
-- “Could you explain why this approach was chosen over X?”
-- “I’m unsure what happens on the error path if the pointer is null — could we clarify it?”
-- “Would extracting this loop into `process_message()` make sequencing clearer?”
-- “If `returnCode != 0`, do we leak resources here?”
-- “If we follow the existing state machine pattern, this might be simpler — thoughts?”
-- “Could we add one test for the negative path? I think it would protect against regression.”
-
-### Excellent Comments (Mentoring tone)
-
-You are teaching **thinking**:
-
-- “This looks like the same pattern we used in `module_x`. If we reuse it, we gain consistency and reduce risk.”
-- “This logic is clever but hard to read. Could simplicity help here even if it costs a few lines?”
-- “If this value crosses ISR boundary, we may need atomic access — what do you think?”
-- “This approach is good. In a future refactor, we might consider extracting a table-driven state machine — not blocking now.”
-
-## One-Page Training Card (Printable)
-
-**Title:** *How to Review Code (Embedded Systems & MISRA)*
-
-### Mindset
-
-- You review **intent**, not just syntax
-- Assume **competent author**
-- Ask questions, don’t attack
-- Aim for **safer**, **simpler**, **clearer**
-
-### Review in Layers
-
-1. Why does this change exist?\
-   (read PR description)
-
-1. What is the design shape?\
-   (read high-level diff)
-
-1. Where are the risks?\
-   (timing, memory, state)
-
-1. Check logic paths\
-   (especially error handling)
-
-1. Run checklist pass\
-   (MISRA, boundary conditions)
-
-### What Matters
-
-- Correctness
-- Safety
-- Maintainability
-- Simplicity
-- Risk reduction
-
-**NOT**:
-
-- personal taste
-- stylistic details first
-
-### Ask Yourself
-
-- Would I be comfortable owning this?
-- Is behaviour obvious from reading it?
-- Are failure paths safe?
-- Does it follow existing patterns?
-- Could this crash in production?
-
-### Common Traps
-
-- Reviewing everything equally
-- Reading diff first
-- 2-hour review sessions
-- Fighting style wars
-- Ignoring error paths
-- Cleverness over clarity
-
-### Embedded Safety Focus
-
-- Atomic access (interrupts)
-- Overflow and wrap behaviour
-- State machine consistency
-- Hardware side-effects
-- Memory budgets
-- FOTA stability path
-- Watchdog handling
-
-### Quality Principle
-
-> *Simple code is safer.*
-
-## Team Rules for Review Etiquette
-
-These are **team agreements** — not optional.
-
-### We agree that
-
-1. Reviews are collaborative, not confrontational
-1. Feedback is **specific**, **actionable**, and **reasoned**
-1. Ask questions instead of issuing commands
-1. Avoid **tone policing** or sarcasm
-1. Highlight **positive choices**
-1. If design shape is wrong, **stop**, don’t nitpick
-1. Split large PRs — **small units** are safer
-1. Everyone is **teaching and learning**
-1. Decisions are recorded in **PR discussion**, not lost in chat
-1. Respect **DoR — Ready for Review gate**
-1. Code must meet **minimum safety gates**, not personal taste
-1. If discussion is stuck, **pair-review** the solution
-1. The reviewer must imagine **future cost**, not current ease
-
-## Bibliography / Recommended Reading
-
-A curated list relevant to **embedded, safety, and review technique**.
+- Jason Cohen, *Best Kept Secrets of Peer Code Review* (SmartBear, 2006), and SmartBear's [summary of best practices](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/). The limits above come from here.
+- Alberto Bacchelli and Christian Bird, [Expectations, outcomes, and challenges of modern code review](https://www.microsoft.com/en-us/research/publication/expectations-outcomes-and-challenges-of-modern-code-review/) (2013). The Microsoft study.
+- Caitlin Sadowski and others, [Modern code review: a case study at Google](https://research.google/pubs/modern-code-review-a-case-study-at-google/) (2018).
+- Michael Fagan's original work on inspections at IBM.
+- The Software Engineering Institute's material on inspections and finding defects early.
 
 ### Books
 
-- Best Kept Secrets of Peer Code Review — SmartBear (Rigby & Bird)\
-  Practical, research-based, not fluff.
+- Steve McConnell, *Code Complete*. How to think about code.
+- Robert C. Martin, *Clean Code*. Strong opinions, and useful on readability.
+- Robert C. Martin, *Clean Architecture*. On where to draw the lines between modules.
+- Steve McConnell, *Rapid Development*. On projects and risk.
+- Tom DeMarco and Timothy Lister, *Peopleware*. On people and teams.
+- Titus Winters, Tom Manshreck and Hyrum Wright, *Software Engineering at Google*. On how reviews work at a large company.
+- Robert C. Seacord, *Effective C*. Better habits in C.
+- Michael Barr, *Embedded C Coding Standard*. Rules that prevent common faults.
 
-- Code Complete — Steve McConnell\
-  Still the best general text on how to reason about code.
+### Standards and guidelines
 
-- Clean Code — Robert C. Martin\
-  Opinionated, but useful for readability thinking.
-
-- Clean Architecture — Martin\
-  Good for thinking about module boundaries.
-
-- Rapid Development — Steve McConnell\
-  Project perspective; risk thinking.
-
-- Peopleware — DeMarco & Lister\
-  Culture and psychology.
-
-- Software Engineering at Google — Winters, Manshreck, Wright\
-  Modern review culture and tooling thinking.
-
-- Effective C — Robert Seacord\
-  Better C habits; relevant for embedded.
-
-- Embedded C Coding Standards — Michael Barr / Netrino\
-  Good alignment with MISRA thinking.
-
-### Papers / Short Material
-
-- “Modern Code Review: A Case Study at Microsoft” — Rigby, Bird
-- “Best Kept Secrets of Peer Code Review” (SmartBear research summaries)
-- Fagan Inspection Process — original IBM research
-- SEI material on inspections and defect removal efficiency
-
-### Standards / Guidelines
-
-- MISRA C:2012 + Amendments\
-  Not just rules, but rationale.
-
-- ISO 26262-6 (Software)\
-  Functional safety thinking.
-
-- IEC 61508-3\
-  General industrial functional safety.
-
-- EN 50128\
-  Railway safety software (good patterns).
-
-- Barr Embedded C Rules
-
-### Web Resources
-
-- NASA Coding Guidelines
-- CERT Secure Coding Guidelines for C
-- Barr Group webinars (state machines, safety patterns)
+- MISRA C, which gives a reason for each rule. See [our page on MISRA C](../standards/misra-c.md).
+- ISO 26262-6, on software for road vehicles.
+- IEC 61508-3, on software for safety in industry.
+- EN 50128, on software for railways.
+- The SEI CERT C Coding Standard, on secure code.
+- NASA's software coding guidelines.
+- Barr Group's webinars on state machines and safety.
