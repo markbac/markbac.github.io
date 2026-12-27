@@ -36,7 +36,7 @@ You don't need an ADR for:
 
 ### ADR vs RFC
 
-An RFC drives debate on potential solutions; an ADR records the chosen outcome. See companion standard [Writing ADRs and RFCs](decision-records.md).
+An RFC drives debate on potential solutions; an ADR records the chosen outcome. The rules are in the standard, [EG-008](../guidelines/decision-records.md).
 
 | Dimension | RFC (Request for Comments) | ADR (Architecture Decision Record) |
 | :--- | :--- | :--- |
@@ -50,34 +50,19 @@ An RFC drives debate on potential solutions; an ADR records the chosen outcome. 
 
 Use the [ADR template](../templates/adr.md) in the Templates section.
 
-### Context
+The template has these parts:
 
-> What led to this decision? What problem or scenario required a choice to be made?
+| Part | What to write |
+| :--- | :--- |
+| **Context** | What led to this decision, and what problem needed a choice |
+| **Decision drivers** | What matters most in choosing, such as cost, power or skills |
+| **Options considered** | The other choices, and why they were rejected |
+| **Decision** | What you chose, stated clearly and directly, and why |
+| **Consequences** | What changes as a result, including risks, costs and follow-up work |
+| **Verification** | How you'll know that it's working, and when you'll check |
+| **Related** | Links to RFCs, other ADRs, diagrams and documents |
 
-### Decision
-
-> State the decision clearly and succinctly. Be direct.
-
-### Rationale
-
-> Why this decision? What were the trade-offs?
-> Include supporting facts, reasoning, constraints, and priorities.
-
-### Consequences
-
-> What will change as a result? Are there any risks, costs, or follow-up actions?
-
-### Alternatives Considered
-
-> (Optional) List other options considered and why they were rejected.
-
-### Related
-
-> Link to related RFCs, ADRs, diagrams, repos, or documents.
-
-```
-
-## When to Use an ADR (Decision Tree)
+### When to use an ADR: a decision tree
 
 ```mermaid
 graph TD
@@ -146,62 +131,33 @@ An RFC is accepted → it leads to an ADR that records the final decision.
 
 Use the [RFC template](../templates/rfc.md) in the Templates section.
 
-### Summary
+The template has these parts:
 
-> One-paragraph summary of the problem and proposal.
+| Part | What to write |
+| :--- | :--- |
+| **Summary** | The problem and the proposal, in a few sentences |
+| **Problem** | Why this RFC exists, and what the problem costs today |
+| **Goals and non-goals** | What it sets out to do, and what it leaves alone |
+| **Proposal** | The change itself, with diagrams and interfaces where they help |
+| **Alternatives considered** | The other options, and why they weren't chosen |
+| **Impact** | What changes as a result, such as compatibility, speed or security |
+| **Migration** | How to get there safely, in stages if need be, and how to go back |
+| **Risks** | What could go wrong, and how you'd reduce it |
+| **Open questions** | What still needs an answer |
+| **Outcome** | Filled in at the end: what was decided, and why |
 
-### Motivation
-
-> Why this RFC exists. What problem or opportunity it addresses.
-
-### Proposal
-
-> The proposed change, including diagrams, APIs, architecture, etc.
-
-### Alternatives Considered
-
-> Options evaluated and why they were not chosen.
-
-### Impact
-
-> What changes as a result? Compatibility, performance, security?
-
-### Migration Strategy
-
-> How to implement this safely and in stages, if applicable.
-
-### Open Questions
-
-> Areas needing input or still under debate.
-
-### Future Considerations
-
-> Forward-looking notes and how this might evolve.
-
----
-
-### Changelog
-
-- YYYY-MM-DD: Initial draft
-- YYYY-MM-DD: Updates after review
-```
-
-## Decision Tree: RFC vs ADR
+### RFC or ADR: a decision tree
 
 ```mermaid
 graph TD
-    A[Do you need to make a technical or architectural change?] -->|Yes| B{Is the change expected to
-be debated, designed, or reviewed?}
+    A[Do you need to make a technical or architectural change?] -->|Yes| B{Is the change expected to<br/>be debated, designed, or reviewed?}
     A -->|No| Z[No RFC or ADR needed]
 
     B -->|Yes| C[Create an RFC to explain context, options, and proposal]
-    B -->|No| D{Is the change a decision
-that's been made already?}
+    B -->|No| D{Is the change a decision<br/>that's been made already?}
 
-    C --> E{Will this RFC lead to
-a long-term architectural decision?}
-    E -->|Yes| F[Create an ADR once decision is made
-and link back to the RFC]
+    C --> E{Will this RFC lead to<br/>a long-term architectural decision?}
+    E -->|Yes| F[Create an ADR once decision is made<br/>and link back to the RFC]
     E -->|No| G[No ADR needed; RFC tracks the context only]
 
     D -->|Yes| H[Create an ADR to record the decision and rationale]
