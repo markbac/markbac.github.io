@@ -4,108 +4,103 @@ title: Fleet observability and remote diagnostics
 
 # Fleet observability and remote diagnostics
 
-Maintaining high reliability across a geographically dispersed fleet of connected devices requires proactive observability. When a field device silently drops connections, exhausts its battery prematurely, or encounters memory corruption, operations teams must detect the failure pattern before end users experience outages.
+A doctor doesn't wait for you to collapse. They check your pulse, your weight and your blood pressure, and compare them with last year. A small change, seen early, is much easier to treat.
 
-However, standard enterprise observability tools (such as heavy APM agents or verbose OpenTelemetry streaming) cannot run directly on microcontrollers due to RAM, compute, and bandwidth constraints. This chapter details observability architectures adapted specifically for constrained IoT fleets.
+You can't visit 5,000 boxes, but you can ask each one for its pulse. This chapter is about what to ask, and how to use the answers. Engineers call it **observability**: being able to tell what's happening inside something from what it tells you.
 
-## 1. The Three Pillars of Edge Observability
+## Start with one number
 
-Observability for connected devices must be structured around three disciplined telemetry streams:
+Most fleets have a hundred charts. Start with the question that your customers would ask: **is it doing its job?**
 
-```mermaid
-flowchart TD
-    subgraph Observability["Edge-Adapted Fleet Observability"]
-        M["1. Compact Fleet Health Metrics<br/>(Heap Watermark, Battery mV, RSRP, Reconnects)"]
-        L["2. Forensic Structured Crash Logs<br/>(Captured on Flash; Uploaded upon Reboot)"]
-        T["3. Distributed W3C Trace Context<br/>(Traceparent Injected in MQTT v5 Headers)"]
-    end
-    Observability --> Platform["Unified Cloud Observability Platform<br/>(Grafana / OpenSearch / Prometheus)"]
-```
+For the park, that is "How many boxes watered the beds when they should have?" If the answer is 4,970 out of 5,000, you know that 30 people may be about to ring. It is better than any chart of memory or signal strength, because it measures the thing that people paid for.
 
-[[CAPTION:Figure]] The three pillars of edge fleet observability adapted for constrained systems.
+Everything else in this chapter helps you explain that number when it falls.
 
-## 2. Core Fleet Health Metrics
+## What to ask each device
 
-Every routine telemetry message or diagnostic heartbeat emitted by an endpoint should bundle concise, single-byte health indicators alongside physical sensor data:
+| Ask for | It warns you about |
+| --- | --- |
+| Battery level | Visits you need to plan |
+| Signal strength | Boxes that will soon drop out |
+| Time since it last restarted, and why | Crashes and power problems |
+| Free memory | A slow leak that ends in a crash |
+| Failed connections | Network trouble, or a certificate about to run out |
+| Software version | Boxes that missed an update |
 
-| Metric Category | Specific KPI | Format | Typical Threshold / Warning |
-| :--- | :--- | :--- | :--- |
-| **RF & Link Quality** | RSRP (dBm) / RSRQ (dB) | Int8 (-140 to -40) | RSRP < -115 dBm (Marginal signal) |
-| **RF Coverage Level** | 3GPP CE Level (0, 1, 2) | UInt8 (0, 1, 2) | CE Level 2 (High battery drain alert) |
-| **Memory Health** | SRAM Minimum Free Watermark | UInt16 (Bytes) | Free SRAM < 2048 Bytes (Near OOM) |
-| **Power Health** | Battery Terminal Voltage | UInt16 (Millivolts) | Drop rate > 50 mV / month |
-| **System Uptime** | Reset Reason Code | Enum (POR, BOR, WDT) | Watchdog or BOR reset flags an alert |
-| **Network Reliability**| TCP Disconnect Count | UInt8 (Count) | > 5 disconnects per 24 hours |
+[[CAPTION:Table]] Six health checks. Together they take only a few bytes.
 
-[[CAPTION:Table]] Standard embedded diagnostic health indicators.
+Send them with the normal readings, so that they cost very little. Don't add more just because you can. For each one, ask, "What would we do if this changed?"
 
-Look at the whole fleet as well as at single devices. This invented example groups devices by signal strength.
+## Notice who has gone quiet
 
-```mermaid
-xychart-beta
-    title "Fleet-Wide RF RSRP Signal Distribution (dBm)"
-    x-axis ["< -120 dBm (Poor)", "-110 to -120", "-100 to -110", "-90 to -100", "> -90 dBm (Excellent)"]
-    y-axis "Percentage of Fleet" 0 --> 50
-    bar [4, 12, 38, 32, 14]
-```
+A dead box sends no error. It simply stops. If your charts only show the messages that arrive, the average may even improve when the worst boxes die.
 
-[[CAPTION:Figure]] Fleet signal distribution identifying units operating in marginal cellular coverage.
+So keep a list of who *should* have reported, and compare. For a box that reports every hour:
 
-## 3. Remote Diagnostic Harvesting & Crash Dumps
+| Not heard from for | Probably | Do |
+| --- | --- | --- |
+| 2 hours | A lost message or two | Nothing |
+| A day | Poor signal, or a local power cut | Check whether its neighbours are quiet too |
+| 3 days | Something is wrong | Tell the customer before they tell you |
 
-When an unhandled exception or crash occurs, the device cannot stream logs in real time because the execution core is compromised.
+[[CAPTION:Table]] Silence means different things as it goes on. Choose times that suit your own product.
+
+## Look for patterns
+
+One faulty box is a repair. Forty with the same fault are a clue. When something goes wrong, ask what the boxes have in common:
 
 ```mermaid
-sequenceDiagram
-    participant MCU as MCU Hardware / RTOS
-    participant Flash as Non-Volatile Flash (LittleFS)
-    participant Cloud as Cloud Fleet Operations
-
-    Note over MCU: HardFault / Memory Violation Occurs
-    MCU->>Flash: HardFault ISR writes registers, PC, LR & stack trace to crash sector
-    MCU->>MCU: NVIC_SystemReset() executes
-    
-    Note over MCU,Cloud: System Reboots into Clean Operational State
-    MCU->>Flash: Boot sequence detects unread crash dump in sector
-    MCU->>Cloud: Establish MQTT session, then Publish /devices/{id}/diagnostics/crash
-    Cloud-->>MCU: Acknowledge crash receipt
-    MCU->>Flash: Clear crash dump sector
-    Note over Cloud: Cloud maps PC to ELF symbols, then Alerts on-call squad!
+flowchart TB
+    A["40 boxes keep restarting.<br/>What do they share?"]
+    A --> C["Same software?<br/>Look at the last update"]
+    A --> D["Same factory batch?<br/>Look at a part"]
+    A --> E["Same town?<br/>Look at the network"]
+    A --> F["Same weather?<br/>Look for heat or damp"]
 ```
 
-[[CAPTION:Figure]] Forensic crash dump harvesting sequence from silicon exception to cloud triage.
+[[CAPTION:Figure]] The thing that they share often points to the cause.
 
-### 3.1 Automated Symbol Demangling in CI/CD
+To do this, you need more than readings. Record each device's model, factory batch, software version and location. It's dull information until the day you need it.
 
-When the cloud platform ingests a raw crash dump containing hexadecimal register values (`pc: 0x08012A4C`, `lr: 0x08011E20`):
-1. The cloud diagnostic service looks up the firmware build manifest matching the device's reported firmware hash.
-1. The service invokes `arm-none-eabi-addr2line` against the stored release `.elf` symbol file.
-1. The hexadecimal addresses are demangled into human-readable source code locations:
-   `0x08012A4C -> sensor_driver.c:142 (sensor_read_i2c_dma)`.
-1. An issue is automatically logged in the team's defect tracking system, complete with stack trace and hardware telemetry.
+Compare like with like, too. A battery at 60% is fine after four years and alarming after four weeks. The most useful question is often "Which boxes are different from others like them?"
 
-## 4. Distributed Tracing Across Edge and Cloud
+## Alarms that people trust
 
-When an operator issues a command from an enterprise web interface (such as triggering an on-demand sensor calibration), tracking the end-to-end transaction latency requires distributed tracing:
+If an alarm goes off every night for nothing, people learn to sleep through it. Then the real one comes.
 
-```mermaid
-flowchart LR
-    Web["Web Dashboard<br/>(TraceID: 4bf92f3577b34da6)"] --> API["Cloud API Gateway"]
-    API --> Broker["MQTT v5 Broker<br/>(Injects Traceparent User Property)"]
-    Broker --> Device["Field IoT Device<br/>(Extracts Traceparent)"]
-    Device --> Cloud["Telemetry ACK<br/>(Returns Traceparent)"]
-```
+- **Only wake someone if they need to act now.** Everything else can wait for the morning list.
+- **Say what to do.** "Box 212 is low on battery. Visit within two weeks" beats "Voltage threshold exceeded".
+- **Group them.** If a network fails, send one alarm about the network, not 800 about the boxes.
+- **Clear them out.** Each month, look at the alarms that nobody acted on. Change them or delete them.
 
-[[CAPTION:Figure]] W3C Trace Context propagation across MQTT v5 user properties.
+## Finding out more from a distance
 
-1. **W3C Trace Context**: The cloud API assigns a standard `traceparent` header to the outbound command:
-   `traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01`.
-1. **MQTT v5 User Properties**: The MQTT broker injects the traceparent into the MQTT v5 PUBLISH variable header.
-1. **Edge Propagation**: The device logs the traceparent with its local execution timestamp and echoes it in its acknowledgment publish, providing full end-to-end tracing visibility in distributed APM dashboards.
+When one box is misbehaving, you need more detail than usual. Build these in before you launch:
 
-## 5. Predictive Fleet Health & SLA Monitoring
+1. **A crash note.** The box saves what it was doing when it failed, and sends the note after it restarts. [Storage and resilience](../iot-endpoint-and-gateway-architecture/04-edge-storage-and-local-resilience.md) covers what to put in it.
+1. **More detail on request.** You can ask one box to report more often for a day. It must go back to normal by itself, or you'll flatten its battery.
+1. **A self-test.** The box checks its own valve, sensors and signal, and tells you the results.
+1. **A safe restart.** It won't cure the fault, but it may keep the customer going while you look for it.
 
-By analyzing aggregated diagnostic streams across the entire fleet, machine learning models can detect impending hardware failures before service disruptions occur:
-- **Battery Depletion Regression**: Predicts the exact month a cell will reach brownout cutoff based on seasonal temperature fluctuations and discharge slopes.
-- **Cell Tower Degradation**: Identifies when a cellular carrier tower experiences hardware faults by detecting sudden correlated drops in RSRP across multiple independent devices in the same geographic cell sector.
-- **Flash Wear Warnings**: Alerts operations when high-frequency logging drives a device's LittleFS erase cycles past 80% of rated NOR flash block endurance.
+Keep the files that match every released version, so that you can turn a crash note into a line of code. Without them, the note is only a string of numbers.
+
+Take care with all of this. Remote access is useful to attackers as well. Limit who can use it, and record each time. Tell customers what you can see.
+
+## Learn from what you find
+
+At the end of each month, look at the faults that led to a visit. For each one, ask:
+
+- Could we have seen it coming?
+- Could we have fixed it from here?
+- What would stop it from happening to anyone else?
+
+One good answer a month makes the fleet steadily easier to look after. That's how a team of six can care for 5,000 boxes.
+
+## Before you launch
+
+- [ ] We have one number that says whether the product is doing its job.
+- [ ] We can list the devices that have gone quiet.
+- [ ] We can group devices by model, batch, version and place.
+- [ ] Every alarm tells someone what to do.
+- [ ] After a crash, we can find the line of code without visiting.
+- [ ] Extra reporting switches itself off.

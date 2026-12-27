@@ -4,92 +4,97 @@ title: Scalable telemetry ingestion
 
 # Scalable telemetry ingestion
 
-When an IoT fleet grows from ten thousand to one million devices, the telemetry pipeline must absorb millions of concurrent TCP connections and millions of messages per second. It must also survive the thundering herd of reconnections after a network outage ends. A naive cloud architecture that writes directly to relational databases will collapse under connection limits and disk I/O bottlenecks.
+A village post office handles a steady trickle of letters. On the last posting day before Christmas, everyone comes at once. The staff don't sort each letter while the queue waits. They drop it in a sack, and the sorting happens later.
 
-This chapter establishes the reference architecture for decoupling ingest brokers, event streaming pipelines, time-series storage, and rate-limiting controls.
+A service that collects readings needs the same trick. Accept each message quickly, put it somewhere safe and deal with it afterwards. The readings are often called **telemetry**, and collecting them is called **ingestion**.
 
-## 1. High-Scale Ingestion Pipeline Architecture
+## Start with a sum
 
-The ingestion pipeline decouples protocol termination from downstream business processing using a multi-stage streaming pipeline:
+People often fear the everyday traffic, when it's the unusual day that hurts. Each box sends one message an hour, so:
 
-```mermaid
-flowchart TD
-    Devices["1,000,000+ Field IoT Devices"] --> NLB["Network Load Balancers (Layer 4)"]
-    NLB --> BrokerCluster["Clustered MQTT Broker Fleet<br/>(EMQX / HiveMQ / AWS IoT)"]
-    BrokerCluster --> Stream["Distributed Event Log<br/>(Apache Kafka / Pulsar)"]
-    
-    subgraph Processing["Downstream Consumer Squads"]
-        Stream --> HotStore["Hot Storage: Time-Series DB<br/>(ClickHouse / TimescaleDB)"]
-        Stream --> TwinEngine["Digital Twin & Rules Engine"]
-        Stream --> ColdStore["Cold Storage: Parquet Data Lake<br/>(AWS S3 / GCP GCS)"]
-    end
-```
+> 5,000 boxes × 24 hours = 120,000 messages a day. That's fewer than two a second.
 
-[[CAPTION:Figure]] Decoupled event streaming architecture for high-volume IoT telemetry.
+One small computer could manage that. Now suppose that a mobile network fails for an hour and then comes back. All 5,000 boxes notice at the same moment.
 
-### 1.1 Ingestion Layers & Responsibilities
+| What happens | Messages each second |
+| --- | --- |
+| A normal hour | Fewer than 2 |
+| Everyone returns within one second | 5,000 |
+| Everyone waits for a random time, up to ten minutes | About 8 |
 
-1. **Layer 4 Network Load Balancing**: Distributes incoming mTLS connections across broker nodes without terminating TLS, preserving client certificate authentication down to the application brokers.
-1. **Clustered MQTT Broker Tier**: Terminates TLS handshakes, verifies client identities, enforces topic ACLs, and immediately bridges payload bytes into Kafka topics. The broker retains no business logic.
-1. **Distributed Event Streaming (Kafka / Pulsar)**: Serves as a persistent, high-throughput buffer that absorbs upstream traffic spikes without dropping messages. Downstream database consumers pull records at their own sustainable processing rate.
+[[CAPTION:Table]] The same boxes on the same day. Only the waiting is different.
 
-## 2. Kafka Partitioning & In-Order Telemetry Guarantees
+The random wait costs almost nothing, and it has to be in the device. You can't add it during the emergency. If a connection fails again, wait longer each time, and keep the random part.
 
-In distributed event streaming, partitioning strategy dictates whether telemetry can be processed in chronological order:
+## Keep the parts separate
 
 ```mermaid
 flowchart LR
-    Msg["Telemetry Message<br/>Key: Device_UUID_1048"] --> Hash{"Hash(Key) % Partitions"}
-    Hash -->|Deterministic Route| P2["Partition 2"]
-    P2 --> Consumer["Dedicated Consumer Worker<br/>(Processes Events Sequentially)"]
+    A["5,000 boxes"] --> B["Front door<br/>Checks who it is"]
+    B --> C["Queue<br/>Keeps messages safe"]
+    C --> D["Save the readings"]
+    C --> E["Check for problems"]
+    C --> F["Update the<br/>latest settings"]
 ```
 
-[[CAPTION:Figure]] Key-based partitioning guaranteeing sequential telemetry consumption per physical device.
+[[CAPTION:Figure]] The queue lets each part work at its own speed.
 
-### 2.1 Partitioning Rules
+- **The front door** checks each device and accepts its messages. Keep it simple, because everything depends on it.
+- **The queue** holds messages until somebody has dealt with them. If the database is down for an hour, nothing is lost.
+- **The workers** each do one job. If one fails, the others carry on.
 
-> [!IMPORTANT]
-> Messages produced to the event streaming layer must use the unique **Device Hardware UUID** as the Kafka message key. This guarantees that all telemetry emitted by a single physical device is routed to the exact same Kafka partition, ensuring strict in-order processing.
+This also makes change easier. To add a new report, connect another worker to the queue. You don't have to touch the front door.
 
-- Never use random keys or timestamps as partition keys; doing so scatters a device's readings across different consumer workers, causing race conditions in state calculation.
-- If a tenant has thousands of devices, prefixing keys with `tenant_id/device_id` preserves per-device ordering while allowing tenant-level stream filtering.
+### Do you need a big system?
 
-## 3. Hot vs Cold Time-Series Storage Architecture
+Products such as [Kafka](../../primers/kafka-event-streaming.md) can handle enormous fleets, but they also need looking after. For a few thousand devices, a cloud provider's own queue, or even a well-run database, may be enough. Do the sum first, then choose. It should be easy to replace the queue later if the parts are separate.
 
-Storing years of high-frequency telemetry in transactional databases incurs unsustainable infrastructure costs. Deploy a tiered storage lifecycle:
+## Expect messy messages
 
-| Storage Tier | Technology | Retention Period | Query Latency | Storage Cost / GB | Intended Purpose |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hot Tier** | ClickHouse / TimescaleDB | 30 to 90 days | < 50 ms | High (Fast NVMe SSD) | Operational dashboards, real-time alerting |
-| **Warm Tier** | Compressed Parquet on Object Storage | 90 to 365 days | 1 s to 5 s | Low (Standard S3/GCS) | Machine learning training, trend analytics |
-| **Cold / Glacier**| Encrypted Parquet Archives | 1 to 10+ years | Minutes to Hours | Ultra-low (Glacier / Deep Archive) | Regulatory compliance, long-term auditing |
+The messages that arrive are not the messages you imagined.
 
-[[CAPTION:Table]] Telemetry data storage tiering strategy.
+| What arrives | Why | What to do |
+| --- | --- | --- |
+| The same message twice | The reply was lost, so the device tried again | Number each message, and ignore repeats |
+| Messages in the wrong order | One was delayed on the way | Sort by the time of the reading, not when it arrived |
+| Last week's readings | The box was out of signal | Accept them, but don't raise an alarm about last week |
+| A reading from 1970 | The device lost track of the date | Mark it, and use the time it arrived |
+| 6,000 degrees | A sensor is broken | Keep it, mark it, and leave it out of the averages |
+| Something unreadable | A fault, or an attack | Put it aside to look at, and carry on |
 
-### 3.1 ClickHouse Table Optimisation for IoT
+[[CAPTION:Table]] Six kinds of awkward message.
 
-ClickHouse provides extreme compression (often exceeding 80% to 90%) and sub-second aggregation across billions of rows when configured with appropriate primary keys:
+The last one matters. One bad message must never stop the ones behind it.
 
-```sql
-CREATE TABLE iot_telemetry (
-    tenant_id UUID,
-    device_id UUID,
-    timestamp DateTime64(3, 'UTC'),
-    metric_name LowCardinality(String),
-    val_float Float64,
-    status_flags UInt32
-) ENGINE = MergeTree()
-PARTITION BY toYYYYMM(timestamp)
-ORDER BY (tenant_id, metric_name, device_id, timestamp);
-```
+Old software lasts for years, too. When you change the layout of a message, the service has to understand both versions until the last old device has been updated.
 
-By placing `tenant_id`, `metric_name`, and `device_id` at the beginning of the `ORDER BY` tuple, queries that aggregate specific sensor readings over time span contiguous disk blocks, minimizing disk seeks.
+## Stop one device from spoiling it for the rest
 
-## 4. Backpressure, Throttling & Thundering Herd Defence
+A faulty box might send a thousand messages a minute. Set a limit for each device and for each customer. When one goes over, slow it down and tell someone. The limit protects everyone else, and it often gives you the first sign of a fault.
 
-When a regional cellular tower experiences an outage and comes back online, tens of thousands of sleeping devices wake up and attempt to reconnect simultaneously—creating a **thundering herd**:
+When the whole service is struggling, decide what to drop first. "The valve is stuck open" must get through. Details for fault-finding can wait.
 
-1. **Randomized Exponential Backoff with Jitter**: Embedded devices must never reconnect on fixed intervals. Reconnection attempts must incorporate random jitter:
-   $$t_{wait} = \min(t_{max}, t_{base} \times 2^{attempt}) + \mathrm{Uniform}(-0.5, +0.5) \times t_{base}$$
-1. **Token Bucket Rate Limiting at Ingest Gateways**: The MQTT broker tier must enforce per-device and per-tenant connection and publish rate limits (for example, maximum 5 connects per minute and 1 publish per second per device). Excess attempts receive MQTT disconnects with reason code `0x9D` (Message rate too high) or `0x89` (Server busy).
-1. **Non-Critical Telemetry Shedding**: If the Kafka cluster or cloud consumers experience high lag, the edge gateway can temporarily instruct field devices to downsample or drop verbose diagnostic logs, preserving broker bandwidth for critical alarms.
+## How long should you keep it?
+
+Our 5,000 boxes send nearly 44 million messages a year. Storage is cheap, but it isn't free, and searching through it all gets slower.
+
+| Age | Keep | Because |
+| --- | --- | --- |
+| Up to 3 months | Every reading | People are still asking questions about it |
+| Up to 3 years | One summary a day | It shows seasons and trends in a fraction of the space |
+| Older | Only what someone needs | Otherwise you're paying to store a risk |
+
+[[CAPTION:Table]] An example plan. Yours depends on what people really use.
+
+If the readings say anything about a person, such as when a home is empty, privacy law applies. Collect only what you need, say why, and delete it on time.
+
+Before you delete the detail, ask who might miss it. An engineer studying a slow fault may need a year of full readings from a few devices.
+
+## Before you launch
+
+- [ ] We know the normal number of messages each second, and the worst.
+- [ ] Devices wait for a random time before they reconnect.
+- [ ] We have turned everything off and on again with a realistic number of devices.
+- [ ] If the database stops for an hour, we lose nothing.
+- [ ] One bad message, or one noisy device, doesn't affect the others.
+- [ ] We have agreed what to keep, for how long, and who deletes it.

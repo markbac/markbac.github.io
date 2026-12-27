@@ -4,82 +4,103 @@ title: Zero-touch device onboarding
 
 # Zero-touch device onboarding
 
-Deploying connected devices at fleet scale makes manual on-site configuration, keyboard credential entry, or technician pairing economically unviable. An installation technician mounting an asset tracker, air quality monitor, or industrial sensor should simply apply power, close the enclosure, and walk away.
+When you arrive at a good hotel, you show your passport once and you're given a room key. The passport proves who you are. The key opens one door, for as long as you're staying.
 
-**Zero-Touch Onboarding** automates the entire authentication, authorisation, cryptographic credential issuance, and cloud assignment sequence upon first boot.
+A new device can join a fleet in the same way. It leaves the factory with something that proves who it is. The first time it's switched on, it swaps that proof for a key to the right service. Nobody types a password, and the person who fits it can put the lid on and go home. This is called **zero-touch onboarding**.
 
-```mermaid
-flowchart TD
-    Power["1. Technician Powers On Device"] --> FactoryCert["2. Device Presents Factory Birth Certificate"]
-    FactoryCert --> BootServer["3. Connects to Global Bootstrap Server"]
-    BootServer --> Validate{"4. Validate Certificate & Whitelist"}
-    Validate -->|Approved| Issue["5. Issue Operational Certificate via EST"]
-    Issue --> Redirect["6. Redirect to Regional Operational Broker"]
-    Redirect --> Active["7. Device Fully Active in Fleet Registry"]
-```
+## Is it worth it?
 
-[[CAPTION:Figure]] End-to-end zero-touch device bootstrapping and onboarding lifecycle.
+Setting up one device by hand might take ten minutes. For 5,000 boxes, that's more than 800 hours, or about five months of one person's work. People also make mistakes, and a mistyped password on top of a post means a second visit.
 
-## 1. Cryptographic Identity Separation: Birth vs Operational Certificates
+If you'll only ever have 20 devices, setting them up by hand may be fine. Decide early, though, because the factory has to do its part before the first box is sold.
 
-A fundamental principle of secure device onboarding is the strict decoupling of **Birth (Factory) Credentials** from **Operational (Runtime) Credentials**:
+## How a device joins
 
-| Credential Type | Issuing Authority | Storage Location | Lifetime | Revocation Mechanism |
-| :--- | :--- | :--- | :--- | :--- |
-| **Birth Certificate (IDevID)** | Factory Root of Trust CA | Secure Element (Locked Slot) | Lifetime of device hardware | Hardware blacklist in cloud |
-| **Operational Certificate (LDevID)**| Enterprise Operational PKI CA | Secure Element or Encrypted Flash | 90 days to 2 years (Rotatable)| Cloud CRL / OCSP revocation |
-
-[[CAPTION:Table]] IEEE 802.1AR Initial Device Identifier (IDevID) versus Locally Significant Device Identifier (LDevID).
-
-1. **Initial Device Identifier (IDevID)**: Injected into the Secure Element during factory testing. It proves the physical provenance of the hardware to the global onboarding service.
-1. **Locally Significant Device Identifier (LDevID)**: Generated during zero-touch onboarding. It grants access to specific customer tenants, MQTT topics, and enterprise cloud applications, and is rotated periodically throughout the device's operational life.
-
-## 2. Automated Provisioning Protocols: EST and LwM2M Bootstrap
-
-To transition a device from its factory state to its operational tenant, the platform deploys standardized certificate enrollment protocols:
+The new box talks to two services. The first checks who it is, and the second is the one it uses every day.
 
 ```mermaid
 sequenceDiagram
-    participant Device as IoT Device (IDevID)
-    participant Boot as Global Bootstrap Service
-    participant CA as Enterprise Cloud CA
-    participant Ops as Regional MQTT Broker
-
-    Note over Device,Boot: First Power-On in Field
-    Device->>Boot: mTLS Handshake using Factory IDevID Certificate
-    Boot->>Boot: Verify hardware serial against factory MES whitelist
-    Boot-->>Device: Return Regional Endpoint URL & CA Trust Bundle
-    
-    Note over Device,CA: Operational Certificate Enrollment (EST / RFC 7030)
-    Device->>Device: Generate new operational ECC P-256 keypair in Secure Element
-    Device->>Boot: GET /cacerts, then POST /simpleenroll (CSR for the new key, over TLS using the IDevID)
-    Boot->>CA: Authorize & Sign CSR
-    CA-->>Boot: Return signed LDevID Operational Certificate
-    Boot-->>Device: Deliver LDevID Certificate Chain
-    
-    Note over Device,Ops: Operational Connection
-    Device->>Ops: mTLS Connect using newly acquired LDevID Certificate
-    Ops-->>Device: Connection Accepted (Assigned to Customer Tenant)
+    participant B as New box
+    participant J as Joining service
+    participant S as Everyday service
+    Note over B: Switched on for the first time
+    B->>J: Here is my factory certificate
+    Note over J: Is it genuine?<br/>Is it on our list, and who owns it?
+    J->>B: Here is your everyday certificate,<br/>and the address to use
+    B->>S: Connects with the everyday certificate
+    S->>B: Here are your settings
 ```
 
-[[CAPTION:Figure]] Automated certificate enrollment sequence using Enrollment over Secure Transport (EST).
+[[CAPTION:Figure]] A new box introduces itself once, then uses its everyday certificate.
 
-### 2.1 Enrollment over Secure Transport (EST - RFC 7030)
+The device has two certificates because they do different jobs:
 
-EST operates over standard HTTPS/TLS, providing lightweight endpoints for certificate lifecycle management:
-- `/simpleenroll`: The device sends a Certificate Signing Request (CSR) generated inside its Secure Element. The private key never leaves the device. The platform signs the CSR and returns an X.509 client certificate.
-- `/simplereenroll`: Enables automated certificate rotation prior to expiration without requiring technician intervention.
+| | Factory certificate | Everyday certificate |
+| --- | --- | --- |
+| **Like** | A passport | A hotel key |
+| **Used for** | Joining, and starting again after a problem | All normal messages |
+| **Lasts** | The life of the device | A set time, such as a year, then it's renewed |
+| **If it leaks** | Block the device | Cancel it and issue another |
 
-## 3. Just-in-Time Registration (JITR / JITP)
+[[CAPTION:Table]] Two certificates with two jobs.
 
-In high-scale cloud platforms (such as AWS IoT Core or Azure Device Provisioning Service - DPS), **Just-in-Time Provisioning (JITP)** streamlines onboarding:
-1. The enterprise registers its intermediate CA with the cloud IoT registry once.
-1. When a new device connects for the first time presenting a client certificate signed by that CA, the cloud automatically triggers a provisioning hook (such as an AWS Lambda function or Azure Function).
-1. The hook validates device ownership, creates the Digital Twin, applies least-privilege security policies, assigns customer metadata tags, and publishes a welcome message back to the device.
+The private key behind each certificate should be made inside the device and never leave it. [Network security](../cybersecurity/03-transport-and-network-security.md) explains certificates in more detail.
 
-## 4. Carrier-Integrated Provisioning via eSIM (GSMA SGP.32)
+You don't have to invent any of this. Large cloud services have joining services built in. There are also open standards: **EST** (RFC 7030) for asking for certificates, and [LwM2M](../../primers/lwm2m.md) for small devices.
 
-For cellular connected fleets deployed internationally:
-- Devices utilise **eSIM (eUICC)** hardware conforming to the **GSMA SGP.32** standard for IoT.
-- Upon booting in a new country, the cellular modem connects via a low-cost global bootstrap profile.
-- A remote manager, called the eIM (eSIM IoT remote manager), tells the device to change profile. The device then downloads the local operator's profile from a server called the SM-DP+, either directly or through the eIM. Nobody has to visit the device to change its SIM.
+## Keep a good list
+
+The joining service needs to know which devices are yours. So the factory must send you a record of each one: its serial number, its model and its certificate. The [factory test standard](../../standards/device-serialisation-and-factory-test.md) covers how.
+
+A genuine device isn't always a welcome one. Check the list as well as the certificate, and decide what happens to:
+
+- a box that was reported stolen
+- a box that failed its factory test but has been switched on anyway
+- a box that has already joined, and now seems to be joining from somewhere else
+- a box that nobody has claimed yet
+
+### Who does it belong to?
+
+Knowing that a box is genuine doesn't tell you which town it belongs to. Someone has to make that link. You could record it when the order is packed, or let the person who fits it scan a label.
+
+Whichever you choose, plan for mistakes. Two boxes will be swapped in a van one day. Putting that right should take a minute in the office, not a trip to both posts.
+
+## If it uses a mobile network
+
+A SIM card ties a device to one mobile company. Changing it by hand means a visit. An **eSIM** can be changed from a distance, so the same box can be sold in several countries or moved if a company raises its prices. A standard called SGP.32 describes how to do this for connected devices.
+
+Test the change before you depend on it. A device that switches to a company with no signal at that spot can't ask for help. It needs to be able to switch back by itself.
+
+## When it goes wrong
+
+The person at the post has no screen and no idea what a certificate is. Give them something simple:
+
+| Light | Meaning | What to do |
+| --- | --- | --- |
+| Flashing slowly | Looking for a signal | Wait two minutes |
+| Flashing quickly | Connected, and joining | Wait one minute |
+| Steady green | Finished | Put the lid on |
+| Steady red | Something is wrong | Ring us, and read out the number on the label |
+
+[[CAPTION:Table]] Four lights can replace a long manual.
+
+The device should also keep trying, waiting a little longer each time. A box fitted on a Friday, when the service is down, should be working by Saturday without a visit.
+
+## Leaving the fleet
+
+Devices are sold, scrapped, stolen and replaced. This stage is easy to forget, because nobody is excited about it.
+
+- **Sold or passed on:** remove the old owner's data and access before the new owner joins.
+- **Scrapped:** wipe its keys and cancel its certificates, so that nobody can use them.
+- **Replaced:** let the new box take over the old one's settings and history.
+- **Stolen:** block it, and keep a record in case it reappears.
+- **No longer supported:** tell customers in good time, and decide what the device will still do.
+
+## Before you launch
+
+- [ ] Someone who has never seen the product can fit one without ringing us.
+- [ ] A genuine device that isn't on our list can't join.
+- [ ] We can move a device to a different customer without visiting it.
+- [ ] A device that has been in a cupboard for two years can still join.
+- [ ] We have blocked a device, and checked that it stays out.
+- [ ] We know what happens to the data and keys when a device is scrapped.
