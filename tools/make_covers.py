@@ -1,4 +1,4 @@
-"""Draw the front and rear covers of the Vitruvian Trilogy, the AI Engineering Playbook and the handbook at print size.
+"""Draw the front and rear covers of the trilogy, its introduction, the playbook and the handbook at print size.
 
 Usage: python tools/make_covers.py [folder for the working files] [book ...]
 
@@ -89,6 +89,19 @@ COMPANIONS = {                           # the same family, but each has a pictu
                              ("Shape it", "3 to 6", "Patterns, APIs, cloud, devices"),
                              ("Build it well", "7 and 8", "Security and good practice")],
         end="Eight chapters<br>Read them in any order"),
+    "trilogy": dict(
+        title=("THE VITRUVIAN", "TRILOGY"), sub="A Short Introduction to the Three Books",
+        foot=("Three Short Books About", "Doing Things Better Together"), art="circles",
+        bg=("#46526a", "#1c2436", "#0a0e18"), outer=("#5b6b88", "#263046"), mid="#44526c", edge="#a9b8d3",
+        line="#c6d2e6", soft="#b9c7e0", ink="#33405a",
+        hook="Which one do you need?",
+        blurb=["Two thousand years ago, Vitruvius wrote that a building must be solid, useful and beautiful. They are "
+               "still the right three questions, and not only for buildings.",
+               "Any two of them will let you down. This short introduction says what each book is about, and helps you "
+               "to choose where to start."],
+        points=["Dates slip, and nobody is surprised: Firmitas", "We finish, and people do not use it: Utilitas",
+                "Every change takes longer than the last: Venustas"],
+        end="An introduction to the trilogy<br>CC BY-NC-ND 4.0"),
 }
 TRILOGY = [("firmitas", "Firmitas", "solid", "Can we keep our promises?"),
            ("utilitas", "Utilitas", "useful", "Is it worth doing?"),
@@ -333,7 +346,34 @@ def layers(p, cx=512, cy=788):
     return "\n".join(o)
 
 
-ART = {"steps": steps, "layers": layers}
+def circles(p, cx=512, cy=788):
+    """The introduction: the three books in their own colours. The orange part is where all three meet."""
+    o = surround(p, cx, cy)
+    R, away = 214, 144                    # the size of a circle, and how far its middle is from the centre
+    o.append(f'<circle cx="{cx}" cy="{cy + 14}" r="352" fill="#000" opacity=".5" filter="url(#blur)"/>')
+    at = {"firmitas": polar(cx, cy, away, -90), "utilitas": polar(cx, cy, away, 150), "venustas": polar(cx, cy, away, 30)}
+    for key, (x, y) in at.items():
+        b = BOOKS[key]
+        o.append(f'<linearGradient id="g-{key}" x2="0" y2="1"><stop offset="0" stop-color="{b["outer"][0]}"/><stop offset="1" stop-color="{b["mid"]}"/></linearGradient>'
+                 f'<clipPath id="c-{key}"><circle cx="{x:.1f}" cy="{y:.1f}" r="{R}"/></clipPath>'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="url(#g-{key})"/>')
+    for one, two in (("firmitas", "utilitas"), ("utilitas", "venustas"), ("venustas", "firmitas")):
+        (x, y) = at[one]                  # where two books meet, both are lit
+        o.append(f'<g clip-path="url(#c-{two})"><circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="#fff" opacity=".20"/></g>')
+    x, y = at["venustas"]
+    o.append(f'<g clip-path="url(#c-firmitas)"><g clip-path="url(#c-utilitas)"><circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="url(#hot)"/></g></g>')
+    for key, (x, y) in at.items():
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="none" stroke="{BOOKS[key]["edge"]}" stroke-width="4"/>')
+    for (key, name, meaning, _), angle in zip(TRILOGY, (-90, 150, 30)):
+        x, y = polar(cx, cy, away + 84, angle)
+        o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="35" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="1">{name.upper()}</text>'
+                 f'<text x="{x:.1f}" y="{y + 38:.1f}" font-size="30" fill="{BOOKS[key]["line"]}" text-anchor="middle">{meaning}</text>')
+    o.append(f'<text x="{cx}" y="{cy - 2}" font-size="29" font-weight="700" fill="#fff" text-anchor="middle">ALL</text>'
+             f'<text x="{cx}" y="{cy + 30}" font-size="29" font-weight="700" fill="#fff" text-anchor="middle">THREE</text>')
+    return "\n".join(o)
+
+
+ART = {"steps": steps, "layers": layers, "circles": circles}
 
 
 def defs(p):

@@ -357,7 +357,7 @@ documents:
     # A short introduction to the three books: what each one asks, and which to read first.
     sources:
       - content/trilogy/index.md
-    outputs: {docx: {}, pdf: {}}
+    outputs: {docx: {}, pdf: {template: templates/book.tex}}
 
   firmitas:
     # Firmitas (Book I of the Vitruvian Trilogy): front matter, Parts One to Three (23 chapters),
