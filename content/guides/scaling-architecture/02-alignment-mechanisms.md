@@ -4,92 +4,73 @@ title: The four alignment mechanisms
 
 # The four alignment mechanisms
 
-To prevent decentralized decision-making from fracturing into architectural fragmentation, the Advice Process MUST be anchored by four interconnected alignment and learning mechanisms:
+If everybody can decide, what stops ten teams from going in ten directions? Four simple things, and all of them are about making it easy to see what others are doing.
 
 ```mermaid
-flowchart TD
-    AP[The Advice Process]
-    subgraph Mechanisms["The Four Alignment & Learning Mechanisms"]
-        ADR["1. Lightweight ADRs
-        Transparent Decision History"]
-        AAF["2. Architecture Advisory Forum
-        Open Weekly Conversational Clinic"]
-        PRIN["3. Team-Sourced Principles
-        Living Cultural Guardrails"]
-        RADAR["4. Technology Radar
-        Lifecycle Tracking: Adopt / Trial / Assess / Hold"]
-    end
-    AP <--> ADR
-    AP <--> AAF
-    AP <--> PRIN
-    AP <--> RADAR
+flowchart LR
+    AP(["The advice<br/>process"])
+    AP --- A["Decision records<br/>What did we decide?"]
+    AP --- B["Advice forum<br/>Who should I talk to?"]
+    AP --- C["Principles<br/>What do we care about?"]
+    AP --- D["Tech radar<br/>What do we already use?"]
 ```
-[[CAPTION:Figure]] The four alignment mechanisms reinforcing the Advice Process.
 
-## 1. Lightweight Architecture Decision Records (ADRs)
+[[CAPTION:Figure]] Each one answers a question that teams really ask.
 
-Architecture Decision Records ([Writing ADRs and RFCs](../decision-records.md)) capture significant technical choices directly inside the version-controlled codebase.
+## Decision records
 
-### Why ADRs are Critical for Autonomous Teams
+A decision record is a page that says what you decided, what else you considered, and why. Keep it with the code.
 
-- **Temporal Transparency**: In distributed teams, members inevitably ask: *"Why on earth did we choose SQLite instead of PostgreSQL here?"* Without an ADR, engineers assume past incompetence and rewrite working code. With an ADR, they discover the decision was constrained by a 512 KB microcontroller RAM envelope.
-- **Advice Documentation**: The ADR explicitly records who was consulted, what advice was given, and the rationale for accepting or rejecting specific recommendations.
-- **Lightweight PR Review**: ADRs are submitted as pull requests. Reviewers comment directly on the Markdown text, creating a verifiable audit trail before merging into the repository `docs/adr/` folder.
+Without one, somebody finds an odd choice two years later and decides that the last team didn't know what they were doing. They change it, and find out the hard way what the reason was. With one, they read: "The device has 512 KB of memory. The other database didn't fit."
 
-## 2. The Architecture Advisory Forum (ARB)
+In the advice process, the record has one more job: it shows whom you asked and what they said. [Writing ADRs and RFCs](../decision-records.md) explains how to write one.
 
-The Architecture Advisory Forum transforms the traditional, dreaded Architecture Review Board into an open, collaborative clinic ([Running an architecture review board](../architecture-review-board.md)).
+## The advice forum
 
-| Traditional Review Board | Architecture Advisory Forum |
-| :--- | :--- |
-| Closed committee of senior ivory-tower architects. | Open drop-in clinic attended by developers, tech leads, and specialists. |
-| Adversarial: teams "defend" their design against interrogation. | Consultative: teams bring nascent ideas early to solicit constructive advice. |
-| Binary verdict: PASS or FAIL gates blocking release pipelines. | Collaborative alignment: refining proposals and connecting disparate squads. |
-| Infrequent meetings (monthly); creates delivery bottlenecks. | Frequent, predictable cadence (weekly 60-minute session). |
+This is a regular, open hour where people bring decisions that they're working on. It's an easy way to find the people you should ask.
 
-[[CAPTION:Table]] Evolution from traditional gatekeeper board to open Advisory Forum.
+It looks like a review board, but it works differently:
 
-Teams use the 23-point Architecture Review Checklist ([Architecture review checklist](../../templates/architecture-review-checklist.md)) not as an administrative barrier, but as a diagnostic checklist to prepare for the session.
+| | Review board | Advice forum |
+| --- | --- | --- |
+| **Who comes** | A few senior people | Anybody |
+| **When you go** | When the design is finished | When you've barely started |
+| **What you get** | Yes or no | Ideas, warnings and names |
+| **Who decides** | The board | You do |
+| **How often** | Once a month | Every week |
 
-## 3. Team-Sourced Architecture Principles
+[[CAPTION:Table]] A review board and an advice forum.
 
-Architectural principles cannot be imposed by executive decree. Principles written on laminated posters or hidden in corporate wikis are universally ignored.
+It has a second benefit: everybody who listens learns how others think. After a few months, people start asking each other the questions before the meeting.
 
-In conversational architecture, principles are **team-sourced**:
-- Authored by practicing engineers who live with the consequences of implementation.
-- Grounded in real-world engineering fundamentals ([Fundamental Software Architecture Principles](../../standards/software-architecture-principles.md)).
-- Regularly reviewed, refined, and retired as organizational maturity evolves.
-- Serving as guardrails that guide daily code reviews and pull request discussions.
+Some organisations need a board as well, for the largest decisions or because of a regulation. [Running an architecture review board](../architecture-review-board.md) shows how to keep one useful. The [architecture review checklist](../../templates/architecture-review-checklist.md) is a good way to prepare for either.
 
-## 4. The Technology Radar
+## Principles
 
-The fourth mechanism is the **Technology Radar**, inspired by ThoughtWorks and curated collaboratively across the engineering estate.
+A principle helps you to choose when both options look reasonable. "We'd rather buy than build" is a principle. "Write good code" isn't, because nobody would choose the opposite.
 
-The radar tracks the maturity lifecycle of technologies across four quadrants and four concentric rings:
+- **Write them together.** Rules from above are obeyed when somebody is watching. People keep the ones they helped to write.
+- **Keep to about ten.** If you can't remember them, you won't use them.
+- **Use them out loud.** "We're going against principle four, and here's why" is a healthy thing to read in a decision record.
+- **Change them.** If everybody keeps breaking one, it may be the principle that's wrong.
 
-```mermaid
-flowchart TD
-    subgraph Rings["The Four Technology Rings"]
-        ADOPT["ADOPT: High confidence; standard production choice"]
-        TRIAL["TRIAL: Low-risk production evaluation in 1-2 squads"]
-        ASSESS["ASSESS: Research spike, prototyping, POC evaluation"]
-        HOLD["HOLD: Deprecated; do not use for new projects"]
-    end
-    ASSESS --> TRIAL
-    TRIAL --> ADOPT
-    ADOPT --> HOLD
-```
-[[CAPTION:Figure]] Technology progression across radar rings.
+[Software architecture principles](../../standards/software-architecture-principles.md) has some to start from, and there's a [template](../../templates/architecture-principles.md) for writing your own.
 
-- **Adopt**: Mature, battle-tested technologies that represent the default production choice (for example, FreeRTOS, PostgreSQL, Docker, C4-PlantUML).
-- **Trial**: Promising tools undergoing controlled evaluation in real projects with a documented rollback plan.
-- **Assess**: Exploratory spikes to understand emerging paradigms without production risk.
-- **Hold**: Deprecated technologies that must not be used for new projects and are actively targeted for decommissioning.
+## The tech radar
 
-The complete curated catalogue of 64 technologies is published in the [Personal Technology Radar](../../radar/index.md).
+A tech radar is a list of the technologies that you use, with an opinion about each: adopt, trial, assess or hold. The idea comes from the consultancy Thoughtworks.
 
-## Summary: Sustaining Conversational Architecture
+It answers two questions quickly. Is there something we already use for this? Has somebody tried this before, and what happened?
 
-When autonomous squads practice the Advice Process, backed by Lightweight ADRs, an open Advisory Forum, Team-Sourced Principles, and a living Technology Radar, architecture scales gracefully. 
+It isn't a list of what's allowed. A team can choose something else, but then they know that they're the first, and that they should ask more people.
 
-Technical debt is brought into the light, silos dissolve, and the entire engineering organisation marches forward in coherent alignment.
+My own is on the [Tech Radar](../../radar/index.md) page, with some advice on making one.
+
+## Where to start
+
+You don't need all four at once.
+
+1. **Start with decision records.** They cost almost nothing, and they help even if you do nothing else.
+2. **Then hold the forum.** Try it for six weeks. If nobody comes, ask why.
+3. **Then write the principles.** By now you'll have noticed which arguments keep coming back.
+4. **Then make a radar.** Your decision records will tell you what goes on it.

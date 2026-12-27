@@ -4,62 +4,69 @@ title: Scaling the practice of architecture
 
 # Scaling the practice of architecture
 
-Architecture need not be an authoritarian monologue delivered top-down from a centralized few. This guide describes architecture as a series of structured conversations. They are driven by a decentralised decision-making technique, the **Advice Process**, and anchored by four alignment mechanisms.
+One architect can help one or two teams. With ten teams, that stops working. There isn't enough of that person to go round, and hiring more of them only moves the problem.
 
-## The Human-Scaling Challenge of Autonomy
+This guide describes another way: let the teams make the decisions, and make sure that they talk to the right people first.
 
-In software delivery environments shifting toward autonomous, value-stream-aligned squads, traditional approaches to software architecture break down. A centralized architecture team attempts to be everywhere at once: reviewing every pull request, attending every stand-up, and approving every framework choice. 
+## Why the usual way stops working
 
-This model inevitably creates one of two pathological outcomes:
-1. **The Architecture Bottleneck**: Delivery slows to a crawl as squads wait weeks for scarce architects to schedule reviews and approve design documents.
-2. **Architectural Anarchy**: Frustrated squads bypass governance entirely, introducing fragmented technologies, redundant data stores, and incompatible APIs that degrade enterprise coherence.
+When every design has to be approved by a few people, one of two things happens:
+
+- **Everybody waits.** The teams are ready, but the architects are busy.
+- **Nobody asks.** The teams get tired of waiting and go ahead. You find out later that you have four ways to store the same thing.
+
+Often you get both.
 
 ```mermaid
-flowchart TD
-    subgraph Traditional["Traditional Centralised Architecture (Bottleneck)"]
-        ARCH[Central Architecture Committee]
-        S1[Squad 1]
-        S2[Squad 2]
-        S3[Squad 3]
-        S4[Squad 4]
-        S1 -->|Awaits Approval| ARCH
-        S2 -->|Awaits Approval| ARCH
-        S3 -->|Awaits Approval| ARCH
-        S4 -->|Awaits Approval| ARCH
+flowchart LR
+    subgraph before["Approval: everybody waits for one group"]
+        T1["Team"] --> A["Architects"]
+        T2["Team"] --> A
+        T3["Team"] --> A
     end
-    subgraph Conversational["Conversational Architecture (Autonomous & Aligned)"]
-        ADV[The Advice Process & 4 Alignment Mechanisms]
-        CS1[Squad 1: Takes Decisions] <--> ADV
-        CS2[Squad 2: Takes Decisions] <--> ADV
-        CS3[Squad 3: Takes Decisions] <--> ADV
-        CS4[Squad 4: Takes Decisions] <--> ADV
+    subgraph after["Advice: each team decides, after asking"]
+        D["Team decides"] --> P1["Asks the people<br/>it will affect"]
+        D --> P2["Asks the people<br/>who know"]
     end
 ```
-[[CAPTION:Figure]] Centralized architectural bottleneck versus decentralized conversational alignment.
 
-## Core Tenets of Conversational Architecture
+[[CAPTION:Figure]] The difference is who decides.
 
-1. **Everyone Can Architect**: Architectural thinking is not the exclusive preserve of an elite title; it is a discipline practiced across all engineering tiers.
-2. **Accountability Stays with Implementers**: The team that implements and operates a system MUST own the architectural decisions that shape it.
-3. **Decentralized Decision-Making**: Decisions are made rapidly at the edge, constrained by organizational principles and verified through peer advice.
-4. **Continuous Shared Understanding**: Alignment is maintained through living conversations, transparent records, and shared visibility.
+## What it rests on
 
-## Structure of this Guide
+1. **Anybody can do architecture.** It's a kind of thinking, not a job title.
+2. **The people who live with a decision should make it.** They'll be the ones who get called at night.
+3. **Asking comes before deciding.** You're free to choose, but you aren't free to surprise people.
+4. **Decisions are written down where everybody can see them.** Otherwise the next team starts from nothing.
 
-This guide is organized into two core chapters:
+## What's in this guide
 
-| Chapter | Title | Key Concepts Covered |
-| :--- | :--- | :--- |
-| **01** | [The Advice Process](01-advice-process.md) | The rule, the qualifier, seeking out dissent, right-sizing decisions, and scaling accountability. |
-| **02** | [The Four Alignment Mechanisms](02-alignment-mechanisms.md) | Lightweight ADRs, Architecture Advisory Forum (ARB), Team-Sourced Principles, and the Technology Radar. |
+| Chapter | What you'll learn |
+| --- | --- |
+| [The advice process](01-advice-process.md) | One rule for making decisions without waiting for approval |
+| [The four alignment mechanisms](02-alignment-mechanisms.md) | How to stop ten teams from going in ten directions |
 
-[[CAPTION:Table]] Structure of the Scaling Architecture guide.
+[[CAPTION:Table]] The two chapters.
 
-## Related Standards and Frameworks
+## What architects do instead
 
-- [ADR Authoring Guide](../decision-records.md)
-- [Architecture Review Board Guide](../architecture-review-board.md)
-- [Architecture Review Checklist](../../templates/architecture-review-checklist.md)
-- [Fundamental Software Architecture Principles](../../standards/software-architecture-principles.md)
-- [Systems and Software Architecture Handbook](../../handbook/index.md)
-- [Personal Technology Radar](../../radar/index.md)
+They don't disappear. They stop being the people who say yes or no. They become the people whom everybody wants to ask. They spend their time teaching, joining things up, and noticing when two teams are about to solve the same problem.
+
+That's a harder job than approving designs, and a more useful one. It can also feel like losing something, so talk about it openly.
+
+## When not to do this
+
+- **You have one or two teams.** Just talk to each other.
+- **The law names a person who must approve.** Safety and data protection often work this way. Keep that approval, and use the advice process for everything else.
+- **Mistakes are punished.** Nobody will take a decision that could be held against them. Work on that first.
+
+## Related pages
+
+- [Writing ADRs and RFCs](../decision-records.md)
+- [Running an architecture review board](../architecture-review-board.md)
+- [Architecture review checklist](../../templates/architecture-review-checklist.md)
+- [Software architecture principles](../../standards/software-architecture-principles.md)
+- [Architecture Handbook](../../handbook/index.md)
+- [Tech Radar](../../radar/index.md)
+
+The ideas come from Andrew Harmel-Law, who described them in [Scaling the practice of architecture, conversationally](https://martinfowler.com/articles/scaling-architecture-conversationally.html) and later in the book *Facilitating Software Architecture*.
