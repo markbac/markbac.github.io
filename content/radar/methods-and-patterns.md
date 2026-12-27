@@ -27,7 +27,7 @@ Ways to design a system, write it down, check it and deliver it. The [Tech Radar
 | [Event storming](../primers/event-storming.md) | A workshop where people put what happens in the business on a wall, in order. You find the gaps very quickly. | architecture |
 | [Event streaming](../primers/kafka-event-streaming.md) | Keeping a running record of events that many systems can read, and read again. It's a lot to run for a small job. | cloud, data |
 | [Event-driven architecture](../primers/event-driven-architecture.md) | Parts that announce what happened and don't call each other. They're easier to change, but it's harder to follow one request from end to end. | architecture |
-| [gRPC](../handbook/04-api-design-and-management.md) | Fast calls between your own services, with a strict definition of each one. For outside users, REST is easier to try. | architecture, cloud |
+| [gRPC](../handbook/04-api-design-and-management.md) | Fast calls between your own services, with a strict definition of each one. It can also send results as they arrive, not all at the end. For outside users, REST is easier to try. | architecture, cloud |
 | [Hexagonal architecture](../primers/hexagonal-architecture.md) | Keeping the important rules away from databases, screens and networks. You can then test them without any of those. | architecture |
 | [Kanban](../primers/scrum-vs-kanban.md) | Showing the work, and limiting how much is in progress. It suits work that arrives when it likes. | delivery |
 | [KISS](../primers/design-principles.md) | Keep it simple. The simplest design that does the job is easier to understand, test and fix. | architecture |
@@ -56,7 +56,6 @@ Ways to design a system, write it down, check it and deliver it. The [Tech Radar
 | [Event sourcing](../primers/event-driven-architecture.md) | Storing every change, and working out the present from the past. You get a full history, and old events that you must be able to read for ever. | architecture, data |
 | [ISO/IEC 30141](../primers/iso-30141.md) | A standard set of words and pictures for describing an IoT system. Helpful when several organisations must agree. | iot, architecture |
 | [RFC 9457](../standards/api-design.md) | One standard shape for the errors that a web service returns. It's a small change, and callers will thank you. | architecture, data |
-| rRPC | Remote calls that can send results back as they arrive, not all at the end. Look first at what gRPC streaming already gives you. | architecture |
 | [SEI ATAM](../primers/lightweight-architecture-evaluations.md) | A thorough way to test a design against what matters most, and to see what you give up. It takes days, so save it for the big decisions. | architecture |
 | SEI CBAM | Adds money to ATAM: what each design choice would cost, and what it would be worth. | architecture |
 | Service-oriented architecture | Large, shared services for a whole organisation. You'll meet it in older systems, and it helps to know why it was built that way. | architecture |

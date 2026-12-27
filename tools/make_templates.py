@@ -42,12 +42,30 @@ TITLE_PAGE = r"""\begin{titlepage}
 \end{titlepage}"""
 
 
+WRAP_CODE = r"""% Long lines of code continue on the next line, and do not run off the page. Code with a language, then code without.
+$if(highlighting-macros)$
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,breaknonspaceingroup,breaksymbolleft={},breakindent=1.2em}
+$endif$
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,breaknonspaceingroup,breaksymbolleft={},breakindent=1.2em}
+% A sentence with a long word of code in it may have wider spaces, so that it stays inside the margin
+\setlength{\emergencystretch}{6em}
+"""
+
+
 def own_title_page(text: str) -> str:
     """Replace the title page, whose labels for a document number and a date would be empty here."""
     start, end = text.index(r"\begin{titlepage}"), text.index(r"\end{titlepage}") + len(r"\end{titlepage}")
     text = text[:start] + TITLE_PAGE + text[end:]
     # techwright leaves the title out when it is also the first heading, so the pages use book_title, as the books do
     return text.replace("$title$", "$book-title$")
+
+
+def wrap_code(text: str) -> str:
+    """Let long lines of code continue on the next line. Otherwise they run off the page and the end is lost."""
+    anchor = "$highlighting-macros$\n$endif$\n"
+    if text.count(anchor) != 1:
+        raise SystemExit("the template has changed where it sets the colours of code")
+    return text.replace(anchor, anchor + WRAP_CODE)
 
 
 def recolour_latex(text: str) -> str:
@@ -92,7 +110,7 @@ def main(techwright: str, reference: str) -> None:
     own = Path(techwright) / "src/techwright/pandoc/resources/latex_template.tex"
     note = "% Made by tools/make_templates.py from techwright's own template, with this site's colours and title page. Do not edit.\n"
     (templates / "site.tex").write_text(
-        note + own_title_page(recolour_latex(own.read_text(encoding="utf-8"))), encoding="utf-8"
+        note + wrap_code(own_title_page(recolour_latex(own.read_text(encoding="utf-8")))), encoding="utf-8"
     )
     book = templates / "book.tex"
     book.write_text(recolour_latex(book.read_text(encoding="utf-8")), encoding="utf-8")

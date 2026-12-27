@@ -145,6 +145,13 @@
 $if(highlighting-macros)$
 $highlighting-macros$
 $endif$
+% Long lines of code continue on the next line, and do not run off the page. Code with a language, then code without.
+$if(highlighting-macros)$
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,breaknonspaceingroup,breaksymbolleft={},breakindent=1.2em}
+$endif$
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,breaknonspaceingroup,breaksymbolleft={},breakindent=1.2em}
+% A sentence with a long word of code in it may have wider spaces, so that it stays inside the margin
+\setlength{\emergencystretch}{6em}
 
 \hypersetup{
   pdftitle={$book-title$},
