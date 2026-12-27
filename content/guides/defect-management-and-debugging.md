@@ -4,269 +4,143 @@ title: Defect management and debugging
 
 # Defect management and debugging
 
-This guideline defines the engineering standards for reporting, triaging, diagnosing, and resolving software defects across embedded firmware, edge devices, and cloud infrastructure. It establishes rigorous debugging disciplines, root cause analysis (RCA) frameworks, and blameless post-mortem procedures.
+A defect goes through four steps: somebody reports it, somebody decides how much it matters, somebody finds the cause, and everybody learns from it. When it takes weeks, it's usually because one of those steps was skipped.
 
-## Purpose and Scope
+This guide explains how to do each step well. The lists and forms are in the templates:
 
-Unstructured defect reports and undisciplined "trial-and-error" debugging waste engineering effort, extend outage durations, and frequently introduce secondary bugs into production code.
-
-This standard establishes:
-- Standardised defect creation criteria (DC-1 to DC-4).
-- A unified Severity versus Priority classification matrix.
-- A systematic 38-point debugging checklist (DBG-1 to DBG-38).
-- Root Cause Analysis (RCA) methodologies and blameless post-mortem templates.
-
-## 1. Defect Creation Standards
-
-Every defect logged in the engineering issue tracker (Jira / GitHub Issues) MUST adhere to the four defect creation rules:
-
-### DC-1: Define the System Context and Environment
-
-The defect report MUST precisely specify the target execution environment:
-- **Target Platform & Architecture**: Target hardware variant, processor architecture (for example, Nordic nRF52840, STM32H7, x86-64).
-- **Software Versions**: Exact firmware version string, Git commit SHA, OS/RTOS version (for example, FreeRTOS v10.4.3, Zephyr v3.5.0, Ubuntu 22.04 LTS).
-- **Configuration Parameters**: Any non-standard compiler flags, configuration settings, or feature toggles enabled during reproduction.
-- **Workflow State**: The operational state of the system immediately preceding the failure.
-
-### DC-2: Research and Reproduce the Root Cause
-
-The author MUST perform preliminary investigation prior to submitting the ticket:
-- **Reproducibility**: Retest the failure sequence until an exact, deterministic step-by-step reproduction recipe is established.
-- **Intermittency**: If the issue is non-deterministic (for example, race condition or timing jitter), state the empirical reproduction frequency (for example, "occurs in approximately 3 out of 100 power cycles").
-- **Boundary Isolation**: Narrow down which subsystem triggers the fault by examining error return codes and system audit logs.
-
-### DC-3: Attach Concrete Supporting Evidence
-
-Defect reports MUST include direct diagnostic evidence rather than verbal assertions:
-- Serial console logs, syslog captures, or cloud distributed traces (with correlation IDs).
-- Logic analyser captures (sigrok/Saleae) or Wireshark PCAPs for communication bus or networking faults.
-- Core dump summaries, register state dumps (PC, LR, SP, HardFault status registers), or stack backtraces.
-- Visual evidence (screenshots, annotated diagrams, or step recorder recordings).
-
-### DC-4: Format Objectively Without Speculation or Blame
-
-All text MUST adhere to professional, objective technical reporting:
-- Maintain strict factual neutrality: describe what happened versus what was expected.
-- Avoid emotional language, opinions, speculation, or assigning individual blame.
-- Use structured headings: **Summary**, **Environment**, **Preconditions**, **Steps to Reproduce**, **Expected Result**, **Actual Result**, and **Attachments**.
-
-### Standard Defect Report Template
-
-```markdown
-### Summary
-LTE Modem fails to reconnect after waking from Deep Sleep when network signal is marginal (-115 dBm).
-
-### Environment
-- **Device**: Smart Gateway Rev C (Board ID: GW-REV-C3)
-- **Firmware Version**: v2.4.1 (Git commit: `a3b7c89f`)
-- **Modem Firmware**: Quectel BG95-M3 (Revision: BG95M3LAR02A03)
-- **RTOS**: FreeRTOS v10.4.3
-
-### Preconditions
-1. Device provisioned with valid SIM card on Band 20.
-2. RF attenuator adjusted to simulate weak cellular signal (-115 dBm RSRP).
-
-### Steps to Reproduce
-1. Command device into deep sleep via CLI: `system sleep --duration 300`
-2. Wait 300 seconds for RTC wakeup timer to expire.
-3. Observe UART diagnostic console during modem power-rail re-initialisation.
-
-### Expected Result
-Modem driver re-initialises UART communication, registers with the cellular tower within 45 seconds, and transitions to connected state.
-
-### Actual Result
-Modem power pin toggles correctly, but AT command response times out after 10,000 ms. The driver enters an infinite retry loop, depleting the backup battery within 4 hours.
-
-### Supporting Evidence
-- Console log: [console_dump_reconnect_fail.log]
-- Oscilloscope capture: [power_rail_glitch_ch1.png]
-- Logic analyser trace: [uart_at_timeout.sr]
-```
-[[CAPTION:Figure]] Standard defect report example for embedded hardware/firmware integration.
-
-## 2. Severity and Priority Classification
-
-Defects MUST be classified across two independent dimensions: **Severity** (technical impact on the system) and **Priority** (urgency of commercial resolution).
-
-### 2.1 Severity Levels
-
-| Severity | Label | Definition | Technical Criteria |
-| :--- | :--- | :--- | :--- |
-| **Sev-1** | Critical / Outage | Total system stoppage or catastrophic data corruption. | Device crash, boot loop, hard fault, security vulnerability exploited in wild, or complete cloud service unavailability with no workaround. |
-| **Sev-2** | Major / Degraded | Severe impairment of core functionality. | Primary business capability or sensor telemetry stream non-functional; partial data loss; workaround requires significant manual intervention. |
-| **Sev-3** | Moderate | Non-critical functionality broken; workaround exists. | Secondary feature failure (for example, diagnostic LED sequence incorrect, non-essential report failure); system continues operating safely. |
-| **Sev-4** | Minor / Cosmetic | Negligible operational impact. | Typographical error in logs, minor web portal UI alignment defect, non-conforming variable name in debug build. |
-
-[[CAPTION:Table]] Technical severity levels and criteria.
-
-### 2.2 Priority Levels and SLAs
-
-| Priority | Label | Target Resolution SLA | Release Mechanism |
-| :--- | :--- | :--- | :--- |
-| **P1** | Blocker | Work begins immediately; continuous effort until resolved. | Dedicated hotfix release deployed out-of-band. |
-| **P2** | High | Resolved within current active sprint. | Included in the next scheduled minor release. |
-| **P3** | Medium | Scheduled into backlog for upcoming release cycle. | Standard sprint planning backlog. |
-| **P4** | Low | Resolved as opportunistic maintenance when adjacent code is modified. | Future release candidate. |
-
-[[CAPTION:Table]] Priority levels and resolution service-level agreements.
-
-## 3. Systematic Debugging Discipline
-
-Engineers MUST approach defect resolution methodically, following the 38-point debugging checklist adapted from classic software engineering practices:
-
-### 3.1 General Debugging Discipline
-
-| ID | Checklist Question |
-| :--- | :--- |
-| **DBG-1** | Have you set a maximum time limit for quick initial debugging before stepping back to formulate a structured plan? |
-| **DBG-2** | Have you checked the issue tracker, knowledge base, and commit history to ensure the issue has not already been diagnosed? |
-| **DBG-3** | Are you utilising all available debugging tools (hardware debuggers, JTAG/SWD, compiler warnings, static analysers, sanitizers)? |
-| **DBG-4** | Do you operate on the default assumption that the defect resides in your own code rather than the compiler, OS, or hardware? |
-| **DBG-5** | Have you strictly eliminated superstitious, trial-and-error changes made without understanding root cause? |
-| **DBG-6** | Are you using multiple complementary techniques (differential debugging, binary search, assertions, execution traces)? |
-| **DBG-7** | Do you solicit advice and code inspection from peers when progress stalls? |
-| **DBG-8** | If diagnosis exceeds the initial estimate, have you communicated the delay to project stakeholders? |
-| **DBG-9** | Do you know when to step back, take a break, and allow subconscious problem-solving to operate? |
-| **DBG-10** | Do you verify that the proposed fix actually resolves the root problem rather than masking symptoms? |
-| **DBG-11** | Do you document the root cause and learning points to prevent recurrence across the team? |
-
-[[CAPTION:Table]] General debugging discipline checklist items.
-
-### 3.2 Techniques for Finding Errors
-
-| ID | Diagnostic Technique |
-| :--- | :--- |
-| **DBG-12** | Formulate an explicit hypothesis based on observed data before executing the next test run. |
-| **DBG-13** | Refine and minimise the test case until it contains the smallest reproducible sequence of steps. |
-| **DBG-14** | Attempt to reproduce the error through different pathways or operating conditions. |
-| **DBG-15** | Generate additional telemetry data and register inspections to validate or invalidate competing hypotheses. |
-| **DBG-16** | Evaluate negative tests: identify what does *not* fail to narrow the search space. |
-| **DBG-17** | Brainstorm alternative hypotheses if initial assumptions fail validation. |
-| **DBG-18** | Narrow the suspicious code region using binary search (git bisect or commenting out submodules). |
-| **DBG-19** | Inspect code modified recently in git commit history. |
-| **DBG-20** | Expand the inspection window if the defect involves corrupted memory or delayed side effects. |
-| **DBG-21** | Isolate components and test them incrementally in a synthetic test harness. |
-| **DBG-22** | Pay particular attention to routines that have historically exhibited high defect densities. |
-| **DBG-23** | Use systematic brute-force instrumented logging when interactive debuggers cannot capture timing issues. |
-| **DBG-24** | Check for classic failure modes: off-by-one errors, uninitialised pointers, stack overflows, integer truncation. |
-| **DBG-25** | Explain the problem aloud line-by-line to a colleague or inanimate object ("rubber duck debugging"). |
-| **DBG-26** | Take a deliberate break to reset cognitive perspective when stuck. |
-
-[[CAPTION:Table]] Techniques for finding errors checklist items.
-
-### 3.3 Techniques for Fixing Errors
-
-| ID | Remediation Practice |
-| :--- | :--- |
-| **DBG-27** | Ensure you thoroughly understand the root problem before touching any line of production source code. |
-| **DBG-28** | Check the proposed solution against architectural guidelines and quality standards. |
-| **DBG-29** | Write a failing automated regression test that reproduces the defect before applying the fix. |
-| **DBG-30** | Maintain composure; avoid rushing out unverified "hotfixes" under production pressure. |
-| **DBG-31** | Confirm that your diagnosis explains all observed symptoms, not merely a subset. |
-| **DBG-32** | Preserve the original failing branch and log captures for post-incident review. |
-| **DBG-33** | Fix the underlying architectural or algorithmic defect, not merely the immediate symptom. |
-| **DBG-34** | Change code only with clear, defensible architectural justification. |
-| **DBG-35** | Understand the wider system context to ensure the fix does not break downstream invariants. |
-| **DBG-36** | Make one atomic change at a time; test and verify between changes. |
-| **DBG-37** | Search the entire codebase for identical or similar flawed code patterns. |
-| **DBG-38** | Re-run full automated regression test suites to guarantee zero unintended side effects. |
-
-[[CAPTION:Table]] Techniques for fixing errors checklist items.
-
-## 4. Root Cause Analysis (RCA) and Blameless Post-Mortems
-
-For every Sev-1 and Sev-2 incident, the team MUST carry out a Root Cause Analysis (RCA). It MUST publish a blameless postmortem within 5 working days of the incident being resolved.
-
-### 4.1 The 5-Whys Methodology
-
-Teams must trace failures back to underlying systemic, procedural, and cultural causes rather than stopping at the immediate technical trigger:
-
-```mermaid
-flowchart TD
-    A[Symptom: IoT Gateways Disconnected from Cloud] -->|Why?| B[1. Cellular connection timed out]
-    B -->|Why?| C[2. Modem DNS queries failed]
-    C -->|Why?| D[3. DNS server IP changed by telco]
-    D -->|Why?| E[4. Gateway had hardcoded static DNS instead of DHCP]
-    E -->|Why?| F[Root Cause: No automated configuration test for dynamic carrier parameters]
-```
-[[CAPTION:Figure]] 5-Whys root cause analysis tree.
-
-### 4.2 Ishikawa (Fishbone) Diagram
-
-Complex distributed faults must be analysed across the five core engineering dimensions:
+- [Defect report checklist](../templates/defect-report-checklist.md)
+- [Debugging checklist](../templates/debugging-checklist.md)
+- [Postmortem](../templates/postmortem.md)
 
 ```mermaid
 flowchart LR
-    subgraph Environment
-        E1[Poor Cellular RSSI]
-        E2[Thermal Throttling]
-    end
-    subgraph Code
-        C1[Unbounded Buffer]
-        C2[Missing Null Check]
-    end
-    subgraph Process
-        P1[Skipped Peer Review]
-        P2[Inadequate Soak Testing]
-    end
-    subgraph Tooling
-        T1[Compiler Optimisation Bug]
-        T2[CI Runner Timeout]
-    end
-    Environment --> Fault[System Crash]
-    Code --> Fault
-    Process --> Fault
-    Tooling --> Fault
+    A["Report<br/>What happened?"] --> B["Sort<br/>How bad?<br/>How soon?"]
+    B --> C["Find<br/>What's the<br/>cause?"]
+    C --> D["Fix<br/>Will it stay<br/>fixed?"]
+    D --> E["Learn<br/>Where else<br/>could it be?"]
 ```
-[[CAPTION:Figure]] Ishikawa fishbone root cause categorisation.
 
-### 4.3 Blameless Post-Mortem Template
+[[CAPTION:Figure]] The life of a defect.
 
-```markdown
-# Blameless Post-Mortem: [INCIDENT-ID] - [Brief Title]
+## Report it so that somebody else can see it
 
-## Executive Summary
-- **Date of Incident**: [YYYY-MM-DD]
-- **Duration of Outage**: [X hours, Y minutes]
-- **Severity**: [Sev-1 / Sev-2]
-- **Impacted Systems**: [List of services, firmware versions, or customer cohorts]
-- **Lead Investigator**: [Name]
+A good report lets a stranger make the problem happen. Compare these two:
 
-## Incident Timeline (All times in UTC)
-- **14:02**: Firmware OTA campaign initiates deployment of v2.4.1 to batch 1 (500 units).
-- **14:15**: Automated cloud alerts trigger: disconnect rate exceeds 20% threshold.
-- **14:22**: On-call engineer initiates incident triage; halts OTA rollout.
-- **15:05**: Hardware debugger connects to laboratory unit; HardFault identified in modem driver.
-- **16:30**: Patch verified in lab; hotfix v2.4.2 compiled and validated.
-- **17:15**: Hotfix dispatched to impacted fleet; telemetry streams recover.
+| Hard to use | Easy to use |
+| --- | --- |
+| "The modem is broken again." | "The modem doesn't reconnect after deep sleep when the signal is weak." |
+| "Happens sometimes." | "3 times in 100 power cycles." |
+| "Latest build." | "Version 2.4.1, board revision C." |
+| "I think it's the driver." | "The last line in the log is a timeout. The log is attached." |
 
-## Root Cause
-Modem re-initialisation routine assumed valid UART response within 100 ms. In low-signal environments, the cellular modem required up to 450 ms to respond, causing a null pointer dereference in the response parser.
+[[CAPTION:Table]] The same defect, reported in two ways.
 
-## What Went Well
-- Automated disconnect alerts triggered within 13 minutes of rollout.
-- Staged deployment policy contained the failure to batch 1 (only 500 of 50,000 units affected).
-- Rollback was executed promptly without cascading database failure.
+Four things make the difference:
 
-## What Went Wrong
-- Pre-release soak testing was conducted solely under optimal laboratory RF signal conditions (-65 dBm).
-- Unit test suite mocked UART responses synchronously with zero latency.
+1. **Say where.** Give the hardware, the versions and any settings you changed.
+2. **Give the steps.** Try them again yourself before you send them. If it only happens now and then, say how often.
+3. **Attach the evidence.** A log beats a description of a log.
+4. **Keep to the facts.** Say what you expected and what you got. Leave out blame. If you have a guess, label it as a guess.
 
-## Action Items
-| ID | Action Item | Owner | Target Date | Tracking Key |
-| :--- | :--- | :--- | :--- | :--- |
-| **ACT-1** | Add RF attenuation sweep (-60 to -115 dBm) to automated HIL test matrix. | [Name] | 2026-10-15 | HW-402 |
-| **ACT-2** | Implement asynchronous timeout protection and watchdog kick in modem driver. | [Name] | 2026-09-30 | FW-891 |
-| **ACT-3** | Update the defect review checklist to mandate latency injection in mocks. | [Name] | 2026-10-05 | DOC-112 |
+Don't wait until the report is perfect. If something is on fire, call somebody first and write it up afterwards.
+
+## Decide how bad it is and how soon to fix it
+
+These are two different questions, and it helps to ask them separately.
+
+- **Severity** is how much harm it does. The person who understands the fault decides.
+- **Priority** is how soon to fix it. The person who plans the work decides.
+
+| | Fix it now | It can wait |
+| --- | --- | --- |
+| **It does a lot of harm** | Devices are losing data today | A crash in a feature that nobody has switched on yet |
+| **It does little harm** | The company's name is misspelt on the front page | A log message has a typing mistake |
+
+[[CAPTION:Table]] Severity and priority don't always go together.
+
+Keep to a few levels. The [defect report checklist](../templates/defect-report-checklist.md) has a set to start from. If everything is a top priority, nothing is, so look at the list each week and move things down as well as up.
+
+## Find the cause before you change anything
+
+The slowest way to debug is to change things until the problem goes away. Sometimes it does go away, and you don't know why, so you can't be sure that it won't come back.
+
+Work like this instead:
+
+```mermaid
+flowchart LR
+    A["Make it happen<br/>every time"] --> B["Guess<br/>what would<br/>explain it"]
+    B --> C["Test<br/>the guess"]
+    C -->|"wrong"| B
+    C -->|"right"| D["Fix it"]
 ```
-[[CAPTION:Figure]] Blameless post-mortem report template.
 
-## Related Documents
+[[CAPTION:Figure]] A wrong guess isn't wasted. It tells you where not to look.
 
-- [Design Checklist Guide](../templates/design-review-checklist.md)
-- [Code Review Checklist](../templates/code-review-checklist.md)
-- [C Coding Standards](../standards/c-coding-standard.md)
-- [Code Review Guide](code-review.md)
-- [Architecture Review Checklist](../templates/architecture-review-checklist.md)
-- [Fundamental Software Architecture Principles](../standards/software-architecture-principles.md)
-- [API Design and Error Management Standards](../standards/api-design.md)
+**Make it happen on demand.** This is often most of the work. Then make it smaller: take steps away until only the ones that matter are left.
+
+**Say your guess out loud.** "If the buffer is too small, it'll fail with 65 characters and work with 64." A good guess can be proved wrong by one quick test.
+
+**Cut the search in half.** Does it fail in last month's version? Halfway between then and now? `git bisect` does this for you. You can do the same with parts of a system by switching them off.
+
+**Look at what works.** If five devices fail and fifty don't, what's different about the five?
+
+**Suspect your own code first.** It might be the compiler. It almost never is.
+
+### When you're stuck
+
+Everybody gets stuck. It helps to decide in advance what you'll do about it.
+
+- Give yourself a time limit for quick tries. When it runs out, stop and write down what you know.
+- Explain the problem to somebody, line by line. Often you'll see it before they do.
+- Go for a walk, or go home. Tired people read what they expect to see.
+- Say early that it's taking longer than you thought.
+
+### When looking changes the answer
+
+Some faults disappear when you watch them. Timing faults are the usual ones: a debugger or an extra log line slows the program down, and the fault hides.
+
+Record what happened without stopping the program. Toggle a pin and watch it on a logic analyser, or write a few bytes to memory and read them later. If the symptom moves each time you change something unrelated, suspect damaged memory. The cause may be far from where it shows.
+
+## Fix the cause, and only the cause
+
+Before you write the fix, ask whether your explanation covers everything you saw. If it explains most of it, you may have found a different fault.
+
+1. **Write a test that fails.** It proves that you've found the fault, and later that you've fixed it.
+2. **Change one thing.** If you change three and it works, you don't know which one did it.
+3. **Run all the tests,** not just the new one.
+4. **Look for its relatives.** The same mistake is often in more than one place.
+
+Take care with urgent fixes. A rushed fix that breaks something else is worse than an hour of calm. If you can go back to the last good version, do that first, and then think.
+
+## Learn from it
+
+After something serious, sit down together and ask how it was able to happen. Hold the meeting within a few days, while people remember.
+
+**Leave out blame.** Not because nobody made a mistake, but because people who are afraid don't tell you what happened. Ask what made the mistake easy to make and hard to notice.
+
+**Keep asking why.** The first answer is usually technical. The useful one is a few steps further on.
+
+```mermaid
+flowchart LR
+    A["Gateways went<br/>offline"] --> B["They couldn't<br/>look up addresses"]
+    B --> C["The network<br/>changed its servers"]
+    C --> D["We'd fixed the old<br/>addresses in the code"]
+    D --> E["No test changes<br/>the network settings"]
+```
+
+[[CAPTION:Figure]] Each arrow is a "why?". You can act on the last box.
+
+Five is a habit and not a rule. Real failures often have several causes that met on the same day. If you find two, follow both.
+
+**Finish with a short list of actions.** Give each one a name and a date. Three that happen are better than ten that don't. The [postmortem template](../templates/postmortem.md) has a form for all of this.
+
+## Where to go next
+
+- [Root cause analysis](../primers/root-cause-analysis.md), for more ways to find causes
+- [Reviewing code](code-review.md), to catch defects before they're in
+- [Hardware-in-the-loop and automated testing](hil-and-automated-testing/index.md), to test the things that only go wrong on real devices
+- [Logging, debug and diagnostics](../guidelines/logging-debug-and-diagnostics.md), so that the evidence is there when you need it
+- [C coding standard](../standards/c-coding-standard.md), [software architecture principles](../standards/software-architecture-principles.md) and [API design and error handling](../standards/api-design.md)
+- [Design review checklist](../templates/design-review-checklist.md), [code review checklist](../templates/code-review-checklist.md) and [architecture review checklist](../templates/architecture-review-checklist.md)
+
+Much of the debugging advice here follows Steve McConnell's *Code Complete*, which has a good chapter on it.

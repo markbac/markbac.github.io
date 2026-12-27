@@ -4,193 +4,101 @@ title: Component diagrams (level 3)
 
 # Component diagrams (level 3)
 
-## 1. Decomposing Containers into Components
+A component diagram opens one container and shows the main pieces inside. It's for the people who work on that part.
 
-A **Component diagram** zooms into an individual container (from Level 2) to reveal its internal modular software architecture. 
+You don't need one for every container. Draw it when new people keep asking the same questions, or when you're about to change how the pieces fit together.
 
-In connected systems, components exist both at the physical edge and in the cloud. In this chapter, we explore two complementary Level 3 Component views:
-1. **The High-Level Firmware Component Architecture** inside the physical Sensor Microcontroller container.
-2. **The Cloud Telemetry Ingestion Worker** inside the cloud microservices layer.
-
-## 2. High-Level Firmware Component Architecture
-
-Within the microcontroller firmware (executing on an RTOS like FreeRTOS or Zephyr), components represent **cohesive functional modules, subsystems, or background tasks** connected by message queues and function interfaces:
-
-```mermaid
-flowchart TB
-    subgraph Firmware [Container: Sensor Microcontroller High-Level Firmware]
-        subgraph Sensing & Application Layer
-            SensorMgr["Sensor Acquisition Manager<br/><i>[Component: Periodic RTOS Task]</i><br/>Samples the environmental sensor, averages readings, and compensates for thermal drift."]
-            PowerOrch["Power & Sleep Orchestrator<br/><i>[Component: State Controller Task]</i><br/>Coordinates sensor heater duty-cycles, radio sleep states, and battery preservation."]
-        end
-
-        subgraph Communications & Cloud Integration Layer
-            NetMgr["Wi-Fi & Network Manager<br/><i>[Component: Event-Driven Task]</i><br/>Maintains WPA2/WPA3 associations, performs exponential backoff, and hosts BLE onboarding."]
-            MQTTClient["MQTT Telemetry Client<br/><i>[Component: Client Subsystem]</i><br/>Formats JSON/CBOR telemetry frames, handles QoS 1 deliveries, and manages subscriptions."]
-            FotaAgent["FOTA Update Agent<br/><i>[Component: Background Task]</i><br/>Streams firmware blocks over HTTPS/MQTT, writes to flash staging slot, and verifies image hashes."]
-        end
-
-        subgraph System Services & Hardware Abstraction
-            ConfigStore["Local Configuration Store<br/><i>[Component: LittleFS Storage Subsystem]</i><br/>Thread-safe access to Wi-Fi credentials, alert thresholds, and calibration offsets."]
-            SensorDriver["BME688 Sensor Driver & HAL<br/><i>[Component: I2C Driver Layer]</i><br/>Configures gas sensor heating profiles and reads raw ADC sample registers."]
-        end
-    end
-
-    %% External interfaces
-    SensorIC[("Environmental Sensor IC")]
-    NORFlash[("SPI NOR Flash")]
-    CloudBroker[("Cloud MQTT Broker")]
-
-    SensorDriver -- "I2C register transfers" --> SensorIC
-    ConfigStore -- "Block read/write" --> NORFlash
-    FotaAgent -- "Write downloaded image" --> NORFlash
-    MQTTClient -- "TLS Socket Send/Receive" --> CloudBroker
-
-    %% Internal interactions
-    SensorMgr -- "Read temperature, humidity, VOCs" --> SensorDriver
-    SensorMgr -- "Dispatch metric bundle<br/>[RTOS Message Queue]" --> MQTTClient
-    SensorMgr -- "Read calibration data" --> ConfigStore
-
-    PowerOrch -- "Schedule measurement ticks" --> SensorMgr
-    PowerOrch -- "Trigger radio sleep mode" --> NetMgr
-
-    NetMgr -- "Network available notification" --> MQTTClient
-    MQTTClient -- "Forward FOTA payload notification" --> FotaAgent
-    MQTTClient -- "Update remote threshold settings" --> ConfigStore
-```
-[[CAPTION:Figure]] High-level firmware Component diagram (Level 3) for the Smart Home Sensor microcontroller.
-
-## 3. Matching PlantUML C4 Firmware Component Diagram
-
-Below is the matching **PlantUML C4 Component diagram** detailing the firmware subsystems using `C4_Component.puml`:
+## Example: the firmware
 
 ```plantuml
 @startuml
 !include <C4/C4_Component>
 
-LAYOUT_WITH_LEGEND()
-
-title Component Diagram: Sensor Microcontroller Firmware
-
-Container_Boundary(fw, "Sensor Microcontroller Firmware (FreeRTOS)") {
-    Component(sens_mgr, "Sensor Acquisition Manager", "C Task", "Coordinates sensor sampling schedule, averages data, and calculates air comfort scores.")
-    Component(power, "Power & Sleep Orchestrator", "C State Machine", "Manages ultra-low-power sleep states, timer wakeups, and peripheral power rails.")
-    Component(net, "Wi-Fi & Network Manager", "C Task", "Maintains Wi-Fi association, manages backoff reconnects, and handles BLE provisioning.")
-    Component(mqtt, "MQTT Telemetry Client", "C Subsystem", "Serialises telemetry to JSON/CBOR, publishes metrics, and processes inbound cloud commands.")
-    Component(fota, "FOTA Update Agent", "C Task", "Streams firmware update blocks from cloud, validates cryptographic hashes, and marks boots.")
-    Component(cfg, "Local Configuration Store", "LittleFS Manager", "Provides persistent key-value storage for Wi-Fi credentials and threshold configs.")
-    Component(drv, "BME688 Driver & I2C HAL", "Driver Layer", "Drives I2C peripheral hardware and controls sensor heating plates.")
+Container_Boundary(fw, "Firmware") {
+    Component(power, "Power manager", "task", "Decides when to sleep and when to wake")
+    Component(sampler, "Sampler", "task", "Takes readings and averages them")
+    Component(driver, "Sensor driver", "library", "Talks to the sensor chip")
+    Component(network, "Network manager", "task", "Connects, and tries again when that fails")
+    Component(mqtt, "MQTT client", "task", "Sends readings and receives commands")
+    Component(updater, "Updater", "task", "Downloads new firmware and checks it")
+    Component(settings, "Settings store", "library", "The only way to read or change settings")
 }
 
-ContainerDb_Ext(flash, "SPI NOR Flash", "External Memory", "Stores LittleFS partition and staging FOTA slot.")
-Container_Ext(sensor_ic, "BME688 Sensor", "Hardware IC", "Physical ambient sensor hardware.")
-Container_Ext(broker, "Cloud MQTT Broker", "Cloud Gateway", "Ingests telemetry and issues commands.")
+Container_Ext(chip, "Air sensor chip", "BME688")
+ContainerDb_Ext(flash, "Flash memory", "LittleFS")
+Container_Ext(broker, "Message broker", "MQTT")
 
-Rel(sens_mgr, drv, "Triggers measurement & reads registers", "C Function API")
-Rel(drv, sensor_ic, "Reads gas & climate registers", "I2C Bus @ 400 kHz")
-Rel(sens_mgr, mqtt, "Queues telemetry packet", "RTOS Message Queue")
-Rel(sens_mgr, cfg, "Fetches calibration curve", "C API")
-
-Rel(power, sens_mgr, "Signals sample intervals", "RTOS Event Flag")
-Rel(power, net, "Signals sleep/wake windows", "RTOS Event Flag")
-
-Rel(net, mqtt, "Notifies network connectivity status", "Event Callback")
-Rel(mqtt, broker, "Publishes telemetry & receives topics", "TLS Socket")
-Rel(mqtt, fota, "Signals new firmware available", "RTOS Queue")
-Rel(mqtt, cfg, "Persists updated setpoints", "C API")
-
-Rel(fota, flash, "Writes downloaded image blocks", "SPI Block Driver")
-Rel(cfg, flash, "Reads/writes configuration records", "LittleFS API")
-
+Rel(power, sampler, "Time to measure", "event")
+Rel(power, network, "Time to connect", "event")
+Rel(sampler, driver, "Takes a reading", "function call")
+Rel(driver, chip, "Reads registers", "I2C")
+Rel(sampler, mqtt, "Hands over readings", "queue")
+Rel(network, mqtt, "We're online", "event")
+Rel(mqtt, broker, "Sends and receives", "MQTT over TLS")
+Rel(mqtt, updater, "There's an update", "queue")
+Rel(updater, flash, "Writes the new image", "SPI")
+Rel(mqtt, settings, "Changes a setting", "function call")
+Rel(settings, flash, "Reads and writes", "LittleFS")
 @enduml
 ```
-[[CAPTION:Figure]] PlantUML C4 Component diagram for the sensor firmware.
 
-## 4. Cloud Telemetry Ingestion Worker Component Architecture
+[[CAPTION:Figure]] The main pieces of the firmware.
 
-Zooming into the cloud tier, the **Telemetry Ingestion Worker** container consumes raw MQTT streams, validates payload signatures, applies calibration curves, and batches samples into the time-series store:
+The labels say how the pieces talk: a function call, a queue or an event. In firmware that matters more than almost anything. A function call waits, and a queue doesn't.
 
-```mermaid
-flowchart TB
-    subgraph WorkerContainer["Container: Telemetry Ingestion Worker (Go Service)"]
-        Consumer["MQTT Stream Consumer<br/><i>[Component: Worker Goroutine]</i><br/>Subscribes to broker queue and deserialises protobuf/JSON frames."]
-        Validator["Schema & Signature Validator<br/><i>[Component: Go Package]</i><br/>Verifies HMAC-SHA256 device signatures and schema compatibility."]
-        Calibrator["Metric Normaliser & Calibrator<br/><i>[Component: Pipeline Stage]</i><br/>Applies sensor altitude offsets and converts raw VOC resistance to IAQ index."]
-        BatchWriter["Time-Series Batch Buffer<br/><i>[Component: Ring Buffer]</i><br/>Aggregates measurements and executes bulk COPY inserts into database."]
-        ShadowSyncer["Device Shadow Syncer<br/><i>[Component: gRPC Client]</i><br/>Updates device connectivity status, last-seen timestamps, and battery levels."]
-    end
+## Say what runs when
 
-    BrokerQueue[("Cloud MQTT Broker / Message Queue")]
-    TimescaleDB[("TimescaleDB Telemetry Store")]
-    RegistrySvc[("Device Registry Service")]
+A diagram can't show everything about timing. A small table next to it can.
 
-    BrokerQueue -->|"Delivers raw telemetry stream<br/><b>[Kafka / AMQP Protocol]</b>"| Consumer
-    Consumer -->|"Passes unvalidated frame<br/><b>[Go Channel]</b>"| Validator
-    Validator -->|"Passes verified payload<br/><b>[Go Channel]</b>"| Calibrator
-    Calibrator -->|"Appends calibrated record<br/><b>[In-Memory Buffer]</b>"| BatchWriter
-    Calibrator -->|"Dispatches device heartbeat<br/><b>[Asynchronous Channel]</b>"| ShadowSyncer
+| Component | Runs | Priority | Take care with |
+| --- | --- | --- | --- |
+| Power manager | When something happens | Highest | Don't sleep while a message is waiting |
+| Sampler | On a timer | High | It waits for the sensor chip |
+| Network manager | When the connection changes | Normal | It can take many seconds |
+| MQTT client | When there's something to send | Normal | It waits for the network |
+| Updater | In the background | Lowest | It mustn't delay a reading |
+| Sensor driver, settings store | Inside whoever calls them | Same as the caller | Two callers at once need a lock |
 
-    BatchWriter -->|"Executes batch SQL insert<br/><b>[SQL / pgxpool Native TCP]</b>"| TimescaleDB
-    ShadowSyncer -->|"Updates reported shadow state<br/><b>[gRPC over HTTP/2]</b>"| RegistrySvc
-```
-[[CAPTION:Figure]] High-level cloud component diagram (Level 3) for the Telemetry Ingestion Worker microservice.
+[[CAPTION:Table]] How the firmware's components run.
 
-## 5. Matching PlantUML C4 Cloud Component Diagram
+If two tasks use the same bus or the same setting, this is where you'll notice.
 
-Below is the matching **PlantUML C4 Component diagram** for the cloud Telemetry Ingestion Worker service using `C4_Component.puml`:
+## Example: the reading service
+
+The same kind of diagram works for a service in the cloud.
 
 ```plantuml
 @startuml
 !include <C4/C4_Component>
 
-LAYOUT_WITH_LEGEND()
-
-title Component Diagram: Cloud Telemetry Ingestion Worker
-
-Container_Boundary(worker, "Telemetry Ingestion Worker (Go Microservice)") {
-    Component(consumer, "MQTT Stream Consumer", "Go Goroutine Pool", "Subscribes to internal broker queues and unmarshals telemetry payloads.")
-    Component(validator, "Schema & Security Validator", "Go Package", "Validates payload structure and authenticates cryptographic device tokens.")
-    Component(calibrator, "Metric Normaliser & Calibrator", "Pipeline Module", "Applies altitude corrections and converts raw VOC gas sensor readings.")
-    Component(batcher, "Time-Series Batch Writer", "Buffer Pool", "Buffers samples in memory and executes bulk SQL copy operations.")
-    Component(syncer, "Device Shadow Syncer", "gRPC Client", "Synchronises device battery, firmware version, and last-seen state.")
+Container_Boundary(worker, "Reading service") {
+    Component(consumer, "Consumer", "goroutines", "Takes messages from the queue")
+    Component(validator, "Validator", "package", "Rejects anything that doesn't make sense")
+    Component(converter, "Converter", "package", "Turns raw values into units")
+    Component(writer, "Batch writer", "goroutine", "Stores many readings at once")
 }
 
-Container_Ext(broker, "Cloud Ingestion Broker", "EMQX / AWS IoT", "Dispatches device messages to worker queue.")
-ContainerDb_Ext(tsdb, "Telemetry Time-Series Store", "TimescaleDB", "Stores time-series metrics.")
-Container_Ext(registry, "Device Registry Service", "Node.js Microservice", "Maintains device shadow digital twins.")
+Container_Ext(broker, "Message broker", "MQTT")
+ContainerDb_Ext(readings, "Readings", "TimescaleDB")
+Container_Ext(alerts, "Alert service", "Go")
 
-Rel(broker, consumer, "Streams incoming telemetry", "AMQP / Kafka Queue")
-Rel(consumer, validator, "Passes raw payload", "Go Channel")
-Rel(validator, calibrator, "Passes validated data", "Go Channel")
-Rel(calibrator, batcher, "Appends processed sample", "In-Memory Ring Buffer")
-Rel(calibrator, syncer, "Signals device heartbeat", "Go Channel")
-
-Rel(batcher, tsdb, "Executes multi-row batch insert", "SQL / Native TCP")
-Rel(syncer, registry, "Updates reported shadow state", "gRPC over HTTP/2")
-
+Rel(broker, consumer, "Passes on readings", "queue")
+Rel(consumer, validator, "Raw message", "channel")
+Rel(validator, converter, "Checked message", "channel")
+Rel(converter, writer, "Reading", "channel")
+Rel(converter, alerts, "Reading", "queue")
+Rel(writer, readings, "Stores in batches", "SQL")
 @enduml
 ```
-[[CAPTION:Figure]] PlantUML C4 Component diagram for the cloud Telemetry Ingestion Worker microservice.
 
-## 6. Component Concurrency & Execution Mapping
+[[CAPTION:Figure]] The main pieces of the reading service.
 
-In connected architectures, defining how components map to execution units prevents concurrency bottlenecks and race conditions:
+It raises good questions. What happens to a message that the validator rejects? If the service stops, are the readings in the batch writer lost?
 
-| Component | Execution Context | Priority / Scaling | Concurrency Mechanism |
-| :--- | :--- | :--- | :--- |
-| **Sensor Acquisition Manager** (Firmware) | Periodic RTOS Task | High | Wakes on timer tick; blocks while awaiting I2C completion. |
-| **Power & Sleep Orchestrator** (Firmware) | Event-Driven Task | Highest | Coordinates sleep entry when all task queues are empty. |
-| **Wi-Fi & Network Manager** (Firmware) | System Event Task | Normal | Handles network state transitions and IP DHCP renewal. |
-| **MQTT Telemetry Client** (Firmware) | Networking Task | Normal | Consumes from telemetry queue; blocks on network sockets. |
-| **FOTA Update Agent** (Firmware) | Background Task | Lowest | Executes cooperatively; throttled to avoid starving sensing. |
-| **BME688 Driver & HAL** (Firmware) | Synchronous Library | Caller Context | Mutex-protected to prevent concurrent I2C bus collisions. |
-| **MQTT Stream Consumer** (Cloud) | Goroutine Pool (50 workers) | Autoscaling Pod | Worker pool reading concurrently from partitioned queue. |
-| **Time-Series Batch Writer** (Cloud) | Scheduled Flush Goroutine | High Throughput | Flushes ring buffer on 1-second interval or 500-sample limit. |
-| **Device Shadow Syncer** (Cloud) | Non-Blocking Goroutine | Normal | Asynchronous gRPC dispatch to prevent blocking ingestion pipeline. |
-[[CAPTION:Table]] Concurrency mapping for firmware tasks and cloud ingestion components.
+## Mistakes to avoid
 
-## 7. Tips & Tricks for Level 3 Diagrams
+- **Drawing every file.** A component is a group with a job. A file of string functions isn't one.
+- **Drawing two containers in one diagram.** Do the firmware and the cloud service separately.
+- **Drawing it once.** Level 3 changes often. If nobody will keep it up to date, a good README is better.
 
-1. **Avoid Over-Diagramming Procedural Utilities**: Do not create components for generic helper utilities like `crc32.c`, `string_utils.c`, or standard math libraries. Focus on cohesive subsystems that own state, background tasks, or worker pools.
-1. **Show Concurrency Interactions**: Always specify whether communication occurs via function calls, RTOS message queues, event flags, Go channels, or gRPC streams.
-1. **Model Both Edge and Cloud Separately**: Maintain dedicated Level 3 Component diagrams for each major container. Do not merge firmware task diagrams and cloud microservice component diagrams into a single confusing drawing.
+Next: [Structurizr](06-structurizr-dsl-reference.md).
