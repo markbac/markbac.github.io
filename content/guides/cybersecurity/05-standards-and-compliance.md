@@ -17,24 +17,24 @@ ETSI EN 303 645 is the recognized global baseline standard for consumer and comm
 ```mermaid
 mindmap
   root((ETSI EN 303 645))
-    Prohibit Universal Passwords
-    Vulnerability Reporting Policy
-    Software Update Mechanism
-    Secure Key Storage
-    Secure Communications
-    Minimize Attack Surfaces
-    Personal Data Protection
-    Software Integrity Validation
-    System Telemetry Resilience
-    Outage Monitoring
-    Consumer Data Erasure
-    Installation Ease
-    Telemetry Validation
+    No default passwords shared by all devices
+    A way to report vulnerabilities
+    Keep software updated
+    Store secrets securely
+    Communicate securely
+    Few exposed ways in
+    Software integrity
+    Keep personal data secure
+    Resilient to outages
+    Examine telemetry
+    Easy to delete user data
+    Easy to install and maintain
+    Check input data
 ```
 
 ### Top 3 Mandatory Technical Provisions
 1. **Provision 5.1-1: No Universal Default Passwords**: Pre-set, factory-wide default passwords (for example, `admin`/`admin` or `root`/`password`) are banned. Devices must either require the user to configure a unique password on first setup or generate a unique random password per device printed on a tamper-evident label.
-1. **Provision 5.2-1: Implement a Vulnerability Disclosure Policy (VDP)**: The manufacturer must provide a publicly accessible contact channel (for example, a security email address or web portal) for ethical security researchers to report vulnerabilities, with acknowledged receipt within 5 business days.
+1. **Provision 5.2-1: Implement a Vulnerability Disclosure Policy (VDP)**: The manufacturer must provide a publicly accessible contact channel (for example, a security email address or web portal) for ethical security researchers to report vulnerabilities. The policy says when they can expect an acknowledgement and progress updates.
 1. **Provision 5.3-1: Secure Software Updates**: Software updates must be cryptographically signed, verified before installation, and delivered over authenticated channels (see Chapter 4).
 
 ---
@@ -55,7 +55,7 @@ The **UK Product Security and Telecommunications Infrastructure (PSTI) Act 2022*
 
 ## 3. EU Cyber Resilience Act (CRA)
 
-The **EU Cyber Resilience Act (CRA)** introduces comprehensive, mandatory cybersecurity requirements for all "products with digital elements" sold within the European Single Market.
+The **EU Cyber Resilience Act (CRA)** introduces comprehensive, mandatory cybersecurity requirements for all "products with digital elements" sold within the European Single Market. Reporting duties have applied since 11 September 2026. Most of the other rules apply from 11 December 2027.
 
 ### Key CRA Requirements
 - **CE Marking**: Products without formal cybersecurity conformity assessment cannot bear the CE mark and cannot legally be sold in the European Union.

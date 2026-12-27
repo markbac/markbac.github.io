@@ -74,7 +74,7 @@ flowchart LR
 
 ## 3. DREAD Risk Assessment Model
 
-Once threats are cataloged via STRIDE, they must be ranked to prioritize engineering remediation. The DREAD model scores each threat from 1 to 10 across five criteria:
+Once threats are cataloged via STRIDE, they must be ranked to prioritize engineering remediation. One older way is DREAD, which scores each threat from 1 to 10 on five points. Microsoft, where it began, has since dropped it, because two people often give the same threat very different scores. Use it to start a discussion, not to make the decision. Many teams now simply agree high, medium or low for impact and for likelihood.
 
 $$\mathrm{Risk\ Score} = \frac{\mathrm{Damage} + \mathrm{Reproducibility} + \mathrm{Exploitability} + \mathrm{Affected\ Users} + \mathrm{Discoverability}}{5}$$
 

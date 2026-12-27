@@ -42,26 +42,26 @@ flowchart TD
 
 ## 2. Shift-Left Economics of Embedded Defect Discovery
 
-The financial and operational cost of remediating a firmware defect increases by an order of magnitude with every development stage it escapes:
+The later a firmware fault is found, the more people and equipment it takes to put right:
 
 ```mermaid
-xychart-beta
-    title "Relative Cost to Remediate Firmware Defects by Discovery Phase"
-    x-axis ["Host Unit Test", "Emulation", "Physical HIL", "Factory Test", "Field Deployment"]
-    y-axis "Relative Cost ($)" 0 --> 10000
-    bar [10, 50, 250, 1500, 10000]
+flowchart LR
+    A["Unit test<br/>One developer, minutes"] --> B["Emulation<br/>A failed build"]
+    B --> C["Physical test bench<br/>Bench time and a new build"]
+    C --> D["Factory<br/>A stopped production line"]
+    D --> E["In the field<br/>Site visits or a recall"]
 ```
 
-[[CAPTION:Figure]] Exponential escalation of bug remediation costs across the hardware lifecycle.
+[[CAPTION:Figure]] What a fault costs to fix, depending on where it is found.
 
-1. **Host Unit Level ($10)**: A developer identifies an integer overflow or buffer overrun within seconds via unit tests before pushing code.
-1. **Physical HIL Level ($250)**: An automated overnight test rack catches an I2C bus lockup or excessive sleep current prior to release candidate tagging.
-1. **Factory Production Level ($1,500)**: A defective bootloader slips past bench testing and halts contract manufacturing assembly lines, idling factory workers.
-1. **Field Deployment ($10,000+)**: A sleep state deadlock drains batteries across 50,000 deployed units, requiring emergency on-site technician truck rolls or complete product recalls.
+1. **Host Unit Level**: A developer identifies an integer overflow or buffer overrun within seconds via unit tests before pushing code.
+1. **Physical HIL Level**: An automated overnight test rack catches an I2C bus lockup or excessive sleep current prior to release candidate tagging.
+1. **Factory Production Level**: A defective bootloader slips past bench testing and halts contract manufacturing assembly lines, idling factory workers.
+1. **Field Deployment**: A sleep state deadlock drains batteries across 50,000 deployed units, requiring emergency on-site technician truck rolls or complete product recalls.
 
 ## 3. Recommended Test Allocation Strategy
 
-Engineering squads must enforce the **70 / 20 / 8 / 2 Rule**:
+The split below is a starting point, not a measured rule. Keep the shape, with many fast tests and few slow ones, and adjust the numbers to suit your product:
 
 - **70% of Tests in Layer 1 (Host Unit)**: Every algorithm, data structure, mathematical filter, and parser must execute on developer laptops and cloud CI runners without requiring physical microcontrollers.
 - **20% of Tests in Layer 2 (Emulation)**: Multi-threaded FreeRTOS task interactions and network protocol handshakes must run inside headless QEMU or Renode instances on every pull request.

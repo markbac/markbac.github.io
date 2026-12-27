@@ -617,7 +617,7 @@ MyFunction2((int) (cp + 5), ((int) (i + 3) + 1));
 
 ## Naming Conventions
 
-Naming conventions enhance programme readability.
+Naming conventions enhance program readability.
 
 ### Externally Visible Functions
 
@@ -764,7 +764,7 @@ bool LinkUp = FALSE;
 
 #### Returning Values
 
-Try to make the structure of your programme match the intent.
+Try to make the structure of your program match the intent.
 
 ```c
 if (booleanExpression)

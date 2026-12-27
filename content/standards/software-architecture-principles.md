@@ -143,7 +143,7 @@ System capabilities should be extensible by adding new code (such as new plugin 
 
 ### 2.3 Liskov Substitution Principle (LSP)
 
-Subtypes MUST be substitutable for their base types without altering the correctness or behavioural expectations of the programme.
+Subtypes MUST be substitutable for their base types without altering the correctness or behavioural expectations of the program.
 
 If an interface promises that `read()` is non-blocking, a derived implementation must not execute a blocking network request. Preconditions must not be strengthened in a subtype, and postconditions must not be weakened.
 

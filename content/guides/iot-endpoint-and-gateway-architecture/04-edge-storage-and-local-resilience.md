@@ -52,7 +52,7 @@ flowchart LR
 ### 2.1 Core Architectural Guarantees of LittleFS
 
 1. **Power-Loss Atomicity**: LittleFS uses a copy-on-write log-structured architecture. File modifications are written to freshly erased blocks. Once the new data is fully written and verified, the master metadata pointer is flipped atomically. If power fails at any point prior to the pointer flip, the filesystem cleanly mounts the preceding consistent version.
-1. **Dynamic & Static Wear Leveling**: LittleFS tracks cumulative erase counts for every physical block. If a block's erase count significantly exceeds neighboring blocks, LittleFS migrates cold, static data to the worn block and reallocates the fresh block for active writes, ensuring uniform degradation across the entire flash chip.
+1. **Wear levelling**: LittleFS writes to free blocks in turn, starting from a random place each time it is mounted. This spreads wear over the free blocks only. It does not count erases, and it does not move data that never changes. Leave plenty of free space, and work out the expected wear before you rely on it.
 1. **Zero Dynamic Allocation**: LittleFS operates using bounded static memory buffers, requiring less than 4 KB of RAM regardless of flash partition size.
 
 ## 3. Disconnected Spooling & Priority Queues
@@ -81,7 +81,7 @@ When a network outage persists for weeks, local flash capacity will eventually b
 
 1. **Drop Ephemeral Traces First**: Diagnostic debug logs in Queue Q2 are discarded immediately.
 1. **Telemetry Downsampling**: When Queue Q1 exceeds 80% capacity, an automated background task consolidates 1-minute telemetry records into hourly aggregates (recording minimum, maximum, mean, and sample count), freeing up to 90% of occupied flash sectors.
-1. **Strict FIFO Tail Protection**: If downsampled storage still reaches 98% capacity, the oldest unacknowledged routine records in Queue Q1 are deleted (FIFO head drop). **Queue Q0 (critical security and fault alarms) must never be evicted under any condition**.
+1. **Strict FIFO Tail Protection**: If downsampled storage still reaches 95% capacity, the oldest unacknowledged routine records in Queue Q1 are deleted (FIFO head drop). **Queue Q0 (critical security and fault alarms) must never be evicted under any condition**.
 
 ## 4. Crash Reporting & Hardware Fault Persistence
 

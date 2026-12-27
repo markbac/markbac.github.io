@@ -22,7 +22,7 @@ graph LR
     TCB --> Code["Task function\n(shared code, not per-task)"]
 ```
 
-A task's stack is not scratch space in the way a single-threaded programme's stack is. Every task has its own, sized at creation time, and that size has to be estimated correctly: too small and a deep call chain or interrupt landing on that stack corrupts adjacent memory silently; too large and RAM, often the scarcest resource on a microcontroller, is wasted per task.
+A task's stack is not scratch space in the way a single-threaded program's stack is. Every task has its own, sized at creation time, and that size has to be estimated correctly: too small and a deep call chain or interrupt landing on that stack corrupts adjacent memory silently; too large and RAM, often the scarcest resource on a microcontroller, is wasted per task.
 
 ## Task States
 

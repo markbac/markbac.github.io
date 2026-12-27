@@ -37,8 +37,7 @@ QEMU emulates target ARM Cortex-M instructions directly, allowing developers to 
 
 ```bash
 # Running ARM Cortex-M4 Firmware in Headless QEMU
-qemu-system-arm -M lm3s6965evb \
-    -cpu cortex-m4 \
+qemu-system-arm -M mps2-an386 \
     -nographic \
     -semihosting \
     -kernel build/firmware.elf
@@ -53,7 +52,7 @@ Semihosting enables code running inside the virtual ARM CPU to issue system call
 
 ## 3. Full-Board & Multi-Peripheral Simulation with Renode
 
-**Renode** provides cycle-accurate emulation of complete system-on-chip (SoC) architectures, including external SPI NOR flash chips, I2C temperature sensors, and wireless transceivers.
+**Renode** simulates complete system-on-chip (SoC) architectures, including external SPI NOR flash chips, I2C temperature sensors, and wireless transceivers. It copies what the hardware does, not its exact timing, so measure timing on real hardware.
 
 ```mermaid
 flowchart TD

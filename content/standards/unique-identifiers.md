@@ -48,7 +48,7 @@ Architects must evaluate candidate identifier schemes across six primary archite
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Database Sequence** | 64 bits (8 B) | Integer string | Fully sequential | Zero (coordinated) | Legacy single-instance OLTP or OLAP data warehouses. |
 | **UUID v1** | 128 bits (16 B) | 36-char hex hyphenated | Partially (60-bit timestamp) | Low (MAC + clock seq) | Deprecated; leaks device hardware MAC address. |
-| **UUID v4** | 128 bits (16 B) | 36-char hex hyphenated | None (fully random) | High (122 bits entropy) | Cryptographic nonces, ephemeral tokens, low-write tables. |
+| **UUID v4** | 128 bits (16 B) | 36-char hex hyphenated | None (fully random) | High (122 bits entropy) | Identifiers that must not reveal when they were created; tables with few writes. Not a substitute for a secret token. |
 | **UUID v7 (RFC 9562)** | 128 bits (16 B) | 36-char hex hyphenated | Millisecond sortable | High (74 bits entropy) | **Standard recommended default** for modern RDBMS/NoSQL primary keys. |
 | **ULID** | 128 bits (16 B) | 26-char Crockford Base32 | Millisecond sortable | High (80 bits entropy) | Distributed systems desiring compact, case-insensitive string encoding. |
 | **Snowflake (Twitter)** | 64 bits (8 B) | Integer or hex string | Millisecond sortable | Moderate (12-bit sequence) | Ultra-high throughput microservices requiring compact 64-bit integer storage. |
@@ -66,7 +66,7 @@ Relational databases (PostgreSQL, MySQL InnoDB, SQLite) store primary keys withi
 
 - Inserts hit random leaf pages across the tree.
 - When an index page fills, the database engine must execute an expensive **page split**, allocating a new disk block and rewriting adjacent nodes.
-- Over time, table and index fragmentation climbs above $40\%$, dramatically enlarging the database working set and degrading buffer pool cache hit rates from $99\%$ down to under $60\%$.
+- Over time, pages are left partly empty. The index takes more space, and less of it fits in memory, so reads slow down too. How much depends on the database and the load, so measure it on your own data.
 
 ```mermaid
 flowchart TD
@@ -94,7 +94,7 @@ Standardised under IETF RFC 9562, **UUID v7** resolves the tension between distr
 - **2-bit Variant**: Fixed to `10` (RFC 4122 / 9562 compliant).
 - **62-bit Cryptographic Randomness**: Guarantees global collision avoidance across independent nodes.
 
-The most significant bits increase with time, so database inserts behave like sequential appends at the right-hand edge of the B+Tree. This keeps index density above $90\%$ and prevents premature page splits.
+The most significant bits increase with time, so database inserts behave like sequential appends at the right-hand edge of the B+Tree. This keeps the pages fuller and avoids most page splits.
 
 ## 4. Implementation Guidelines by Workload
 

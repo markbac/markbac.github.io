@@ -95,7 +95,7 @@ MISRA guidelines are classified along several independent axes, and a given rule
 ### 5.4 Scope
 
 - **Single translation unit** -- checkable by looking at one `.c` file (with its includes) in isolation.
-- **System** -- requires whole-programme/link-time analysis (for example, checking that a function is only ever called with values in a certain range across the entire codebase).
+- **System** -- requires whole-program/link-time analysis (for example, checking that a function is only ever called with values in a certain range across the entire codebase).
 
 ```mermaid
 flowchart TD
@@ -226,8 +226,8 @@ By removing obsolete rules, the standard reduces compliance overhead that previo
 
 A non-exhaustive set of rules that come up constantly in practice, useful as a mental checklist rather than a substitute for the full text. Guidelines that are **new in MISRA C:2025** are marked explicitly; everything else marked "(Required)"/"(Mandatory)" with no version tag has been carried forward from MISRA C:2023 (or earlier) unchanged in substance.
 
-- **Rule 1.3 (Required)** -- no undefined or critical unspecified behaviour anywhere in the programme. *Carried forward from MISRA C:2023.*
-- **Rule 2.2 (Required)** -- no dead code with no effect on programme behaviour. *Carried forward from MISRA C:2023.*
+- **Rule 1.3 (Required)** -- no undefined or critical unspecified behaviour anywhere in the program. *Carried forward from MISRA C:2023.*
+- **Rule 2.2 (Required)** -- no dead code with no effect on program behaviour. *Carried forward from MISRA C:2023.*
 - **Rule 8.4/8.5/8.6 family** -- consistent, single declarations for objects and functions across translation units. *Carried forward from MISRA C:2023.*
 - 🆕 **Rule 8.18 -- NEW IN MISRA C:2025** -- restricts tentative definitions in headers, closing ambiguity about whether a declaration is acting as a definition.
 - 🆕 **Rule 8.19 -- NEW IN MISRA C:2025** -- restricts external declarations inside source files, for the same reason as 8.18.
@@ -241,7 +241,7 @@ A non-exhaustive set of rules that come up constantly in practice, useful as a m
 - **Rule 18.1/18.4 family** -- restrictions on pointer arithmetic, particularly arithmetic that could run off the end of an array. *Carried forward from MISRA C:2023.*
 - 🆕 **Rule 19.3 -- NEW IN MISRA C:2025** -- restricts reading a union member other than the one last written, but with an exception carved out for consistent, safe single-member use (this is a loosening as well as a new rule -- see Section 9).
 - **Rule 21.x series** -- restrictions or outright bans on standard library functions with well-known undefined-behaviour footguns (`gets`, unchecked `sprintf`, certain `<stdlib.h>` allocation patterns). *Carried forward from MISRA C:2023.*
-- **Directive 1.1 (Required)** -- any implementation-defined behaviour the programme's output depends on must be documented and understood. *Carried forward from MISRA C:2023.* This is the canonical example of an undecidable Directive requiring manual review rather than tooling alone (see Section 7.2 for a worked example of an undecidable guideline).
+- **Directive 1.1 (Required)** -- any implementation-defined behaviour the program's output depends on must be documented and understood. *Carried forward from MISRA C:2023.* This is the canonical example of an undecidable Directive requiring manual review rather than tooling alone (see Section 7.2 for a worked example of an undecidable guideline).
 - **Directive 4.6** -- use of sized/signedness-explicit typedefs (`uint16_t`, `int32_t`) in place of `int`, `short`, `long`. *Carried forward from MISRA C:2023, but narrowed in MISRA C:2025 to exclude floating point types from its scope.*
 
 > **Note:** MISRA C:2025 also renumbered three existing guidelines into more appropriate sections and deleted two rules outright (folding their intent into other guidelines). Deleted/renumbered rule numbers are permanently retired and will not be reused, so an old rule number in a legacy tool report always refers unambiguously to the pre-2025 guideline.

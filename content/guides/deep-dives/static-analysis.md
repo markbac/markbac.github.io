@@ -10,7 +10,7 @@ This document explains static analysis as a technique and a tool category: what 
 
 ## 1. What static analysis actually is
 
-Static analysis means examining source code (or, for some tools, compiled binaries or intermediate representations) **without executing it**, to find properties that are true or false regardless of what input the programme eventually receives. This is the defining contrast with dynamic analysis -- testing, fuzzing, sanitizers -- which observes the programme's actual behaviour while it runs, on specific inputs.
+Static analysis means examining source code (or, for some tools, compiled binaries or intermediate representations) **without executing it**, to find properties that are true or false regardless of what input the program eventually receives. This is the defining contrast with dynamic analysis -- testing, fuzzing, sanitizers -- which observes the program's actual behaviour while it runs, on specific inputs.
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
     D --> F["Finds: bugs actually triggered by the specific inputs tested"]
 ```
 
-Neither approach subsumes the other. Static analysis can, in principle, reason about every code path including ones no test ever exercises; but it reasons about an *approximation* of the programme's behaviour, and can be wrong in both directions -- flagging something that can never actually happen (a false positive) or missing something that can (a false negative). Dynamic analysis is ground truth for whatever it actually observes, but only for the inputs and paths a test run happens to exercise.
+Neither approach subsumes the other. Static analysis can, in principle, reason about every code path including ones no test ever exercises; but it reasons about an *approximation* of the program's behaviour, and can be wrong in both directions -- flagging something that can never actually happen (a false positive) or missing something that can (a false negative). Dynamic analysis is ground truth for whatever it actually observes, but only for the inputs and paths a test run happens to exercise.
 
 ## 2. The levels of static analysis
 
@@ -45,11 +45,11 @@ Tools such as a basic linter or Cppcheck's default mode look for known bad patte
 
 ### Level 2: Data-flow and control-flow analysis
 
-This is where most commercial static analysis tools (Coverity, Klocwork, Perforce QAC) do their real work: building a control-flow graph of the programme and tracing how values flow through it -- can this pointer be NULL at this dereference, can this array index exceed its bounds, can this value reach this sink without being validated (taint analysis). This requires modelling the programme's possible states across function calls and, for whole-programme analysis, across translation units, which is considerably more expensive than Level 1 but catches genuine logic bugs Level 1 pattern matching cannot see.
+This is where most commercial static analysis tools (Coverity, Klocwork, Perforce QAC) do their real work: building a control-flow graph of the program and tracing how values flow through it -- can this pointer be NULL at this dereference, can this array index exceed its bounds, can this value reach this sink without being validated (taint analysis). This requires modelling the program's possible states across function calls and, for whole-program analysis, across translation units, which is considerably more expensive than Level 1 but catches genuine logic bugs Level 1 pattern matching cannot see.
 
 ### Level 3: Abstract interpretation
 
-Tools such as Polyspace Code Prover or Astrée go further: rather than exploring representative paths, they compute a mathematically sound *over-approximation* of every value a variable could ever take, at every point in the programme, across all possible inputs. "Sound" here has a precise meaning (see section 5) -- if the tool says a runtime error is impossible, that is a proof, not a heuristic. The cost is a higher false-positive rate on legitimately safe code the abstraction is too coarse to fully understand, and significantly higher analysis time.
+Tools such as Polyspace Code Prover or Astrée go further: rather than exploring representative paths, they compute a mathematically sound *over-approximation* of every value a variable could ever take, at every point in the program, across all possible inputs. "Sound" here has a precise meaning (see section 5) -- if the tool says a runtime error is impossible, that is a proof, not a heuristic. The cost is a higher false-positive rate on legitimately safe code the abstraction is too coarse to fully understand, and significantly higher analysis time.
 
 ### Level 4: Formal verification
 
@@ -59,7 +59,7 @@ At the far end, tools like SPARK Ada, Frama-C, or CBMC do not just check for the
 
 ## 3. A second axis: how faithfully the tool models your actual compiler and target
 
-Section 2 covered levels of *analytical depth* -- how far a tool reasons about programme behaviour. There is a second, largely independent axis worth covering explicitly: how faithfully the tool models the **specific compiler and target** the code will actually be built for, as opposed to a generic model of "C" or "C++" as a language standard describes it.
+Section 2 covered levels of *analytical depth* -- how far a tool reasons about program behaviour. There is a second, largely independent axis worth covering explicitly: how faithfully the tool models the **specific compiler and target** the code will actually be built for, as opposed to a generic model of "C" or "C++" as a language standard describes it.
 
 ```mermaid
 flowchart TB
@@ -89,12 +89,12 @@ Sections 2 and 3 named specific tools as they came up against each axis separate
 | GCC `-fanalyzer` | Level 2 | Actual GCC front end | Intraprocedural dataflow -- use-after-free, double-free, leaks, some null-deref paths | Free |
 | Semgrep | Level 1 (pattern matching with light semantic awareness) | Own parser per language | Fast, rule-authorable pattern matching, popular for CWE-mapped security rules in CI | Free/commercial tiers |
 | SonarQube/SonarCloud | Level 1-2 | Own parser per language | Broad code-quality plus security rule coverage across many languages, dashboarded over time | Free/commercial tiers |
-| Coverity (Synopsys) | Level 2 | Build-captured, tuned to match your real compiler's view of the build | Whole-programme interprocedural dataflow and taint analysis | Commercial |
-| Klocwork (Perforce) | Level 2 | Similar build-capture approach to Coverity | Whole-programme dataflow, MISRA/CERT rule checking built in | Commercial |
+| Coverity (Synopsys) | Level 2 | Build-captured, tuned to match your real compiler's view of the build | Whole-program interprocedural dataflow and taint analysis | Commercial |
+| Klocwork (Perforce) | Level 2 | Similar build-capture approach to Coverity | Whole-program dataflow, MISRA/CERT rule checking built in | Commercial |
 | Perforce QA·C / QAC | Level 2, MISRA-focused | Configurable to target compiler/architecture | Deep C/C++ dataflow with strong MISRA rule coverage specifically | Commercial |
 | Parasoft C/C++test | Level 2 | Configurable to target | Dataflow analysis, MISRA/CERT checking, integrates with unit test/coverage tooling | Commercial |
 | LDRA | Level 2 | Configurable to target | Dataflow analysis, MISRA/CERT, plus certification-focused coverage and traceability tooling | Commercial |
-| CodeSonar (GrammaTech) | Level 2, moving toward Level 3 in places | Configurable to target | Whole-programme dataflow with some abstract-interpretation-style range analysis | Commercial |
+| CodeSonar (GrammaTech) | Level 2, moving toward Level 3 in places | Configurable to target | Whole-program dataflow with some abstract-interpretation-style range analysis | Commercial |
 | Polyspace Bug Finder | Level 2 (deliberately unsound, low-noise) | Configurable to compiler/target | Finds likely bugs with a low false-positive rate; the "find real bugs fast" counterpart to Code Prover | Commercial |
 | Polyspace Code Prover | Level 3 | Configurable to compiler/target, used deliberately for fidelity | Sound abstract interpretation -- proves absence of specific runtime error classes (overflow, out-of-bounds, div-by-zero) given the configured target | Commercial |
 | Astrée (AbsInt) | Level 3 | Very high target fidelity, built specifically for this | Sound abstract interpretation, widely used in aerospace/automotive for proving absence of runtime errors on real embedded targets | Commercial |
@@ -130,7 +130,7 @@ flowchart LR
 
 | Practice | What it catches | What it structurally cannot catch |
 | --- | --- | --- |
-| Compiler warnings | Local syntax/type issues, some uninitialised-use cases | Anything requiring cross-function or whole-programme reasoning |
+| Compiler warnings | Local syntax/type issues, some uninitialised-use cases | Anything requiring cross-function or whole-program reasoning |
 | Static analysis (lint/dataflow/abstract interpretation) | Logic bugs, undefined behaviour, security-relevant patterns, all reachable paths within its model | Whether the requirements themselves are correct; design-level and architectural problems; anything outside its language/scope model |
 | Code review | Design intent, requirement correctness, readability/maintainability, "is this the right approach", domain knowledge a tool has no model of | Subtle multi-step logic errors a reviewer's attention doesn't happen to trace through; scales poorly with reviewer fatigue |
 | Unit/integration testing | Confirms specific behaviours work as intended, on the inputs actually tested | Anything outside the test cases written -- a test suite only proves the paths it exercises |
@@ -187,7 +187,7 @@ Static analysis and SAST sit alongside several related but distinct categories, 
 | **DAST** (Dynamic Application Security Testing) | A running application, from the outside, probing for exploitable behaviour | Against a deployed/staged instance |
 | **IAST** (Interactive Application Security Testing) | Instrumented code observed while running real test traffic | During test execution, combining static instrumentation with dynamic observation |
 | **SCA** (Software Composition Analysis) | Third-party/open-source dependencies specifically, matched against known vulnerability databases | Build time, or against an existing SBOM |
-| **Fuzzing** | A running programme fed randomised/mutated inputs, often paired with sanitizers (ASan, UBSan) to detect memory corruption the moment it occurs | Dedicated fuzzing campaigns, continuous or periodic |
+| **Fuzzing** | A running program fed randomised/mutated inputs, often paired with sanitizers (ASan, UBSan) to detect memory corruption the moment it occurs | Dedicated fuzzing campaigns, continuous or periodic |
 
 SCA in particular is worth noting as the direct link back to the SBOM/CBOM companion document: SCA tooling is what actually populates and continuously checks an SBOM against newly disclosed CVEs, rather than the SBOM being a static document someone remembers to re-check manually.
 

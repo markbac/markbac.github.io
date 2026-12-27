@@ -122,4 +122,4 @@ Never deploy a firmware update to 100% of an active fleet in a single batch. Dep
 | **Ring 3: Staged Rollout** | General customer fleet partitioned by geographic timezone | 25% $\to$ 50% $\to$ 100% | 21 days | Continuous monitoring of cloud reconnection latencies. |
 
 > [!TIP]
-> Always implement an automated cloud **Emergency Pause Circuit-Breaker**. If the crash report rate for a candidate version exceeds a predetermined threshold (for example, >0.1%), the cloud OTA service must instantly halt all in-progress downloads across the fleet.
+> Always implement an automated cloud **Emergency Pause Circuit-Breaker**. If the crash report rate for a candidate version exceeds a limit agreed beforehand (for example, 0.5% of targeted devices), the cloud OTA service must instantly halt all in-progress downloads across the fleet.
