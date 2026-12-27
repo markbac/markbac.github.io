@@ -4,68 +4,31 @@ title: Languages and frameworks
 
 # Languages and frameworks
 
-This quadrant covers core programming languages, schema definition languages, and data serialisation formats used across our embedded firmware, edge gateways, and cloud platforms.
+Programming languages, the formats that carry data between them, and the rules for writing them well. The [Tech Radar](index.md) page says what the rings mean.
 
-## Ring: Adopt
+## Adopt
 
-### C
-- **Status**: **Adopt**
-- **Tags**: `embedded`, `firmware`, `real-time`, `c99`, `misra`
-- **Rationale**: C remains the unmatched industry standard for resource-constrained microcontroller development and RTOS kernel programming. With deterministic memory layout and zero runtime overhead, all bare-metal drivers and low-level task code are authored in C99/C11 conforming to [C Coding Standards](../standards/c-coding-standard.md) and [MISRA C Guidelines](../standards/misra-c.md).
+| Entry | What it's for | Topics |
+| --- | --- | --- |
+| [C](../standards/c-coding-standard.md) | Small devices, drivers and anything close to the hardware. It does exactly what you say, including your mistakes, so use a coding standard and a checker. | embedded |
+| C++ | Larger embedded systems and gateways, where C gets repetitive. Agree on which parts of the language you'll use, because there's a lot of it. | embedded |
+| C# | Business systems, desktop tools and test benches. A calm, productive language with good tools around it. | cloud |
+| Go | Network services and command-line tools. It's small enough to learn in a week, and it builds into one file that you can copy anywhere. | cloud |
+| [GraphQL](../handbook/04-api-design-and-management.md) | Screens that need data from several places at once. The caller asks for exactly what it wants. For a simple service, REST is less work. | architecture, data |
+| [JSON](../primers/data-formats.md) | Data between programs, when people may need to read it too. If every byte costs battery or money, use something smaller. | data |
+| [Markdown](../primers/docs-as-code.md) | Documents that live next to the code. It's plain text, so you can review a change to it like any other. | docs |
+| [Protocol Buffers](../standards/constrained-binary-payloads.md) | Small, strict messages between services or from devices. Both ends share one definition. You can't read the bytes by eye, so plan how you'll debug. | data, embedded |
+| [Python](../standards/python.md) | Scripts, tests, data work and tools. It's quick to write and easy to read, but it's the wrong choice for tight timing. | delivery |
+| [Rust](../primers/rust-for-systems.md) | Code that must be fast and must not corrupt memory. The compiler catches mistakes that C lets through. Allow time to learn it. | embedded, security |
+| [YAML](../primers/data-formats.md) | Settings that people write by hand. Watch the spaces, and put quotes round anything that could be read as a number or as yes or no. | data, delivery |
 
-### C++
-- **Status**: **Adopt**
-- **Tags**: `systems`, `embedded`, `c++17`, `gateways`
-- **Rationale**: Used primarily on mid-tier gateways, edge computing appliances, and complex protocol decoders where object-oriented abstractions, RAII resource management, and templates provide strong type safety without sacrificing performance. Restricted to a safety-conscious subset (avoiding exceptions and heavy RTTI).
+[[CAPTION:Table]] Languages and formats that I'd use.
 
-### C# (.NET)
-- **Status**: **Adopt**
-- **Tags**: `backend`, `cloud`, `enterprise`, `testing`
-- **Rationale**: High-productivity language for enterprise services, desktop manufacturing test benches, and high-throughput cloud back-ends running on modern .NET 8+.
+## Assess
 
-### Rust
-- **Status**: **Adopt**
-- **Tags**: `systems`, `memory-safety`, `embedded`, `cloud`
-- **Rationale**: Adopted for new performance-critical cloud microservices and selected edge components requiring uncompromising memory safety without garbage collection. Its ownership model guarantees thread safety at compile time, eliminating entire classes of concurrency defects.
+| Entry | What it's for | Topics |
+| --- | --- | --- |
+| [CERT C](../guides/deep-dives/misra-c.md) | Rules for writing C that is harder to attack. It adds a security view to the safety view of MISRA C. | security, embedded |
+| [MISRA C++](../guides/deep-dives/misra-c.md) | Rules for C++ where a failure could hurt somebody. The 2023 edition covers modern C++. | embedded |
 
-### Python
-- **Status**: **Adopt**
-- **Tags**: `scripting`, `automation`, `testing`, `data-science`
-- **Rationale**: The standard language for continuous integration automation, automated hardware-in-the-loop (HIL) test suites, cloud data engineering pipelines, and rapid prototyping. Conforms to [Python Coding Standards](../standards/python.md) and PEP 8.
-
-### Go (golang)
-- **Status**: **Adopt**
-- **Tags**: `cloud`, `microservices`, `concurrency`, `cli`
-- **Rationale**: The preferred language for high-throughput network daemons, API gateways, and distributed cloud microservices. Its lightweight goroutines and compiled single-binary deployments provide exceptional operational simplicity.
-
-### Protocol Buffers (Protobuf)
-- **Status**: **Adopt**
-- **Tags**: `serialization`, `binary`, `grpc`, `iot`
-- **Rationale**: Strongly-typed, compact binary serialization format powering all internal microservice gRPC communications and constrained IoT telemetry streams. Reduces payload sizes by 60-75% compared to JSON.
-
-### JSON
-- **Status**: **Adopt**
-- **Tags**: `serialization`, `web`, `rest`, `text`
-- **Rationale**: The standard data interchange format for public RESTful HTTP APIs and web dashboards. Paired with RFC 9457 for structured error reporting ([GU-020](../standards/api-design.md)).
-
-### YAML
-- **Status**: **Adopt**
-- **Tags**: `configuration`, `iac`, `docs-as-code`
-- **Rationale**: Standard human-readable configuration language for Kubernetes manifests, GitHub Actions pipelines, and Docs-as-Code publication manifests.
-
-### GraphQL
-- **Status**: **Adopt**
-- **Tags**: `api`, `frontend`, `query-language`
-- **Rationale**: Adopted for customer-facing web and mobile dashboards where front-end applications require flexible, aggregated data fetching from multiple underlying microservices in a single round-trip.
-
-## Ring: Assess
-
-### CERT C
-- **Status**: **Assess**
-- **Tags**: `security`, `coding-standards`, `embedded`
-- **Rationale**: Evaluating SEI CERT C coding rules to complement existing MISRA C compliance, specifically focusing on mitigating cyber-security attack surfaces and integer arithmetic vulnerabilities in connected IoT devices.
-
-### MISRA C++
-- **Status**: **Assess**
-- **Tags**: `safety-critical`, `embedded`, `c++`
-- **Rationale**: Evaluating MISRA C++:2023 guidelines for application in next-generation edge gateway runtimes where modern C++ features are adopted under strict safety requirements.
+[[CAPTION:Table]] Languages and formats to look into.
