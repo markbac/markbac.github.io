@@ -10,6 +10,8 @@ Checklists for the reviews and quality gates in a software or firmware project, 
 
 Copy them into your own repository, tracker or wiki and change them to suit. A checklist nobody adapts tends to become a checklist nobody reads.
 
+**Start here:** three are useful to almost any team: the [definition of done](definition-of-done.md), the [code review checklist](code-review-checklist.md) and the [architecture decision record](adr.md).
+
 ## Checklists
 
 Each checklist is a task list, so it can go straight into a pull request, an issue or a review record. Every item has an ID, so review comments and records can refer to it.

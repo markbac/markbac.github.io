@@ -537,9 +537,9 @@ site:
     github: mkdocs.yml        # https://markbac.github.io/, personal home page
     tarf: mkdocs.tarf.yml     # https://tarf.co.uk/, the tarf home page
   groups:                     # the top of the navigation: headings over the sections
-    Ways of working: [guidelines, standards, templates]
-    Books: [trilogy, firmitas, utilitas, venustas, ai-playbook]
-    Learn: [primers, guides, handbook]
+    Rules and templates: [guidelines, standards, templates]
+    Books: [trilogy, firmitas, utilitas, venustas, handbook, ai-playbook]
+    Learn: [primers, guides]
     Reference: [glossary, radar, bibliography]
   pages:                      # pages of our own, after the sections in the navigation. The radar chart and
     Blog: blog/index.md       # the blog's All posts page are linked from their sections rather than listed here.
