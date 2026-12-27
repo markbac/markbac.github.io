@@ -1,11 +1,17 @@
 ---
 title: The Vitruvian Trilogy
 author: Mark Bacon
+cover: images/front-cover.jpg
+rear_cover: images/rear-cover.jpg
+book_title: The Vitruvian Trilogy
+series: An introduction to the three books
 ---
 
 # The Vitruvian Trilogy
 
 **Three short books about doing things better together.**
+
+![The front cover of the introduction](images/front-cover.jpg){ width="35%" } ![The rear cover of the introduction](images/rear-cover.jpg){ width="35%" }
 
 About two thousand years ago, the Roman architect Vitruvius wrote down what makes a good building. It must be solid, it must be useful, and it must be beautiful. In Latin those are *firmitas*, *utilitas* and *venustas*.
 
@@ -18,6 +24,18 @@ They are still the right three questions, and not only for buildings. You can as
 | **[Venustas](../venustas/index.md)**, beautiful | Can we keep it going? | Things that other people can understand, change and look after |
 
 [[CAPTION:Table]] Three books, and the question that each one asks.
+
+## Get the books
+
+This page is only an introduction. Each book is a separate download:
+
+| Book | To read or print | To edit |
+| :--- | :--- | :--- |
+| **Firmitas** | [PDF](https://markbac.github.io/firmitas/downloads/firmitas.pdf) | [Word](https://markbac.github.io/firmitas/downloads/firmitas.docx) |
+| **Utilitas** | [PDF](https://markbac.github.io/utilitas/downloads/utilitas.pdf) | [Word](https://markbac.github.io/utilitas/downloads/utilitas.docx) |
+| **Venustas** | [PDF](https://markbac.github.io/venustas/downloads/venustas.pdf) | [Word](https://markbac.github.io/venustas/downloads/venustas.docx) |
+
+[[CAPTION:Table]] The three books, to download.
 
 ---
 
