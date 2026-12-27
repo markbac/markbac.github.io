@@ -7,6 +7,8 @@ author: Mark Bacon
 
 Long-form guides that go into depth on one subject. The [Guidelines](../guidelines/index.md) set the rules, the [Standards](../standards/index.md) set the technical requirements, and the [Primers](../primers/index.md) are short introductions. The guides explain how to do the work well.
 
+**Start here:** if you work with other people's code, read [Reviewing code](code-review.md). If you make decisions that last, read [Writing ADRs and RFCs](decision-records.md). If you build connected devices, read [Endpoint and gateway architecture](iot-endpoint-and-gateway-architecture/index.md).
+
 ## Architecture and design
 
 [[CAPTION:Table]] Guides to architecture and design.

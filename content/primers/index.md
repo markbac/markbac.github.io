@@ -5,9 +5,11 @@ author: Mark Bacon
 
 # Primers
 
-Short introductions to the topics that come up again and again in software, cloud and embedded engineering. Each primer explains what something is, why it matters and the main ideas, in a few minutes' reading, and then points to where to go deeper. They used to be called the Tech 101s.
+Short introductions to the topics that come up again and again in software, cloud and embedded engineering. Each primer explains what something is, why it matters and the main ideas, in a few minutes' reading, and then points to where to go deeper.
 
 The primers are introductions, not rules. The [Guidelines](../guidelines/index.md) and [Standards](../standards/index.md) sections say how things are done here; the [Guides](../guides/index.md) and the [Handbook](../handbook/index.md) go into depth; the [Glossary](../glossary/index.md) defines the terms.
+
+**Start here:** pick the area below that you need today, and read one primer. If the whole subject is new to you, follow one of the [reading paths](#suggested-reading-paths).
 
 ## The areas
 

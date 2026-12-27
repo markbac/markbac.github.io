@@ -1,26 +1,26 @@
 {#- A card for each top-level section of the navigation, so the home page never links a section that is not there. -#}
 {%- set blurbs = {
   "Blog": "Posts on software architecture, technical leadership and docs as code.",
-  "Guidelines": "Engineering guidelines: how to plan, design, build, review, release and run software.",
-  "Standards": "Coding and platform standards for C, Python, MISRA, LwM2M and constrained IoT devices.",
-  "Guides": "Long-form guides and deep dives: architecture, IoT, cyber security, testing, Git and ways of working.",
+  "Guidelines": "Rules for running engineering work, from the plan to the release.",
+  "Standards": "Rules for the code, the interfaces and the devices themselves.",
+  "Guides": "How to do one thing well: review code, run an architecture board, test a device and more.",
   "The Vitruvian Trilogy": "Start here: three short books about doing things better together, and which one you need first.",
   "Firmitas": "Book I: Can we keep our promises? Honest estimates, risks that somebody acts on, and leaders who clear the way.",
   "Utilitas": "Book II: Is it worth doing? What people need, what it will really cost, and when it is good enough.",
   "Venustas": "Book III: Can we keep it going? Things that other people can understand, change and look after.",
-  "AI Engineering Playbook": "Shared trilogy companion: AI governance (Firmitas), lifecycle TCO (Utilitas) and comprehension craft (Venustas).",
-  "Architecture Handbook": "Patterns, principles, API design and governance for software architecture.",
-  "Primers": "Short introductions to architecture, cloud, IoT, security and methods. The Tech 101s.",
+  "AI Engineering Playbook": "How to use AI tools well: where they help, what they cost, and what to check before you trust them.",
+  "Architecture Handbook": "One product followed all the way through, from the smallest chip to the cloud.",
+  "Primers": "New to a subject? A few minutes' reading on each, from MQTT to technical debt.",
   "Glossary": "Terms used across software, IoT and architecture: a page per letter, then numbers and symbols.",
-  "Templates & Checklists": "Checklists and templates: design, code review, definition of done and ready, defects.",
+  "Templates & Checklists": "Ready to copy: checklists for reviews, and templates for plans, decisions and designs.",
   "Tech Radar": "The technologies, tools and methods I adopt, trial, assess or hold.",
-  "Bibliography": "Books, seminal papers and engineering standards informing Firmitas, Utilitas and Venustas.",
+  "Bibliography": "The books, papers and standards behind the trilogy.",
 } -%}
 {%- macro first_url(item) -%}
   {%- if item.url -%}{{ item.url | url }}{%- elif item.children -%}{{ first_url(item.children | first) }}{%- endif -%}
 {%- endmacro -%}
 {#- The navigation's top level groups the sections (site.groups in py-doc.yml): a card for each section. -#}
-{%- set groups = ["Ways of working", "Books", "Learn", "Reference"] -%}
+{%- set groups = ["Rules and templates", "Books", "Learn", "Reference"] -%}
 <div class="home-cards">
   {%- for top in nav if not top.is_homepage and top.title != "Home" %}
     {%- for item in (top.children if top.title in groups else [top]) %}

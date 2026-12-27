@@ -9,6 +9,8 @@ Technical standards for the code and the devices: how C and Python are written, 
 
 The [Guidelines](../guidelines/index.md) say how the engineering is run, and require a coding standard for each language ([EG-013](../guidelines/coding-standard.md)). These pages are those standards, and the device and interface standards that sit alongside them. The [Guides](../guides/index.md) go into depth, and the [Primers](../primers/index.md) introduce the topics.
 
+**Start here:** use the standard for the language or interface that you're working on. You don't need to read them all. If you design systems, begin with [Software architecture principles](software-architecture-principles.md).
+
 ## Coding
 
 [[CAPTION:Table]] Coding standards.

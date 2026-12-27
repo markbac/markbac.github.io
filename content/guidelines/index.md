@@ -5,6 +5,8 @@ author: Mark Bacon
 
 # Guidelines
 
+**Start here:** read the [core rules](core-rules.md). They're the few that matter everywhere. If you work alone, read [personal projects](personal-projects.md) instead.
+
 ## About these guidelines
 
 These are 26 engineering guidelines for an embedded R&D function, one guideline per file. They work for one product or many, and do not assume that products share code. They describe the practices a mature team follows and, for each one, what the guideline must contain and how compliance is checked. They are not coding rules: those belong in the coding standard that [EG-013](coding-standard.md) requires.
@@ -15,11 +17,11 @@ Each guideline has rules with stable IDs, a compliance table, a checklist, and n
 
 ## Using these guidelines
 
-- **In an organisation with several products:** read [organisation-adoption.md](organisation-adoption.md). Core rules apply everywhere, and each product records its tailoring in a conformance profile.
+- **In an organisation with several products:** read [how to adopt them in an organisation](organisation-adoption.md). Core rules apply everywhere, and each product records its tailoring in a conformance profile.
 - **In a single team:** copy the guidelines and the [templates](../templates/index.md) you need into the repository's `docs/` folder, confirm the owner roles, and adopt in the order given below.
-- **In a personal project:** read [personal-projects.md](personal-projects.md), pick a profile (Starter, Standard or Full) and follow the bootstrap steps.
-- **With AI agents:** put an [`AGENTS.md`](../templates/agents-md.md) at the repository root and keep [agent-rules.md](agent-rules.md) in the repository. Each guideline also has an AI agents section.
-- **To assess adoption:** use the checklist at the end of each guideline, or the combined [checklists.md](checklists.md).
+- **In a personal project:** read [personal projects](personal-projects.md), pick a profile (Starter, Standard or Full) and follow the bootstrap steps.
+- **With AI agents:** put an [`AGENTS.md`](../templates/agents-md.md) at the repository root and keep [rules for AI agents](agent-rules.md) in the repository. Each guideline also has an AI agents section.
+- **To assess adoption:** use the checklist at the end of each guideline, or the combined [checklists](checklists.md).
 
 ## How to read the rules
 
@@ -82,11 +84,11 @@ AI coding agents and assistants are treated as team members with no tribal knowl
 ## Supporting files
 
 - [Principles catalogue](principles-catalogue.md): the principle sets (guiding, values, requirements, architecture, coding, testing, security, diagnostics, lifecycle, documentation, AI agents) and a start-here list
-- [core-rules.md](core-rules.md): the rules that apply to every product without tailoring
-- [organisation-adoption.md](organisation-adoption.md): two-layer model, conformance profile, owner roles, governance cadence and rollout
-- [checklists.md](checklists.md): all checklists in one file
-- [personal-projects.md](personal-projects.md): profiles, what to scale down, what never scales down, bootstrap steps
-- [agent-rules.md](agent-rules.md): condensed rules for AI agents
+- [Core rules](core-rules.md): the rules that apply to every product without tailoring
+- [Adopting them in an organisation](organisation-adoption.md): two-layer model, conformance profile, owner roles, governance cadence and rollout
+- [Checklists](checklists.md): all checklists in one file
+- [Personal projects](personal-projects.md): profiles, what to scale down, what never scales down, bootstrap steps
+- [Rules for AI agents](agent-rules.md): condensed rules for AI agents
 - [Templates](../templates/index.md): ADR, RFC, requirement, interface specification, NFR scenario, experiment record, postmortem, pull request, agent task brief, product conformance profile and component register templates
 - [AGENTS.md](../templates/agents-md.md): agent instructions to place at the repository root
 
