@@ -1,5 +1,6 @@
 ---
 title: Standards
+book_title: Standards
 author: Mark Bacon
 ---
 

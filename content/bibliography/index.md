@@ -1,5 +1,6 @@
 ---
 title: Bibliography
+book_title: Bibliography
 author: Mark Bacon
 ---
 

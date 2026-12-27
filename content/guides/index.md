@@ -1,5 +1,6 @@
 ---
 title: Guides
+book_title: Guides
 author: Mark Bacon
 ---
 
