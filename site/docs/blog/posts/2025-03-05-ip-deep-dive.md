@@ -51,7 +51,7 @@ The most widely used version of IP is **IPv4**, which was introduced in the earl
 | Address Format    | 192.168.1.1  | 2001:db8::ff00:42:8329 |
 | Address Space     | ≈4.3 billion | ≈340 undecillion       |
 | Header Size       | 20 bytes     | 40 bytes               |
-| Built-in Security | No           | Yes (IPSec required)   |
+| Built-in Security | No           | IPSec, but optional    |
 | NAT Required?     | Yes          | No                     |
 
 💡 **Why hasn’t IPv6 fully replaced IPv4 yet?**

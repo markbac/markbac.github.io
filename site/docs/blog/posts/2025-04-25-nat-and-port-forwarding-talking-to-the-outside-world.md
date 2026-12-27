@@ -36,7 +36,7 @@ NAT acts as a curtain between your internal network and the wider internet. By m
 
 ### Benefits of NAT
 
-- **Security**: By hiding internal addresses, NAT provides an additional layer of security against unsolicited external connections.
+- **Security**: By hiding internal addresses, NAT blocks most connections that you didn't ask for. That's a side effect, so you still need a firewall.
 - **IP Conservation**: With IPv4 addresses being scarce, NAT conserves them by enabling multiple devices to share a single public IP.
 
 ## Port Forwarding

@@ -74,7 +74,7 @@ Favoured by Linux and Unix systems. It provides faster performance compared to S
 
 ### AFP (Apple Filing Protocol)
 
-For those living in Apple's orchard, AFP ensures smooth sailing when accessing files from Mac devices.
+Apple's old way of sharing files. Apple has replaced it with SMB, so use SMB for a Mac, including for Time Machine backups.
 
 ## NAS Use Cases
 

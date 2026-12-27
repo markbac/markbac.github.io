@@ -55,7 +55,7 @@ This section covers **everything Markdown can do**, including **basic formatting
 
 ***
 
-## 1⃣ Headers (Titles & Subtitles)
+## 1️⃣ Headers (Titles & Subtitles)
 
 Use `#` for headers (up to six levels).
 
@@ -72,7 +72,7 @@ Use `#` for headers (up to six levels).
 
 ***
 
-## 2⃣ Text Formatting (Bold, Italics, Strikethrough, Highlights)
+## 2️⃣ Text Formatting (Bold, Italics, Strikethrough, Highlights)
 
 ```markdown
 *Italic text* or _Italic text_
@@ -87,7 +87,7 @@ Use `#` for headers (up to six levels).
 
 ***
 
-## 3⃣ Lists (Ordered & Unordered)
+## 3️⃣ Lists (Ordered & Unordered)
 
 ```markdown
 - Item 1
@@ -118,7 +118,7 @@ Use `#` for headers (up to six levels).
 
 ***
 
-## 4⃣ Code Blocks & Syntax Highlighting
+## 4️⃣ Code Blocks & Syntax Highlighting
 
 ````markdown
 `Inline code example`
@@ -142,7 +142,7 @@ def hello():
 
 ***
 
-## 5⃣ Blockquotes (Quotes & Nested Quotes)
+## 5️⃣ Blockquotes (Quotes & Nested Quotes)
 
 ```markdown
 > This is a blockquote.
@@ -157,7 +157,7 @@ def hello():
 
 ***
 
-## 6⃣ Admonitions (Notes, Warnings, etc.)
+## 6️⃣ Admonitions (Notes, Warnings, etc.)
 
 Many Markdown renderers (especially MkDocs) support **admonitions** for important notes.
 
@@ -176,7 +176,7 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 
 ***
 
-## 7⃣ Links & Images (Fixed Sizes, Clickable Links)
+## 7️⃣ Links & Images (Fixed Sizes, Clickable Links)
 
 #### Hyperlinks
 
@@ -198,7 +198,7 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 
 ***
 
-## 8⃣ Tables
+## 8️⃣ Tables
 
 ```markdown
 | Name    | Age | Country  |
@@ -218,7 +218,7 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 
 ***
 
-## 9⃣ Mermaid Diagrams (Flowcharts, Sequence Diagrams, etc.)
+## 9️⃣ Mermaid Diagrams (Flowcharts, Sequence Diagrams, etc.)
 
 ````markdown
 ```mermaid

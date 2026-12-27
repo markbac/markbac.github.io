@@ -39,7 +39,8 @@ Imagine you're working on a feature, but suddenly need to switch branches. You d
 git stash
 ```
 
-- ✅ **Saves all modified and staged files without committing**
+- ✅ **Saves modified and staged files without committing**
+- ⚠️ **Leaves new files behind**, unless you use `git stash -u`
 - ✅ **Lets you switch branches without losing progress**
 
 ***
