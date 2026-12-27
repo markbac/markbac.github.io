@@ -44,7 +44,7 @@ flowchart TB
 
 ## 2. Matching PlantUML C4 Context Diagram
 
-Below is the matching **PlantUML C4 Context diagram** using the standard `C4_Context.puml` library. The build toolchain automatically resolves the include from the repository's `templates/` folder:
+Below is the matching **PlantUML C4 Context diagram** using the C4 library that comes with PlantUML:
 
 ````plantuml
 @startuml

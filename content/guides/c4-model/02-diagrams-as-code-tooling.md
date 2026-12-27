@@ -47,11 +47,14 @@ This repository provides comprehensive support for three complementary Diagrams-
 
 Standard PlantUML focuses on traditional UML class, sequence, and component diagrams. To support C4 modelling, the open-source community created **C4-PlantUML**—a comprehensive library of pre-processor macros that provide native C4 visual styles, shapes, and connection semantics.
 
-In this repository, C4-PlantUML templates are vendored under `templates/`:
-- `templates/C4_Context.puml`: Level 1 System Context definitions.
-- `templates/C4_Container.puml`: Level 2 Container definitions.
-- `templates/C4_Component.puml`: Level 3 Component definitions.
-- `templates/C4_Deployment.puml`: Level 4 Physical Deployment definitions.
+PlantUML comes with the library built in, so there is nothing to download. Start a diagram with the line for its level:
+
+| Level | Include line |
+| :--- | :--- |
+| System context | `!include <C4/C4_Context>` |
+| Containers | `!include <C4/C4_Container>` |
+| Components | `!include <C4/C4_Component>` |
+| Deployment | `!include <C4/C4_Deployment>` |
 
 ### B. Core C4-PlantUML Macro Reference
 
@@ -136,13 +139,17 @@ Rel(mqtt, cloud_gw, "Transmits packet", "TLS Socket")
 ```
 [[CAPTION:Figure]] PlantUML Level 3 Component diagram.
 
-### D. Repository Tooling and Automation
+### D. Drawing the diagrams
 
-This repository provides seamless tooling to build, preview, and test PlantUML diagrams:
+The diagrams on this site are drawn by [techwright](https://github.com/markbac/techwright). It finds each `plantuml` fence in a page and turns it into a picture, for the website, the PDF and the Word document alike. You write the diagram once, and never save a picture by hand.
 
-1. **Native Windows Batch Wrapper (`tools/bin/plantuml.cmd`)**: Allows executing `plantuml` from any command prompt on Windows without configuring manual Java classpath commands.
-1. **Documentation Site Rendering (`mkdocs.yml`)**: The `plantuml_markdown` extension parses ```plantuml fences in markdown files and compiles them into crisp vector SVGs at documentation build time.
-1. **Document Generator (`createdocs.py`)**: When building formal DOCX or PDF engineering manuals, `createdocs.py` automatically executes `templates/plantuml.jar` to render and inline all diagrams into the final document.
+To draw a single diagram file while you work on it:
+
+```bash
+techwright diagram context.puml -o context.svg
+```
+
+PlantUML needs Java, and sometimes Graphviz. Techwright runs both in a container, so you don't install either one.
 
 ## 3. Mermaid: Lightweight Markdown-Native Diagramming
 
@@ -252,6 +259,7 @@ graph TD
 In a diagram-first tool, each diagram file is an isolated graphic. If you change a database technology from SQLite to LittleFS, or update an MQTT endpoint, you must locate and modify every individual diagram file.
 
 In the **Structurizr DSL**, you define the architecture **once** in a single conceptual model:
+
 1. **The Model (`model`)**: Declares people, software systems, containers, components, deployment nodes, and their relationships.
 1. **The Views (`views`)**: Declares which subsets of the model to visualise (for example, a Context view showing only external systems, a Container view, or a Component view showing internal modules).
 1. **The Styles (`styles`)**: Decouples visual presentation (colours, shapes, icons) from the architectural topology.
@@ -351,21 +359,21 @@ workspace "Smart Sensor System" "Model-first architecture example covering top 3
 ```
 [[CAPTION:Figure]] Complete Structurizr DSL specification demonstrating Level 1, Level 2, and Level 3 declarations and views.
 
-### C. Structurizr tooling with py-doc
+### C. Structurizr tooling with techwright
 
-The workspace above is in this repository as [`workspace.dsl`](https://github.com/markbac/markbac.github.io/raw/main/content/guides/c4-model/files/workspace.dsl). [py-doc](https://github.com/markbac/py-doc) works with Structurizr workspaces through its `c4` commands:
+The workspace above is in this repository as [`workspace.dsl`](https://github.com/markbac/markbac.github.io/raw/main/content/guides/c4-model/files/workspace.dsl). [techwright](https://github.com/markbac/techwright) works with Structurizr workspaces through its `c4` commands:
 
 1. **Check the model**, as a CI dry run:
    ```bash
-   py-doc c4 check content/guides/c4-model/files/workspace.dsl --strict
+   techwright c4 check content/guides/c4-model/files/workspace.dsl --strict
    ```
 1. **Explore it interactively** in Structurizr Local, to zoom from System Context down to Component views and adjust layouts:
    ```bash
-   py-doc c4 up content/guides/c4-model/files/workspace.dsl
+   techwright c4 up content/guides/c4-model/files/workspace.dsl
    ```
 1. **Export the views** as images or diagram source (PlantUML, C4-PlantUML, Mermaid and others) for documents and build pipelines:
    ```bash
-   py-doc c4 export -f svg mermaid -o build/c4
+   techwright c4 export -f svg mermaid -o build/c4
    ```
 
 ## 5. Tooling Selection Matrix
@@ -375,7 +383,7 @@ Use the matrix below to select the optimal tool for your project and audience:
 | Evaluation Dimension | Mermaid | PlantUML (C4-PlantUML) | Structurizr DSL |
 | :--- | :--- | :--- | :--- |
 | **Underlying Paradigm** | Diagram-First | Diagram-First | Model-First |
-| **Primary File Format** | Markdown fences (```mermaid) | Text files (`.puml`) or fences | Text file (`workspace.dsl`) |
+| **Primary File Format** | Markdown fences (`mermaid`) | Text files (`.puml`) or fences | Text file (`workspace.dsl`) |
 | **Native GitHub Web Rendering** | Native (client-side in browser) | Requires CI pre-rendering or proxy | Requires export to PNG/SVG/Mermaid |
 | **C4 Semantic Support** | Generic flowcharts (requires custom classes) | Native macros (`Person`, `Container`, `Rel`) | First-class native C4 object model |
 | **Multi-View Consistency** | Manual (must update every diagram) | Manual (must update every diagram) | Automatic (updates in model flow to all views) |
