@@ -28,6 +28,8 @@ flowchart LR
 
 [[CAPTION:Figure]] Compute partitioning topology filtering raw high-frequency signals into concise telemetry.
 
+Four things help you decide where the work should happen.
+
 | Vector | Edge Execution (MCU / Gateway) | Cloud Execution |
 | :--- | :--- | :--- |
 | **Response Latency** | Sub-millisecond deterministic control loops | 100 ms to 2 seconds (network-dependent) |

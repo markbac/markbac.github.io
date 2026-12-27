@@ -30,6 +30,8 @@ flowchart LR
 
 [[CAPTION:Figure]] A docs-as-code pipeline.
 
+Each part of the pipeline has a job.
+
 | Piece | Common choices |
 | --- | --- |
 | Markup | Markdown (CommonMark or pandoc flavour), AsciiDoc, reStructuredText |
