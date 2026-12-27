@@ -2,15 +2,6 @@
 title: Onboarding engineers
 ---
 
----
-
-title: Engineering Onboarding Guide & Playbook
-status: draft
-version: 0.1
-owner: Engineering
-last_updated: 2026-01-05
-------------------------
-
 # Onboarding engineers
 
 This guide exists to help new team members become effective quickly, safely, and confidently.

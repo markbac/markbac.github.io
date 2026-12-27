@@ -2,15 +2,6 @@
 title: Documentation standards
 ---
 
----
-
-title: Documentation Standards
-status: draft
-version: 0.1
-owner: Engineering
-last_updated: 2026-01-05
-------------------------
-
 # Documentation standards
 
 This guide defines how we write, structure, maintain, and evolve documentation.

@@ -2,15 +2,6 @@
 title: Working agreements and team norms
 ---
 
----
-
-title: Working Agreements & Team Norms
-status: draft
-version: 0.1
-owner: Engineering
-last_updated: 2026-01-05
-------------------------
-
 # Working agreements and team norms
 
 This guide defines how we work together day to day.
