@@ -4,48 +4,26 @@ title: Tools and utilities
 
 # Tools and utilities
 
-This quadrant covers development environments, diagram engines, static analysis linters, compilers, and local database engines.
+Things you use to build, check, store and draw. The [Tech Radar](index.md) page says what the rings mean.
 
-## Ring: Adopt
+## Adopt
 
-### PlantUML
-- **Status**: **Adopt**
-- **Tags**: `diagrams`, `tools`, `uml`, `c4`
-- **Rationale**: The standard text-based diagram generator for complex UML sequence diagrams, component diagrams, and C4 architectural models. Integrated into automated DOCX/PDF document compilation via `createdocs.py`.
+| Entry | What it's for | Topics |
+| --- | --- | --- |
+| [GCC and Clang](../primers/static-code-analysis.md) | Compiling C and C++. Turn the warnings on, and treat each one as a mistake until you've looked at it. | embedded |
+| [Mermaid](../primers/plantuml-and-mermaid.md) | Drawing diagrams by typing them, inside a Markdown page. Best for small ones. | docs |
+| [OpenAPI](../primers/openapi-and-asyncapi.md) | Describing a web service so that people can read it and tools can use it. You can create documents, tests and client code from it. | architecture, docs |
+| [PlantUML](../primers/plantuml-and-mermaid.md) | Drawing diagrams by typing them, when Mermaid runs out. It knows far more kinds. | docs |
+| SQLite | A real database in one file, with nothing to install or look after. Good for devices, desktop tools and tests. | data, embedded |
+| Visual Studio Code | Editing almost anything. There's an extension for most jobs, so install the few you need. | delivery |
 
-### Mermaid
-- **Status**: **Adopt**
-- **Tags**: `diagrams`, `tools`, `markdown`, `docs-as-code`
-- **Rationale**: Preferred tool for lightweight, client-side rendered flowcharts, state transitions, and sequence diagrams directly inside Markdown documentation pages.
+[[CAPTION:Table]] Tools that I'd use.
 
-### OpenAPI Specification (v3.1)
-- **Status**: **Adopt**
-- **Tags**: `api`, `tools`, `rest`, `specification`
-- **Rationale**: Standard machine-readable contract format for describing RESTful HTTP APIs. Powers automated documentation generation, client SDK synthesis, and mock testing.
+## Assess
 
-### SQLite
-- **Status**: **Adopt**
-- **Tags**: `database`, `embedded`, `sql`, `edge`
-- **Rationale**: Zero-configuration, serverless, self-contained SQL database engine adopted for edge gateway local telemetry caching, desktop testing tools, and embedded data logging.
+| Entry | What it's for | Topics |
+| --- | --- | --- |
+| [Coverity](../primers/static-code-analysis.md) | Finding deep faults in code without running it. It's a paid product, so see what the free tools find first. | security, embedded |
+| [Structurizr](../guides/c4-model/06-structurizr-dsl-reference.md) | Describing a system once, and getting all its C4 diagrams from that. They can't disagree with each other. | architecture, docs |
 
-### GCC & Clang
-- **Status**: **Adopt**
-- **Tags**: `compilers`, `c`, `c++`, `toolchains`
-- **Rationale**: Standard cross-compilers for ARM Cortex-M and embedded Linux target compilation. Enforcing strict `-Wall -Wextra -Werror` compiler hygiene in CI.
-
-### Visual Studio Code
-- **Status**: **Adopt**
-- **Tags**: `ide`, `editor`, `developer-experience`
-- **Rationale**: Primary cross-platform integrated development environment with extensions for C/C++, Python, Rust, Docker, PlantUML, and Markdownlint.
-
-## Ring: Assess
-
-### Coverity
-- **Status**: **Assess**
-- **Tags**: `sast`, `security`, `static-analysis`, `quality`
-- **Rationale**: Evaluating enterprise-grade deep static analysis for automated detection of concurrency race conditions, memory leaks, and buffer overflows in C/C++ firmware.
-
-### Structurizr DSL
-- **Status**: **Assess**
-- **Tags**: `architecture`, `c4`, `modelling`, `dsl`
-- **Rationale**: Evaluating Structurizr DSL as a single-source-of-truth textual modelling tool capable of generating synchronized C4 diagrams across all abstraction levels ([GD-001](../guides/c4-model/index.md)).
+[[CAPTION:Table]] Tools to look into.
