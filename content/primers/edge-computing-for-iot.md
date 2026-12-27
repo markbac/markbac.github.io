@@ -34,6 +34,8 @@ flowchart LR
 
 [[CAPTION:Figure]] Where processing can happen.
 
+Each place has its strengths.
+
 | Tier | Typical hardware | Good for |
 | --- | --- | --- |
 | Device | Microcontroller, a few hundred kilobytes of RAM | Filtering, thresholds, simple anomaly detection, small machine-learning models (TinyML) |

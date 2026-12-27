@@ -27,7 +27,7 @@ flowchart LR
 Every active campaign must be monitored by automated health supervisors in the cloud:
 
 > [!CAUTION]
-> If the cumulative failure rate (devices reporting download failures, bootloader CRC errors, or watchdog crash loops) exceeds **0.5% of targeted nodes**, the campaign engine must immediately trip an automated circuit breaker, halting further firmware distributions and alerting engineering on-call personnel.
+> If the cumulative failure rate (devices reporting download failures, bootloader CRC errors, or watchdog crash loops) exceeds the limit you agreed beforehand (**0.5% of targeted devices** in this example), the campaign engine must immediately trip an automated circuit breaker, halting further firmware distributions and alerting engineering on-call personnel.
 
 ## 2. Bandwidth Optimisation: Delta Updates (BSDiff / Courgette)
 

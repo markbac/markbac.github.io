@@ -39,6 +39,8 @@ Every routine telemetry message or diagnostic heartbeat emitted by an endpoint s
 
 [[CAPTION:Table]] Standard embedded diagnostic health indicators.
 
+Look at the whole fleet as well as at single devices. This invented example groups devices by signal strength.
+
 ```mermaid
 xychart-beta
     title "Fleet-Wide RF RSRP Signal Distribution (dBm)"

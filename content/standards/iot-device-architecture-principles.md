@@ -4,26 +4,7 @@ title: IoT device architecture principles
 
 # IoT device architecture principles
 
-**Target Product Domains:** Field-deployed IoT devices operating autonomously in uncontrolled physical environments over multi-year lifecycles
-**Author:** Solution Architecture
-**Status:** Approved / Baseline
-**Document Reference:** [IoT device architecture principles](iot-device-architecture-principles.md)
-
-## Version History
-
-| Version | Date | Summary of Change |
-| :-- | :-- | :-- |
-| 1.0 | Baseline | Original 25-principle, six-pillar architecture baseline for smart meters. |
-| 1.1 | 2026-09-14 | Restructured to 33 principles across seven pillars; added a Verification field to every principle; resolved the Rust/MISRA C language boundary; style and terminology consistency fixes. |
-| 1.2 | 2026-09-14 | Broadened scope from smart metering specifically to IoT devices generally, using smart meters as the worked example throughout. |
-| 1.3 | 2026-09-14 | Removed smart-metre-specific examples and terminology; principles are now fully domain-generic. |
-| 1.4 | 2026-09-14 | Added the Quick-Reference Summary. |
-| 1.5 | 2026-09-14 | Added the Glossary and this version history table. |
-| 1.6 | 2026-09-14 | Added the Applicability Tiers framework; scoped Pillar 1 and the resource-intensive Principles 5, 9, 23, and 25 to device criticality (Tier 1-3). |
-| 1.7 | 2026-09-14 | Added 11 new principles covering hardware manufacturability and EMC/RF coexistence, fail-safe hardware defaults, verified boot chain, configuration management, crash diagnostics, cross-version interoperability, firmware layering, real-time timing budgets, systematic fault handling, and reproducible builds. Grew to 44 principles; all cross-references and the Quick-Reference Summary renumbered. |
-| 1.8 | 2026-09-14 | Added 3 new principles to Pillar 5: staged release pipeline/rollout governance, feature flag and hardware/firmware variant management, and a unified versioning and compatibility scheme. Grew to 47 principles; all cross-references and the Quick-Reference Summary renumbered accordingly. |
-
-> **Note:** Dates above reflect the working session in which each revision was made; adjust to reflect actual sign-off dates before circulating as a controlled document.
+These principles are for connected devices that work on their own, out in the field, for many years.
 
 ## Executive Summary
 
@@ -439,7 +420,7 @@ A one-line statement of each principle, grouped by pillar, for readers who need 
 * **Rationale:** Field failures that only manifest as an unexplained reboot are otherwise undiagnosable without physically retrieving the device; a small, always-on diagnostic capture path turns an opaque field failure into an actionable bug report, without conflicting with Principle 10's restriction on leaking sensitive diagnostic detail.
 * **Engineering Implications:**
   * Reserve a small region of non-volatile memory (outside the wear-levelled main log, per Principle 26) specifically for the most recent crash record, written directly from the fault or watchdog handler with minimal dependencies.
-  * Capture reset reason, programme counter/fault address, a bounded stack trace, and relevant task/scheduler state at the point of failure.
+  * Capture reset reason, program counter/fault address, a bounded stack trace, and relevant task/scheduler state at the point of failure.
   * Surface the crash record over the device's normal telemetry or diagnostic channel on the next successful boot, consistent with the sanitisation requirements of Principle 10.
 * **Verification:** Deliberate fault injection (forced hard fault, forced watchdog timeout) on a bench unit confirms a usable diagnostic record survives the reset and is retrievable on next boot.
 

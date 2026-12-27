@@ -21,6 +21,8 @@ Hardware architectures are categorized across four distinct performance and reso
 
 [[CAPTION:Table]] Taxonomy of connected device hardware tiers and capabilities.
 
+Each tier passes its data on in a different way.
+
 ```mermaid
 flowchart TD
     subgraph Tiers["Connected Hardware Tiers"]

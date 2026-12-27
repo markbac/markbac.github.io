@@ -22,6 +22,8 @@ flowchart LR
 
 [[CAPTION:Figure]] Device data flowing through Google Cloud services.
 
+Each service does one part of the job.
+
 | Job | Google Cloud service |
 | --- | --- |
 | Device connections | An MQTT broker (EMQX, HiveMQ, Mosquitto) on GKE or Compute Engine, or a partner's managed service |

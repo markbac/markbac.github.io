@@ -74,7 +74,7 @@ The habits it shows: a docstring, arguments instead of hard-coded paths, logging
 - **Handle failure**: time-outs on every network call, retries with backoff, and clear error messages.
 - **Know when to stop**: a script that has grown to thousands of lines and a dozen options has become a product; give it a proper structure, tests and an owner.
 
-Use a supported Python version (3.10 or later as of 2026) and check the end-of-life dates at [devguide.python.org/versions](https://devguide.python.org/versions/).
+Use a supported Python version (3.11 or later at the end of 2026) and check the end-of-life dates at [devguide.python.org/versions](https://devguide.python.org/versions/).
 
 ## Where next
 

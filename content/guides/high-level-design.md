@@ -121,8 +121,6 @@ The following template outlines the required sections for all formal HLD submiss
 | Target Release / Milestone | [Milestone / Sprint / Date] |
 | Status | [Draft / Under Review / Approved / Superseded] |
 
-[[CAPTION:Table]] HLD Document metadata.
-
 ## 1. Executive Summary and Context
 - **Problem Statement**: Brief 2-3 paragraph explanation of the business need, customer pain point, or technical limitation.
 - **Goals**: Explicit, measurable outcomes (for example, "Process 5,000 sensor readings/sec with p99 latency < 200 ms").

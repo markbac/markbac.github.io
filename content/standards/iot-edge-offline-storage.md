@@ -49,7 +49,7 @@ flowchart TD
         Block1["Block 1 (100,000 Erase Limit)"]
         BlockN["Block N (100,000 Erase Limit)"]
     end
-    Controller["Wear Leveling Engine (LittleFS)"] -->|Distributes Erases Evenly| EraseEndurance
+    Controller["Wear Leveling Engine (LittleFS)"] -->|Spreads Erases Over Free Blocks| EraseEndurance
 ```
 
 [[CAPTION:Figure]] Wear leveling engine distributing write-erase cycles across physical flash blocks.
@@ -71,7 +71,7 @@ However, if firmware updates a single 4-byte counter in place by erasing the ent
 For microcontroller firmware with external or internal SPI NOR flash, **LittleFS** is the mandatory embedded filesystem:
 
 1. **Power-Loss Resilience**: LittleFS uses a copy-on-write architecture with atomic pointer updates. If power is interrupted mid-write, the filesystem rolls back cleanly to the last consistent state without sector corruption.
-1. **Dynamic and Static Wear Leveling**: LittleFS tracks erase counts per block and redistributes active and static files to ensure all physical flash blocks degrade uniformly.
+1. **Wear levelling**: LittleFS writes to free blocks in turn, starting from a random place each time it is mounted. This spreads wear over the free blocks only. It does not count erases, and it does not move data that never changes. Leave plenty of free space, and work out the expected wear before you rely on it.
 1. **Bounded RAM Footprint**: LittleFS does not cache full filesystem trees in RAM, operating with fixed buffer pools (< 4 KB RAM).
 
 > [!NOTE]

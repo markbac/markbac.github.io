@@ -26,6 +26,8 @@ flowchart TD
 
 [[CAPTION:Figure]] Common power intake architectures across endpoint and gateway designs.
 
+Each source suits a different kind of product.
+
 | Topology | Input Range | Primary Advantages | Critical Design Challenges | Best Use Cases |
 | :--- | :--- | :--- | :--- | :--- |
 | **Primary Lithium** | 2.0 V to 3.6 V | Decade-long life without external wiring | Severe peak pulse voltage drop, passivation | Remote telemetry, pipeline monitors |

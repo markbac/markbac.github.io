@@ -21,6 +21,8 @@ TCP needs a handshake before any data flows and keeps state for every connection
 
 [[CAPTION:Table]] The four CoAP message types.
 
+The most common exchange uses only two messages.
+
 ```mermaid
 sequenceDiagram
     participant C as Device (client)

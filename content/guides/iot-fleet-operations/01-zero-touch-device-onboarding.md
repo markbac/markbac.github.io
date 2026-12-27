@@ -52,7 +52,7 @@ sequenceDiagram
     
     Note over Device,CA: Operational Certificate Enrollment (EST / RFC 7030)
     Device->>Device: Generate new operational ECC P-256 keypair in Secure Element
-    Device->>Boot: POST /cacerts & /simpleenroll (PKCS#10 CSR signed by IDevID)
+    Device->>Boot: GET /cacerts, then POST /simpleenroll (CSR for the new key, over TLS using the IDevID)
     Boot->>CA: Authorize & Sign CSR
     CA-->>Boot: Return signed LDevID Operational Certificate
     Boot-->>Device: Deliver LDevID Certificate Chain
@@ -82,4 +82,4 @@ In high-scale cloud platforms (such as AWS IoT Core or Azure Device Provisioning
 For cellular connected fleets deployed internationally:
 - Devices utilise **eSIM (eUICC)** hardware conforming to the **GSMA SGP.32** standard for IoT.
 - Upon booting in a new country, the cellular modem connects via a low-cost global bootstrap profile.
-- The carrier's Subscription Manager Data Preparation (SM-DP+) server pushes a localized domestic mobile network operator (MNO) profile over the air, switching the device to local commercial cellular data rates without physical SIM replacement.
+- A remote manager, called the eIM (eSIM IoT remote manager), tells the device to change profile. The device then downloads the local operator's profile from a server called the SM-DP+, either directly or through the eIM. Nobody has to visit the device to change its SIM.
