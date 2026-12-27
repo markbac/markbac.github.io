@@ -4,161 +4,89 @@ title: Working agreements and team norms
 
 # Working agreements and team norms
 
-This guide defines how we work together day to day.
+Two friends share a car on a long trip. One likes to arrive early and the other likes to stop for coffee. Neither is wrong. But if they don't talk about it before they set off, they'll talk about it on the motorway, and less kindly.
 
-Working agreements are explicit, shared expectations about behaviour, communication, and decision-making. They exist to reduce friction, ambiguity, and unspoken assumptions. They are not rules for control, but guardrails that help the team move faster with less stress.
+A **working agreement** is that talk, held early. It is a short list of what the people in a team expect from each other.
 
-These agreements apply to everyone equally, regardless of role or seniority.
+## What to agree on
 
-## Purpose
+Leave out anything that everyone already does. Write down the things that people do differently, or that have caused trouble.
 
-Our working agreements aim to:
+| Question | What the park team agreed |
+| --- | --- |
+| How quickly should we answer a message? | By the end of the next day. Ring if it's urgent |
+| When can we be interrupted? | Mornings are quiet. Ask after lunch |
+| How do we say that we're stuck? | Tell the group after an hour, not after a day |
+| When do we meet? | Ten minutes a day, and one longer meeting a week |
+| Who decides? | One named person for each decision |
+| What do we do when we disagree? | Say so before the decision, then support it |
 
-* Create psychological safety and trust
-* Make collaboration predictable and fair
-* Reduce coordination overhead
-* Avoid reliance on heroics or tribal knowledge
-* Enable sustainable delivery over time
+[[CAPTION:Table]] Six questions, and one team's answers. Yours will be different.
 
-If an agreement no longer serves these goals, it should be challenged and changed.
+Good agreements can be seen. "Respect each other" is a fine thought, but nobody can tell whether it happened. "Don't interrupt when someone is speaking" is something that you can do, and notice.
 
-## Core principles
+## Writing one together
 
-* Assume positive intent
-* Optimise for team outcomes, not individual convenience
-* Make work visible
-* Prefer clarity over politeness when trade-offs matter
-* Disagree openly, commit clearly
+An agreement that the manager writes is just a rule. Do it together, in about an hour:
 
-## Communication norms
+1. Ask everyone what helped, and what annoyed them, in teams that they've worked in before.
+1. Look for the same thing said twice.
+1. Turn each one into a short sentence that says what people will do.
+1. Keep the list to about ten.
+1. Ask, "Could you live with this?" Change anything that gets a no.
 
-### Default channels
+Let people write their answers before anyone speaks. Otherwise the loudest person writes the agreement.
 
-* Async first where possible
-* Written communication preferred for decisions and technical detail
-* Meetings are for discussion, alignment, and decision-making, not information broadcast
+The [team working agreement template](../../templates/team-working-agreement.md) gives you a page to start from.
 
-### Response expectations
+## Making decisions
 
-* Acknowledge messages within one working day, even if the full response comes later
-* Say when you are blocked or overloaded
-* Silence is not agreement
+Many teams spend as long on the colour of a button as on the choice of a supplier. Ask one question first: how hard would it be to change our minds?
 
-### Tone
+```mermaid
+flowchart LR
+    A{"Could we easily<br/>change it later?"} -->|Yes| B["One person decides today,<br/>and tells the others"]
+    A -->|No| C["Ask the people<br/>it affects"]
+    C --> D["One person decides"]
+    D --> E["Write down what,<br/>and why"]
+```
 
-* Direct, respectful, and factual
-* Critique ideas and behaviours, not people
-* Avoid sarcasm in written communication
-* Emojis are acceptable if they add clarity, not pressure
+[[CAPTION:Figure]] Save the long talks for the choices that are hard to undo.
+
+Asking people what they think isn't the same as asking them to vote. Make it clear which one you're doing.
+
+Silence is not agreement either. If a choice matters, ask each person by name.
 
 ## Meetings
 
-### General rules
+A meeting for eight people that lasts an hour costs a full day of work. It should be worth a day.
 
-* Every meeting has an owner, agenda, and intended outcome
-* Start on time, end on time
-* Decline meetings that do not require your presence
-* Capture decisions and actions in writing
+Before you book one, finish this sentence: "At the end, we will have…" If you can't, send a message instead. If you can, put that sentence in the invitation, and only ask the people who are needed for it.
 
-### Typical meeting types
+Finish by saying who will do what. Someone should write it down where everyone can find it.
 
-* Stand-up: coordination and blockers only
-* Planning: scope, priority, and trade-offs
-* Refinement: clarity and readiness, not commitment
-* Review/demo: learning and feedback
-* Retrospective: improvement, not blame
+## Disagreeing well
 
-```mermaid
-flowchart TD
-  A[Meeting proposed] --> B{Clear purpose}
-  B -- No --> C[Do not schedule]
-  B -- Yes --> D{Agenda shared}
-  D -- No --> E[Fix agenda first]
-  D -- Yes --> F[Meeting runs]
-  F --> G[Decisions and actions recorded]
-```
+You want people to disagree. The tester who says "I don't think that this is safe" may save you a year of trouble. They'll only say it if the last person who did was thanked.
 
-## Availability and focus time
+- Talk about the work, not the person. "This will confuse people" is easier to hear than "you've made this confusing".
+- Say what you've seen and what it caused.
+- Do it early. A worry that is raised after the decision is just a complaint.
+- Praise in public. If it's personal, talk in private.
 
-* Core collaboration hours are agreed by the team
-* Outside those hours, responses are best-effort
-* Use calendar blocks or status messages to protect focus time
-* Deep work is respected; interruptions should be intentional
+If you lead the team, go first. Say, "I got that wrong," when you did. It does more than any poster.
 
-## Decision-making
+## When someone breaks it
 
-### Decision ownership
+They will, and so will you. Usually the person forgot, or the agreement was a bad one. Ask which it was.
 
-* Decisions should have a clear owner
-* Input is encouraged from those affected or with relevant expertise
-* Not all decisions require consensus
+Look at the list together every few months, and whenever someone joins. Cross out what no longer matters. A short list that people follow is better than a long one that they don't.
 
-### Decision model
+## Before you move on
 
-* Reversible decisions: bias for speed
-* Irreversible or high-impact decisions: bias for alignment and documentation
-
-```mermaid
-flowchart TD
-  A[Decision needed] --> B{Reversible}
-  B -- Yes --> C[Decide quickly]
-  B -- No --> D[Gather input]
-  D --> E[Document decision]
-  E --> F[Decide and communicate]
-```
-
-## Disagreement and conflict
-
-* Disagreement is expected and healthy
-* Raise concerns early, not after the fact
-* Use data, examples, and impact rather than opinion alone
-* If consensus cannot be reached, the decision owner decides
-* Once a decision is made, we commit and move forward
-
-## Feedback
-
-### Giving feedback
-
-* Be timely
-* Be specific and actionable
-* Focus on behaviour and impact
-* Give feedback in private when personal, in public when it benefits the team
-
-### Receiving feedback
-
-* Listen to understand, not to defend
-* Ask clarifying questions
-* Treat feedback as information, not judgement
-
-## Ownership and accountability
-
-* If you pick up work, you own it end to end
-* Raise risks and blockers early
-* Do not let work silently stall
-* Ask for help before you are stuck
-
-Accountability is about reliability, not blame.
-
-## Working with code and change
-
-* Small, incremental changes preferred
-* Work is reviewed before merging
-* Quality issues are addressed, not deferred indefinitely
-* Broken builds are treated as urgent
-
-(See Code Review Guide and CI/CD Guide for specifics.)
-
-## Learning and improvement
-
-* Retrospectives are blameless
-* Actions from retros are tracked
-* We share learnings openly, including mistakes
-* Continuous improvement is part of normal work, not an extra task
-
-
-## Exceptions and evolution
-
-* These agreements are defaults, not rigid rules
-* Exceptions are allowed when explicit and agreed
-* This document should be reviewed periodically
-* Changes require team discussion and agreement
+- [ ] We wrote our agreement together, and it fits on one page.
+- [ ] Each line says something that you could see people do.
+- [ ] Everyone knows who decides what.
+- [ ] Every regular meeting has a purpose that we could say in one sentence.
+- [ ] Somebody has disagreed lately, and was glad that they did.
+- [ ] We know when we'll look at it again.

@@ -4,174 +4,90 @@ title: Architecture and design documentation
 
 # Architecture and design documentation
 
-This guide defines how we document architecture and design decisions so systems remain understandable, evolvable, and safe to change over time.
+When you buy an old house, you find odd things. There's a step in the hall, and a door that opens the wrong way. You could change them, if only you knew why they were there. Perhaps there's a pipe under that step.
 
-Architecture documentation is not about creating perfect diagrams or heavyweight documents. It is about making structure, intent, constraints, and trade-offs explicit at the right level of detail.
+Products are like old houses. This chapter is about leaving a note for the next person: how it's put together, and why.
 
-## Purpose
+## The big picture and the details
 
-Architecture and design documentation exists to:
+**Architecture** is the shape of the whole thing: the main parts, what each one does and how they talk to each other. It's hard to change later. **Design** is how you solve one problem inside that shape.
 
-* Explain how the system is structured
-* Make design intent and constraints explicit
-* Support reasoning about change and impact
-* Enable informed technical decision-making
-* Preserve context beyond individual contributors
+For the park box, "the box can water by itself when it has no signal" is architecture. It affects everything. "It retries after 30 seconds, then a minute" is design. You could change it tomorrow.
 
-If a design decision cannot be explained clearly, it is probably not ready.
+Spend your writing time on the first kind. The details change often, and the product itself shows them best.
 
-## Scope
+## Three drawings
 
-This guide covers:
+Most products can be explained with three drawings, each closer in than the last.
 
-* System and software architecture documentation
-* Significant design decisions and trade-offs
-* Evolution of architecture over time
+| Drawing | It shows | Who it helps |
+| --- | --- | --- |
+| **The neighbourhood** | The product as one box, with the people and systems around it | Everyone, including customers |
+| **The house** | The main parts, and how they talk | People who work on it |
+| **Where it runs** | Which parts are where, and what connects them | People who keep it running |
 
-It does not replace detailed implementation documentation or code-level comments.
+[[CAPTION:Table]] Three drawings that answer three different questions.
 
-## Core principles
-
-* Document decisions, not just diagrams
-* Match detail to risk and longevity
-* Prefer simple, stable views over exhaustive detail
-* Keep documentation close to the code
-* Update documentation when the architecture changes
-
-## Architecture versus design
-
-We distinguish between architecture and design to avoid confusion.
-
-* Architecture describes the fundamental structure, boundaries, and responsibilities
-* Design describes how a specific problem is solved within those boundaries
-
-Architecture changes slowly. Design changes more frequently.
-
-## When to write architecture documentation
-
-Architecture documentation is required when:
-
-* Introducing a new system or major component
-* Changing system boundaries or responsibilities
-* Adding cross-cutting concerns such as security, data persistence, or messaging
-* Making decisions that constrain future design choices
-
-For small, local changes, lightweight design notes are sufficient.
-
-## Levels of documentation
-
-We use multiple levels to keep documentation useful and navigable.
-
-## System context
-
-The system context shows what the system is and what it interacts with.
-
-* External systems
-* Users and actors
-* High-level responsibilities
-* Clear system boundary
+Start with the first one. It's the easiest, and the one that people miss most often. This is the park box:
 
 ```mermaid
-flowchart TD
-  A[Users] --> B[System]
-  C[External Service] --> B
-  B --> D[Downstream Systems]
+flowchart LR
+    A["Gardener<br/>Checks and<br/>changes times"] --> B["Park watering<br/>service"]
+    C["Weather<br/>forecast"] --> B
+    B --> D["Council's<br/>repair system"]
+    B <--> E["400 boxes<br/>in the parks"]
 ```
 
-This view should be stable and easy to understand by non-specialists.
+[[CAPTION:Figure]] The neighbourhood: one product, and everything that it touches.
 
-## Container and component views
+It takes ten minutes to draw. It also raises good questions, such as "What happens when the forecast is missing?"
 
-These views explain the internal structure at a high level.
+A drawing should fit on one page, with a name on every line. If you need to explain it for five minutes, draw two simpler ones. The [C4 model](../../primers/c4-model.md) is a well-known way to do this, with more levels if you need them.
 
-* Major deployable units
-* Responsibilities of each component
-* Key communication paths
+## Write down why
 
-Avoid showing every class or function. Focus on responsibility and interaction.
+Drawings show what you built. They don't show what you decided against, and that is what people argue about a year later.
 
-## Deployment and runtime views
+So keep a short note for each big choice, often called a **decision record**:
 
-These views show how the system runs in real environments.
+> **Use the weather forecast, not a rain sensor**
+>
+> **Why it came up:** councils complained about watering in the rain.
+>
+> **We chose:** the forecast, because it was right each time that we checked, and it needs no visits.
+>
+> **We also looked at:** a sensor on each box. It works without a signal, but leaves block it, and somebody has to clean it.
+>
+> **What follows:** with no signal, a box may water in the rain. We accept that.
 
-* Environments and nodes
-* Network boundaries
-* Data flows
-* Scaling and resilience concerns
+The last part is the most honest and the most useful. Every choice costs something. Say what.
 
-These views are critical for operability and incident response.
+Don't rewrite the note when you change your mind. Write a new one, and link the two. The [decision records guide](../decision-records.md) has more examples.
 
-## Design documentation
+## Before you build something big
 
-Design documentation explains how a specific change or feature works.
+For a large or risky piece of work, write a page or two first, and ask people to pull it apart. Cover the problem, what you plan, what else you considered, what could go wrong, and what you aren't sure about.
 
-A good design document:
+The last heading brings the best help. "I'm not sure how this behaves with a flat battery" gets better answers than "Any comments?"
 
-* States the problem clearly
-* Describes constraints and assumptions
-* Explains the chosen approach
-* Documents alternatives considered
-* Identifies risks and mitigations
+Match the effort to the risk. A small change that's easy to undo needs only a few words. A choice that you'll live with for ten years deserves a week.
 
-Design documents should be lightweight and time-bound.
+There are fuller guides for a [high-level design](../high-level-design.md) and a [software design specification](../software-design-specification.md).
 
-## Architecture Decision Records
+## Keeping it honest
 
-Significant architectural decisions must be captured explicitly.
+A drawing of what you meant to build is dangerous if it isn't what you built.
 
-* Use a consistent ADR format
-* Record context, decision, and consequences
-* Do not rewrite history after acceptance
+- When you change the shape, change the drawing in the same piece of work.
+- Put a date on it, so that readers can judge.
+- Every few months, ask someone to walk through the drawing and the product side by side.
+- If you can't keep a drawing up to date, delete it.
 
-ADRs complement diagrams by preserving reasoning.
+## Before you move on
 
-## Diagrams as code
-
-Diagrams should be treated as maintainable artefacts.
-
-* Prefer text-based diagram formats
-* Keep diagrams close to the documentation they support
-* Review diagram changes alongside code changes
-
-If a diagram cannot be kept in sync, remove it.
-
-## Keeping documentation current
-
-Architecture documentation must evolve with the system.
-
-* Update docs when responsibilities change
-* Review architecture docs during significant refactors
-* Treat outdated architecture documentation as a defect
-
-Trust in documentation is hard to rebuild once lost.
-
-## Reviews and governance
-
-Architecture documentation should be reviewed with intent.
-
-* Does it clearly explain structure and boundaries?
-* Are trade-offs and constraints explicit?
-* Is the level of detail appropriate?
-* Does it align with existing architecture principles?
-
-The goal is clarity, not approval theatre.
-
-## Common failure modes
-
-Watch for:
-
-* Overly detailed diagrams that rot quickly
-* Missing rationale behind decisions
-* Architecture frozen on paper but not in reality
-* Documentation that mirrors code structure too closely
-* Treating architecture docs as one-off deliverables
-
-If you see these, simplify and refocus.
-
-## Ownership and evolution
-
-* Architecture documentation has clear ownership
-* Updates are made via pull request
-* Improvements are encouraged
-
-This guide should evolve as our systems and practices evolve.
+- [ ] A new person could understand the first drawing in a minute.
+- [ ] Every line in our drawings says what passes along it.
+- [ ] Our big choices each have a short note that says why.
+- [ ] Each note says what the choice costs us.
+- [ ] We ask for comments before we build, not after.
+- [ ] The drawings match what is really there.

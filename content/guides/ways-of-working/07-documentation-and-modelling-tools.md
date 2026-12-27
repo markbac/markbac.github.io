@@ -4,48 +4,95 @@ title: Documentation and modelling tools
 
 # Documentation and modelling tools
 
-A crucial part of our **Docs as Code** approach is treating documentation just like code. This means we can apply the same development principles-like version control, automated checks, and continuous delivery-to our written artifacts. The result is documentation that's always up-to-date, accurate, and easily accessible.
+You can write a good letter with a pencil. The best pen in the shop won't help if you have nothing to say. But if the pen leaks, you'll write less.
 
-This guide outlines the tooling stack that makes this possible and how to integrate it into our workflows.
+Tools for writing and drawing are like that. They won't make a page good. They can make it easy to write, easy to find and easy to correct, and that decides whether anyone bothers.
 
-## The Power of Markdown
+## What a tool should make easy
 
-Markdown is our chosen syntax for all written documentation. It's a lightweight markup language that is both human-readable and can be converted to other formats, like HTML or PDF.
+Before you compare products, think about an ordinary day. Someone sees a mistake in the instructions. How many steps does it take them to put it right?
 
-* **Simplicity and Consistency:** You can write Markdown in any text editor, making it easy for everyone on the team, regardless of their role or technical background, to contribute to and maintain our documentation. This is a huge win for collaboration.
+```mermaid
+flowchart LR
+    A["Spot a<br/>mistake"] --> B["Find where<br/>it's written"]
+    B --> C["Correct it"]
+    C --> D["Someone<br/>checks it"]
+    D --> E["Everyone sees<br/>the new page"]
+```
 
-* **Version Control:** By storing all .md files in our version control system, every change is tracked and auditable. We can see who made a change, when, and why. This is essential for traceability and compliance, especially for regulated products.
+[[CAPTION:Figure]] Five steps. If they take ten minutes, people will do it. If they take a day, they won't.
 
-## Static Site Generators
+That test tells you more than any list of features.
 
-While Markdown is great for writing, it's not ideal for browsing a large collection of documents. This is where a **Static Site Generator** comes in. Tools like **MkDocs** and **Sphinx** transform our raw Markdown files into a professional, searchable, and navigable website.
+## Three common choices
 
-* **Automated Publishing:** Our CI/CD pipeline can automatically build and publish the updated site whenever a documentation change is merged. This ensures our documentation is always live and in sync with our codebase and hardware designs.
+| | Shared documents | Wiki | Plain text, kept with the product |
+| --- | --- | --- | --- |
+| **Like** | Word or Google Docs | Confluence | Markdown files in Git |
+| **Good for** | Drafts, letters, comments from many people | Notes and pages that anyone can edit | Instructions that must match the product |
+| **Watch out for** | Copies called "final 2" | Old pages that nobody removes | People who have never used Git |
 
-* **Search and Navigation:** These tools automatically create a navigation menu and a powerful search function, making it easy for anyone to find the information they need without digging through file systems. They handle the hard work of organizing content so we can focus on writing.
+[[CAPTION:Table]] Each is right for something. Many teams use two.
 
-## Diagrams as Code
+Try not to use all three for the same thing. If people have to guess where a page might be, they'll ask a person instead.
 
-For complex systems, a picture is worth a thousand words. But a static image can quickly become outdated. Our solution is to use **diagrams as code** with tools like **Mermaid** and **PlantUML**.
+## Plain text, kept with the product
 
-* **Version-Controlled Diagrams:** These tools allow you to write simple, human-readable code that generates a diagram. The code for the diagram is stored directly in the Markdown file, meaning it's version-controlled alongside the rest of the documentation.
+This way of working is called **docs as code**. You write in simple text files and store them beside the product. When the product changes, the pages change with it, and someone checks both together.
 
-* **Always in Sync:** The diagram is rendered automatically when the static site is built, so it can never fall out of sync with the documentation it's describing. If a change is made to the system, the corresponding diagram code can be updated in the same pull request.
+The usual format is **Markdown**, where a line that starts with `#` is a heading and a line that starts with `-` is a bullet. You can learn it in ten minutes, and you can still read the file without any special program.
 
-* **No Special Software:** This approach removes the need for separate diagramming software and external image files, which often leads to diagrams becoming outdated.
+A tool then turns the files into a website. MkDocs, Sphinx and Docusaurus are well-known ones. This site is made that way.
 
-For example, using the **C4 model**, you can create a high-level context diagram and a detailed component diagram all within your Markdown files. This makes it easy for a new team member to understand the architecture without having to hunt for an old PowerPoint slide.
+You gain a full history, the same checks as the product, and one place to look. The price is that everybody has to learn a little Git. For people who only want to correct a word, most Git services let you do it in a web browser. Show them that first.
 
-## Toolchain Integration
+There's more in the [docs as code primer](../../primers/docs-as-code.md).
 
-The power of this approach comes from seamlessly integrating these tools into our CI/CD pipeline. Here's a simplified example of how this might work for a documentation job in our pipeline:
+## Drawing with words
 
-1. **Lint Markdown:** A CI job checks all Markdown files for formatting and syntax errors, ensuring consistency and catching common mistakes before they're merged.
+A drawing that was made in a special program is hard to correct. The person who has the program has left, and all you have is a picture.
 
-2. **Validate Diagrams:** The pipeline validates that the Mermaid or PlantUML code is correctly formatted. This prevents broken diagrams from being published.
+With tools such as **Mermaid** and **PlantUML**, you describe the drawing in words, and the computer draws it:
 
-3. **Build Site:** The static site generator builds the documentation site from the Markdown files and renders the diagrams.
+```text
+flowchart LR
+    Gardener --> Service
+    Forecast --> Service
+    Service --> Box
+```
 
-4. **Publish:** The updated site is automatically published to a web server for everyone to access.
+To add a part, you add a line. You can also see exactly what changed since last month.
 
-This process provides immediate feedback on documentation changes and ensures that our "living artifacts" are always in a pristine and usable state. It transforms documentation from a manual chore into an automated, integrated part of our delivery pipeline.
+You give up control over where things go. That's fine for boxes and arrows. For a poster, or a picture of the box itself, use a proper drawing tool and keep the original file next to the picture.
+
+And don't forget the whiteboard. While you're still thinking, a photograph of a rough sketch is often the best tool of all. The [primer on PlantUML and Mermaid](../../primers/plantuml-and-mermaid.md) compares the two.
+
+## Let the computer check
+
+A computer can check the dull things every time that a page changes:
+
+- Do all the links work?
+- Do the drawings still draw?
+- Are there spelling mistakes?
+- Does every picture have a description?
+
+It can't tell you whether the page makes sense. Leave that to a person, who now has time for it.
+
+## Choosing
+
+1. Write down who will write, who will read, and what they'll be doing at the time.
+1. Try two tools with one real page.
+1. Ask the person who likes computers least to correct a mistake in each.
+1. Check that you can get everything out again, in case you leave.
+1. Choose one, and move the important pages. Leave the rest behind.
+
+Moving everything takes months and brings the rubbish with it. Most old pages won't be missed.
+
+## Before you move on
+
+- [ ] Anyone in the team can correct a page in a few minutes.
+- [ ] People know where to look, without asking.
+- [ ] Instructions are kept beside the thing that they describe.
+- [ ] We can change our drawings without the person who drew them.
+- [ ] Links and spelling are checked for us.
+- [ ] We could take our pages somewhere else if we had to.

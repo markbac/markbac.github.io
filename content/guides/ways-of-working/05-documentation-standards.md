@@ -4,205 +4,84 @@ title: Documentation standards
 
 # Documentation standards
 
-This guide defines how we write, structure, maintain, and evolve documentation.
+A good recipe tells you to heat the oven before you start. A bad one mentions it at the end, when you're holding a bowl of cake mix. Both hold the same facts. Only one was written for someone who is cooking.
 
-Documentation is part of the product. It is not an afterthought, a side task, or something that happens only when things go wrong. Good documentation reduces risk, accelerates onboarding, supports decision-making, and preserves intent over time.
+That is most of what there is to know about writing things down at work. Think of the person who will use it, and what they'll be doing at the time.
 
-These standards apply to all engineering documentation, regardless of format or audience.
+## Four kinds of page
 
-## Purpose
+People come to a page with different needs. Trouble starts when one page tries to meet them all.
 
-Our documentation standards exist to:
+| They want to | Write | For the park box |
+| --- | --- | --- |
+| Learn something new | A lesson, with a first success | Set up your first box |
+| Get a job done | Steps, in order | Replace a battery |
+| Look something up | Facts, easy to scan | What each light means |
+| Understand why | An explanation | Why it doesn't water at noon |
 
-* Make intent, decisions, and behaviour explicit
-* Reduce reliance on tribal knowledge
-* Support safe change and long-term maintenance
-* Enable asynchronous collaboration
-* Keep documentation trustworthy and current
+[[CAPTION:Table]] Before you write, choose one.
 
-If documentation is not used or trusted, it has failed.
+If someone in the rain needs to replace a battery, don't start with the history of batteries. Put the steps first, and a link for the curious.
 
-## Core principles
+## What is worth writing down?
 
-* Documentation is owned, not abandoned
-* Write for future readers, not present authors
-* Prefer clarity over completeness
-* Keep documentation close to the thing it describes
-* Treat documentation as versioned artefacts
+You can't write down everything, and nobody would read it. Ask three questions:
 
-## Documentation as code
+- Has more than one person asked this?
+- Would it hurt if the person who knows were away?
+- Will we wonder, in a year, why we did it like this?
 
-All substantive documentation should:
+One yes is enough. If all three are no, a conversation will do.
 
-* Live in version control
-* Be written in plain text formats (Markdown first)
-* Be reviewed via pull request
-* Change alongside the code or system it describes
+## Writing it well
 
-This enables traceability, review, and controlled evolution.
+1. **Start with what the reader needs.** Say what the page is for in the first two lines.
+1. **Use short words.** Write as you'd speak to a sensible friend from another department.
+1. **Explain a special word once,** or don't use it.
+1. **Give an example.** People often read the example and skip the rest.
+1. **Break it up.** Use headings that say something. "Replacing the battery" is better than "Section 4".
+1. **Cut it.** Your second draft should be shorter than the first.
 
-## Documentation types
+Then try it out. Give the page to someone who has never done the job, and watch without helping. Wherever they stop, the page is wrong.
 
-We use different document types for different purposes. Mixing them leads to confusion.
+## Keeping it true
 
-## Reference documentation
+An old page can be worse than none, because people believe it. A few habits help:
 
-Reference documentation describes what *is*.
-
-Examples:
-
-* API specifications
-* Configuration options
-* Data schemas
-* Interface definitions
-
-Characteristics:
-
-* Precise and unambiguous
-* Minimal narrative
-* Kept strictly in sync with implementation
-
-## Conceptual documentation
-
-Conceptual documentation explains *why* things exist and how they fit together.
-
-Examples:
-
-* Architecture overviews
-* System context diagrams
-* Design rationale
-
-Characteristics:
-
-* Focus on intent and trade-offs
-* Stable over time
-* Written for understanding, not step-by-step execution
-
-## Procedural documentation
-
-Procedural documentation explains *how* to do something.
-
-Examples:
-
-* Build and deployment steps
-* Operational runbooks
-* Onboarding guides
-
-Characteristics:
-
-* Action-oriented
-* Clear prerequisites and outcomes
-* Regularly validated against reality
-
-## Decision records
-
-Architectural and significant technical decisions must be documented explicitly.
-
-* Use Architecture Decision Records where appropriate
-* Capture context, decision, alternatives, and consequences
-* Keep records immutable once accepted
-
-The goal is not approval theatre, but preserved reasoning.
-
-## Structure and layout
-
-Documentation should follow a predictable structure.
-
-* Clear title and purpose
-* Audience identified implicitly or explicitly
-* Logical sectioning
-* Consistent headings
-* Summary or orientation at the top for longer documents
-
-Avoid long, unbroken walls of text.
-
-## Language and tone
-
-* Clear, direct, and neutral
-* Active voice preferred
-* Avoid marketing language and hype
-* Avoid unnecessary jargon
-* Explain acronyms on first use
-
-Write as if the reader is capable but unfamiliar with local context.
-
-## Diagrams
-
-Diagrams are first-class documentation.
-
-* Prefer diagrams as code
-* Keep diagrams simple and focused
-* One diagram per concern
-* Diagrams must match reality
+- **Keep it close.** Store the instructions beside the thing that they describe, so that both change together.
+- **Say it once.** If the same fact is in three places, two of them will be wrong by next year. Write it in one, and link to it from the others.
+- **Give it an owner.** Someone who will answer when a reader says, "This is wrong."
+- **Make it easy to correct.** The person who spots the mistake should be able to mend it.
+- **Delete.** If nobody would miss a page, remove it.
 
 ```mermaid
-flowchart TD
-  A[Concept] --> B[Documentation]
-  B --> C[Implementation]
-  C --> D[Change]
-  D --> B
+flowchart LR
+    A["The product<br/>changes"] --> B["The page changes<br/>at the same time"]
+    B --> C["Someone checks<br/>both together"]
+    C --> D["Readers find a<br/>gap, and say so"]
+    D --> A
 ```
 
-If a diagram cannot be kept up to date, remove it.
+[[CAPTION:Figure]] Treat the page as part of the change, not as a job for later.
 
-## Naming and organisation
+"I'll write it up later" nearly always means never. Make it part of what "done" means.
 
-* File and folder names should be descriptive and stable
-* Avoid vague names like `misc` or `notes`
-* Group documents by concern, not by author or date
-* Keep paths short and navigable
+## Finding it again
 
-Consistency matters more than perfection.
+A page that nobody can find doesn't exist. Give it the name that a reader would search for, not the one that the project uses. Have one place to start from. Avoid folders called "misc", "old" or "new version 2".
 
-## Reviews and maintenance
+## Everyone should be able to read it
 
-Documentation changes follow the same review standards as code.
+- Don't rely on colour alone. "The red box" means nothing to some readers.
+- Describe what a picture shows.
+- Make links say where they go. "Replace a battery" is better than "click here".
+- Check it on a phone, since that's what people have with them in the park.
 
-* Changes reviewed for clarity and correctness
-* Reviewers consider the reader’s perspective
-* Outdated documentation is treated as a defect
+## Before you move on
 
-If documentation is wrong, fix it immediately.
-
-## Keeping documentation current
-
-Documentation should be updated:
-
-* When behaviour changes
-* When decisions are made
-* When processes evolve
-* When onboarding feedback highlights gaps
-
-Stale documentation is worse than no documentation.
-
-## Ownership
-
-Every document should have a clear owner or owning group.
-
-Ownership means:
-
-* Keeping it accurate
-* Responding to change requests
-* Periodic review
-
-Ownership does not mean exclusive authorship.
-
-## Common failure modes
-
-Watch for:
-
-* Documents written once and never revisited
-* Overly long documents no one reads
-* Duplication with slight inconsistencies
-* Documentation divorced from code
-* Optimising for format over usefulness
-
-If you see these patterns, simplify.
-
-## Evolution of standards
-
-* These standards are expected to evolve
-* Improvements should be proposed via pull request
-* Exceptions are allowed when explicit and justified
-
-The standard exists to support the work, not constrain it.
+- [ ] Each page does one job: teach, guide, inform or explain.
+- [ ] The first two lines say what it's for.
+- [ ] Someone new has tried our most important instructions while we watched.
+- [ ] Pages change along with the thing that they describe.
+- [ ] Every important page has an owner.
+- [ ] We have deleted something lately.
