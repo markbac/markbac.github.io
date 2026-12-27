@@ -1,0 +1,20 @@
+/* Loaded after assets/nt/nt-mkdocs.css: what the Neutralino UI kit leaves to this site. */
+
+/* The kit makes Material's primary colour the header's background, so anything else that uses it needs a colour. */
+[data-md-color-scheme="default"], [data-md-color-scheme="slate"] {
+  --md-primary-fg-color--light: var(--nt-subtle);
+  --md-primary-fg-color--dark: var(--nt-subtle);
+  --md-accent-bg-color: var(--nt-on-accent);
+}
+.md-typeset .md-button { color: var(--nt-accent); border-color: var(--nt-accent); }
+.md-typeset .md-button--primary { color: var(--nt-on-accent); background-color: var(--nt-accent); }
+.md-typeset .md-button:hover, .md-typeset .md-button:focus {
+  color: var(--nt-on-accent); background-color: var(--nt-accent-hover); border-color: var(--nt-accent-hover);
+}
+
+/* The Neutralino mark, on the right of the header. */
+.md-header__inner::after {
+  content: ""; flex: none; width: 1.2rem; height: 1.2rem; margin: 0 .4rem;
+  background: url("../logo/neutralino-light.svg") center / contain no-repeat;
+}
+[data-md-color-scheme="slate"] .md-header__inner::after { background-image: url("../logo/neutralino-dark.svg"); }
