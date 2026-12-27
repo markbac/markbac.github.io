@@ -51,7 +51,7 @@ The most widely used version of IP is **IPv4**, which was introduced in the earl
 | Address Format    | 192.168.1.1  | 2001:db8::ff00:42:8329 |
 | Address Space     | ≈4.3 billion | ≈340 undecillion       |
 | Header Size       | 20 bytes     | 40 bytes               |
-| Built-in Security | No           | Yes (IPSec required)   |
+| Built-in Security | No           | IPSec, but optional    |
 | NAT Required?     | Yes          | No                     |
 
 💡 **Why hasn’t IPv6 fully replaced IPv4 yet?**
@@ -206,4 +206,4 @@ IP is the **foundation of the internet**, handling addressing, routing, and deli
 - ✅ **IP fragmentation allows large packets to be transmitted.**
 - ✅ **IP works closely with TCP, UDP, and ICMP for full functionality.**
 
-Every time you send an email, stream a
+Every time you send an email, stream a film or open a web page, IP is finding the way there and back.

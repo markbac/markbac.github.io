@@ -9,7 +9,7 @@ slug: adrenaline-junkies-template-zombies
 
 # Adrenaline Junkies and Template Zombies: The Good, the Bad, and the Ugly of Software Development Culture
 
-_Adrenaline Junkies and Template Zombies_ by Tom DeMarco, Peter Hruschka, Tim Lister, Suzanne Robertson, and James Robertson isn’t your typical software engineering book. Instead of giving a structured framework, it’s a collection of **patterns—both good and bad—found in software projects and teams.**
+_Adrenaline Junkies and Template Zombies_ by Tom DeMarco, Peter Hruschka, Tim Lister, Steve McMenamin, James Robertson, and Suzanne Robertson isn’t your typical software engineering book. Instead of giving a structured framework, it’s a collection of **patterns—both good and bad—found in software projects and teams.**
 
 <!-- more -->
 
@@ -17,7 +17,9 @@ The book is brutally honest, funny, and full of real-world observations that exp
 
 ---
 
-## Key Patterns from _Adrenaline Junkies and Template Zombies_
+## Patterns to Look Out For
+
+The first two are the ones in the title. The other four are common habits in the same spirit, rather than chapters of the book.
 
 ### 1\. The Adrenaline Junkie Culture (Bad Pattern)
 
@@ -76,5 +78,3 @@ This book is a **must-read for anyone who has suffered through broken software d
 The key takeaway? **Recognizing bad patterns is the first step toward fixing them.** If your team is addicted to adrenaline, drowning in templates, or blindly following process without results—**it’s time to change how you work.**
 
 Because great software doesn’t come from chaos or bureaucracy—it comes from **teams that actually know what they’re doing.**
-
-window.\_\_oai\_logHTML?window.\_\_oai\_logHTML():window.\_\_oai\_SSR\_HTML=window.\_\_oai\_SSR\_HTML||Date.now();requestAnimationFrame((function(){window.\_\_oai\_logTTI?window.\_\_oai\_logTTI():window.\_\_oai\_SSR\_TTI=window.\_\_oai\_SSR\_TTI||Date.now()}))

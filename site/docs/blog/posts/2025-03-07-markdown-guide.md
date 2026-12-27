@@ -11,7 +11,7 @@ slug: markdown-guide
 
 ## Introduction to Markdown
 
-**Markdown** is a **lightweight markup language** that makes formatting text simple, readable, and easy to write. It was created by [John Gruber]() in 2004 as a cleaner alternative to HTML.
+**Markdown** is a **lightweight markup language** that makes formatting text simple, readable, and easy to write. It was created by [John Gruber](https://daringfireball.net/projects/markdown/) in 2004 as a cleaner alternative to HTML.
 
 <!-- more -->
 
@@ -25,7 +25,7 @@ Unlike traditional word processors, Markdown allows you to **write formatted tex
 
 ***
 
-# **Why Use Markdown?**
+## Why Use Markdown?
 
 ### Simple & Readable
 
@@ -49,13 +49,13 @@ Unlike traditional word processors, Markdown allows you to **write formatted tex
 
 ***
 
-# **Markdown Syntax Cheat Sheet**
+## Markdown Syntax Cheat Sheet
 
 This section covers **everything Markdown can do**, including **basic formatting, advanced features, and hidden tricks**.
 
 ***
 
-## 1⃣ Headers (Titles & Subtitles)
+## 1️⃣ Headers (Titles & Subtitles)
 
 Use `#` for headers (up to six levels).
 
@@ -68,23 +68,11 @@ Use `#` for headers (up to six levels).
 ###### Heading 6
 ```
 
-🔹 **Rendered Output:**
-
-# Heading 1
-
-## Heading 2
-
-### Heading 3
-
-#### Heading 4
-
-##### Heading 5
-
-###### Heading 6
+🔹 **Rendered Output:** the title of this page is a level 1 heading, and "Headers (Titles & Subtitles)" above is level 2. Each level is smaller than the one before. Use level 1 once, for the title.
 
 ***
 
-## 2⃣ Text Formatting (Bold, Italics, Strikethrough, Highlights)
+## 2️⃣ Text Formatting (Bold, Italics, Strikethrough, Highlights)
 
 ```markdown
 *Italic text* or _Italic text_
@@ -99,7 +87,7 @@ Use `#` for headers (up to six levels).
 
 ***
 
-## 3⃣ Lists (Ordered & Unordered)
+## 3️⃣ Lists (Ordered & Unordered)
 
 ```markdown
 - Item 1
@@ -130,7 +118,7 @@ Use `#` for headers (up to six levels).
 
 ***
 
-## 4⃣ Code Blocks & Syntax Highlighting
+## 4️⃣ Code Blocks & Syntax Highlighting
 
 ````markdown
 `Inline code example`
@@ -154,7 +142,7 @@ def hello():
 
 ***
 
-## 5⃣ Blockquotes (Quotes & Nested Quotes)
+## 5️⃣ Blockquotes (Quotes & Nested Quotes)
 
 ```markdown
 > This is a blockquote.
@@ -169,7 +157,7 @@ def hello():
 
 ***
 
-## 6⃣ Admonitions (Notes, Warnings, etc.)
+## 6️⃣ Admonitions (Notes, Warnings, etc.)
 
 Many Markdown renderers (especially MkDocs) support **admonitions** for important notes.
 
@@ -188,7 +176,7 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 
 ***
 
-## 7⃣ Links & Images (Fixed Sizes, Clickable Links)
+## 7️⃣ Links & Images (Fixed Sizes, Clickable Links)
 
 #### Hyperlinks
 
@@ -210,7 +198,7 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 
 ***
 
-## 8⃣ Tables
+## 8️⃣ Tables
 
 ```markdown
 | Name    | Age | Country  |
@@ -230,7 +218,7 @@ Many Markdown renderers (especially MkDocs) support **admonitions** for importan
 
 ***
 
-## 9⃣ Mermaid Diagrams (Flowcharts, Sequence Diagrams, etc.)
+## 9️⃣ Mermaid Diagrams (Flowcharts, Sequence Diagrams, etc.)
 
 ````markdown
 ```mermaid

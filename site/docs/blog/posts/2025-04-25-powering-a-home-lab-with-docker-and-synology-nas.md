@@ -79,10 +79,6 @@ Once it's running:
 - Access Portainer via `http://<your_nas_ip>:9000`.
 - Follow setup wizard to link it with your Docker environment.
 
-![Portainer Dashboard](https://via.placeholder.com/150)
-
-*Placeholder for an image showing Portainer's dashboard.*
-
 ## Home Lab Use Cases
 
 Now that we're set up, let’s look at some practical uses for Docker on your Synology NAS.
@@ -172,16 +168,16 @@ A few tips to keep things running smoother than a well-oiled machine:
   
 ### Updates and Maintenance
 
-Automate updates using Watchtower:
+Update your containers regularly. In the folder with your Compose file, run:
 
-```yaml
-watchtower:
-  image: containrrr/watchtower
-  volumes:
-    - /var/run/docker.sock:/var/run/docker.sock
+```sh
+docker compose pull
+docker compose up -d
 ```
 
-This keeps containers updated without lifting a finger—like having an automated pit crew for your race car.
+Back up your data first, and read the release notes for anything you rely on.
+
+Many guides suggest Watchtower, which does this automatically. Its [project](https://github.com/containrrr/watchtower) is now archived, so it gets no more fixes.
 
 ## Conclusion
 

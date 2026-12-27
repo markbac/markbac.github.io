@@ -9,17 +9,17 @@ slug: structurizr
 
 # Structurizr: Bringing the C4 Model to Life in Code
 
-When it comes to documenting and visualising software architecture, the C4 model offers a structured and effective approach. But what if you could automate the creation and maintenance of your C4 diagrams directly from the code? That’s where **Structurizr** comes in. In this post, we'll explore how Structurizr makes the C4 model even more powerful by allowing you to define, visualise, and update your architecture in code. That keeps it aligned with the actual system as it evolves.
+When it comes to documenting and visualising software architecture, the C4 model offers a structured and effective approach. But what if you could write your C4 model as text, and have the diagrams drawn for you? That’s where **Structurizr** comes in. In this post, we'll explore how Structurizr makes the C4 model even more powerful by allowing you to define, visualise, and update your architecture in code. You can then keep it beside the system it describes, and change both together.
 
 <!-- more -->
 
-As an architect, I’ve found that Structurizr is a game-changer for architecture diagrams. They are always up-to-date, easy to generate, and simple to integrate into the development process. Let’s dive into how Structurizr works and how you can use it to implement the C4 model in your projects.
+As an architect, I’ve found that Structurizr is a game-changer for architecture diagrams. They are easy to generate, easy to compare with last month’s, and simple to fit into the development process. Let’s dive into how Structurizr works and how you can use it to implement the C4 model in your projects.
 
 ## What is Structurizr?
 
 **Structurizr** is a set of tools that allows you to define and visualise software architecture using the **C4 model**. It takes a code-first approach, meaning that you can define your system’s architecture in a simple, programmatic way, and then automatically generate high-quality diagrams. Structurizr supports the entire C4 hierarchy, from system context diagrams to code-level diagrams, enabling you to capture architecture at various levels of abstraction.
 
-Structurizr is built around the idea that architecture documentation should be an integral part of your development process—just like the code itself. By storing architectural definitions in version control, you can ensure that your diagrams stay up-to-date with the evolving codebase. Changes to architecture are also visible to everyone on the team.
+Structurizr is built around the idea that architecture documentation should be an integral part of your development process—just like the code itself. By storing the definitions in version control, you can change the diagrams in the same piece of work as the code. Structurizr doesn’t read your code, so somebody still has to make that change. Changes to architecture are also visible to everyone on the team.
 
 ## Key Features of Structurizr
 
@@ -27,9 +27,9 @@ Structurizr is built around the idea that architecture documentation should be a
     
 2. **Flexible Diagram Generation**: Once your architecture is defined in code, Structurizr generates high-quality, interactive diagrams at various levels of abstraction. You can generate context, container, component, and code-level diagrams, all tailored to your needs.
     
-3. **Automated Updates**: By integrating Structurizr into your development workflow, your architecture diagrams are automatically updated whenever changes are made to the architecture code. This ensures that the diagrams always reflect the current state of your system.
+3. **Automated Updates**: By integrating Structurizr into your development workflow, your architecture diagrams are redrawn whenever the architecture code changes. Every diagram that shows the same part changes with it.
     
-4. **Cloud and On-Premise Options**: Structurizr offers both a cloud-based version and an on-premise version, giving you the flexibility to choose where to host your architecture data. The cloud version is a SaaS product, while the on-premise version can be self-hosted behind your corporate firewall.
+4. **Runs on Your Own Machine or Server**: The `local` version runs on your own computer for writing and viewing, and is free. The `server` version is for sharing with a team, and needs a licence. They take the place of Structurizr Lite, the on-premises version and the old cloud service. Older instructions still mention those, so follow the [current documentation](https://docs.structurizr.com/) instead.
     
 5. **Collaboration-Friendly**: Since the architecture definitions are stored in version control, team members can collaborate on the architecture just like they would on any other part of the codebase. Pull requests and code reviews ensure that changes to the architecture are discussed and validated before being merged.
     
@@ -123,26 +123,33 @@ In this example, the system is broken down into three containers: a web applicat
 
 After defining the containers, you can drill down further and define the **components** within each container. Components are the building blocks of a container and represent a piece of functionality, like a service or a data access layer.
 
-Here’s how you might define the components of the API service container:
+Here’s how you might define the components of the API service container. The descriptions of the other containers are left out to keep it short:
 
 ```java
 workspace {
 
     model {
-        apiService = container "API Service" {
-            description "Handles business logic and data processing"
-            technology "Java"
-            
-            userService = component "User Service" {
-                description "Manages user-related operations"
+        system = softwareSystem "MySystem" {
+            webApp = container "Web Application"
+            database = container "Database"
+
+            apiService = container "API Service" {
+                description "Handles business logic and data processing"
+                technology "Java"
+
+                userService = component "User Service" {
+                    description "Manages user-related operations"
+                }
+
+                orderService = component "Order Service" {
+                    description "Handles order-related operations"
+                }
             }
-            
-            orderService = component "Order Service" {
-                description "Handles order-related operations"
-            }
-            
-            apiService -> userService "Calls"
-            apiService -> orderService "Calls"
+
+            webApp -> userService "Looks up users"
+            webApp -> orderService "Places orders"
+            userService -> database "Reads and writes users"
+            orderService -> database "Reads and writes orders"
         }
     }
 
@@ -156,7 +163,7 @@ workspace {
 
 ```
 
-This code defines two components inside the **API Service** container: the **User Service** and the **Order Service**, and shows the relationships between them. Structurizr generates a component diagram to reflect this structure.
+This code defines two components inside the **API Service** container: the **User Service** and the **Order Service**. The arrows come from the web application that calls them, and go to the database that they use. A container always sits inside its software system, and a part can’t have an arrow to something inside itself. Structurizr generates a component diagram to reflect this structure.
 
 ### 4\. Visualising Code-Level Detail (Optional)
 
@@ -164,7 +171,7 @@ If necessary, you can also dive into the **code-level** detail, defining classes
 
 ## Benefits of Using Structurizr
 
-1. **Automation**: Structurizr makes it easy to automate architecture diagram creation. As your system evolves, so do your architecture diagrams. With Structurizr integrated into your CI/CD pipeline, you can ensure that your diagrams always reflect the latest changes.
+1. **Automation**: Structurizr makes it easy to automate architecture diagram creation. With Structurizr in your CI/CD pipeline, every change to the model redraws the diagrams that depend on it.
     
 2. **Version Control**: Since your architecture definitions are stored in code, they can be managed using version control systems like Git. This allows you to track changes, collaborate effectively, and revert to previous versions if needed.
     
@@ -175,6 +182,6 @@ If necessary, you can also dive into the **code-level** detail, defining classes
 
 ## Conclusion
 
-Structurizr is an excellent tool for bringing the **C4 model** to life in a code-driven, automated way. It helps you create architecture diagrams that are always in sync with the codebase, making it easier to communicate and maintain your software architecture. Whether you're working on a small application or a large, complex system, Structurizr enables you to document and visualise your architecture with clarity and precision.
+Structurizr is an excellent tool for bringing the **C4 model** to life in a code-driven, automated way. It draws the diagrams for you and keeps them consistent with each other. Keeping them true to the system is still your job, and is easier when both live in the same place. Whether you're working on a small application or a large, complex system, Structurizr enables you to document and visualise your architecture with clarity and precision.
 
 In the next post, we'll explore common **architecture anti-patterns** that can arise when using the C4 model and Structurizr, and how to avoid them. Stay tuned!

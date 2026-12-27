@@ -39,7 +39,8 @@ Imagine you're working on a feature, but suddenly need to switch branches. You d
 git stash
 ```
 
-- ✅ **Saves all modified and staged files without committing**
+- ✅ **Saves modified and staged files without committing**
+- ⚠️ **Leaves new files behind**, unless you use `git stash -u`
 - ✅ **Lets you switch branches without losing progress**
 
 ***
@@ -195,22 +196,28 @@ git submodule update --remote
 
 ### D. Removing a Submodule
 
-1️⃣ Untrack the submodule:
+1️⃣ Tell Git to stop using the submodule:
 
 ```sh
 git submodule deinit external-library
 ```
 
-2️⃣ Remove its entry from `.gitmodules`:
+2️⃣ Remove its folder and its entry in `.gitmodules`:
+
+```sh
+git rm external-library
+```
+
+3️⃣ Commit the change:
+
+```sh
+git commit -m "Remove external-library submodule"
+```
+
+4️⃣ Delete the copy that Git keeps, so that you can add a submodule with the same name later:
 
 ```sh
 rm -rf .git/modules/external-library
-```
-
-3️⃣ Remove the submodule directory:
-
-```sh
-rm -rf external-library
 ```
 
 🚀 **Use case:** When working with shared dependencies across multiple projects.
@@ -252,7 +259,7 @@ rm -rf external-library
 | Clone a repo with submodules | `git clone --recurse-submodules <repo-url>` |
 | Init and update submodules   | `git submodule update --init --recursive`   |
 | Update submodules to latest  | `git submodule update --remote`             |
-| Remove a submodule           | `git submodule deinit <path>`               |
+| Remove a submodule           | `git submodule deinit <path> && git rm <path>` |
 
 ***
 

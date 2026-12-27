@@ -84,15 +84,19 @@ This one’s more formal, but it’s the standard that underpins a lot of other 
 
 This is my go-to recommendation for engineers who want **depth without drowning**.
 
-The authors identify **7 architectural views**, each with practical focus:
+The second edition of their book describes **seven viewpoints**, each with a practical focus:
 
-- **Logical**: functional breakdown
-- **Development**: modules, dependencies, repos
-- **Process**: runtime execution flows
-- **Physical**: deployment on infrastructure
-- **Scenarios**: use cases and event flows
-- **Security**: threats, mitigations, trust boundaries
-- **Data**: storage, movement, consistency
+- **Context**: the system, and the people and systems around it
+- **Functional**: the main parts, and what each one does
+- **Information**: what is stored, where it moves, and who owns it
+- **Concurrency**: what runs at the same time, and how it's kept in step
+- **Development**: how the code is organised, built and tested
+- **Deployment**: what runs where
+- **Operational**: how it's installed, watched and supported
+
+They add **perspectives** for qualities that cut across all of these, such as security, performance and availability.
+
+Don't confuse these with Philippe Kruchten's **4+1 views**, which are logical, process, development and physical, tied together by scenarios.
 
 Each view supports specific stakeholder needs, and you can adapt them per team or product type.
 
@@ -147,8 +151,8 @@ docs/
 ├── containers/
 ├── components/
 ├── views/
-│   ├── logical/
-│   ├── physical/
+│   ├── functional/
+│   ├── deployment/
 │   └── development/
 ├── arc42/
 │   ├── constraints.md
@@ -161,7 +165,7 @@ Use frontmatter like:
 
 ```yaml
 title: "Firmware State Manager Design"
-view: "Logical"
+view: "Functional"
 framework: "Rozanski-Woods"
 component: "Device Platform"
 ```
@@ -180,10 +184,10 @@ Static site generators like **MkDocs** or **Docusaurus** can use this to create 
 
 | Use Case                          | Framework           | View/Section to Start With      |
 |----------------------------------|---------------------|----------------------------------|
-| API Gateway Integration          | C4 + Rozanski-Woods | Container + Data + Security     |
+| API Gateway Integration          | C4 + Rozanski-Woods | Container + Information view + Security perspective |
 | Embedded platform documentation  | arc42 + C4          | Context + Building Blocks       |
-| Cloud Infrastructure Deployment  | ISO + Rozanski      | Physical + Deployment Views     |
-| Secure Messaging Design          | Rozanski + C4       | Scenario + Component + Security |
+| Cloud Infrastructure Deployment  | ISO + Rozanski      | Infrastructure + Deployment views |
+| Secure Messaging Design          | Rozanski + C4       | Functional view + Component + Security perspective |
 | Regulated system traceability    | ISO 42010 + arc42   | Viewpoints + Constraints        |
 
 ---

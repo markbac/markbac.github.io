@@ -21,43 +21,35 @@ Let’s dig into the evidence, the numbers, and the practical implications for h
 
 ### 1. Recovery Time: It Takes Longer Than You Think
 
-A widely cited study by **Gloria Mark et al. (2008)** found that after an interruption, it takes an average of **23 minutes and 15 seconds** to fully regain focus on a deep work task.
+You may have read that it takes **23 minutes and 15 seconds** to refocus after an interruption. The number comes from **Gloria Mark**, who studied people at work and gave it in a [2006 interview](https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx). But she was describing how long it took people to **go back to the interrupted task**, not how long they needed to concentrate again. Most of them did go back to it the same day.
+
+Her later study, **Mark et al. (2008)**, found something more surprising. People who were interrupted finished their work **faster**, and just as well. They paid for it with **more stress, frustration and effort**.
 
 For developers, this is particularly problematic because writing software isn’t just typing—it requires building and maintaining a **mental model** of the system. Once that model is broken by an interruption, it takes time to rebuild.
 
-Another study from **Perry, Staudenmayer, & Votta (1994)** (Bell Labs) showed that developers spend **75% of their time reconstructing context** after an interruption, rather than making actual forward progress.
-
 ### 2. Frequency of Interruptions: The Death by a Thousand Cuts
 
-Developers are interrupted far more frequently than most knowledge workers. A 2010 **IBM Research** study found that software engineers are interrupted roughly every **10-15 minutes** on average. The sources of these interruptions include:
+Developers don't work alone. **Perry, Staudenmayer, & Votta (1994)** followed developers at Bell Labs, and [a later study](https://faculty.washington.edu/ajko/papers/Ko2007InformationNeeds.pdf) sums up their result: over **half of their time** went on dealing with colleagues. Much of that is useful. It still breaks up the day, and it comes from several places:
 
 * Meetings (planned)
 * Emails and Slack messages (semi-planned)
 * Colleague questions and “quick syncs” (unplanned)
 * Task-switching between different projects (context switching)
 
-Even more concerning: **70% of these interruptions force a full task switch** rather than a quick context shift, meaning most interruptions lead to significant productivity loss.
+### 3. "Attention Residue": The Last Task Comes With You
 
-### 3. Impact of Upcoming Meetings: "Attention Residue" Problem
+Research by **Sophie Leroy (2009)** introduced the concept of **"attention residue"**. When you switch tasks, part of your mind stays on the **previous** one, above all if you didn't finish it. You do worse at the new task as a result.
 
-Even if you’re **not** being interrupted in the moment, just **knowing** a meeting is coming up soon can impact productivity.
-
-Research by **Sophie Leroy (2009)** introduced the concept of **"attention residue"**, which occurs when part of your cognitive resources remain focused on an upcoming task rather than the current one. Developers often don’t start deep work when a meeting is coming up within an hour because:
+A meeting that's coming up can get in the way as well. That's a common experience, rather than a finding from her study. Developers often don’t start deep work in the hour before one because:
 
 * They know they won’t have enough time to make meaningful progress.
 * They unconsciously anticipate the disruption, making it harder to focus.
 
-The **RescueTime 2018 Flow State Study** found that **fragmented schedules** lead to reduced deep work and increased stress, making it harder to deliver high-quality work.
+### 4. How Much Time is Lost?
 
-### 4. The Measurable Productivity Drop: How Much Time is Lost?
+I can't give you one honest number. It depends on the work, the person and the interruption.
 
-Several studies quantify just how much productive time is lost due to interruptions and meetings:
-
-* **Deloitte (2022)** found that developers in teams with fragmented schedules (meetings spread throughout the day) had a **40% drop in task completion rates**.
-* **GitHub's 2021 Octoverse Report** found that developers in teams with fewer synchronous meetings had **higher commit rates and faster PR resolution times**.
-* **RescueTime (2019)** found that the average knowledge worker only gets **about 2 hours of deep, uninterrupted work per day** due to frequent interruptions.
-
-For developers, who need **long periods of flow state**, this means actual coding productivity is even lower than what time-tracking tools might suggest.
+You can find out for your own team. For two weeks, ask each person to note how many times a day they were pulled away, and how long their longest quiet stretch was. That will tell you more than somebody else's average.
 
 ***
 
@@ -85,7 +77,7 @@ For developers, who need **long periods of flow state**, this means actual codin
 
 ## Final Thoughts: Protecting Developer Productivity
 
-The numbers don’t lie—interruptions are **costly**, and even planned meetings can have a **hidden productivity tax**. The best teams understand this and take active steps to **create an environment where developers can do deep, meaningful work** without constant distractions.
+Interruptions are **costly**, in stress as well as time, and even planned meetings can have a **hidden productivity tax**. The best teams understand this and take active steps to **create an environment where developers can do deep, meaningful work** without constant distractions.
 
 The challenge isn’t just reducing interruptions—it’s **redesigning how we work** to allow more uninterrupted focus time. Whether it’s batching meetings, using async communication, or simply respecting deep work hours, the goal should be clear: **let developers focus, and the quality of work will improve.**
 
@@ -98,6 +90,9 @@ The challenge isn’t just reducing interruptions—it’s **redesigning how we 
 * Mark, G., Gudith, D., & Klocke, U. (2008). *The Cost of Interrupted Work: More Speed and Stress.* ACM CHI.
 * Leroy, S. (2009). *Why is it so hard to do my work? The challenge of attention residue when switching between work tasks.* Organizational Behavior and Human Decision Processes.
 * Perry, D.E., Staudenmayer, N.A., & Votta, L.G. (1994). *People, Organizations, and Process Improvement.* IEEE Software.
+
+An earlier version of this post took figures from the reports below. I haven't been able to confirm those figures, so I've taken the claims out:
+
 * GitHub (2021). *State of the Octoverse Report.*
 * RescueTime (2019). *The State of Work Report.*
 * Deloitte (2022). *The Impact of Meetings on Knowledge Workers.*
