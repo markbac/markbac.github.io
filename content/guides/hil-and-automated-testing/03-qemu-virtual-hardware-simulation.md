@@ -4,104 +4,89 @@ title: QEMU and virtual hardware simulation
 
 # QEMU and virtual hardware simulation
 
-Host-based unit tests check pure algorithms and state machines. But they cannot run the real ARM Cortex-M binary, test real FreeRTOS context switches, or check how the code handles peripheral interrupts. Conversely, relying exclusively on physical hardware test benches for system integration creates severe bottlenecks in automated continuous integration (CI) pipelines.
+Pilots train in a simulator. It isn't an aeroplane, but the controls are right and the engine can fail as often as the instructor likes. Nobody gets hurt, and several people can train at once.
 
-**Virtual Hardware Simulation** bridges this divide by running target-compiled binary images (`.elf` / `.bin`) inside headless silicon emulators such as **QEMU** and **Renode**.
+You can do the same with a device. A **simulator** is a program that pretends to be the chip. You give it the same software that you would put on the box, and it runs it on an ordinary computer.
 
-```mermaid
-flowchart LR
-    Binary["Target ARM Binary<br/>(firmware.elf)"] --> Sim{"Virtual Simulator"}
-    Sim -->|Single Core / Fast| QEMU["QEMU (ARM Cortex-M)<br/>- Semihosting<br/>- Virtual UART<br/>- GDB Debug Stub"]
-    Sim -->|Full Board / Multi-Node| Renode["Renode (Antmicro)<br/>- Peripheral Buses (I2C/SPI)<br/>- External Flash Models<br/>- Robot Framework Integration"]
-    QEMU --> CI["Automated Cloud CI Runner"]
-    Renode --> CI
-```
+## What it adds to laptop tests
 
-[[CAPTION:Figure]] Positioning QEMU and Renode for automated virtual hardware simulation.
+On a laptop, you test the rules by themselves. A simulator runs the whole thing: the rules, the operating system and the parts that talk to the electronics.
 
-## 1. Comparing QEMU and Renode
+That lets you find faults that only appear when everything runs together:
 
-| Capability | QEMU (Quick Emulator) | Renode (Antmicro) |
-| :--- | :--- | :--- |
-| **Primary Strength** | Raw instruction execution speed, GDB debugging | Deterministic multi-peripheral & multi-node networks |
-| **Peripheral Modelling** | Limited to standard core peripherals (UART, SysTick) | Highly extensible (I2C sensors, SPI flash, radio transceivers) |
-| **Multi-Node Mesh** | Complex network tap configuration | Native support for multi-device BLE and 802.15.4 simulation |
-| **Test Automation** | CLI exit codes, semihosting assertions | Native Python API and Robot Framework keywords |
-| **Startup Overhead** | Extremely fast (< 100 ms) | Moderate (~2 to 5 seconds) |
+- The box starts up in the wrong order.
+- Two jobs each wait for the other, and both wait for ever.
+- A message arrives in the middle of saving a setting.
+- One part of the software runs out of its share of memory.
 
-[[CAPTION:Table]] Comparison of QEMU and Renode for embedded system simulation.
+## Two common tools
 
-## 2. Fast System Emulation with QEMU
+| | QEMU | Renode |
+| --- | --- | --- |
+| **Good at** | Running the software quickly | Copying a whole board, and several boards talking to each other |
+| **Pretend sensors and parts** | A few | Many, and you can add your own |
+| **Setting up** | Quick, if your kind of chip is supported | Takes longer, because you describe your board |
+| **Choose it when** | You want to check that the software starts and its jobs work together | You need sensors, memory chips or a pretend radio |
 
-QEMU emulates target ARM Cortex-M instructions directly, allowing developers to verify RTOS task switching, scheduler behaviour, and stack usage without physical hardware:
+[[CAPTION:Table]] Two free simulators. Some teams use both.
+
+Neither copies the exact timing of a real chip. If a fault depends on a millionth of a second, you need the bench.
+
+With QEMU, one line can start the software on a pretend board:
 
 ```bash
-# Running ARM Cortex-M4 Firmware in Headless QEMU
-qemu-system-arm -M mps2-an386 \
-    -nographic \
-    -semihosting \
-    -kernel build/firmware.elf
+qemu-system-arm -M mps2-an386 -nographic -semihosting -kernel build/firmware.elf
 ```
 
-### 2.1 Semihosting for Automated CI Verification
+The board in this example has an Arm Cortex-M4, a common kind of small processor. The software can print messages to your screen, and tell the computer whether the tests passed.
 
-Semihosting enables code running inside the virtual ARM CPU to issue system calls directly to the host operating system:
-- Print debug strings directly to the host console (`printf`).
-- Read mock sensor configuration files from the host disk.
-- Terminate the QEMU process cleanly with a return code (`exit(0)` for pass, `exit(1)` for fail), enabling seamless pass/fail status reporting in CI pipelines.
+## A test that tells a story
 
-## 3. Full-Board & Multi-Peripheral Simulation with Renode
-
-**Renode** simulates complete system-on-chip (SoC) architectures, including external SPI NOR flash chips, I2C temperature sensors, and wireless transceivers. It copies what the hardware does, not its exact timing, so measure timing on real hardware.
+Good simulator tests read like a short story about the product. For the watering box:
 
 ```mermaid
-flowchart TD
-    subgraph RenodeVM["Renode Virtual Machine"]
-        MCU["STM32 / Nordic Cortex-M Core"]
-        I2C["Virtual I2C Bus"]
-        Sensor["Emulated BME280 Sensor Model"]
-        SPI["Virtual SPI Bus"]
-        Flash["Emulated W25Q32 NOR Flash (4 MB)"]
-    end
-    MCU --> I2C
-    I2C --> Sensor
-    MCU --> SPI
-    SPI --> Flash
+sequenceDiagram
+    participant T as Test
+    participant B as Pretend box
+    T->>B: Start up
+    B->>T: Ready
+    T->>B: The soil is dry, and it's six o'clock
+    B->>T: Valve open
+    T->>B: The soil sensor has stopped answering
+    B->>T: Valve closed. Sensor fault reported
 ```
 
-[[CAPTION:Figure]] Renode board model simulating core MCU and external peripheral components.
+[[CAPTION:Figure]] The test changes the pretend world, and checks what the box does about it.
 
-### 3.1 Scripting System Tests with Robot Framework
+Write the story first, in plain words, with someone who knows the product. Then turn it into a test. A gardener can tell you that a dry bed at noon should wait until evening. The code can't.
 
-Renode integrates with **Robot Framework**, allowing test engineers to write human-readable end-to-end integration test scenarios:
+## Why it's worth having
 
-```robot
-*** Settings ***
-Suite Setup                   Setup
-Suite Teardown                Teardown
-Test Teardown                 Test Teardown
-Resource                      ${RENODEKEYWORDS}
+- **You can start early.** The real board may be months away. The software doesn't have to wait for it.
+- **It's always available.** Everyone can have a pretend box, and nobody can break it.
+- **Many can run together.** Twenty tests can run on twenty pretend boxes at once.
+- **It does the same thing every time.** When a test fails, you can run it again and watch.
+- **It fails on request.** You can stop a sensor at exactly the wrong moment, as often as you like.
 
-*** Test Cases ***
-Verify Sensor Acquisition And LittleFS Flash Storage
-    [Documentation]           Verifies that firmware reads the virtual I2C sensor,
-    ...                       logs reading to LittleFS, and reports over UART.
-    Execute Command           mach create
-    Execute Command           machine LoadPlatformDescription @platforms/boards/sensor-node.repl
-    Execute Command           sysbus.i2c.bme280 Temperature 24.5
-    Execute Command           sysbus.i2c.bme280 Humidity 60
-    Execute Command           sysbus LoadELF @build/firmware.elf
+## When it isn't worth it
 
-    Create Terminal Tester    sysbus.uart0
-    Execute Command           start
+A simulator is one more thing to look after. If your chip isn't supported, someone has to describe it, and keep that description correct.
 
-    Wait For Line On Uart     [BOOT] Initializing LittleFS filesystem... OK
-    Wait For Line On Uart     [SENSOR] BME280 Read: Temp=24.5C, Hum=60%
-    Wait For Line On Uart     [STORAGE] Telemetry record committed to flash sector 4
-```
+Try the smallest useful step first: does the software start, and does it say that it's ready? If that takes a day to set up, carry on. If it takes a month, the time may be better spent on the bench.
 
-## 4. CI/CD Integration Best Practices
+Small, simple products may not need this layer at all. Good laptop tests and a modest bench can be enough.
 
-1. **Test Concurrency in Cloud Runners**: Virtual hardware simulations are headless and container-friendly. A single GitHub Actions workflow can execute 20 Renode instances in parallel across different test suites within minutes.
-1. **Deterministic Fault Injection**: Use Renode to inject peripheral timeouts (for example, withholding I2C acknowledgments) to verify that the firmware's bus recovery state machine executes properly.
-1. **Stack Overflow & Memory Watermarking**: Use simulator memory watchpoints to verify that no RTOS task stack comes within 256 bytes of overflowing under worst-case interrupt nesting.
+## Don't trust it too much
+
+A simulator behaves as the manual says it should. Real chips have faults that aren't in the manual, or are listed in a separate document that nobody read. A pretend battery never sags, and a pretend radio has no hedge in front of it.
+
+So when the simulator and the real box disagree, believe the box. Then find out why, and correct the simulator if you can.
+
+## Before you move on
+
+- [ ] The software that we test is the same software that we ship, or very nearly.
+- [ ] The first test checks that it starts and says that it's ready.
+- [ ] Our stories were written with someone who knows the product.
+- [ ] We make parts fail at awkward moments.
+- [ ] The tests run by themselves on every change.
+- [ ] We know what the simulator can't tell us, and we test that on the bench.

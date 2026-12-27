@@ -4,32 +4,45 @@ title: Hardware-in-the-loop and automated testing
 
 # Hardware-in-the-loop and automated testing
 
-## Executive Overview
+Before a play opens, the actors read their lines at a table. Then they walk through it in a rehearsal room. Later they try it on the real stage, with the lights and the costumes. Nobody hires the theatre to find out whether someone knows their lines.
 
-Developing firmware for physical connected products presents a unique verification challenge: software interacts continuously with physical analog circuits, silicon errata, fluctuating power supplies, and lossy wireless channels. Testing firmware solely on developer benches or relying on manual button-pressing before release leads to severe defect escapes, intermittent field crashes, and expensive recalls.
+Testing a connected product works the same way. Start where mistakes are cheap to find, and move towards the real thing. This guide covers each stage, from checks that take a second on a laptop to a bench that cuts the power to a real device all night.
 
-This guide sets out how to build an automated, multi-tier testing strategy for connected devices. It covers host-native unit testing, virtual system emulation, physical Hardware-in-the-Loop (HIL) test racks and network chaos engineering.
+It is for anyone who builds or pays for connected products. There are a few short pieces of code, and you can skip them without losing the thread.
+
+## The example
+
+The guide uses the same invented product as the [Cyber security guide](../cybersecurity/index.md): a **park watering controller**. It is a box on a post that opens a valve, waters the flower beds and reports to a web service.
+
+A lot can go wrong. The valve could stick, the battery could fade, the signal could vanish and the software could simply be mistaken. No single kind of test will find all of that.
 
 ```mermaid
-flowchart TD
-    subgraph TestingGuide["Automated Testing & HIL Guide"]
-        CH1["Ch 1: The IoT Testing Pyramid"]
-        CH2["Ch 2: Host-Based Firmware Testing"]
-        CH3["Ch 3: QEMU & Virtual Hardware Simulation"]
-        CH4["Ch 4: HIL Bench Design & Automation"]
-        CH5["Ch 5: Network Simulation & Chaos Testing"]
-    end
-    TestingGuide --> RobustHardware["Zero-Escape Hardware Deployments"]
+flowchart LR
+    A["Laptop<br/>Is the thinking right?"] --> B["Pretend device<br/>Do the parts<br/>work together?"]
+    B --> C["Test bench<br/>Does it work on<br/>the real thing?"]
+    C --> D["Real parks<br/>Does it work in<br/>real life?"]
 ```
 
-[[CAPTION:Figure]] The five pillars of automated embedded testing and HIL validation.
+[[CAPTION:Figure]] Each stage is slower, dearer and closer to real life than the last.
 
-## Target Audience & Guide Structure
+## What each chapter covers
 
-This guide is designed for embedded firmware engineers, test automation engineers, hardware designers, and quality assurance architects:
+| Chapter | Question it answers |
+| --- | --- |
+| [Choosing what to test where](01-the-iot-testing-pyramid.md) | How much of each kind of test do we need? |
+| [Testing on a laptop](02-host-based-firmware-testing.md) | How can we test the software without the device? |
+| [Testing on a pretend device](03-qemu-virtual-hardware-simulation.md) | What can a simulated device tell us? |
+| [Building a test bench](04-hil-bench-design-and-automation.md) | How do we test real devices without a person pressing buttons? |
+| [Making things go wrong](05-network-simulation-and-chaos-testing.md) | How will it behave on its worst day? |
 
-- **[Chapter 1: The IoT Testing Pyramid](01-the-iot-testing-pyramid.md)**: Four-layer verification model, defect escape economics, and test execution velocity.
-- **[Chapter 2: Host-Based Firmware Testing](02-host-based-firmware-testing.md)**: Hardware Abstraction Layer (HAL) mocking, Ceedling, Unity, CMock, and AddressSanitizer execution in cloud CI.
-- **[Chapter 3: QEMU & Virtual Hardware Simulation](03-qemu-virtual-hardware-simulation.md)**: Simulating multi-task RTOS applications, virtual peripheral buses, and network interfaces using QEMU and Renode.
-- **[Chapter 4: HIL Bench Design & Automation](04-hil-bench-design-and-automation.md)**: Pogo-pin fixtures, SCPI instrument automation, PyVISA controllers, dynamic current profiling, and pytest orchestration.
-- **[Chapter 5: Network Simulation & Chaos Testing](05-network-simulation-and-chaos-testing.md)**: Injecting brownouts, RF fading, cellular packet loss, bus lockups, and chaos engineering scenarios.
+[[CAPTION:Table]] The chapters of this guide.
+
+## Three ideas to keep in mind
+
+1. **A test should be able to fail.** If a test has never failed, break something on purpose and check that it notices.
+1. **Test what would hurt.** A valve that won't close matters more than a light that blinks slowly.
+1. **People stop listening to a test that cries wolf.** If it fails for no reason, repair it or remove it.
+
+## If you only have an hour
+
+Read the last chapter, then unplug your device while it's busy. Do it ten times. You may learn more than you did last month.

@@ -4,125 +4,93 @@ title: Host-based firmware testing
 
 # Host-based firmware testing
 
-Testing firmware directly on physical target microcontrollers slows development: flashing via SWD/JTAG takes seconds, setting hardware breakpoints disrupts real-time timers, and automated test runners require specialized physical racks. By decoupling application logic from physical silicon registers, engineering teams can execute thousands of unit tests natively on developer workstations and standard cloud CI runners in seconds.
+A learner driver can practise the rules of the road at a kitchen table. They don't need a car to know what a red light means. Later they'll need one, but it would be a waste to learn everything in traffic.
 
-This chapter details the architecture of Hardware Abstraction Layers (HAL), test mocking using Ceedling and CMock, and memory safety sanitization using AddressSanitizer.
+Much of a device's software is like that. "Water for five minutes, unless the soil is already wet" is a rule. You can test it on a laptop, without the box, in less than a second. Engineers call this **host-based testing**, because it runs on the computer that you use for writing the software.
 
-## 1. Hardware Abstraction Layer (HAL) Decoupling
+## Keep the rules apart from the wiring
 
-To enable host-based compilation and testing, firmware must be structured with strict interface boundaries:
+This only works if the rules don't touch the electronics directly. Put a thin layer between them:
 
 ```mermaid
-flowchart TD
-    App["Application Logic & State Machines<br/>(100% Host Testable)"]
-    HAL["Hardware Abstraction Layer (HAL Interfaces)<br/>(gpio_read, i2c_transfer, flash_write)"]
-    
-    subgraph TargetBuild["Target Build (ARM GCC)"]
-        SiliconDriver["Silicon Register Drivers<br/>(STM32 HAL / Nordic nrfx)"]
-        Hardware["Physical Microcontroller HW"]
-    end
-    
-    subgraph HostBuild["Host Build (Host GCC / Clang)"]
-        MockDriver["Generated Mocks (CMock)<br/>(gpio_read_ExpectAndReturn)"]
-        UnitTests["Unit Test Runner (Unity / Catch2)"]
-    end
-    
-    App --> HAL
-    HAL --> SiliconDriver
-    SiliconDriver --> Hardware
-    HAL -.-> MockDriver
-    UnitTests --> MockDriver
+flowchart TB
+    A["The rules<br/>When to water, and for how long"] --> B["A simple list of actions<br/>Open valve, read soil, get time"]
+    B --> C["On the real box<br/>Works the real parts"]
+    B --> D["On a laptop<br/>Works pretend parts"]
 ```
 
-[[CAPTION:Figure]] Architectural separation between testable application logic and target silicon drivers.
+[[CAPTION:Figure]] The rules never know whether the parts are real.
 
-### 1.1 Golden Rules for Host Testability
+The rules say "open the valve". On the box, that turns on a real switch. On the laptop, it just makes a note that the valve is open, and the test reads the note.
 
-1. **Never Access Silicon Registers Directly in Business Logic**: Writing `GPIOA->BSRR = (1 << 5);` directly inside a state machine couples application logic to specific silicon. Always route I/O operations through an abstracted HAL function: `hal_gpio_write(PIN_STATUS_LED, GPIO_HIGH);`.
-1. **Encapsulate Real-Time Clocks**: Never call hardware SysTick registers directly to calculate timeouts. Inject a clock interface or pass elapsed milliseconds into state functions, allowing tests to advance simulated time deterministically.
+This has another benefit. When a chip goes out of production, you replace the bottom layer and leave the rules alone.
 
-## 2. Test Mocking with Ceedling & CMock
+## What a test looks like
 
-**Ceedling** combines the **Unity** test harness with **CMock**, an automated mock generator for C. When provided a C header file, CMock automatically generates mock implementations of every declared function:
-
-```c
-// sensor_manager.h
-#pragma once
-#include <stdint.h>
-#include <stdbool.h>
-
-bool hal_i2c_read(uint8_t slave_addr, uint8_t reg, uint8_t *data, uint16_t len);
-void hal_gpio_write(uint8_t pin_id, bool level);
-```
-
-When building host tests, CMock generates expectations:
+This one checks that the valve closes when the time is up:
 
 ```c
-// test_sensor_manager.c
-#include "unity.h"
-#include "mock_sensor_manager.h"
-#include "telemetry_engine.h"
+void test_valve_closes_when_time_is_up(void)
+{
+    start_watering(5);              /* five minutes */
+    pretend_clock_advance(5);       /* five minutes pass at once */
+    run_controller();
 
-void setUp(void) {}
-void tearDown(void) {}
-
-void test_sensor_read_success_should_update_state(void) {
-    uint8_t simulated_payload[2] = {0x0A, 0x50}; // 26.40 C in fixed point
-
-    // Set expectations on mock interfaces
-    hal_i2c_read_ExpectAndReturn(0x48, 0x01, NULL, 2, true);
-    hal_i2c_read_IgnoreArg_data();
-    hal_i2c_read_ReturnArrayThruPtr_data(simulated_payload, 2);
-
-    // Expect LED toggled high
-    hal_gpio_write_Expect(5, true);
-
-    // Execute application function
-    telemetry_status_t status = telemetry_poll_sensors();
-
-    TEST_ASSERT_EQUAL(TELEMETRY_OK, status);
-    TEST_ASSERT_EQUAL_FLOAT(26.40f, telemetry_get_last_temp());
-}
-
-void test_sensor_read_failure_should_trigger_retry(void) {
-    // Simulate I2C hardware bus error
-    hal_i2c_read_ExpectAndReturn(0x48, 0x01, NULL, 2, false);
-    hal_i2c_read_IgnoreArg_data();
-
-    telemetry_status_t status = telemetry_poll_sensors();
-
-    TEST_ASSERT_EQUAL(TELEMETRY_BUS_ERROR, status);
+    TEST_ASSERT_FALSE(valve_is_open());
 }
 ```
 
-## 3. Detecting Memory Bugs with AddressSanitizer (ASan)
+Nobody waits for five minutes. The clock is a pretend part too, so the test moves it forward. That is how you can test a whole year of watering, including the night when the clocks change, while the kettle boils.
 
-C firmware running on microcontrollers lacks virtual memory management (MMU); reading past the end of an array silently corrupts adjacent variables without triggering an immediate segmentation fault.
+A good test has a name that says what should happen. When it fails at two in the morning, the name may be all that anyone reads.
 
-Compiling host unit tests with **AddressSanitizer (ASan)** and **UndefinedBehaviorSanitizer (UBSan)** instantly flags memory bugs:
+## Test the awkward cases
+
+Most mistakes hide at the edges. For the watering time, try:
+
+- 0 minutes, 1 minute and the longest time allowed
+- a time that is too long, or less than nothing
+- two orders that arrive together
+- a soil sensor that doesn't answer
+- a power cut halfway through
+- midnight, the end of the month and 29 February
+
+The sensor that doesn't answer is a good example of something that is hard to arrange with a real box, and easy with a pretend one. You simply tell it not to answer.
+
+## Let the computer look for mistakes
+
+Some mistakes in C, a language that is common in small devices, do their damage quietly. The software reads past the end of a list and picks up whatever comes next. The box carries on for hours, then does something strange.
+
+On a laptop, you can ask the compiler to watch for this as the tests run:
 
 ```bash
-gcc -fsanitize=address,undefined -g -O1 \
-    -Isrc/ -Itests/ src/telemetry_engine.c tests/test_telemetry.c \
-    -o run_tests && ./run_tests
+gcc -fsanitize=address,undefined -g tests/*.c src/rules/*.c -o run_tests
+./run_tests
 ```
 
-```text
-=================================================================
-==12048==ERROR: AddressSanitizer: global-buffer-overflow on address 0x0001048
-READ of size 4 at 0x0001048 thread T0
-    #0 0x1000018f0 in parse_cbor_buffer telemetry_engine.c:84
-    #1 0x1000021c0 in test_parse_truncated tests/test_telemetry.c:42
-=================================================================
-```
+If the software steps out of bounds, it stops at once and tells you the line. This takes a few minutes to set up, and it finds faults that could otherwise take weeks.
 
-ASan detects buffer overflows, off-by-one errors, stack out-of-bounds reads, and memory leaks before the compiled binary is ever flashed onto physical hardware.
+For anything that reads messages from outside, go one step further and use **fuzzing**. This feeds the software thousands of broken messages to see whether any of them upset it.
 
-## 4. Automated Code Coverage Gates in CI
+## How much is enough?
 
-Every pull request must execute host tests and generate code coverage reports using `gcov` and `lcov`:
+Tools can tell you how much of the software your tests have run. This is called **coverage**. It's useful for finding parts that nobody has tested.
 
-1. **Coverage Standard**: Teams must enforce minimum coverage thresholds:
-   - Line Coverage: $\ge 85\%$
-   - Branch Coverage: $\ge 80\%$
-1. **Zero Compiler Warnings**: The host test build must compile with `-Wall -Wextra -Werror -pedantic` enabled, treating all warnings as blocking errors.
+It's a poor target, though. A test can run a line of code without checking that it did the right thing. If you demand 90%, you'll get 90%, but you may not get better tests. Look instead at what isn't covered, and ask whether it matters.
+
+## What a laptop can't tell you
+
+- **Speed.** A laptop is far faster than the box.
+- **Space.** It has thousands of times as much memory.
+- **Real parts.** The pretend sensor does what you *think* the real one does. If you've misunderstood it, the test will happily agree with you.
+
+The last point catches people out. When the bench shows that a real part behaves differently, correct the pretend one as well.
+
+## Before you move on
+
+- [ ] The rules are separate from the electronics.
+- [ ] The tests run on any laptop, in under a minute or two.
+- [ ] We test the edges, and parts that don't answer.
+- [ ] The clock is pretend, so no test has to wait.
+- [ ] The compiler watches for memory mistakes while the tests run.
+- [ ] The tests run by themselves on every change.
