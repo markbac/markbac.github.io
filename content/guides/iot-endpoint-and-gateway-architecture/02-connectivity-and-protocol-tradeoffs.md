@@ -4,107 +4,100 @@ title: Connectivity and protocol trade-offs
 
 # Connectivity and protocol trade-offs
 
-Connected endpoints and edge gateways rely on wireless and wired communication protocols to exchange telemetry, receive configuration updates, and report critical alarms. Selecting the optimal combination of physical layer (PHY), medium access control (MAC), transport, and application layer protocols dictates network scalability, battery longevity, and operational data expenditure.
+To tell someone something, you might shout across the room, phone them or send a postcard. Each is right sometimes. Shouting is free, but it doesn't go far. A postcard goes anywhere, but it is slow and holds very little.
 
-This chapter analyzes modern wireless and wired connectivity options, contrasts IoT application layer protocols, and provides a structured architectural selection matrix.
+Radios are the same. None of them goes a long way, carries a lot, uses little power and costs nothing. You choose what to give up.
 
-## 1. Physical & Link Layer Connectivity Landscape
+## Start with four questions
 
-IoT connectivity spans short-range local mesh networks to global Non-Terrestrial Network (NTN) satellite links:
+1. **How far?** Across a room, across a site or across the country?
+1. **How much, and how often?** A few numbers an hour, or a constant stream?
+1. **What powers it?** Sending is often the most expensive thing a small device does.
+1. **Who runs the network?** Using someone else's costs money each month. Running your own costs time.
 
-```mermaid
-flowchart TD
-    subgraph Range["Wireless Coverage Hierarchy"]
-        PAN["Personal Area / Mesh (1 m - 100 m)<br/>BLE 5.x Coded PHY, Thread, Wi-Fi 6 TWT"]
-        LPWAN["Terrestrial LPWAN (1 km - 15 km)<br/>NB-IoT, LTE-M, LoRaWAN Class A/C"]
-        NTN["Non-Terrestrial / Satellite (> 500 km)<br/>3GPP Rel 17 Satellite NTN, Iridium SBD"]
-    end
-    PAN --> Gateway["Edge Gateway"]
-    Gateway --> LPWAN
-    LPWAN --> Cloud["Enterprise Cloud"]
-    NTN --> Cloud
-```
+## Ways to connect
 
-[[CAPTION:Figure]] Hierarchical wireless communication topology from mesh to satellite.
+| Choice | Reach | Power use | Good for | The catch |
+| --- | --- | --- | --- | --- |
+| **Cable** | A building | Can carry power too | Fixed equipment | Someone has to run the cable |
+| **Bluetooth Low Energy** | A room or two | Very low | Wearables, setting up a device from a phone | Needs a phone or gateway nearby |
+| **Thread or Zigbee** | A building, passed from device to device | Low | Homes and offices with many small devices | Needs a gateway, and enough devices to pass messages on |
+| **Wi-Fi** | A building | High | Devices with mains power, large amounts of data | Relies on someone else's password and router |
+| **LoRaWAN** | A few kilometres | Low | Many sensors sending a few numbers | Small, infrequent messages, and usually your own gateway |
+| **LTE-M or NB-IoT** | Wherever there is coverage | Low to medium | Devices spread over a wide area | A monthly cost, and coverage varies |
+| **4G or 5G** | Wherever there is coverage | High | Gateways, vehicles, video | Cost and power |
+| **Satellite** | Almost anywhere outdoors | High for each message | Ships, deserts, mountains | Cost, and a clear view of the sky |
 
-### 1.1 Short-Range & Local Mesh Networks
+[[CAPTION:Table]] Common ways to connect a device, and what you give up with each.
 
-1. **Bluetooth Low Energy (BLE 5.x)**: BLE 5 introduces **Coded PHY** ($S=8$ or $S=2$), extending radio range up to 400 meters in line-of-sight while trading throughput down to 125 kbps. Features such as **Periodic Advertising** enable ultra-low-power local telemetry broadcasting without establishing point-to-point connections.
-1. **Thread (IEEE 802.15.4 & 6LoWPAN)**: An open IPv6-native wireless mesh standard. Unlike Zigbee, Thread devices are addressable via standard IPv6 addresses, avoiding application-layer translation gateways. Thread incorporates self-healing mesh routing with no single point of failure.
-1. **Wi-Fi 6 (IEEE 802.11ax)**: Introduces **Target Wake Time (TWT)**, allowing client devices to negotiate specific sleep schedules with the access point. A Wi-Fi 6 sensor can remain asleep for hours or days, waking only at pre-negotiated microsecond slots, slashing standby power consumption.
+The [mobile networks primer](../../primers/cellular-lpwan.md) compares LTE-M and NB-IoT in detail.
 
-### 1.2 Long-Range Low-Power Wide Area Networks (LPWAN)
-
-| Technology | Spectrum | Max Range | Data Rate | Roaming | Typical Applications |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **NB-IoT (Cat-NB1/NB2)** | Licensed Cellular (3GPP) | Up to 15 km | ~26 kbps to 127 kbps | Regional / Limited | Stationary sensors, basement meters, pipeline monitors |
-| **LTE-M (Cat-M1/M2)** | Licensed Cellular (3GPP) | Up to 10 km | ~375 kbps to 1 Mbps | Global / Extensive | Fleet trackers, mobile assets, large FOTA nodes |
-| **LoRaWAN (Class A/C)** | Unlicensed ISM (868/915 MHz) | Up to 15 km | 250 bps to 50 kbps | Private Gateways | Remote agriculture, campus sensors, smart campuses |
-| **Satellite NTN** | Licensed L/S/Ku Bands (3GPP Rel 17)| Global Orbit | 100 bps to 10 kbps | Global Maritime/Wild | Ocean buoys, transcontinental shipping, mining |
-
-[[CAPTION:Table]] Technical comparison of wide-area wireless connectivity options.
-
-## 2. Application Layer Transport Protocols
-
-At the application layer, the three predominant protocols for connected devices are **CoAP**, **MQTT**, and **gRPC / HTTP**:
+This chart gives a first answer. Treat it as somewhere to start, not a rule.
 
 ```mermaid
 flowchart LR
-    subgraph Constrained["Resource-Constrained Endpoints"]
-        CoAP["CoAP / UDP + DTLS<br/>- 4-Byte Fixed Header<br/>- Asynchronous Observe<br/>- Binary Native"]
-    end
-    subgraph Standard["Standard IoT Endpoints"]
-        MQTT["MQTT / TCP + TLS<br/>- Publish/Subscribe<br/>- Broker Architecture<br/>- Persistent Sessions"]
-    end
-    subgraph Gateway["Edge Gateways & Cloud"]
-        gRPC["gRPC / HTTP/2 + TLS<br/>- High Throughput<br/>- Protobuf Streaming<br/>- Strong Typing"]
-    end
+    A{"Mains power<br/>or a cable?"} -->|Yes| B["Cable, Wi-Fi<br/>or 4G"]
+    A -->|"No, battery"| C{"Is a gateway or<br/>phone close by?"}
+    C -->|"In the same building"| D["Bluetooth, Thread<br/>or Zigbee"]
+    C -->|"On the same site"| E["LoRaWAN"]
+    C -->|No| F["LTE-M<br/>or NB-IoT"]
 ```
 
-[[CAPTION:Figure]] Protocol alignment matching compute constraints and network topologies.
+[[CAPTION:Figure]] A first choice of connection.
 
-### 2.1 Constrained Application Protocol (CoAP - RFC 7252)
+In the park, the soil sensors use LoRaWAN. They are spread over a wide site, they send very little, and one gateway in the hut can hear them all. The gateway uses 4G, because the hut has mains power but no phone line.
 
-CoAP is a specialized RESTful web transfer protocol designed for constrained nodes and lossy networks:
-- **UDP Transport**: Operates over UDP with optional Datagram Transport Layer Security (DTLS), avoiding TCP three-way connection handshakes and keepalive packet overhead.
-- **Microscopic Header Overhead**: The base CoAP header is fixed at only **4 bytes**, compared to 20 to 60 bytes for TCP/HTTP headers.
-- **Observe Pattern (RFC 7641)**: Allows clients to observe resources on an endpoint; the server asynchronously streams state updates whenever the resource state mutates, eliminating continuous client polling.
-- **Block-Wise Transfers (RFC 7959)**: Enables chunked transmission of large payloads (such as firmware images) across small network MTUs without relying on IP fragmentation.
+### Rules about using the air
 
-### 2.2 Message Queuing Telemetry Transport (MQTT v3.1.1 / v5.0)
+Radio space is shared, so there are rules. In the UK and Europe, the main LoRaWAN channels allow each device to transmit for no more than 1% of the time. For a soil sensor that is plenty. For a camera it is hopeless.
 
-MQTT is an asynchronous publish/subscribe messaging protocol operating over TCP:
-- **Decoupled Architecture**: Publishers and subscribers do not interact directly; all communication routes through an intermediate MQTT broker.
-- **Quality of Service (QoS)**:
-  - *QoS 0 (At most once)*: Fire-and-forget transmission with zero delivery confirmation.
-  - *QoS 1 (At least once)*: Guarantees delivery via PUBACK acknowledgment; messages may be duplicated.
-  - *QoS 2 (Exactly once)*: Guarantees single-delivery via a four-step handshake; introduces significant latency and round-trips.
-- **MQTT v5 Enhancements**: Introduces **User Properties** (arbitrary key-value metadata), **Topic Aliasing** (reducing string topic names to 2-byte integer IDs on the wire), and **Reason Codes** for granular diagnostic reporting.
+### Networks don't last for ever
 
-### 2.3 gRPC and HTTP/2 for Tier 3 Gateways
+A device may outlive its network. In the UK, 3G has already been switched off, and 2G will go by 2033 at the latest. If your product should last 10 years, ask the network operator what it has promised, and don't choose a technology that is on its way out.
 
-For Linux-based edge gateways streaming aggregated telemetry from dozens of local machines to cloud event hubs:
-- **Multiplexed Streams**: HTTP/2 multiplexes multiple bidirectional RPC streams over a single persistent TCP connection.
-- **Strict Interface Definition**: gRPC compiles strongly typed Protocol Buffer contracts, preventing schema mismatches between edge gateways and cloud microservices.
+## How the messages travel
 
-## 3. Protocol Selection Decision Matrix
+The radio carries the message. You also need an agreed way to send it, known as a **protocol**. Three are common:
 
-Engineering teams must apply the following decision framework:
+| | MQTT | CoAP | HTTP |
+| --- | --- | --- | --- |
+| **Like** | A noticeboard with topics | Short notes, each with a reply | A form sent to an office |
+| **How it works** | Devices send messages to a central broker, which passes them on | A device asks and another answers, in very small messages | The same as a web page |
+| **Good for** | Many devices, and commands sent to them | Small devices on slow networks | Gateways and occasional reports |
+| **The catch** | Usually keeps a connection open | Fewer people and tools know it | Larger messages |
 
-```mermaid
-flowchart TD
-    Start["Select IoT Protocol"] --> Q1{"Is device Class 0 or 1 on battery with LPWAN?"}
-    Q1 -->|Yes| CoAP["Adopt CoAP over UDP/DTLS with CBOR"]
-    Q1 -->|No| Q2{"Is device Class 2 with continuous IP connectivity?"}
-    Q2 -->|Yes| MQTT["Adopt MQTT v5 over TLS with Protobuf or CBOR"]
-    Q2 -->|No| Q3{"Is device a Linux Gateway aggregating local traffic?"}
-    Q3 -->|Yes| gRPC["Adopt gRPC / HTTP/2 or Kafka Edge Producer"]
-    Q3 -->|No| MQTT
-```
+[[CAPTION:Table]] Three common ways to send messages.
 
-[[CAPTION:Figure]] Decision tree for connected device protocol selection.
+There is no prize for the cleverest choice. If your service and your team already use MQTT and the device can manage it, that is a good reason to use it. The [MQTT](../../primers/mqtt.md) and [CoAP](../../primers/coap.md) primers go further.
 
-### 3.1 Rules of Thumb for Constrained Architectures
+### Send less
 
-1. **Never Run TLS Handshakes on Hourly Bursts**: A full TLS handshake with certificates can transfer several kilobytes. If a device wakes once an hour to send a 50-byte reading, the handshake is far larger than the reading, and **most of the energy spent on the radio can go on the handshake**. Measure it on your own device. Use **Session Resumption with Pre-Shared Keys (TLS-PSK)**, **0-RTT connection tickets**, or CoAP/OSCORE (RFC 8613) to eliminate repetitive handshake overhead.
-1. **Cap Keepalive Intervals Responsibly**: On cellular networks, carrier firewalls tear down idle TCP NAT state tables after 60 to 120 seconds. If using MQTT over cellular, set keepalive ping intervals to 50 seconds to prevent silent socket severance, or transition to CoAP/UDP where NAT bindings can be refreshed with minimal packet cost.
+The cheapest message is the one you don't send.
+
+- **Send what changed.** If the soil is as damp as it was an hour ago, say so once a day.
+- **Send several readings together.** Starting a conversation often costs more than the readings themselves.
+- **Use a compact form.** Numbers sent as [CBOR](../../primers/cbor.md) take less room than the same numbers sent as text.
+- **Reuse the connection.** Protecting a new connection takes several messages. Pick up an earlier one if you can, as [network security](../cybersecurity/03-transport-and-network-security.md) explains.
+
+### Connections that die quietly
+
+Mobile networks often close a connection that has been silent for a while, and neither end is told. The device thinks it is connected, and so does the service. Nothing arrives.
+
+Send a small "are you there?" message from time to time, and reconnect if there's no answer. How often depends on the network and on your battery, so test it. A device that only sends a few times a day may do better to connect, send and hang up.
+
+## Test it where it will live
+
+Coverage maps show the outdoors. Your device may be in a cellar, a metal cabinet or a flower bed.
+
+1. Take a test device to the worst place, not the best.
+1. Leave it for at least a week. Rain, leaves and parked vans all make a difference.
+1. Record the signal strength and how many tries each message takes.
+1. Then unplug the gateway, and see what everything does.
+
+## Before you choose
+
+- [ ] We know how much data each device sends in a day.
+- [ ] We have tested the signal in the worst place that we expect to use.
+- [ ] We know what the network costs for the whole life of the product.
+- [ ] The network should last as long as the product.
+- [ ] A device notices a dead connection and recovers by itself.

@@ -4,120 +4,94 @@ title: Edge intelligence and processing
 
 # Edge intelligence and processing
 
-As edge devices become equipped with higher-performance microcontrollers and digital signal processing (DSP) extensions, transmitting raw, uncompressed sensor streams to the cloud becomes both economically unviable and technically inefficient. Transmitting high-frequency vibration signals (such as 10 kHz accelerometer samples) over cellular or satellite networks would deplete battery budgets and incur enormous cellular data costs.
+If you smell burning in the kitchen, you turn off the cooker. You don't write to head office to ask. But if you want to know whether your gas bill is higher than your neighbours', you need information from outside your own kitchen.
 
-This chapter establishes architectural frameworks for partitioning compute between edge and cloud, executing digital signal processing on microcontrollers, deploying TinyML neural networks, and containerizing software on edge gateways.
+Connected systems divide the work in the same way. Some decisions belong close to where things happen. This is often called **edge computing**. Others need the wider picture.
 
-## 1. Compute Partitioning Framework
+## Three places to do the work
 
-Deciding where data processing occurs requires evaluating four core trade-off vectors:
+| Place | What it's good at | What it's bad at |
+| --- | --- | --- |
+| **On the device** | Reacting at once, saving power by sending less | Big calculations, comparing with others |
+| **On the gateway** | Combining nearby devices, working without the internet | Seeing other sites |
+| **In the web service** | Long histories, comparing many sites, heavy calculations | Quick reactions, working when the network is down |
 
-```mermaid
-flowchart LR
-    subgraph EdgeTier["Edge Tier (Microcontroller)"]
-        Raw["High-Speed Sensors<br/>(1 kHz - 100 kHz)"] --> DSP["DSP / TinyML Inference"]
-        DSP --> Anomaly{"Anomaly Detected?"}
-    end
-    subgraph CloudTier["Cloud Tier (Enterprise)"]
-        Model["Global Model Training & Fleet Analytics"]
-    end
-    Anomaly -->|Normal: Hourly Summary| CloudTier
-    Anomaly -->|Critical: Rich Feature Vector| CloudTier
-    CloudTier -.->|Model Retraining & Updates| DSP
-```
+[[CAPTION:Table]] Where work can be done, and what suits each place.
 
-[[CAPTION:Figure]] Compute partitioning topology filtering raw high-frequency signals into concise telemetry.
-
-Four things help you decide where the work should happen.
-
-| Vector | Edge Execution (MCU / Gateway) | Cloud Execution |
-| :--- | :--- | :--- |
-| **Response Latency** | Sub-millisecond deterministic control loops | 100 ms to 2 seconds (network-dependent) |
-| **Network Bandwidth**| Transmits only filtered features or anomalies | Requires continuous high-bandwidth uplink |
-| **Data Privacy** | Raw audio/video/vibration never leaves device | Sensitive raw data traverses public networks |
-| **Compute Scalability**| Strictly bounded by local MCU RAM/Flash | Elastic, virtually unbounded GPU/CPU resources |
-
-[[CAPTION:Table]] Trade-off comparison between edge and cloud compute execution.
-
-## 2. On-Device Digital Signal Processing (DSP)
-
-Prior to invoking machine learning models or writing to flash, microcontrollers should apply classic digital signal processing algorithms to clean raw sensor inputs:
-
-```mermaid
-flowchart TD
-    Raw["Raw ADC / Accelerometer Samples"] --> AntiAlias["1. Anti-Aliasing & Low-Pass Filter"]
-    AntiAlias --> EMA["2. Exponential Moving Average (EMA)"]
-    EMA --> FFT["3. Fast Fourier Transform (CMSIS-DSP)"]
-    FFT --> Features["4. Spectral Energy & Peak Frequency Extraction"]
-```
-
-[[CAPTION:Figure]] Digital signal processing pipeline on an embedded microcontroller.
-
-### 2.1 Exponential Moving Average (EMA) Filter
-
-For continuous environmental measurements (temperature, pressure, gas concentration), high-frequency electrical noise is eliminated using fixed-point exponential smoothing:
-
-$$y[n] = \alpha \cdot x[n] + (1 - \alpha) \cdot y[n-1]$$
-
-Where $\alpha \in (0, 1]$ represents the smoothing factor. In embedded C, fixed-point arithmetic eliminates floating-point coprocessor power consumption:
-
-```c
-// Embedded C: Integer Fixed-Point EMA Filter (Alpha = 1/8)
-uint32_t filter_ema_fixed(uint32_t current_sample, uint32_t previous_filtered) {
-    // y[n] = (x[n] + 7 * y[n-1]) / 8
-    return (current_sample + (7 * previous_filtered) + 4) >> 3;
-}
-```
-
-### 2.2 Frequency-Domain Analysis with CMSIS-DSP
-
-For predictive maintenance on rotating industrial machinery, time-domain vibration data is transformed into the frequency domain using the **ARM CMSIS-DSP** RFFT (Real Fast Fourier Transform) library. By extracting spectral energy across specific harmonic bins (bearing fault frequencies), the MCU compresses 4,096 raw time-domain samples into a 16-byte frequency health vector.
-
-## 3. TinyML: Machine Learning on Microcontrollers
-
-Modern 32-bit microcontrollers (such as ARM Cortex-M4F, Cortex-M33, or Cortex-M55 with Helium vector extensions) can execute quantized deep neural networks directly in SRAM.
+To choose, ask these questions about each job:
 
 ```mermaid
 flowchart LR
-    Dev["Cloud / Workstation Training<br/>(TensorFlow / PyTorch)"] --> Quant["8-Bit Quantization (INT8)<br/>Post-Training Quantization"]
-    Quant --> TFLM["TensorFlow Lite for Microcontrollers<br/>Static C++ Tensor Arena"]
-    TFLM --> Silicon["ARM Cortex-M Silicon<br/>(CMSIS-NN Optimized Kernels)"]
+    A{"Must it work with<br/>no connection?"} -->|Yes| B["Device or gateway"]
+    A -->|No| C{"Is there too much<br/>data to send?"}
+    C -->|Yes| B
+    C -->|No| D{"Must the raw data<br/>stay private?"}
+    D -->|Yes| B
+    D -->|No| E["Web service"]
 ```
 
-[[CAPTION:Figure]] TinyML model conversion and deployment pipeline.
+[[CAPTION:Figure]] When you have no reason to do the work locally, do it in the web service.
 
-### 3.1 Architectural Constraints for TinyML
+The web service is the usual choice for a practical reason: it is much easier to change. You can fix one service in an afternoon. Fixing 60 sensors means 60 updates.
 
-1. **Strict INT8 Quantization**: Floating-point models (FP32) must be quantized to 8-bit integers (INT8). Quantization reduces model flash size by 75%, reduces SRAM consumption by 75%, and allows the processor to execute four SIMD multiply-accumulate operations in a single cycle.
-1. **Pre-Allocated Tensor Arena**: Dynamic memory allocation (`malloc`) during inference is strictly prohibited. The runtime (such as TensorFlow Lite for Microcontrollers - TFLM) must be assigned a fixed, static byte array (`tensor_arena`) at initialization:
-   ```cpp
-   constexpr int kTensorArenaSize = 32 * 1024; // 32 KB Static SRAM Arena
-   alignas(16) uint8_t tensor_arena[kTensorArenaSize];
-   ```
-1. **Inference Watchdog Protection**: Machine learning inference loops must be assigned a bounded execution time slice. If an inference task exceeds its time budget (for example, taking > 50 ms), the scheduler must preempt or terminate the model to prevent starving critical radio or sensor interrupts.
+## An example: listening to the pump
 
-## 4. Tier 3 Edge Gateway Containerization & Streaming
+The pump in the park has a sensor that feels its vibration. A worn bearing shakes in a different way, long before the pump fails.
 
-On Tier 3 Linux gateways (running Yocto, Debian, or Ubuntu Core on ARM Cortex-A processors), edge intelligence transitions to containerized microservices:
+The sensor takes 10,000 measurements a second, at 2 bytes each. That's about 1.7 GB a day, which is far too much to send. But nobody needs it all. They want to know whether the pump sounds healthy.
 
 ```mermaid
-flowchart TD
-    subgraph GatewayOS["Tier 3 Linux Gateway (containerd / k3s)"]
-        Engine["Protocol Ingest (Modbus / BLE / OPC-UA)"]
-        Broker["Local MQTT Broker / Redis Cache"]
-        Stream["Stream Analytics Engine (LF Edge eKuiper)"]
-        ML["Local AI Container (ONNX Runtime / OpenVINO)"]
-    end
-    Engine --> Broker
-    Broker --> Stream
-    Stream --> ML
-    ML -->|Actionable Event| Cloud["Enterprise Cloud Ingestion"]
+flowchart LR
+    A["1.7 GB a day<br/>Raw vibration"] --> B["Sensor works out<br/>a short summary"]
+    B --> C["About 2 KB a day<br/>One summary an hour"]
+    B -->|"Sounds wrong"| D["Alert, with a few<br/>seconds of raw data"]
 ```
 
-[[CAPTION:Figure]] Edge gateway containerized processing architecture.
+[[CAPTION:Figure]] The sensor sends the answer, and keeps the raw data to itself.
 
-### 4.1 Edge Container Best Practices
+Those few seconds of raw data matter. When the alert arrives, an engineer wants to see the evidence. If the device sends only "fault", nobody can tell whether to believe it.
 
-1. **Lightweight Container Runtimes**: Deploy `containerd` or `crun` rather than full Docker daemons to conserve RAM and CPU cycles on embedded gateways.
-1. **Read-Only Root Filesystem**: Gateway operating systems must mount the root filesystem as read-only (`ro`), isolating dynamic container state and telemetry databases to an encrypted, wear-managed data partition.
-1. **Edge Stream Processing**: Use lightweight edge stream engines (such as LF Edge eKuiper) to evaluate SQL-like filtering rules on continuous local telemetry streams, transmitting only aggregated metrics or anomalies to cloud brokers.
+## Start with the simplest thing that works
+
+It is tempting to reach for artificial intelligence. Try these first, in order:
+
+1. **A limit.** If the pump is hotter than 80 degrees, stop it.
+1. **A limit that lasts.** If it stays above 70 degrees for five minutes, send an alert. This ignores brief jumps.
+1. **An average.** Smooth out the noise, then compare today with last week.
+1. **A sum made for the job.** For vibration, work out how strong the shaking is at the speeds that suggest a worn bearing.
+1. **A trained model.** Use this when the pattern is real but nobody can write it down as a rule.
+
+The early steps are easy to explain, test and correct. Many products never need the last one.
+
+### If you do use a trained model
+
+Small models can run even on a microcontroller. Before you choose one, make sure that you can answer these questions:
+
+- **Do we have examples?** You need plenty of both kinds. Healthy pumps are easy to find. Failing ones are rare.
+- **What does a mistake cost?** A false alarm wastes a visit. A missed fault wastes a pump. Decide which is worse, because reducing one often increases the other.
+- **How will we know that it still works?** Pumps change with age, and so do the seasons. Keep checking its answers against what engineers find.
+- **How will we update it?** A model is software. It needs a version number, a signature and a way back.
+
+Don't let a model be the only thing between a fault and an injury. Keep a simple limit underneath it.
+
+## Looking after a gateway
+
+A gateway can do more than a sensor, because it is a small computer with mains power. That makes it useful, and it also makes it one more computer to look after.
+
+- **Keep programs separate.** Containers, which package each program with what it needs, let you update one without disturbing the rest.
+- **Protect the system files.** Make them read-only, and keep readings and settings in their own space. A power cut then does less damage.
+- **Limit what each program can use.** One faulty program shouldn't fill the memory and stop the others.
+- **Update the whole thing.** The operating system needs security fixes too, not only your own programs.
+
+Then ask what happens when it breaks. In the park, one gateway serves 60 sensors. If it stops, the whole park goes quiet. The sensors should keep their readings until it returns, or a second gateway should take over. Choose the cheaper one that still meets the need.
+
+The [edge computing primer](../../primers/edge-computing-for-iot.md) describes some common patterns.
+
+## Before you decide
+
+- [ ] For each job, we can say why it is done where it is.
+- [ ] We tried a simple rule before anything clever.
+- [ ] An alert comes with enough evidence to check it.
+- [ ] We know what a false alarm costs, and what a missed fault costs.
+- [ ] Safety limits work without the gateway, the network or a trained model.
+- [ ] We know what the site does when the gateway fails.

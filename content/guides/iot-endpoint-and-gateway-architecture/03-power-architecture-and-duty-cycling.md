@@ -4,127 +4,110 @@ title: Power architecture and duty cycling
 
 # Power architecture and duty cycling
 
-Designing power architectures for connected devices requires balancing peak pulse requirements, sleep quiescent leakage, supply voltage ranges, and thermal dissipation. Whether an endpoint relies on a decade-long primary lithium cell, ambient solar energy harvesting, or Power-over-Ethernet (PoE), power architecture dictates system reliability and field operating life.
+If your household budget doesn't add up, the answer is rarely one big purchase. It may be a small payment that goes out every day, or one that you'd forgotten. Energy in a battery-powered device goes the same way.
 
-This chapter details power supply topologies, contrasts DC-DC conversion architectures, provides guidelines for firmware duty-cycling, and outlines hardware brownout mitigation mechanisms.
+So make a budget. List everything that uses energy, how much and how often. It takes an hour, and it often changes the design.
 
-## 1. Power Supply Topologies
+## Where will the power come from?
 
-Connected systems utilise four primary power intake topologies:
+| Source | Advantage | Drawback | Good for |
+| --- | --- | --- | --- |
+| **Battery you replace** | Works anywhere | Someone has to visit | Sensors that send very little |
+| **Rechargeable battery and solar panel** | Can run for years | Dark winters, dirt and shade | Outdoor devices that need more energy |
+| **Mains** | Plenty of power | Needs a socket, and safety approval | Gateways, pumps, screens |
+| **Power over a network cable** | One cable for power and data | Needs suitable network equipment | Cameras, door controls, indoor gateways |
+
+[[CAPTION:Table]] Common sources of power.
+
+Mains power fails too. Decide whether the device should carry on, shut down tidily or simply stop. The gateway in the park has a small battery that lasts long enough to send one message: "The power has gone off."
+
+## Make an energy budget
+
+A battery's size is given in milliamp-hours (mAh). It tells you how much current it can supply, and for how long. A 2,000 mAh battery could supply 2 milliamps for 1,000 hours, at least on paper.
+
+Here is a budget for one soil sensor. It sleeps nearly all the time, takes a reading every 15 minutes and sends its readings once an hour.
+
+| What it does | Current | How long each time | Times a day | Energy a day |
+| --- | --- | --- | --- | --- |
+| Sleeps | 0.005 mA | All day | | 0.12 mAh |
+| Takes a reading | 8 mA | 0.5 seconds | 96 | 0.11 mAh |
+| Sends readings | 40 mA | 3 seconds | 24 | 0.80 mAh |
+| **Total** | | | | **1.03 mAh** |
+
+[[CAPTION:Table]] An energy budget for a soil sensor. The figures are invented, but the method is real.
+
+To work out a line, multiply the current by the number of hours it flows each day. Sending takes 24 × 3 = 72 seconds, or 0.02 hours. Then 40 × 0.02 = 0.8 mAh.
+
+If the battery can really supply 2,000 mAh, it should last about 1,950 days, or a little over 5 years.
+
+### Now change something
+
+The budget shows where to look. Sending uses about three-quarters of the energy, so making the chip sleep more deeply would hardly help. Sending less often would.
 
 ```mermaid
-flowchart TD
-    subgraph Sources["Primary Power Sources"]
-        Batt["Primary Chemical Battery<br/>(Li-SOCl2 / Li-MnO2)"]
-        Harvest["Energy Harvesting Hybrid<br/>(Solar PV + LiFePO4 / Supercap)"]
-        PoE["Power over Ethernet (PoE)<br/>(IEEE 802.3af / 802.3at)"]
-        Mains["Mains Power AC/DC<br/>(85-265 VAC Isolated SMPS)"]
-    end
-    Sources --> PowerMgmt["Power Management & Regulation"]
-    PowerMgmt --> Rails["System Rails (3.3V, 1.8V, 1.2V)"]
+xychart-beta
+    title "Estimated battery life in years"
+    x-axis ["Every 15 minutes", "Every hour", "4 times a day"]
+    y-axis "Years" 0 --> 16
+    bar [1.6, 5.3, 15.2]
 ```
 
-[[CAPTION:Figure]] Common power intake architectures across endpoint and gateway designs.
+[[CAPTION:Figure]] The same sensor and battery, sending at three different rates.
 
-Each source suits a different kind of product.
+Don't promise the 15 years. Batteries lose charge as they age, and over that time something else will probably fail first. What the chart does tell you is that sending every 15 minutes would be a mistake, unless somebody really needs it.
 
-| Topology | Input Range | Primary Advantages | Critical Design Challenges | Best Use Cases |
-| :--- | :--- | :--- | :--- | :--- |
-| **Primary Lithium** | 2.0 V to 3.6 V | Decade-long life without external wiring | Severe peak pulse voltage drop, passivation | Remote telemetry, pipeline monitors |
-| **Solar Harvesting** | 0.5 V to 6.0 V (PV) | Indefinite operational lifetime | Multi-day cloudy periods, winter freeze degradation | Outdoor weather stations, agricultural IoT |
-| **PoE (802.3af/at)** | 37 V to 57 V DC | Single cable for Gigabit data and 15W-30W power | Requires isolated flyback transformer, magnetics | Building automation, security cameras, gateways |
-| **Mains AC/DC** | 85 V to 264 V AC | Unlimited continuous electrical energy | High voltage isolation (4 kV surge), safety certs | Industrial gateways, street light controllers |
+So ask them. "How soon do you need to know that the soil is dry?" is a question about gardening, and it decides the size of the battery.
 
-[[CAPTION:Table]] Comparison of power intake architectures.
+## Keep the device asleep
 
-## 2. Voltage Regulation: LDO vs DC-DC Switching Converters
-
-Microcontrollers and RF radios require stable voltage rails (typically 3.3 V, 1.8 V, or 1.2 V core). Converting battery or bus voltage down to these rails requires evaluating the trade-offs between Low-Dropout Regulators (LDOs) and Switched-Mode DC-DC Buck Converters:
+A device that lasts for years does almost nothing, almost all the time. It wakes, does its job quickly and goes back to sleep.
 
 ```mermaid
 flowchart LR
-    subgraph LDO["Low-Dropout Regulator (LDO)"]
-        LDO_In["Input Voltage (Vin)"] --> LDO_Pass["Pass Transistor<br/>(Dissipates Heat)"]
-        LDO_Pass --> LDO_Out["Output (Vout)"]
-    end
-    subgraph DCDC["Switched-Mode Buck Converter"]
-        DC_In["Input Voltage (Vin)"] --> DC_Sw["PWM Switch"]
-        DC_Sw --> DC_Ind["Inductor & Diode"]
-        DC_Ind --> DC_Out["Output (Vout)"]
-    end
+    A["Asleep"] -->|"Timer"| B["Take a reading"]
+    B --> C{"Time to send,<br/>or something urgent?"}
+    C -->|No| A
+    C -->|Yes| D["Send, then listen<br/>for a reply"]
+    D --> A
 ```
 
-[[CAPTION:Figure]] Linear LDO versus switched-mode inductive DC-DC conversion.
+[[CAPTION:Figure]] The daily life of a battery-powered sensor.
 
-### 2.1 Efficiency Comparison and the Quiescent Current Trap
+Things that keep it awake, or make its sleep expensive, are easy to miss:
 
-Linear regulators exhibit electrical efficiency proportional to the voltage ratio:
+- **A light.** Even a small one can use far more than the sleeping chip.
+- **A sensor left switched on.** Turn off its power between readings.
+- **A part that wastes a little all day.** Some power supply parts use more by themselves than the sleeping device does. Check the figure for "no load".
+- **A radio that keeps trying.** With no signal, a device can search until its battery is flat. Make it wait longer after each failure.
+- **A timer that ticks when nothing is happening.** Many operating systems for small devices have a setting that turns this off during sleep.
 
-$$\eta_{LDO} = \frac{V_{out}}{V_{in}} \times 100\%$$
+## When the power is nearly gone
 
-When regulating a $3.6\,\mathrm{V}$ primary cell down to $1.8\,\mathrm{V}$ for an ultra-low-power MCU core, an LDO operates at only $50\%$ efficiency, dissipating the remaining $50\%$ as waste heat. A synchronous DC-DC buck converter delivers $90\%$ to $95\%$ efficiency under load.
+Sending needs a short burst of power. An old or cold battery may not manage it. The voltage drops, the chip restarts, tries to send again and drops once more. A battery with plenty of energy left can look completely dead.
 
-> [!WARNING]
-> While DC-DC buck converters excel at active currents ($> 10\,\mathrm{mA}$), their internal oscillator and switching circuits consume quiescent current ($I_Q$) ranging from $10\,\mu\mathrm{A}$ to $50\,\mu\mathrm{A}$. In an ultra-low-power sensor that sleeps $99.9\%$ of the time, this continuous $I_Q$ draw will drain the battery faster than the radio transmissions!
+Plan for it:
 
-**Architectural Recommendation**: Use **Dual-Mode Power Management ICs (PMICs)** or select ultra-low-quiescent buck converters (such as Texas Instruments TPS62840 with $I_Q = 60\,\mathrm{nA}$) that automatically transition to high-efficiency pulse-frequency modulation (PFM) during sleep states.
+1. **Add a small reserve.** A capacitor stores enough energy for the burst and refills slowly from the battery.
+1. **Watch the voltage while sending.** The figure at rest looks healthy for too long.
+1. **Do less when it's low.** Send once a day rather than hourly, and say why.
+1. **Stop safely.** Below a set level, save what matters and shut down. Don't start an update.
+1. **Test it cold.** Put the device in a freezer, and see how well it sends.
 
-## 3. Firmware Duty-Cycling & Low-Power State Execution
+Most chips can also hold themselves in reset when the voltage is too low to run properly. Make sure that this is turned on. A chip that half works is worse than one that has stopped.
 
-Extending battery lifetime requires the firmware to treat every milliampere-second of active compute as a scarce resource.
+## Measure the real thing
 
-```mermaid
-sequenceDiagram
-    participant RTC as Real-Time Clock
-    participant MCU as MCU Core & SRAM
-    participant Sen as Sensor Rail
-    participant Radio as Cellular / RF Modem
+A budget is a prediction. Now check it. Connect a meter that can follow both a tiny sleeping current and a sudden burst, because an ordinary one will miss one or the other. Record a whole day, including a failed connection.
 
-    Note over RTC,Radio: Deep Sleep: Standby Mode (3.2 uA)
-    RTC->>MCU: Hardware Wakeup Alarm (Every 15 minutes)
-    Note over MCU: Core Boots from Sleep (8 mA, 12 ms)
-    MCU->>Sen: Energize P-MOSFET Load Switch
-    MCU->>Sen: Read Sensor via I2C DMA (3 mA, 20 ms)
-    MCU->>Sen: De-energize P-MOSFET Load Switch
-    
-    alt Threshold Exceeded or Daily Sync Due
-        MCU->>Radio: Assert Modem Power Key & Wake Line
-        Note over Radio: Modem Attaches & Transmits (220 mA, 3.8 s)
-        Radio-->>MCU: Network PUBACK Received
-        MCU->>Radio: Issue AT+CPSMS / Power Down
-    else Standard Cycle (No Transmission)
-        Note over MCU: Telemetry appended to LittleFS flash buffer
-    end
-    MCU->>MCU: Enter Deep Sleep / Stop Mode
-```
+If the real figure is higher than the budget, something is awake that shouldn't be. Finding it on your bench is much cheaper than changing 60 batteries.
 
-[[CAPTION:Figure]] Discrete event timeline for deterministic low-power sensor duty-cycling.
+The [battery budgeting standard](../../standards/iot-battery-budgeting.md) covers battery types and measuring in more depth.
 
-### 3.1 Firmware Power Optimization Rules
+## Before you build
 
-1. **Tickless RTOS Scheduling**: Standard RTOS kernels maintain a periodic 1 ms tick interrupt that wakes the processor 1,000 times per second. Firmware must enable tickless idle (for example, `configUSE_TICKLESS_IDLE` in FreeRTOS), which programs hardware low-power timers (LPTIM) to sleep for seconds or hours until the next actual software timer expires.
-1. **Peripheral Power Rail Gating**: Idle sensors, level shifters, and external memory chips frequently leak $5\,\mu\mathrm{A}$ to $50\,\mu\mathrm{A}$ in standby. Route all peripheral power supplies through a high-side P-channel MOSFET load switch controlled by an MCU GPIO, keeping external circuits completely de-energized during sleep.
-1. **Dynamic Voltage and Frequency Scaling (DVFS)**: When executing sensor math or cryptographic hashing, run the core clock at maximum frequency (for example, 80 MHz) to complete computations as fast as possible ("race-to-sleep"). Once computation finishes, immediately drop the clock down to 32 kHz or enter deep sleep.
-
-## 4. Hardware Reliability & Brownout Mitigation
-
-When primary batteries degrade or experience cold temperatures, high-current RF transmission bursts induce sharp voltage droops. If the system rail drops below the digital logic threshold, the microcontroller enters a chaotic undefined state.
-
-```mermaid
-flowchart TD
-    Droop["Battery Voltage Droop (RF Transmission)"] --> Monitor{"Supply Voltage Monitor"}
-    Monitor -->|VCC > 2.8V| Normal["Normal Operation"]
-    Monitor -->|2.4V < VCC < 2.8V| PVD["Programmable Voltage Detector (PVD) Interrupt"]
-    PVD --> Abort["Firmware Gracefully Aborts Radio & Saves State"]
-    Monitor -->|VCC < 2.4V| BOR["Hardware Brownout Reset (BOR)"]
-    BOR --> SafeReset["Deterministic MCU Core Reset Held Low"]
-```
-
-[[CAPTION:Figure]] Multi-tier voltage supervision mitigating catastrophic brownouts.
-
-### 4.1 Independent Watchdog (IWDG) Architecture
-
-Firmware can hang due to electrostatic discharge (ESD), infinite loops, or locked external buses. A dedicated **Independent Watchdog Timer (IWDG)** is mandatory:
-- The IWDG must be clocked from an independent dedicated internal low-speed RC oscillator (32 kHz), completely decoupled from the main system PLL and crystal oscillators.
-- The watchdog timeout must be configured to reset the system if the main loop fails to refresh the watchdog within a bounded window (typically 4 to 8 seconds).
-- The watchdog service function must only be called from the primary operational task after verifying that all sub-tasks and IPC queues are healthy. Never refresh a watchdog unconditionally inside a hardware timer interrupt service routine (ISR).
+- [ ] We have an energy budget, and it says what uses the most.
+- [ ] We have asked how often people really need the readings.
+- [ ] We have measured a whole day on a real device.
+- [ ] The device still sends when it is cold and its battery is old.
+- [ ] A device with no signal doesn't flatten its own battery.
+- [ ] We will know that a battery is running low in time to replace it.
