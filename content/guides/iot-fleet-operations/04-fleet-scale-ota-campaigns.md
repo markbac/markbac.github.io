@@ -4,108 +4,118 @@ title: Fleet-scale OTA update campaigns
 
 # Fleet-scale OTA update campaigns
 
-Firmware Over-The-Air (FOTA) updates represent both the most critical operational capability and the single highest-risk procedure in connected device engineering. A bug in cloud software can be rolled back within seconds by an SRE squad. A flawed firmware update dispatched globally can simultaneously brick an entire fleet of field-deployed hardware, requiring catastrophic physical recalls.
+A new recipe goes to one table before it goes on the menu. If it's a disaster, four people have a bad evening, not four hundred.
 
-This chapter defines the engineering requirements for managing fleet-scale OTA campaigns, executing phased canary rollouts, minimizing cellular bandwidth via delta compression, and enforcing autonomous bootloader rollbacks.
+Software updates sent through the air (often called **OTA**, for "over the air") deserve the same care. The [security guide](../cybersecurity/04-secure-firmware-updates-ota.md) explains how to protect an update, and how one device goes back to its old software if the new one fails. This chapter is about the other 4,999.
 
-## 1. Phased Staged Rollouts & Canary Deployments
-
-Dispatched updates must never be released to a production fleet simultaneously. Campaigns must progress through five gated phases:
+## Widen the circle slowly
 
 ```mermaid
 flowchart LR
-    P0["Phase 0: Lab HIL Racks<br/>(10 Units, 24 Hours)"] --> P1["Phase 1: Canary Dogfood<br/>(0.1% Fleet, 48 Hours)"]
-    P1 --> P2["Phase 2: Pilot Fleet<br/>(1% Fleet, 5 Days)"]
-    P2 --> P3["Phase 3: Broad Staged<br/>(10% Fleet, 7 Days)"]
-    P3 --> P4["Phase 4: Full Deployment<br/>(100% Fleet)"]
+    A["Our own<br/>5 boxes"] --> B["Willing towns<br/>50 boxes"]
+    B --> C["A mixture<br/>500 boxes"]
+    C --> D["Everyone<br/>5,000 boxes"]
+    A -.-> S["Stop, and find out why"]
+    B -.-> S
+    C -.-> S
 ```
 
-[[CAPTION:Figure]] Five-phase staged rollout sequence for risk-managed OTA deployments.
+[[CAPTION:Figure]] Each step is about ten times larger than the last. Any of them can stop.
 
-### 1.1 Automated Campaign Circuit Breakers
+### Why not go from 5 to 5,000?
 
-Every active campaign must be monitored by automated health supervisors in the cloud:
-
-> [!CAUTION]
-> If the cumulative failure rate (devices reporting download failures, bootloader CRC errors, or watchdog crash loops) exceeds the limit you agreed beforehand (**0.5% of targeted devices** in this example), the campaign engine must immediately trip an automated circuit breaker, halting further firmware distributions and alerting engineering on-call personnel.
-
-## 2. Bandwidth Optimisation: Delta Updates (BSDiff / Courgette)
-
-Sending a full 1 MB or 2 MB firmware image over cellular LPWAN (NB-IoT) to one million devices would use terabytes of data. It would take weeks and drain the batteries.
-
-The enterprise OTA platform must support **Binary Delta Compression**:
+Because small groups miss rare faults. Suppose that an update breaks one box in every hundred. What is the chance that you'll see it?
 
 ```mermaid
-flowchart TD
-    Old["Base Firmware (v2.1.0)"] --> Diff{"Binary Diff Engine<br/>(BSDiff / Courgette)"}
-    New["Target Firmware (v2.2.0)"] --> Diff
-    Diff --> Delta["Signed Delta Patch (v2.1 -> v2.2)<br/>(Typical Size: 35 KB - 80 KB)"]
-    Delta --> Device["Edge Device (Runs v2.1.0)"]
-    Device --> Reconstruct["On-Device Patch Reconstructor"]
-    Reconstruct --> ActiveBank["Writes Assembled v2.2.0 to Bank B"]
+xychart-beta
+    title "Chance of seeing a fault that breaks 1 box in 100"
+    x-axis ["5 boxes", "50 boxes", "500 boxes"]
+    y-axis "Per cent" 0 --> 100
+    bar [5, 39, 99]
 ```
 
-[[CAPTION:Figure]] Delta compression generating compact patches from existing base images.
+[[CAPTION:Figure]] A small test can pass by luck. A test of 500 almost certainly finds the fault.
 
-1. **85% to 95% Bandwidth Reduction**: By transmitting only the changed binary symbols and instruction relocations, the payload size drops from ~1 MB down to 40 KB.
-1. **Deterministic Verification**: Before applying a delta patch, the edge device validates the SHA-256 hash of its currently executing flash image (Bank A) to ensure the base matches the delta expectations exactly. Once reconstructed in Bank B, the full binary hash is verified against the signed release manifest.
+If you sent that update to everyone, 50 boxes would break. With the steps above, you'd probably find it after about five.
 
-## 3. Dual-Bank A/B Bootloader Architecture & Automatic Rollback
+### Choose a mixture
 
-Hardware must implement dual-bank flash partitioning (Bank A and Bank B) coordinated by a cryptographically secure bootloader (such as MCUboot or TF-M):
+The first group is often made up of new devices with good signals, sitting on engineers' desks. They'll be fine. Include the awkward ones on purpose:
+
+- the oldest model that you still support
+- weak signals and old batteries
+- the oldest software still in use
+- unusual settings, and the customer who uses everything
+
+Ask before you include a customer. Early updates suit people who don't mind a surprise. A hospital isn't one of them.
+
+## Decide when to stop before you start
+
+Halfway through, everyone wants to finish. So write the rules down first.
+
+| Sign | Example limit | Why it matters |
+| --- | --- | --- |
+| Boxes going back to the old software | More than 1 in 200 | The update doesn't work for them |
+| Boxes that haven't reported since | Any more than usual | They may be broken, and can't tell you |
+| Restarts | Twice the usual number | It may run for an hour, then crash |
+| Battery use | 10% more than before | It will look fine for weeks |
+| Calls from customers | More than usual | People notice things that you don't measure |
+
+[[CAPTION:Table]] Example limits. Set your own by looking at a normal week first.
+
+In a small group, use judgement as well. One failure among five boxes is already 20%.
+
+Let the system stop by itself when it reaches a limit. Starting again should take a person, and a reason.
+
+Then allow enough time. A battery problem won't show in a day. A fault that appears on the first of the month needs a first of the month.
+
+## Think about the person at the other end
+
+- **Choose a good moment.** Don't restart the box while it's watering. Let the device wait until it isn't busy.
+- **Let customers have a say.** Give them a time window, or a chance to delay. Set a final date for security repairs.
+- **Tell them what's new.** Two plain sentences are better than "bug fixes and improvements".
+- **Check the battery.** Don't start an update that the device may not have the power to finish.
+
+## Send less
+
+A full copy of the software might be 1 MB. For 5,000 boxes that's 5 GB, which costs money on a mobile network and takes energy from every battery.
+
+You can send only the differences between the old version and the new one. If they come to 60 KB, the total falls to 300 MB. The catch is that differences only work from one exact starting version, so you may need several sets, plus the full copy for everyone else.
+
+Whichever you send, the device should be able to carry on after a dropped connection. Starting again from the beginning wastes the most when the signal is worst.
+
+## Know where every device is
+
+At any moment, you should be able to count the boxes at each stage:
 
 ```mermaid
-sequenceDiagram
-    participant Cloud as OTA Cloud Service
-    participant App as Active Firmware (Bank A)
-    participant BL as Secure Bootloader
-    participant NewBank as Candidate (Bank B)
-    participant WDT as Hardware Watchdog
-
-    Cloud->>App: Deliver Signed Firmware Binary / Delta
-    App->>NewBank: Stream chunks into Bank B, then Verify ECDSA P-256 Signature
-    App->>App: Mark Bank B as "Candidate / Test Run" in NVS
-    App->>BL: Issue System Reboot
-    
-    BL->>BL: Detect "Test Run" flag, then Boot execution from Bank B
-    BL->>NewBank: Jump to Application Entry Point (Bank B)
-    
-    alt Firmware Boots Successfully
-        NewBank->>WDT: Initialize Watchdog
-        NewBank->>Cloud: Connect to MQTT Broker & Perform Handshake
-        NewBank->>NewBank: Mark Bank B as "Permanently Active / Confirmed"
-        Note over NewBank,BL: Update Permanent! Bank A now available as scratch.
-    else Firmware Crashes / HardFaults
-        Note over NewBank: System hangs in infinite loop or HardFault
-        WDT-->>BL: Watchdog times out (8 seconds), then Triggers Hardware Reset!
-        BL->>BL: Detect failed trial boot! Clear "Test Run" flag.
-        BL->>App: Roll back and boot proven image in Bank A!
-        App->>Cloud: Report FOTA Failure (REASON: CRASH_LOOP_WATCHDOG)
-    end
+flowchart LR
+    A["Waiting"] --> B["Downloading"]
+    B --> C["On trial"]
+    C --> D["Finished"]
+    C --> E["Went back"]
+    B --> F["Stuck"]
 ```
 
-[[CAPTION:Figure]] Dual-bank trial boot sequence ensuring automated self-healing rollback.
+[[CAPTION:Figure]] The stages of an update, as seen from the office.
 
-### 3.1 Rules for Trial Boot Confirmation
+"Stuck" is the one that gets forgotten. Some boxes will be out of signal, switched off or in a cupboard. Try them again later, but don't let them hold up the rest.
 
-1. **Autonomous Rollback**: The new firmware image must be booted in a provisional "trial" state. If the device reboots before confirming stability, the bootloader automatically reverts to the previous known-good bank.
-1. **Mandatory Handshake Before Confirmation**: Firmware must never mark itself as permanently confirmed simply because it reached `main()`. Confirmation requires successfully passing three criteria:
-   - Initializing all sensor buses and peripherals without errors.
-   - Establishing an encrypted connection with the cloud MQTT broker.
-   - Successfully receiving an acknowledgment packet from the cloud twin service.
+### The long tail
 
-## 4. Fleet Campaign Lifecycle Metrics
+You'll never reach 100% in a week. Months later, a few boxes will still be running old software. Decide:
 
-The fleet operations dashboard must track the real-time state machine of every device targeted by the campaign:
+- how long you'll support each old version
+- whether a very old box can jump straight to the latest version, or needs a step in between
+- what to do about a security weakness in boxes that won't update
 
-| Campaign State | Description | Next Permitted State |
-| :--- | :--- | :--- |
-| **Pending** | Device targeted; waiting for next communication window | Downloading |
-| **Downloading** | Chunks currently streaming to Bank B over radio | Validating, Failed |
-| **Validating** | Binary received; checking ECDSA signature and SHA-256 | Rebooting, Failed |
-| **Rebooting** | Device has scheduled reset into candidate bank | Confirming, Rolled Back |
-| **Confirming** | Candidate bank running in trial mode; testing cloud link | Succeeded, Rolled Back |
-| **Succeeded** | Candidate permanently confirmed; twin updated | Complete |
-| **Rolled Back** | Watchdog reset during trial boot; reverted to prior bank | Failed |
+Test the jump from the oldest version. It's the one most likely to fail, and the one that people test least.
 
-[[CAPTION:Table]] Finite state machine states during fleet OTA campaigns.
+## Before each update
+
+- [ ] We have written down the steps, the limits and who can restart it.
+- [ ] The early groups include old, weak and awkward devices.
+- [ ] It stops by itself if too many devices fail or go quiet.
+- [ ] Updates wait for a quiet moment and enough battery.
+- [ ] We have tested an update from the oldest version still in use.
+- [ ] We know how many devices are at each stage, including the stuck ones.
