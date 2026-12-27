@@ -12,9 +12,13 @@ See also: [Python](p.md#python).
 ## RACI
 **Responsible, Accountable, Consulted, Informed.** A responsibility matrix that sets out, for each task or deliverable, who does the work, who is accountable for it, who is consulted and who is kept informed.
 
-![RACI](images/15008851.png)
+| Task | Office manager | Finance | IT | All staff |
+| --- | --- | --- | --- | --- |
+| Choose the new printer | A, R | C | C | I |
+| Pay for it | A | R | I | |
+| Set it up | A | | R | I |
 
-[[CAPTION:Figure]] RACI.
+[[CAPTION:Table]] An invented RACI chart. Each task has only one A.
 
 ## RAD
 **Rapid Application Development.** An approach that develops software quickly through prototypes, workshops, early user testing and component reuse, with less formal documentation.
@@ -29,18 +33,18 @@ See also: [IDE](i.md#ide), [RAD](#rad).
 ## Radius
 **RADIUS: Remote Authentication Dial-In User Service.** The protocol (RFC 2865) that network access servers use to authenticate users, authorise their access and record their usage against a central server. It is widely used for broadband, Wi-Fi and VPN access.
 
-![Radius](images/15008859.png)
+![A broadband server asks RADIUS whether to let a user in](images/15008859.png)
 
-[[CAPTION:Figure]] Radius.
+[[CAPTION:Figure]] A broadband server asks RADIUS whether to let a user in.
 
 See also: [NAS](n.md#nas), [EAP](e.md#eap), [FNA](f.md#fna).
 
 ## RAN
 **Radio Access Network.** The part of a mobile network between devices and the core: the base stations and their controllers. GERAN, UTRAN and E-UTRAN are the 2G, 3G and 4G versions.
 
-![RAN](images/15008865.png)
+![The radio access network connects phones to the core network](images/15008865.png)
 
-[[CAPTION:Figure]] RAN.
+[[CAPTION:Figure]] The radio access network connects phones to the core network.
 
 See also: [GERAN](g.md#geran), [UTRAN](u.md#utran), [E-UTRAN](e.md#e-utran), [Backhaul](b.md#backhaul).
 
@@ -68,9 +72,9 @@ See also: [H.323](h.md#h323).
 ## RDBMS
 **Relational Database Management System.** A database system based on Edgar Codd's relational model, which stores data in tables with rows and columns and is queried with SQL.
 
-![RDBMS](images/15008871.png)
+![The parts of a database server, in memory and on disk](images/15008871.png)
 
-[[CAPTION:Figure]] RDBMS.
+[[CAPTION:Figure]] The parts of a database server, in memory and on disk.
 
 See also: [SQL](s.md#sql), [NoSQL](n.md#nosql).
 
@@ -131,9 +135,17 @@ The person responsible for defining, maintaining and tracing a product's require
 ## REST
 **Representational State Transfer.** An architecture style for web services in which resources are identified by URLs and handled through a uniform set of stateless operations, usually the HTTP methods. `GET` reads, `POST` creates, `PUT` replaces and `DELETE` removes.
 
-![REST](images/15008877.png)
+| Method | What it does | Example |
+| --- | --- | --- |
+| `GET` | Reads one item, or a list | `GET /users/1` |
+| `POST` | Creates an item | `POST /users` |
+| `PUT` | Replaces an item | `PUT /users/1` |
+| `PATCH` | Changes part of an item | `PATCH /users/1` |
+| `DELETE` | Removes an item | `DELETE /users/1` |
+| `HEAD` | Reads the headers only | `HEAD /users/1` |
+| `OPTIONS` | Lists the methods allowed | `OPTIONS /users` |
 
-[[CAPTION:Figure]] REST.
+[[CAPTION:Table]] HTTP methods in a REST service. The data to save goes in the body, not in the address.
 
 See also: [HTTP](h.md#http), [SOAP](s.md#soap), [API](a.md#api).
 
@@ -203,24 +215,24 @@ See also: [Risk Management](#risk-management).
 ## Risk Reward Matrix
 A two-by-two grid for comparing options, with risk on one axis and reward on the other. High-reward, low-risk options are the best candidates; high-risk, low-reward ones are to be avoided. The size of each marker can show the resources each option needs.
 
-![Risk Reward Matrix](images/15008883.png)
+![A risk-reward matrix](images/15008883.png)
 
-[[CAPTION:Figure]] Risk Reward Matrix.
+[[CAPTION:Figure]] A risk-reward matrix.
 
-![Risk Reward Matrix](images/15008889.png)
+![Four choices placed on a risk-reward matrix](images/15008889.png)
 
-[[CAPTION:Figure]] Risk Reward Matrix.
+[[CAPTION:Figure]] Four choices placed on a risk-reward matrix.
 
-![Risk Reward Matrix](images/15008895.png)
+![The same matrix, with circles sized by the resources needed](images/15008895.png)
 
-[[CAPTION:Figure]] Risk Reward Matrix.
+[[CAPTION:Figure]] The same matrix, with circles sized by the resources needed.
 
 ## RNC
 **Radio Network Controller.** The UMTS node that controls a group of Node Bs. It manages radio resources and handovers, and ciphers user data. It connects to the circuit-switched core through the Iu-CS interface and to the packet core through Iu-PS.
 
-![RNC](images/15008901.png)
+![RNCs control the base stations of a 3G network](images/15008901.png)
 
-[[CAPTION:Figure]] RNC.
+[[CAPTION:Figure]] RNCs control the base stations of a 3G network.
 
 See also: [Node B](n.md#node-b), [UTRAN](u.md#utran), [RANAP](#ranap), [BSC](b.md#bsc).
 
@@ -250,9 +262,9 @@ See [Root of Trust](#root-of-trust).
 ## Round Robin
 A scheduling method that gives each task or queue a turn in a fixed circular order, with equal time slices and no priorities. It is simple and no task is starved.
 
-![Round Robin](images/15008907.png)
+![Each process takes a turn, in order](images/15008907.png)
 
-[[CAPTION:Figure]] Round Robin.
+[[CAPTION:Figure]] Each process takes a turn, in order.
 
 See also: [Scheduler](s.md#scheduler), [Preemption](p.md#preemption).
 
@@ -269,13 +281,13 @@ See also: [JSON-RPC](j.md#json-rpc), [XML-RPC](x.md#xml-rpc), [SOAP](s.md#soap).
 ## RRC
 **Radio Resource Control.** The 3GPP control protocol between a device and the radio network in UMTS, LTE and 5G. It sets up and releases connections and radio bearers, broadcasts system information and manages mobility. A state machine, with idle and connected states, governs the device.
 
-![RRC](images/15008913.png)
+![The radio network controller between the cells and the core](images/15008913.png)
 
-[[CAPTION:Figure]] RRC.
+[[CAPTION:Figure]] The radio network controller between the cells and the core.
 
-![RRC](images/15008919.png)
+![The RRC states of a 3G phone, and what moves it between them](images/15008919.png)
 
-[[CAPTION:Figure]] RRC.
+[[CAPTION:Figure]] The RRC states of a 3G phone, and what moves it between them.
 
 See also: [PDCP](p.md#pdcp), [E-UTRAN](e.md#e-utran).
 

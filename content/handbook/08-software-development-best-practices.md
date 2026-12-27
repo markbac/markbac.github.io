@@ -4,113 +4,116 @@ title: Software development practices
 
 # Software development practices
 
-Sustainable software systems depend on rigorous engineering practices that foster collaboration, preserve knowledge, and guarantee repeatable delivery. High-performing engineering teams combine proven design principles, pragmatic development methodologies, automated CI/CD pipelines, and Documentation as Code.
+A good kitchen isn't tidy because the chef likes tidying. It is tidy because at eight o'clock on Saturday, with forty orders waiting, nobody has time to look for a clean pan.
 
-## 1. Foundational Software Engineering Principles
+Good habits in software do the same job. They feel slow on a quiet day, and they are what saves you on a bad one. This chapter covers the few that matter most.
 
-As detailed in [Fundamental Software Architecture Principles](../standards/software-architecture-principles.md), software design is governed by four timeless engineering tenets:
+## Keep the code simple
 
-- **SOLID Principles**: Single Responsibility (SRP), Open-Closed (OCP), Liskov Substitution (LSP), Interface Segregation (ISP), and Dependency Inversion (DIP).
-- **Don't Repeat Yourself (DRY)**: Centralizing business logic and schemas into single, authoritative definitions.
-- **Keep It Simple (KISS)**: Prioritising straightforward, readable implementations over speculative, convoluted abstractions.
-- **You Aren't Gonna Need It (YAGNI)**: Implementing functionality solely when justified by verified requirements.
+| The idea | In plain words | When it goes too far |
+| :--- | :--- | :--- |
+| **Keep it simple** | The plainest thing that works | It works only for the easy cases |
+| **You aren't going to need it** | Don't build for a future that may not come | You ignore a need that you know is coming |
+| **Don't repeat yourself** | Keep each rule in one place | You join two things that only looked alike |
+| **SOLID** | Five habits for parts that are easy to change and test | Ten small files to add two numbers |
 
-## 2. Development Methodologies and Quality Gates
+[[CAPTION:Table]] Four ideas, and how each one can be overdone.
 
-Engineering velocity requires clear operational cadence and non-negotiable quality criteria:
+The third column is there because every good rule has a point where it starts to hurt. The [architecture principles](../standards/software-architecture-principles.md) have the detail.
 
-| Methodology | Primary Cadence | Workflow Management | Ideal Operational Fit |
-| :--- | :--- | :--- | :--- |
-| **Scrum** | Fixed-length iterations (1-3 weeks). | Backlog grooming, sprint planning, daily stand-up, retrospective. | Product feature teams with predictable sprint backlogs. |
-| **Kanban** | Continuous flow. | Work-In-Progress (WIP) limits, cycle time optimisation. | Platform engineering, DevOps, support triage, infrastructure teams. |
-| **Hybrid Scrumban** | Fixed cadence with continuous pull. | Sprint review with WIP limits on engineering boards. | Fast-paced hardware-software integration teams. |
+## Choose a rhythm
 
-[[CAPTION:Table]] Comparison of core agile development methodologies.
+| Way of working | How it goes | Suits |
+| :--- | :--- | :--- |
+| **Scrum** | Plan one to four weeks, do it, show it, improve | A team building a product, with work that can be planned a little ahead |
+| **Kanban** | Take the next job when you finish one, and limit how many are open | Support, and work that arrives without warning |
+| **A mix** | Regular reviews, with a limit on open jobs | Teams with some of each |
 
-### Enforcing Quality Gates: DoR and DoD
+[[CAPTION:Table]] Three ways to organise the work.
 
-To prevent defect leakage across sprint boundaries, teams enforce two explicit quality gates:
+The name matters less than three habits: finish things before you start more, show the result often, and change what isn't working. See the [primer on Scrum and Kanban](../primers/scrum-vs-kanban.md).
 
-```mermaid
-flowchart LR
-    A[Backlog Item] -->|Passes DoR| B[Sprint In-Progress]
-    B -->|Development & Verification| C[Pull Request Review]
-    C -->|Passes DoD| D[Done / Released]
-```
-[[CAPTION:Figure]] Lifecycle progression through Definition of Ready and Definition of Done.
+### Ready and done
 
-- **Definition of Ready (DoR)** ([Definition of Ready](../templates/definition-of-ready.md)): A user story or task cannot enter sprint development until it satisfies explicit preconditions: clear acceptance criteria, identified dependencies, wireframes/schemas provided, and business value articulated.
-- **Definition of Done (DoD)** ([Definition of Done](../templates/definition-of-done.md)): A feature cannot be closed or released until it fulfills all technical criteria: passing unit and integration tests, code review sign-off ([Code review checklist](../templates/code-review-checklist.md)), zero static analysis violations, and documentation updated.
-
-### Collaborative Review and Version Control Hygiene
-
-Professional engineering teams maintain disciplined version control workflows:
-- **Git Branching Strategy**: Trunk-based development or short-lived feature branches merged via Pull Requests ([Git](../guides/git/index.md)).
-- **Conventional Commits**: Structuring commit messages using standardized prefixes (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`) to enable automated changelog generation and semantic versioning ([Version control, commits and versioning](../guidelines/version-control-and-versioning.md)).
-- **Structured Pull Requests**: Standardized PR descriptions detailing problem context, changes made, and verification steps ([Pull requests and code review](../guidelines/pull-requests-and-review.md)).
-
-## 3. Documentation as Code and the Diátaxis Framework
-
-Traditional documentation kept in disconnected corporate wikis rapidly suffers from documentation rot: out-of-sync with code, inaccessible to developers, and unreviewed.
-
-The **Documentation as Code (Docs-as-Code)** approach ([Documentation as code and terminology](../guidelines/documentation-as-code.md)) treats documentation with the exact same rigor as production source code:
-- Stored in plain text (Markdown) within version-controlled repositories.
-- Authored alongside code changes within the same Pull Request.
-- Validated via automated linters in CI (Vale, markdownlint, link checkers).
-- Published automatically to searchable websites and printable PDF/DOCX documents via static site generators (MkDocs Material, Pandoc).
-
-### The Diátaxis Documentation Framework
-
-To serve different reader needs, documentation MUST be structured into the four Diátaxis quadrants:
-
-```mermaid
-flowchart TD
-    subgraph Diataxis["The Diátaxis Documentation Framework"]
-        TUT["Tutorials
-        Learning-oriented: Guided lessons for beginners"]
-        HOWTO["How-To Guides
-        Task-oriented: Step-by-step problem-solving recipes"]
-        REF["Reference
-        Information-oriented: Complete, objective technical facts"]
-        EXP["Explanation
-        Understanding-oriented: High-level architectural context & rationale"]
-    end
-```
-[[CAPTION:Figure]] The four Diátaxis documentation modes.
-
-- **Tutorials**: Practical, step-by-step learning journeys for newcomers (for example, "Getting Started with the Smart Gateway Firmware in 30 Minutes").
-- **How-To Guides**: Direct recipes solving specific real-world tasks (for example, "How to Provision a New LwM2M Object in Zephyr RTOS").
-- **Reference**: Objective, technical specifications (for example, "Complete HTTP Status Code Reference" or "LwM2M Object Registry").
-- **Explanation**: Contextual essays illuminating architectural rationale and design choices (for example, "Why We Migrated from Monolith to Hexagonal Architecture").
-
-### Diagrams as Code
-
-Architectural diagrams MUST NOT be maintained as static binary images (PNG/Visio) that cannot be versioned or reviewed. Systems use declarative text-based diagramming tools:
-- **Mermaid**: Native client-side rendering for sequence, state, and flowcharts.
-- **PlantUML**: Standard for comprehensive UML and C4 component diagrams.
-- **Structurizr DSL**: Single-source-of-truth modelling across all four C4 levels ([GD-001](../guides/c4-model/index.md)).
-
-## 4. Continuous Integration and Testing Automation
-
-World-class engineering teams build robust deployment pipelines that automate quality verification from commit to deployment:
+Two short lists prevent many arguments.
 
 ```mermaid
 flowchart LR
-    COMMIT[Git Commit: Conventional Format] --> LINT[Code Linter & Docs Check]
-    LINT --> UNIT[Unit Tests: Native Host]
-    UNIT --> HIL[Hardware-in-the-Loop HIL Tests]
-    HIL --> SAST[Security Scans: Coverity / SCA]
-    SAST --> BUILD[Binary Artifact & Container Build]
-    BUILD --> ARTIFACT[Signed Release & SBOM]
+    A["An idea"] -->|"Is it ready?"| B["Being built"]
+    B --> C["Checked by<br>someone else"]
+    C -->|"Is it done?"| D["Released"]
 ```
-[[CAPTION:Figure]] Comprehensive automated Continuous Integration pipeline.
+[[CAPTION:Figure]] One question before you start, and one before you finish.
 
-### The Test Automation Pyramid
+- **[Ready](../templates/definition-of-ready.md)** means that we know what is wanted, how we will test it, and what it depends on.
+- **[Done](../templates/definition-of-done.md)** means that it is tested, reviewed and documented, and could be released today. "Done, apart from the tests" isn't done.
 
-- **Unit Tests (Fast / High Volume)**: Running on native development workstations in milliseconds, validating algorithms and domain logic with isolated mocks.
-- **Integration Tests (Medium Volume)**: Verifying communication contracts between microservices or RTOS tasks.
-- **Hardware-in-the-Loop (HIL) Tests (Target Hardware)**: Flashing automated test firmware onto physical microcontrollers connected to automated relays, power monitors, and simulated network instruments to verify real-world hardware behaviour.
+## Small changes, checked by someone
 
-## Summary
+Three habits work together:
 
-Engineering excellence is the culmination of disciplined architecture, collaborative culture, and automated tooling. By adopting the principles, frameworks, and patterns set out across this handbook, teams deliver scalable, resilient, and enduring software systems.
+- **Merge often.** Keep a branch for days and not for months. Two people who work apart for a long time will not enjoy the reunion. See the [Git guide](../guides/git/index.md).
+- **Say what you did and why.** A message such as `fix: warn at 2 °C, not 20 °C` helps the next person. It can also produce the release notes for you. See [commits and versions](../guidelines/version-control-and-versioning.md).
+- **Have another person read it.** Keep each change small enough to read properly. People find problems in a small change. In a huge one, they say "looks good". See [pull requests and review](../guidelines/pull-requests-and-review.md).
+
+If an AI tool helped to write the change, the same rules apply, and you still answer for it. The [AI Engineering Playbook](../ai-playbook/index.md) explains how.
+
+## Write it down where people will find it
+
+Documents that live far from the code go out of date, because nobody remembers them. **Documentation as code** means keeping them beside the code, as plain text, and changing both together. The same tools can check the spelling and the links, and publish the result. This site is made that way. See [documentation as code](../guidelines/documentation-as-code.md).
+
+### Four kinds of document
+
+A frequent mistake is to write one document for everybody. **Diátaxis**, by Daniele Procida, separates four needs.
+
+| Kind | The reader says | For the greenhouse alarm |
+| :--- | :--- | :--- |
+| **Tutorial** | "Teach me" | Your first sensor in 30 minutes |
+| **How-to guide** | "Help me do this" | How to replace a battery |
+| **Reference** | "Tell me exactly" | Every setting and its limits |
+| **Explanation** | "Help me understand" | Why the alarm works without the internet |
+
+[[CAPTION:Table]] Four readers, four documents.
+
+You don't need all four on the first day. Just don't put two of them on one page.
+
+### Draw with text
+
+A picture made in a drawing program can be hard to update, and nobody can see what changed. Tools such as Mermaid, PlantUML and Structurizr make the picture from a few lines of text. You can then review a diagram like any other change. Every diagram in this handbook is made this way. See the [primer](../primers/plantuml-and-mermaid.md).
+
+## Let a machine do the checking
+
+People forget steps. Machines don't mind doing the same thing two hundred times. **Continuous integration** runs the checks on every change.
+
+```mermaid
+flowchart LR
+    S["Style and<br>quick tests"] --> I["Do the parts<br>work together?"]
+    I --> H["Does a real<br>device work?"]
+    H --> X["Security<br>scan"]
+    X --> R["Signed<br>release"]
+```
+[[CAPTION:Figure]] Quick checks first, so that most mistakes are found in minutes.
+
+Keep the first checks fast, because people stop waiting for slow ones. When a check fails, fix it at once. A light that is always red soon means nothing.
+
+### Many small tests, a few large ones
+
+| Test | What it answers | How many |
+| :--- | :--- | :--- |
+| **Unit** | Does this rule work? | Many. They take seconds |
+| **Integration** | Do these parts agree with each other? | Some |
+| **On the device** | Does it work on real hardware, with real power and radio? | A few, often at night |
+
+[[CAPTION:Table]] Three sizes of test.
+
+You need all three. The small tests would show that 1.8 degrees sets off a warning. Only the last would show that the radio stops working at that temperature. See the primers on [testing](../primers/testing-strategies.md) and [testing on hardware](../primers/hardware-in-the-loop-testing.md).
+
+## In short
+
+- Simple code, small changes, and a second pair of eyes.
+- Agree what "ready" and "done" mean before you need to argue about it.
+- Let machines do the checks that people forget.
+
+## And finally
+
+The greenhouse alarm was a small product, and it still needed all eight chapters. You won't get it all right first time. Take care over the hard decisions, make the easy ones quickly, and leave a note for whoever comes next.

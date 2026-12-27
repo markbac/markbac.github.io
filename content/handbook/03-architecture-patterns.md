@@ -4,242 +4,178 @@ title: Architecture patterns
 
 # Architecture patterns
 
-Architectural patterns represent reusable, proven solutions to recurring design challenges across distributed systems, firmware runtimes, and enterprise platforms. Selecting the appropriate architectural pattern establishes the structural foundation for system scalability, maintainability, and resilience.
+People have been solving the same few problems for a long time. How do you divide a large thing into parts? How do the parts talk to each other? What happens when one of them breaks? A pattern is an answer that has worked before, with its good and bad sides already known.
 
-## 1. Architectural Styles vs Design Patterns
+No pattern is best. Each one makes some things easy and others hard, so the question is always **"which problem do we have?"**
 
-While design patterns (such as Factory, Strategy, or Observer) operate at the level of classes, functions, and objects within a single code module, **architectural styles and patterns** govern:
-- Coarse-grained subsystem boundaries and execution environments.
-- Inter-process and inter-network communication mechanisms.
-- Data persistence strategies and consistency boundaries.
-- Fault containment and deployment isolation.
+| If your problem is… | Look at |
+| :--- | :--- |
+| We are just starting | A modular monolith |
+| We can't test the rules without the hardware | Hexagonal architecture |
+| Our teams keep waiting for each other to release | Microservices |
+| Many parts need to know when something happens | Events |
+| It must work when the internet is down | Processing at the edge |
 
-```mermaid
-flowchart TD
-    subgraph Patterns["Spectrum of Architectural Patterns"]
-        MONO[Monolith & Modular Monolith]
-        LAYER[Layered / Tiered Architecture]
-        HEX[Hexagonal / Clean Architecture]
-        MICRO[Microservices Architecture]
-        EDA[Event-Driven & Pub/Sub]
-        EDGE[Edge Computing & IoT Mesh]
-    end
-```
-[[CAPTION:Figure]] Spectrum of core architectural patterns.
+[[CAPTION:Table]] Start from the problem.
 
-## 2. Monolithic vs Modular Monolith Architectures
+## One program, well organised
 
-### The Traditional Monolith
+A **monolith** is one program that does everything. The word has become an insult, which is unfair. One program is simple to build, test and run, and its parts can call each other instantly.
 
-In a classic monolithic architecture, all functional business logic, database queries, and presentation logic are packaged and deployed as a single executable artefact.
+The trouble comes when everything inside it is tied to everything else. Then a small change to the invoices breaks the alarms.
 
-- **Strengths**: Simple initial deployment, straightforward local development, zero inter-process network latency, easy transaction boundaries.
-- **Vulnerabilities**: Risk of becoming a "Big Ball of Mud", tight coupling across modules, single point of failure (a crash in one module brings down the entire process), and scaling bottlenecks (entire binary must be scaled horizontally).
-
-### The Modular Monolith
-
-A **Modular Monolith** preserves the single-deployment benefit of a monolith while enforcing strict, compile-time module boundaries. Each business domain resides in an isolated package, communicating with other modules strictly through published in-process interfaces rather than querying private database tables directly.
+A **modular monolith** keeps the single program, but puts firm walls inside it. Each module has its own data, and the others may only ask for things through its front door.
 
 ```mermaid
 flowchart TD
-    subgraph ModularMonolith["Modular Monolith Boundary"]
-        API[Unified Ingress Gateway / HTTP API]
-        subgraph ModA["Device Management Module"]
-            A_Logic[Device Core Logic]
-            A_DB[(Device Tables)]
-        end
-        subgraph ModB["Telemetry Ingestion Module"]
-            B_Logic[Telemetry Pipeline]
-            B_DB[(Telemetry Tables)]
-        end
-        subgraph ModC["Alerting & Notification Module"]
-            C_Logic[Alert Dispatcher]
-            C_DB[(Alert Tables)]
-        end
-        API --> A_Logic
-        API --> B_Logic
-        API --> C_Logic
-        A_Logic <-->|Published In-Process API| B_Logic
-        B_Logic <-->|Internal Event Bus| C_Logic
+    IN["Requests come in"] --> D
+    IN --> R
+    subgraph APP["One program"]
+        D["Devices<br>owns the device list"]
+        R["Readings<br>owns the history"]
+        W["Warnings<br>owns the rules"]
+        D <-->|"asks"| R
+        R -->|"tells"| W
     end
 ```
-[[CAPTION:Figure]] Modular Monolith architecture with encapsulated private data stores.
+[[CAPTION:Figure]] One program with walls inside it.
 
-Modular monoliths represent the optimal starting architecture for most products, avoiding the distributed system overhead of microservices until team size or scaling demands warrant separation.
+**For most new products, start here.** If a module later needs a life of its own, the wall is already where you need to cut.
 
-## 3. Layered vs Hexagonal (Clean) Architecture
+## Keep the rules away from the machinery
 
-### Traditional Layered Architecture
+The heart of the greenhouse alarm is a rule: warn the gardener when it is close to freezing. That rule has nothing to do with databases, radio or phones. If it is mixed up with them, you can't test it without all of them.
 
-Layered architecture divides the software into horizontal tiers (Presentation, Application/Business Logic, Persistence, and Database). 
-
-Traditional layered systems are intuitive, but they have a serious flaw. High-level business logic often depends directly on low-level database schemas or ORM models. That breaks the Dependency Inversion Principle ([Software architecture principles](../standards/software-architecture-principles.md)).
-
-### Hexagonal Architecture (Ports and Adapters)
-
-Alistair Cockburn's Hexagonal Architecture places the core business domain at the centre, completely insulated from external technologies, frameworks, hardware peripherals, and databases.
+**Hexagonal architecture**, described by Alistair Cockburn and also called ports and adapters, puts the rules in the middle. Around them are **ports**, which say what the rules need ("something that can send a message"). Outside are **adapters**, which do it in a particular way ("send it by text").
 
 ```mermaid
 flowchart LR
-    subgraph DrivingAdapters["Driving Adapters (Inbound)"]
-        REST[REST / HTTP Controller]
-        MQTT[MQTT Subscription Handler]
-        CLI[Embedded CLI Shell]
-    end
-    subgraph Core["Core Business Domain"]
-        IPorts[Inbound Ports / Use Cases]
-        DomainModel[Entities & Business Rules]
-        OPorts[Outbound Ports / Interfaces]
-        IPorts --> DomainModel
-        DomainModel --> OPorts
-    end
-    subgraph DrivenAdapters["Driven Adapters (Outbound)"]
-        SQL[PostgreSQL Database Adapter]
-        FLASH[SPI Flash Storage Driver]
-        CLOUD[Cloud Event Publisher]
-    end
-    REST --> IPorts
-    MQTT --> IPorts
-    CLI --> IPorts
-    OPorts --> SQL
-    OPorts --> FLASH
-    OPorts --> CLOUD
+    S["Sensor adapter"] --> P1["Port:<br>a new reading"]
+    T["Test adapter"] --> P1
+    P1 --> C["The rules<br>'Warn below 2 °C'"]
+    C --> P2["Port:<br>send a message"]
+    P2 --> X["Text adapter"]
+    P2 --> E["Email adapter"]
 ```
-[[CAPTION:Figure]] Hexagonal Architecture (Ports and Adapters) decoupling domain logic from infrastructure.
+[[CAPTION:Figure]] Tests plug in exactly where the real sensor does.
 
-- **Ports**: Specification of what the domain needs (interfaces). Inbound ports define use cases; outbound ports define required services (repositories, notifiers).
-- **Adapters**: Concrete implementations that translate between port interfaces and external technologies (such as translating an outbound `TelemetryStore` port to an SQLite database or SPI NOR flash driver).
+The more traditional choice is **layers**: screens on top, rules in the middle, database at the bottom. It is easy to understand. Its weak point is that the rules often end up depending on the database. See [architecture principles](../standards/software-architecture-principles.md) and the [primer on hexagonal architecture](../primers/hexagonal-architecture.md).
 
-## 4. Microservices Architecture
+## Many small services
 
-Microservices partition a system into small, independently deployable services organized around distinct business capabilities. Each microservice manages its own private datastore.
+With **microservices**, each part is a separate program with its own data, and its own team can release it without asking anyone.
 
-| Property | Monolith / Modular Monolith | Microservices Architecture |
+| | One program | Many services |
 | :--- | :--- | :--- |
-| **Deployment Unit** | Single executable or container. | Tens to hundreds of independent containers. |
-| **Data Storage** | Shared single database instance. | Database-per-Service; decentralized persistence. |
-| **Communication** | In-process function calls (< 1 μs). | Network RPC, HTTP, or message buses (1 to 50 ms). |
-| **Failure Isolation** | Process crash affects entire application. | Failure contained to individual service. |
-| **Operational Overhead** | Low: simple CI/CD and single server host. | High: requires container orchestration, service mesh, tracing. |
+| **Releasing** | Everything together | Each on its own |
+| **Data** | Can be shared safely | Each service keeps its own |
+| **When a part fails** | It can take the rest down | The others can carry on, if you planned for it |
+| **Talking to each other** | Instant and reliable | Over a network, which can be slow or fail |
+| **Running it** | Simple | Needs good monitoring, automation and skills |
 
-[[CAPTION:Table]] Comparison between Monolithic and Microservices architectural styles.
+[[CAPTION:Table]] What you gain, and what you pay.
 
-Microservices are justified when independent teams require autonomous release cadences or when distinct components require radically divergent scaling profiles (for example, video transcoding versus billing).
+They are worth it when several teams keep getting in each other's way, or when one part needs far more computing power than the others. They are not worth it for three people and one product. You would have swapped a problem in the code for a problem on the network, where it is harder to see.
 
-## 5. Event-Driven Architecture (EDA)
+**Watch for the worst of both:** services that must all be released together. That is still one program, but now with a network in the middle. The [primer on this choice](../primers/modular-monolith-vs-microservices.md) goes further.
 
-Event-Driven Architecture decouples message producers from consumers. Instead of synchronous request-response calls, components react asynchronously to state change notifications (events).
+## Tell everyone who needs to know
+
+In most systems, one part calls another and waits for the answer. With **events**, a part announces that something has happened, and anyone who is interested reacts.
 
 ```mermaid
 sequenceDiagram
-    participant Sensor as IoT Temperature Sensor
-    participant Broker as MQTT Broker / Kafka
-    participant Telemetry as Telemetry Ingestion Service
-    participant Rules as Anomaly Detection Engine
-    participant Alert as Notification Service
+    participant S as Sensor
+    participant B as Message broker
+    participant H as History
+    participant W as Warnings
+    participant G as Gardener
 
-    Sensor->>Broker: Publish "temperature_exceeded" (28.4°C)
-    Broker-->>Telemetry: Deliver Event
-    Broker-->>Rules: Deliver Event
-    Telemetry->>Telemetry: Store Time-Series Sample
-    Rules->>Rules: Evaluate Threshold Rule
-    Rules->>Broker: Publish "alarm_triggered" (Critical Severity)
-    Broker-->>Alert: Deliver Alarm
-    Alert->>Alert: Send SMS / Push Notification
+    S->>B: "Greenhouse is 1.8 °C"
+    B-->>H: Copy
+    B-->>W: Copy
+    H->>H: Save it
+    W->>W: Is it too cold? Yes
+    W->>G: "Your greenhouse is close to freezing"
 ```
-[[CAPTION:Figure]] Event-driven choreography across distributed IoT services.
+[[CAPTION:Figure]] The sensor does not know who is listening.
 
-### Core EDA Tenets
+This makes it easy to add things. A weekly report can start listening tomorrow, and the sensor never changes. The price is that it becomes harder to follow what happens, because no single place shows the whole story.
 
-- **Choreography vs Orchestration**: In choreographed systems, services react independently to events published on a broker without central control. In orchestrated systems, a central workflow coordinator explicitly commands each step.
-- **Event Sourcing**: Storing every state mutation as an immutable append-only event log rather than overwriting current state in a relational table. Current state is reconstructed by replaying events.
-- **CQRS**: Separating command (write) models from query (read) projections to optimise data schemas for specific access patterns.
+You will meet three related terms:
 
-### Message queues and publish-subscribe
+- **Choreography and orchestration.** In choreography, each service reacts to events by itself. In orchestration, one coordinator tells the others what to do. Orchestration is easier to follow when the steps must happen in order.
+- **Event sourcing.** You store every change, and not only the latest state, as a bank statement does. It gives a full history, and is more work to build.
+- **CQRS.** You use one model for changing data and another for reading it. It helps when the two needs are very different, and is a nuisance when they aren't.
 
-Event-driven systems rest on messaging middleware: a broker that sits between the parts of a system so that they never call each other directly. Two delivery models matter, and most brokers offer both.
+### Queues and topics
 
-- **Queues (point to point).** A producer sends a message to a queue, and exactly one consumer takes it. Add consumers to share the work. Use a queue for commands and jobs, where each piece of work must be done once, such as processing a payment or generating a report.
-- **Topics (publish-subscribe).** A publisher sends a message to a topic, and every subscriber gets its own copy. Publishers do not know who is listening, so a new subscriber can be added without changing them. Use a topic for events that several services care about, such as a device reporting a reading.
+A **message broker** sits between the parts and passes messages on. It does this in two ways.
 
 ```mermaid
 flowchart LR
-    P[Producer] --> Q[(Queue)]
-    Q --> C1[Worker 1]
-    Q -. or .-> C2[Worker 2]
-    Pub[Publisher] --> T{{Topic}}
-    T --> S1[Subscriber A]
-    T --> S2[Subscriber B]
+    P["Sender"] --> Q[("Queue")]
+    Q --> C1["Worker 1"]
+    Q -. "or" .-> C2["Worker 2"]
+    U["Publisher"] --> T{{"Topic"}}
+    T --> S1["Subscriber A"]
+    T --> S2["Subscriber B"]
 ```
+[[CAPTION:Figure]] A queue gives each message to one worker. A topic gives everyone a copy.
 
-[[CAPTION:Figure]] A queue delivers each message to one consumer; a topic delivers a copy to every subscriber.
+- **Use a queue for a job** that must be done once, such as "send this invoice".
+- **Use a topic for news**, such as "a new reading has arrived".
 
-In connected products the two often appear together. A gateway publishes device readings to an MQTT topic. A bridge forwards them into a streaming platform such as Kafka, where analytics, dashboards and alerting each subscribe independently. Commands to a device go the other way, through a queue or a per-device topic.
+Whichever you use:
 
-Whichever model you use:
+- **Expect repeats.** Most brokers promise to deliver at least once, so the same message can arrive twice. Handling it twice must do no harm. This is called being [idempotent](../primers/idempotency.md).
+- **Say "done" after the work, not before.** Otherwise, a crash in between loses the message.
+- **Put bad messages aside.** If one always fails, move it to a separate queue after a few tries, so that it doesn't block the rest.
+- **Name topics with care.** A pattern such as `site/device-type/device/reading` makes it easy to choose what to listen to, and who may.
+- **Lock the door.** Every sender and listener should prove who it is, and use only the topics that it needs.
+- **Watch the backlog.** A growing queue is an early sign of trouble.
 
-- **Make consumers idempotent.** Most brokers deliver at least once, so a consumer will sometimes see a message twice. Processing it twice must be harmless.
-- **Acknowledge after processing, not before.** A consumer that acknowledges on receipt and then crashes loses the message.
-- **Plan for poison messages.** A message that always fails should go to a dead-letter queue after a few attempts, rather than block everything behind it.
-- **Name topics deliberately.** A hierarchy such as `site/device-type/device-id/reading` makes routing, access control and wildcards straightforward.
-- **Secure the broker.** Authenticate every client, encrypt the connection, and restrict which clients may publish or subscribe to each topic.
-- **Watch queue depth and consumer lag.** A growing backlog is the earliest sign that consumers cannot keep up.
+## Work that happens near the device
 
-## 6. Edge and Smart Home IoT Network Topologies
+The broadband fails on the coldest night of the year. If every decision is made in the cloud, the tomatoes are lost.
 
-Connected environments (such as smart buildings, industrial factories, and connected homes) require multi-tiered edge architectures that balance local real-time responsiveness with cloud intelligence.
+**Edge computing** means doing some of the work close to the device, here in the gateway. A sensible split is:
 
-A production IoT edge topology isolates sensitive infrastructure, segregates untrusted smart devices, and optimizes bandwidth across six distinct network zones:
+| Near the device | In the cloud |
+| :--- | :--- |
+| Anything that must work without the internet | Anything that needs data from many homes |
+| Quick reactions | Long histories and reports |
+| Private data that need not leave the house | Managing and updating all the devices |
+
+[[CAPTION:Table]] What to do where.
+
+When the connection drops, the gateway **stores and forwards**. It keeps the readings, still sounds a local alarm, and sends the rest later. When thousands of gateways come back at once, each should wait a random moment before it sends. Otherwise, they will knock the service over just as it recovers. See the [primer on edge computing](../primers/edge-computing-for-iot.md).
+
+### Keep devices in their own part of the network
+
+A cheap smart plug should not be able to reach the computer that holds your accounts. Put things that need different amounts of trust in separate zones, with rules about who may talk to whom.
 
 ```mermaid
 flowchart TD
-    WAN[Internet / Cloud Ingestion Platform] <--> RT[Gateway Router & AP]
-    
-    subgraph Zones["Segregated Local Network Zones"]
-        NI["Network Infra (Zone 1)
-        Managed Switches, APs, DNS/DHCP"]
-        SS["Servers & Storage (Zone 2)
-        Local Home Lab, NAS, Container Hosts"]
-        SH["Smart Home (Zone 3)
-        Sensors, Actuators, Matter/Zigbee Hubs"]
-        MS["Media & Stream (Zone 4)
-        Smart Displays, Audio Streamers, Cameras"]
-        CM["Clients & Mobile (Zone 5)
-        Engineer Workstations, Mobile Devices"]
-        UN["Unclassified & Quarantine (Zone 6)
-        New Devices, Untrusted IoT Probes"]
-    end
-    
-    RT --> NI
-    RT --> SS
-    RT --> SH
-    RT --> MS
-    RT --> CM
-    RT --> UN
-    
-    SH <-->|Local Pub/Sub MQTT| SS
-    SS -->|Filtered Telemetry| WAN
+    I["Internet"] <--> R["Router with a firewall"]
+    R <--> T["Trusted<br>Laptops and phones"]
+    R <--> S["Servers<br>Storage and home hub"]
+    R <--> D["Devices<br>Sensors, plugs, cameras"]
+    R <--> N["New or unknown<br>Internet only, or nothing"]
+    D -->|"Readings only"| S
 ```
-[[CAPTION:Figure]] Production multi-zone network topology for smart home and edge IoT environments.
+[[CAPTION:Figure]] Devices may pass readings to the hub, and little else.
 
-### Zone Isolation Rules
+The same idea works at every size, from a home to a factory. New devices start in the least trusted zone, and move when somebody has checked them.
 
-1. **Zone 1 (Network Infra)**: Core routing, PoE switches, and network management consoles. Access restricted to dedicated administrative credentials.
-2. **Zone 2 (Servers & Storage)**: Local Kubernetes/Docker clusters, home lab instances, telemetry aggregators, and Network Attached Storage (NAS). Acts as the local edge compute layer.
-3. **Zone 3 (Smart Home)**: Environmental sensors, smart thermostatic radiator valves (TRVs), light switches, and protocol gateways (Matter, Zigbee, Thread). Isolated on a dedicated VLAN with restricted internet egress.
-4. **Zone 4 (Media & Stream)**: High-bandwidth multicast devices (IP security cameras, smart TVs, audio streamers). Isolated to prevent buffer-bloat on sensor networks.
-5. **Zone 5 (Clients & Mobile)**: Trusted laptops, workstations, and smartphones accessing secure management portals.
-6. **Zone 6 (Quarantine / Unclassified)**: Newly provisioned or unverified devices subjected to automated port scanning, behavioural analysis, and containment prior to admission into production VLANs.
+## Mixing patterns
 
-### Edge Store-and-Forward Pattern
+Real systems use several. The greenhouse alarm might have hexagonal code inside the gateway, a modular monolith in the cloud, and events between the two. That is fine, as long as you can say what problem each one solves.
 
-IoT edge nodes must operate reliably during intermittent WAN outages:
-- **Local Ring Buffers**: Telemetry is written to local non-volatile storage (flash or embedded SQLite).
-- **Graceful Degradation**: Core control loops (such as thermostat heating schedules or motion-triggered lights) execute locally with zero cloud dependence.
-- **Batch Upload with Jitter**: When WAN connectivity resumes, edge gateways stream queued data using exponential backoff to avoid overwhelming cloud ingestion pipelines ([API design and error handling](../standards/api-design.md)).
+## In short
 
-## Summary
+- Start from the problem and not from the pattern.
+- One well-organised program is a good first choice.
+- Decide early what must keep working when the network doesn't.
 
-No single pattern suits every problem. World-class architectures blend Hexagonal Architecture for core software modules, Modular Monoliths or Microservices for service deployment, and multi-tier Edge topologies for connected device fleets. 
-
-In Chapter 4, we examine how these distributed systems communicate via modern API standards.
+[Chapter 4](04-api-design-and-management.md) looks at how the parts talk to each other.

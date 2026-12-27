@@ -4,147 +4,144 @@ title: Cloud architecture
 
 # Cloud architecture
 
-Cloud computing transforms software architecture from static server management into dynamic, programmable utility services. Modern cloud architecture demands robust multi-cloud strategies, serverless elasticity, real-time event streaming pipelines, and automated Infrastructure as Code (IaC).
+If you need a van once a month, you hire one. If you deliver parcels every day, you probably buy one. If you only want a sofa moved, you pay somebody and never see the van.
 
-## 1. Cloud Service Models: Strategic Trade-Offs
+The cloud offers the same choices for computers. You can rent the machine, rent a place that runs your program, or pay for each small job. This chapter is about choosing, and about keeping what you rent under control. The example is the cloud service behind the invented greenhouse alarm.
 
-Architects must match system requirements against the appropriate cloud abstraction tier:
+## How much do you want to look after?
 
-| Cloud Model | Management Responsibility | Architectural Strengths | Trade-Offs & Constraints |
+| What you rent | They look after | You look after | Good for |
 | :--- | :--- | :--- | :--- |
-| **IaaS** (Infrastructure as a Service) | OS, Runtime, Middleware, Application, Data. | Complete control; direct kernel and network tuning. | High operational maintenance; manual patching and scaling. |
-| **CaaS** (Containers as a Service / K8s) | Application container, Config, Cluster sizing. | Portability; declarative scaling; uniform developer workflow. | Kubernetes operational complexity; control plane overhead. |
-| **PaaS** (Platform as a Service) | Application code and configuration only. | Rapid time-to-market; automated patching and scaling. | Platform lock-in; constrained runtime customisation. |
-| **Serverless (FaaS)** | Pure functional logic and event bindings. | Zero idle cost; instant scale-to-zero; high developer agility. | Cold-start latency; execution time limits; stateless constraints. |
+| **A machine** (IaaS) | The building, the hardware and the network | Everything on it, including security updates | Unusual needs, or software that must be moved as it is |
+| **A place for containers** (CaaS) | The machines, and most of the system that runs the containers | Your containers and how they are set up | Many services, and a team that knows how |
+| **A place for a program** (PaaS) | All of that, plus the operating system | Your program and your data | Most ordinary web services |
+| **Single functions** (serverless) | Almost everything | Small pieces of code | Work that comes and goes |
+| **A finished product** (SaaS) | Everything but your data and settings | Who may use it, and what you put in it | Email, accounts, and anything that isn't special to you |
 
-[[CAPTION:Table]] Comparison of cloud service delivery models.
+[[CAPTION:Table]] From renting a machine to renting the result.
+
+**Start as far down the table as you can**, and move up only when something forces you to. Every row up gives you more control, and more to do at three in the morning.
+
+Your data and who can reach them stay your responsibility in every row. The provider locks its building. It can't lock a door that you left open.
+
+## One cloud, or several?
+
+People often suggest using two providers, in case one fails. It sounds prudent. It also means two sets of skills, two sets of bills, and software that can use only what both have in common.
 
 ```mermaid
 flowchart TD
-    subgraph CloudHierarchy["Cloud Responsibility Layers"]
-        direction TB
-        APP[Application Code & Business Logic]
-        DATA[Data Schemas & State Storage]
-        RUN[Runtime & Framework Dependencies]
-        OS[Operating System & Kernel Patches]
-        NET[Virtual Network & Firewalls]
-        PHY[Physical Hardware & Datacenters]
-    end
+    Q1{"Does the law or a customer<br>say where data must stay?"}
+    Q1 -->|"Yes"| A["Use a provider with a site there,<br>or keep that part yourself"]
+    Q1 -->|"No"| Q2{"Must you survive the loss<br>of a whole provider?"}
+    Q2 -->|"Yes, and we will<br>pay and practise for it"| B["Use two providers"]
+    Q2 -->|"No"| C["Use one provider,<br>in two locations"]
 ```
-[[CAPTION:Figure]] Shared responsibility stack across cloud models.
+[[CAPTION:Figure]] Most products need the box at the bottom right.
 
-## 2. Hybrid and Multi-Cloud Architecture
+For most products, **one provider in two separate locations** covers the likely failures at a fraction of the cost.
 
-Operating across multiple cloud providers (such as AWS, Google Cloud Platform, Microsoft Azure) or bridging on-premises edge clusters with public clouds provides critical strategic advantages:
-- **Resilience and High Availability**: Eliminating single-vendor regional outages.
-- **Regulatory Compliance and Data Sovereignty**: Retaining sensitive citizen or customer data within local jurisdiction boundaries (such as UK GDPR).
-- **Workload Optimisation**: Leveraging specialized vendor strengths (for example, BigQuery and Vertex AI on GCP, edge device provisioning on Azure IoT Hub).
+You can still avoid being trapped. Package your programs in standard containers. Prefer databases that several providers offer, such as PostgreSQL. Keep a tested way to get your data out. The last one matters most.
 
-### Achieving Workload Portability
+## Serverless
 
-To avoid crippling vendor lock-in, multi-cloud architectures employ three design patterns:
-1. **Containerized Abstraction**: Packaging services as Open Container Initiative (OCI) images deployed on managed Kubernetes (GKE, EKS, AKS).
-2. **Database Decoupling**: Utilising open-source database engines (PostgreSQL, Redis, ClickHouse) supported across all major cloud providers or deployable via managed operators.
-3. **Multi-Cloud IaC**: Defining infrastructure using vendor-agnostic declarative tools (Terraform / OpenTofu) with modular abstractions.
-
-## 3. Serverless Architectures and Patterns
-
-Serverless computing executes code in ephemeral execution containers triggered by asynchronous events or HTTP requests, scaling down to zero when idle.
+With serverless, your code sleeps until something happens. A reading arrives, a function wakes, does one job, and goes back to sleep. You pay only while it works.
 
 ```mermaid
 flowchart LR
-    TRIG[Event Triggers: S3 Upload / Cloud Pub-Sub / Webhook] --> FN[Serverless Function Container]
-    FN --> DB[(Managed Cloud Database)]
-    FN --> MSG[Outbound Event Topic]
+    T["Something happens<br>A reading arrives"] --> F["A function wakes<br>and does one job"]
+    F --> D[("Database")]
+    F --> M["Message to<br>the gardener"]
+    F -.-> Z["Back to sleep"]
 ```
-[[CAPTION:Figure]] Serverless event execution flow.
+[[CAPTION:Figure]] No work, no cost.
 
-### Critical Serverless Engineering Disciplines
+It suits work that comes in bursts. Three things catch people out:
 
-- **Mitigating Cold Starts**: In latency-sensitive APIs, language choice significantly impacts cold-start delays. Compiled binaries (Go, Rust) or optimized C runtimes initiate within 10 to 50 ms, whereas JVM or Python runtimes requiring large dependency trees can incur 500 to 2,500 ms cold starts.
-- **Idempotency by Design**: Serverless event triggers guarantee *at-least-once* delivery. Function logic MUST be strictly idempotent, recording processed transaction IDs in a distributed cache (such as Redis or DynamoDB with conditional writes) to discard duplicate events safely.
-- **Concurrency Ceilings and Backpressure**: Serverless functions can scale to thousands of concurrent instances within seconds, easily overwhelming downstream relational databases. Serverless tiers must sit behind queue-based rate limiters or connection poolers.
+- **Waking up takes time.** This is called a cold start. It can be a fraction of a second or several seconds, depending on the language and the size of the program. A nightly report won't notice, but a person waiting for a screen will.
+- **The same event can arrive twice.** Record what you have already handled, so that the gardener doesn't get two messages.
+- **It can grow faster than the things behind it.** A thousand functions can wake at once and ask one database a thousand questions. Put a limit on it, or a queue in between.
 
-## 4. High-Throughput Event Streaming: Apache Kafka
+If the work is steady all day, a program that is always on is often cheaper. See the [primer on serverless](../primers/serverless-computing.md).
 
-Modern distributed platforms ingest, process, and analyse millions of telemetry events per second. Distributed log-centric streaming architectures (such as Apache Kafka and GCP Pub/Sub) provide the core infrastructure for real-time analytics and event-driven microservices.
+## Streams of events
+
+A few hundred sensors are easy. If a million of them report every minute, you need something built for it.
+
+A **streaming platform**, such as Apache Kafka, works like a diary. New events are written at the end, and nothing is crossed out. Each reader keeps its own bookmark.
 
 ```mermaid
 flowchart LR
-    subgraph Producers["Event Producers"]
-        P1[IoT Ingestion Gateway]
-        P2[User Web Service]
+    P["Gateways"] --> L0["Part 0<br>sensors A to M"]
+    P --> L1["Part 1<br>sensors N to Z"]
+    subgraph LOG["The diary (a topic)"]
+        L0
+        L1
     end
-    subgraph KafkaCluster["Kafka Cluster: Telemetry Topic"]
-        direction TB
-        Part0["Partition 0: Devices A - H"]
-        Part1["Partition 1: Devices I - P"]
-        Part2["Partition 2: Devices Q - Z"]
-    end
-    subgraph Consumers["Consumer Groups"]
-        subgraph Group1["Telemetry Store Group"]
-            C1[Worker 1]
-            C2[Worker 2]
-        end
-        subgraph Group2["Real-Time Anomaly Group"]
-            C3[Worker 3]
-            C4[Worker 4]
-        end
-    end
-    P1 --> Part0
-    P1 --> Part1
-    P2 --> Part2
-    Part0 --> C1
-    Part1 --> C2
-    Part0 --> C3
-    Part1 --> C4
+    L0 --> H["History<br>has read up to today"]
+    L1 --> H
+    L0 --> W["Warnings<br>has read up to today"]
+    L1 --> W
+    L0 --> R["New report<br>is reading last month"]
+    L1 --> R
 ```
-[[CAPTION:Figure]] Kafka partition distribution and independent consumer group scaling.
+[[CAPTION:Figure]] Each reader goes at its own speed.
 
-### Key Streaming Concepts
+- **Order is kept only within a part** (called a partition). Put all of one sensor's readings in the same part, and they stay in order.
+- **Readers don't disturb each other.** A new one can start from last month and catch up.
+- **More parts let more workers share the load.** Choose the number with some care, because changing it later can disturb the order.
 
-- **Partitions and Ordering Guarantees**: Messages sent to Kafka with the same partition key (such as `device_id`) are guaranteed to land on the same partition and be consumed in strict temporal order. Different partition keys process in parallel.
-- **Consumer Groups and Event Replay**: Multiple independent consumer groups read from the same log independently. If an analytics algorithm requires re-training, consumers can reset their offset to replay weeks of historical data without impacting real-time services.
-- **Standardized Envelopes: CloudEvents**: Systems SHOULD package events using the CNCF CloudEvents specification, standardizing metadata attributes (`id`, `source`, `specversion`, `type`, `datacontenttype`, `time`):
+It is a powerful tool that needs looking after. If an ordinary queue will do, use one. See the [primer on Kafka](../primers/kafka-event-streaming.md).
+
+### A standard envelope
+
+When many systems share events, it helps if each one has the same outside, whatever is inside. **CloudEvents** is an open standard for that.
 
 ```json
 {
   "specversion": "1.0",
-  "type": "com.company.telemetry.sensor.thresholdExceeded",
-  "source": "/devices/blackburn/gw-042",
+  "type": "com.example.greenhouse.too-cold",
+  "source": "/homes/042/greenhouse",
   "id": "e84d2b45-1234-5678-9abc-def012345678",
-  "time": "2026-09-20T12:30:00Z",
+  "time": "2026-11-20T02:14:00Z",
   "datacontenttype": "application/json",
-  "data": {
-    "temperature_c": 31.8,
-    "threshold_c": 30.0,
-    "duration_sec": 45
-  }
+  "data": { "temperature_c": 1.8, "limit_c": 2.0 }
 }
 ```
-[[CAPTION:Figure]] CloudEvents v1.0 standard JSON event envelope.
 
-## 5. Infrastructure as Code (IaC) and GitOps
+The outside says what, where and when. The details are inside.
 
-Manual server configuration via cloud web consoles ("ClickOps") is strictly prohibited in production environments. Infrastructure MUST be declared as version-controlled code.
+## Write down how it is built
+
+Somebody sets up a server by clicking through forty screens. It works. A year later it breaks, they have left, and nobody knows which forty screens.
+
+**Infrastructure as code** means writing the set-up in files, and letting a tool build it. The files are kept, reviewed and tested like any other code.
 
 ```mermaid
 flowchart LR
-    DEV[Engineer PR] --> GIT[Git Repository: IaC Code]
-    GIT --> CI[Automated Plan & Security Scan]
-    CI --> APPROVE[Peer Review & ARB Sign-Off]
-    APPROVE --> MERGE[Merge to Main]
-    MERGE --> GITOPS[GitOps Engine: ArgoCD / Terraform Cloud]
-    GITOPS --> CLOUD[Production Cloud Resources]
+    E["Change the file"] --> P["The tool shows<br>what would change"]
+    P --> R["Another person<br>reviews it"]
+    R --> A["The tool<br>makes the change"]
+    A --> C["It checks that<br>nothing has drifted"]
+    C -.->|"Something was<br>changed by hand"| E
 ```
-[[CAPTION:Figure]] GitOps declarative infrastructure delivery pipeline.
+[[CAPTION:Figure]] Nobody changes the real system by hand.
 
-### Core IaC Tenets
+Three habits make it work:
 
-1. **Declarative State**: Define the desired end-state infrastructure in code (Terraform, OpenTofu, Bicep); the engine computes the execution graph to transition from current state to desired state.
-2. **Immutable Infrastructure**: Cloud servers and container hosts are never patched in-place. Updates deploy newly minted container images or virtual machine images; old instances are terminated.
-3. **Drift Detection**: Automated scheduled CI jobs scan live cloud environments against the committed code baseline, immediately alerting or automatically reconciling unapproved out-of-band modifications.
+1. **Say what you want, and not how to get there.** Tools such as Terraform, OpenTofu and Bicep compare what you want with what exists, and work out the steps.
+2. **Replace and don't repair.** Build a new copy with the update, move the work across, and delete the old one. If it goes wrong, the old one is still there.
+3. **Look for drift.** Somebody will fix something by hand in an emergency. Have the tool notice, so that the fix gets into the files.
 
-## Summary
+**GitOps** goes one step further. A program watches the files, and keeps the real system matching them. See the [primer on infrastructure as code](../primers/infrastructure-as-code.md).
 
-Cloud architecture provides the elastic compute, robust streaming, and automated deployment foundation necessary for modern connected software systems. In Chapter 6, we delve into the physical edge: Embedded Systems and IoT architecture.
+## Watch the bill
+
+Cloud bills surprise people because nothing stops you from spending. Set a budget with a warning on the first day. Label everything with the team that owns it. Switch off test systems at night. Decide how long you keep data, because storage grows quietly for ever.
+
+## In short
+
+- Rent the most finished thing that meets the need.
+- Two locations are usually enough. Two providers usually aren't worth it.
+- If it isn't written down, you can't build it again.
+
+[Chapter 6](06-iot-and-embedded-systems.md) goes to the other end of the wire: the device in the greenhouse.

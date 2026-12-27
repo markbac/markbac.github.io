@@ -15,9 +15,9 @@ In domain-driven design, a shared vocabulary drawn from the business domain, use
 ## UDP
 **User Datagram Protocol.** A simple, connectionless transport protocol (RFC 768) that sends datagrams with port numbers and a checksum, but no guarantee of delivery or order. DNS, VoIP media and streaming use it, along with protocols that add their own reliability.
 
-![UDP](images/15009084.png)
+![The fields of a UDP header](images/15009084.png)
 
-[[CAPTION:Figure]] UDP.
+[[CAPTION:Figure]] The fields of a UDP header.
 
 [[CAPTION:Table]] The UDP header: four 16-bit fields, then the data.
 
@@ -40,26 +40,26 @@ See also: [BRAS](b.md#bras), [BNG](b.md#bng).
 <!-- vale PyDoc.Spelling = YES -->
 The standard graphical language for modelling software systems, maintained by the Object Management Group. It was created by Grady Booch, Ivar Jacobson and James Rumbaugh in the mid-1990s. Its diagrams include class, sequence, activity, state and use case diagrams.
 
-![UML](images/15009092.png)
+![A UML component diagram](images/15009092.png)
 
-[[CAPTION:Figure]] UML.
+[[CAPTION:Figure]] A UML component diagram.
 
-![UML](images/15009098.png)
+![A UML activity diagram](images/15009098.png)
 
-[[CAPTION:Figure]] UML.
+[[CAPTION:Figure]] A UML activity diagram.
 
-![UML](images/15009104.png)
+![A UML sequence diagram](images/15009104.png)
 
-[[CAPTION:Figure]] UML.
+[[CAPTION:Figure]] A UML sequence diagram.
 
 See also: [Class Model](c.md#class-model), [Sequence Model](s.md#sequence-model), [Use Case](#use-case).
 
 ## UMTS
 **Universal Mobile Telecommunications System.** The 3GPP third-generation (3G) mobile system, which evolved from GSM. It uses wideband CDMA radio, and HSPA later speeded up its data.
 
-![UMTS](images/15008611.png)
+![A poster of mobile networks from 2G to 3G](images/15008611.png)
 
-[[CAPTION:Figure]] UMTS.
+[[CAPTION:Figure]] A poster of mobile networks from 2G to 3G.
 
 See also: [W-CDMA](w.md#w-cdma), [UTRAN](#utran), [GSM](g.md#gsm), [LTE (4G)](l.md#lte-4g).
 
@@ -71,9 +71,9 @@ See also: [NNI](n.md#nni), [EVC](e.md#evc).
 ## Unicast
 Sending data from one sender to one receiver, each identified by its own address. Most internet traffic is unicast.
 
-![Unicast](images/15009110.png)
+![Unicast delivers to one receiver](images/15009110.png)
 
-[[CAPTION:Figure]] Unicast.
+[[CAPTION:Figure]] Unicast delivers to one receiver.
 
 See also: [Multicast](m.md#multicast), [Broadcast](b.md#broadcast), [Anycast](a.md#anycast).
 
@@ -100,9 +100,9 @@ See also: [Unit Test](#unit-test), [TDD](t.md#tdd), [Mock Objects](m.md#mock-obj
 ## Unix
 A family of multi-user, multitasking operating systems descended from the original developed at Bell Labs by Ken Thompson, Dennis Ritchie and others from 1969. BSD, Solaris, AIX and macOS are Unix systems; Linux is Unix-like.
 
-![Unix](images/15009116.png)
+![The history of Unix, by family](images/15009116.png)
 
-[[CAPTION:Figure]] Unix.
+[[CAPTION:Figure]] The history of Unix, by family.
 
 See also: [Linux](l.md#linux), [POSIX](p.md#posix), [Sh](s.md#sh).
 
@@ -119,9 +119,9 @@ See also: [Downstream](d.md#downstream).
 ## URI
 **Uniform Resource Identifier.** A string that identifies a resource (RFC 3986). URLs, which say where to find it, and URNs, which name it, are both kinds of URI.
 
-![URI](images/15009122.png)
+![URLs and URNs are both kinds of URI](images/15009122.png)
 
-[[CAPTION:Figure]] URI.
+[[CAPTION:Figure]] URLs and URNs are both kinds of URI.
 
 See also: [URL](#url), [URN](#urn).
 
@@ -203,12 +203,12 @@ See also: [Unicode](#unicode), [UTF-16](#utf-16), [ASCII](a.md#ascii).
 ## UTRAN
 **UMTS Terrestrial Radio Access Network.** The 3G radio access network: the Node Bs and the RNCs that control them.
 
-![UTRAN](images/15009128.png)
+![The parts of the UTRAN](images/15009128.png)
 
-[[CAPTION:Figure]] UTRAN.
+[[CAPTION:Figure]] The parts of the UTRAN.
 
-![UTRAN](images/15009134.png)
+![The cells and controllers of the UTRAN](images/15009134.png)
 
-[[CAPTION:Figure]] UTRAN.
+[[CAPTION:Figure]] The cells and controllers of the UTRAN.
 
 See also: [Node B](n.md#node-b), [RNC](r.md#rnc), [UMTS](#umts), [E-UTRAN](e.md#e-utran).
