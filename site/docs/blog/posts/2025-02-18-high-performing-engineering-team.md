@@ -7,79 +7,39 @@ categories:
 slug: high-performing-engineering-team
 ---
 
-# Building a High-Performing Engineering Team – Managing People for Success
+# Building a High-Performing Engineering Team
 
-Technical leadership isn’t just about making architectural decisions or steering the direction of a product. At its core, **it’s about people**—building, managing, and nurturing a team that can execute a vision effectively. A high-performing engineering team isn’t just a collection of talented individuals; it’s a **well-aligned, motivated, and collaborative unit**.
+A good team isn't a set of brilliant people. It's a group who know what they're trying to do, trust each other, and are allowed to get on with it.
 
 <!-- more -->
 
-So, how do you build and manage a team that thrives? It’s a balance of **setting clear expectations, fostering collaboration, empowering ownership, and encouraging growth**.
+Most of that is in a leader's hands. Here are five habits that make the difference.
 
-## Setting Expectations and Clear Goals
+| Habit | What it looks like | A sign that it's missing |
+| :--- | :--- | :--- |
+| **Make the aim clear** | Anyone can say who the work helps, and how you'll know it did | People ask "what's next?" and never "why?" |
+| **Let people decide** | They know what's theirs to decide, and what to check first | Everything waits for you |
+| **Make it safe to speak up** | "I don't know" and "I broke it" are ordinary things to say | You hear bad news late |
+| **Give feedback early** | It's about the work, soon after it happened, and in private if it's hard | The first they hear of it is at the yearly review |
+| **Argue about ideas, not people** | Two people disagree, look at the evidence, and still have lunch together | The loudest person wins |
 
-One of the most important aspects of leadership is ensuring that everyone understands **what success looks like**. Without clear expectations, even the most talented teams can struggle. Engineers need to know **how their work contributes to the bigger picture**, what’s expected of them, and what they’re working toward.
+## Trust has edges
 
-A great way to achieve this is by **aligning technical and business objectives**. It’s not just about defining engineering milestones—it's about ensuring that every engineer understands the *why* behind them. Whether it's adopting **API-first strategies**, implementing **scalable cloud architectures**, or optimizing system performance, clarity around goals **unifies the team** and keeps them focused.
+Trusting people doesn't mean disappearing. Say where the edges are. "Choose any library you like, but talk to me before you add another database" is far more useful than "you're empowered".
 
-- ✅ **Break down objectives into smaller milestones** – This keeps momentum high and progress visible.
-- ✅ **Regular check-ins** – Help identify roadblocks early and keep projects on track.
-- ✅ **Tie goals to impact** – Engineers are more engaged when they see how their work drives business success.
+Then stay out of it. If you take a decision back the first time you'd have chosen differently, nobody will make another.
 
-## Fostering a Culture of Collaboration
+## Feedback that somebody can use
 
-Success in engineering isn’t about individual contributions—it’s about **how well the team works together**. The best teams thrive in an environment where **knowledge is shared, challenges are tackled together, and silos are broken down**.
+Compare these:
 
-Collaboration doesn’t happen by accident—it requires **deliberate effort**. Encouraging engineers to work across disciplines ensures **better problem-solving, stronger technical decisions, and a more engaged team**. One effective approach is hosting **regular internal tech talks or knowledge-sharing sessions**, where engineers can present **new tools, challenges, or lessons learned**. This not only helps level up the entire team but also fosters **a culture of curiosity and continuous learning**.
+- "You need to communicate better."
+- "On Tuesday the test team didn't know that the release had moved, and lost a day. Next time, could you post it in the channel as soon as you know?"
 
-- 🚀 **Make it safe to ask for help** – No one should feel afraid to say, *“I don’t know.”*
-- 🚀 **Encourage peer reviews and mentorship** – Senior engineers mentoring juniors strengthens the whole team.
-- 🚀 **Break down silos between engineering and other teams** – The best products emerge from strong cross-functional collaboration.
+The second says what happened, why it mattered and what to do instead. The same goes for praise. "Good job" is forgotten by lunchtime. "Your notes meant that the night shift could fix it without ringing anyone" isn't.
 
-## Empowering Your Team Through Trust
+## Look at the system before the person
 
-Great engineering teams thrive **when they feel ownership over their work**. Micromanagement kills creativity and motivation, while **trust enables innovation**. As a leader, your role is to **empower engineers to make decisions** and **challenge assumptions**—not to dictate every detail.
+When good people do poor work, look first at what's around them. Are they on three projects at once? Do they wait days for an answer? It's quicker to blame somebody, but it doesn't fix it.
 
-However, trust doesn’t mean stepping away completely. It’s about **striking a balance**:
-
-- ✔ **Set clear boundaries and expectations** – Engineers should know where they have full autonomy and where alignment is needed.
-- ✔ **Support, don’t control** – Be available when needed but don’t hover.
-- ✔ **Encourage calculated risk-taking** – Some of the best solutions come from experiments and iterations.
-
-## Giving Constructive Feedback and Encouraging Growth
-
-Providing **timely, constructive feedback** is one of the most effective ways to help engineers grow. Feedback shouldn’t be reserved for performance reviews—it should be **continuous and actionable**.
-
-The key to effective feedback? **Make it about the work, not the person.** Focus on **actions, behaviors, and outcomes**, and always provide **a clear path for improvement**.
-
-🔄 **Constructive feedback loop:**
-
-1. Identify the specific issue or improvement area.
-2. Provide context—why does it matter?
-3. Offer a solution or path forward.
-4. Follow up to support growth.
-
-On the flip side, **recognition matters just as much**. Celebrating successes—whether it’s shipping a major feature, solving a tricky bug, or improving a process—**reinforces positive behaviors** and keeps morale high.
-
-## Managing Conflict and Handling Challenges
-
-No high-performing team operates without **some level of conflict**. Disagreements—whether about **technical approaches, priorities, or processes**—are inevitable. But handled well, **they can be a source of strength rather than division**.
-
-The key? **Focus on the issue, not the person.** Encourage open, **data-driven** discussions where engineers can present their reasoning. Instead of making top-down decisions, **facilitate the conversation** and guide the team toward a solution that **balances competing concerns**.
-
-- ✔ **Encourage technical debates, but keep discussions respectful.**
-- ✔ **Foster a culture where feedback is constructive, not personal.**
-- ✔ **Be a mediator, not an enforcer—help the team find solutions together.**
-
-## A People-First Approach to Technical Leadership
-
-At its core, **great technical leadership is about creating an environment where engineers can do their best work**. By setting clear expectations, fostering collaboration, empowering ownership, and handling challenges effectively, you **build a team that doesn’t just execute well, but thrives together**.
-
-- ✅ **Set clear, aligned goals.**
-- ✅ **Create a culture of trust and autonomy.**
-- ✅ **Encourage continuous learning and mentorship.**
-- ✅ **Provide constructive feedback and celebrate wins.**
-- ✅ **Handle conflicts with a problem-solving mindset.**
-
-A **high-performing team** isn’t just about delivering features—it’s about **building a culture where innovation, trust, and growth are at the core**. When engineers feel **valued, empowered, and connected to the bigger picture**, they don’t just build great technology—they drive **real business impact**.
-
-That’s what true technical leadership is all about. 🚀
+[*Firmitas*](../../firmitas/index.md) goes further into this, in its chapters on [why leaders own the system](../../firmitas/part-2-the-framework/07-leadership-owns-the-system.md) and on [teams](../../firmitas/part-2-the-framework/17-teams-distributed-ownership-and-capability-risk.md).

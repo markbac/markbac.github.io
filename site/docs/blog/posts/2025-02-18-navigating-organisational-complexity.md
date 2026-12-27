@@ -7,97 +7,50 @@ categories:
 slug: navigating-organisational-complexity
 ---
 
-# Navigating Organisational Complexity – Leading in Cross-Functional Teams
+# Leading When You're Not in Charge: Working Across Teams
 
-As engineering leaders, we often find ourselves at the crossroads of multiple teams—product, business, design, and operations. **Success in this environment isn’t just about building great technology**. It’s about ensuring that technical decisions align with business objectives and that all teams are moving in the same direction.
+Most work that matters crosses a boundary. You need the product team to agree, the operations team to help, and another department to change its plans. None of them work for you.
 
 <!-- more -->
 
-Leading in a cross-functional environment requires **alignment, collaboration, and influence**—especially when working with teams that have different priorities. Here’s how to navigate this complexity and **lead effectively across functions**.
+You can't order it done. You can make it easy for people to say yes.
 
-## Aligning Technical Work with Business Goals
+## Say what it's worth to them
 
-Engineering isn’t just about shipping code—it’s about building **the right solutions for the business**. That means **technical decisions must be guided by strategic objectives**, whether it’s accelerating time-to-market, reducing operational costs, or improving customer experience.
+People hear a request in terms of their own problems. The same piece of work needs saying in different ways.
 
-This requires **regular engagement with stakeholders** to ensure that engineering efforts align with **the broader vision**. The key is to move beyond **technical discussions** and frame solutions in terms of **business impact**:
+| You're thinking | Say to the business | Say to operations |
+| :--- | :--- | :--- |
+| "This code is a mess" | "Each new feature here takes twice as long as it should" | "This is behind half of your night calls" |
+| "We need a proper API" | "A new partner could connect in days" | "One thing to watch, instead of nine" |
+| "We should move this server" | "It costs more than it needs to" | "It can be rebuilt without you" |
 
-- ✅ **Adopting an API-first approach?** Tie it to **scalability and faster integrations**.
-- ✅ **Optimising cloud infrastructure?** Show how it **reduces costs and improves efficiency**.
-- ✅ **Refactoring legacy systems?** Explain how it **lowers maintenance overhead and supports growth**.
+Don't dress it up. If you can't find an honest reason why they'd care, perhaps they shouldn't.
 
-Stakeholder alignment isn’t a one-time activity—it’s an **ongoing process**. Regular check-ins, shared roadmaps, and continuous feedback loops **keep expectations clear and projects on track**.
+## Ask what they're worried about
 
-## Bridging the Gap Between Engineering and Other Departments
+A team that keeps saying no usually has a reason, and may not have told you. Perhaps they were left with the last one to look after. Ask, and listen to the whole answer. Often a small change to your plan removes the worry.
 
-Different teams **speak different languages**—engineering focuses on **performance, scalability, and technical excellence**, while product, marketing, and customer success prioritise **user experience, revenue growth, and retention**. The challenge? **Aligning these priorities without compromising quality.**
+## Get people in early
 
-A common friction point is the balance between **speed vs. stability**—product teams want features fast, while engineering wants to ensure robustness. As a leader, you act as **the translator**, ensuring that both sides understand each other’s challenges and constraints.
+```mermaid
+flowchart LR
+    L(["Late"]) --> A["Design it"] --> B["Show the others"] --> C["Start again"]
+    Y(["Early"]) --> D["Share the problem"] --> E["Design it together"] --> F["Build it"]
+```
 
-- ✔ **For product managers** – Explain technical limitations in business terms (e.g., “We need to invest in scalability now to avoid costly outages later”).
-- ✔ **For engineers** – Help them understand **why deadlines matter** and how features impact revenue or customer retention.
-- ✔ **For operations & security** – Align on compliance, infrastructure needs, and risk management early to prevent roadblocks later.
+Someone who helped to shape a plan will defend it. Someone who was shown a finished one will look for what's wrong with it.
 
-Strong **cross-team alignment leads to better decision-making**, fewer last-minute surprises, and smoother execution.
+## When you want different things
 
-## Structuring Cross-Functional Teams for Better Collaboration
+One team wants it fast, and another wants it safe. Both are right. So put the choices side by side, with what each one costs:
 
-Collaboration isn’t just about communication—it’s about **how teams are structured**. The best results come when **engineering, product, design, and business teams work together from the start** rather than operating in silos.
+- **All of it in June**, without the full test. We'd expect faults, and somebody on call.
+- **Half of it in June**, properly tested, and the rest in August.
+- **All of it in August.**
 
-One effective model is **embedding engineers into product teams** early in the development cycle. When engineers **collaborate with product managers, designers, and business leaders from day one**, they gain **a deeper understanding of user needs and business goals**. The result is **better solutions and fewer late-stage surprises**.
+Then ask the person who can decide. Write down what they chose and why. An argument that nobody settles will come back every fortnight.
 
-- 💡 **Cross-functional teams help with:**
-- ✔ **Faster decision-making** – No endless back-and-forth between departments.
-- ✔ **Better product-market fit** – Engineers build with **real user needs in mind**.
-- ✔ **Stronger buy-in** – When teams are involved early, they feel **more ownership** over the outcome.
+## Let engineers meet the people they build for
 
-## Leading Without Direct Authority
-
-One of the biggest challenges in cross-functional leadership is **influencing without direct control**. Unlike managing an engineering team, where leadership is clear-cut, cross-functional projects often involve **negotiating priorities and getting buy-in from other teams**.
-
-So how do you drive decisions when you don’t have formal authority?
-
-- ✔ **Build strong relationships** – People are more likely to listen when they trust and respect you.
-- ✔ **Frame discussions around business value** – Less “we need to do this for technical reasons” and more **“this will help reduce costs / improve retention / enable new revenue streams”**.
-- ✔ **Use data to drive decisions** – Whether it’s performance metrics, cost analysis, or customer feedback, numbers speak louder than opinions.
-- ✔ **Find common ground** – Understand each team’s goals and position your solution as **a win for everyone**.
-
-Cross-functional leadership is as much about **persuasion and storytelling** as it is about technical knowledge.
-
-## Handling Conflicting Priorities and Deadlines
-
-Every company, no matter the size, faces **conflicting priorities**. Product wants **fast feature releases**, engineering wants **stability and scalability**, and operations wants **risk-free deployments**. Balancing these demands is a core part of leadership.
-
-- 💡 **Key strategies for managing conflicts:**
-- ✔ **Create transparency** – Regular cross-team syncs help **surface potential conflicts early**.
-- ✔ **Clarify trade-offs** – If a feature is rushed, explain the risks (e.g., increased **technical debt or operational overhead**).
-- ✔ **Push for realistic timelines** – Advocate for **quality over speed** where necessary, but also understand **business constraints**.
-- ✔ **Encourage compromise** – Sometimes, a **minimum viable approach** can meet business needs **without sacrificing long-term stability**.
-
-By proactively addressing **conflicting priorities**, you prevent last-minute fire drills and **ensure better alignment across teams**.
-
-## Empowering Teams to Solve Cross-Functional Challenges
-
-Leadership isn’t just about **managing tasks**—it’s about **enabling teams to solve problems on their own**. The best cross-functional teams are those where engineers **actively engage with product, design, and business stakeholders**, rather than waiting for direction.
-
-A great way to encourage this is to **give engineers more visibility into customer pain points**:
-
-- ✔ **Have engineers sit in on customer calls** to hear feedback firsthand.
-- ✔ **Encourage direct collaboration between engineering and business teams** to bridge gaps faster.
-- ✔ **Make cross-functional exposure part of career development**—engineers who understand **both technical and business perspectives** become **stronger future leaders**.
-
-When teams are **empowered to think beyond their own roles**, they **make better decisions and deliver stronger products**.
-
-## Conclusion: Mastering Cross-Functional Leadership
-
-Leading in a cross-functional environment requires **a blend of technical expertise, business awareness, and strong interpersonal skills**. The best engineering leaders don’t just **build great technology**—they **align teams, influence decisions, and create a shared vision**.
-
-- ✅ **Align technical work with business goals** to drive real impact.
-- ✅ **Bridge the gap between engineering, product, and operations** for smoother collaboration.
-- ✅ **Structure teams to encourage cross-functional problem-solving**.
-- ✅ **Lead through influence, not authority**—use trust, data, and persuasion.
-- ✅ **Manage conflicting priorities effectively** while keeping long-term goals in mind.
-- ✅ **Empower teams to take ownership** of cross-functional challenges.
-
-Success in **navigating organisational complexity** isn’t about controlling every decision—it’s about **creating the right environment for teams to work together seamlessly**. When done right, **engineering becomes a key driver of business success**, not just a support function.
-
-That’s the kind of leadership that **truly scales.** 🚀
+An hour of watching a customer struggle does more than any number of slides about "alignment". People who've seen the problem need less persuading, and they often have a better answer.
