@@ -8,7 +8,7 @@ A pull request and its commits are the record of why the code is the way it is. 
 
 ## Pull request template
 
-Save this as `.github/pull_request_template.md` (GitHub) or `.gitlab/merge_request_templates/Default.md` (GitLab), so every new pull request starts from it.
+Save this in your repository, so every new pull request starts from it. On GitHub, the file is `.github/pull_request_template.md`. On GitLab, it's `.gitlab/merge_request_templates/Default.md`.
 
 [[CAPTION:Figure]] Pull request template.
 

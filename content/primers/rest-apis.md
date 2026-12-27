@@ -49,7 +49,7 @@ Return errors in one consistent body format. RFC 9457 (Problem Details for HTTP 
 
 - **Statelessness**: each request carries everything needed to process it, including authentication. This makes servers easy to scale.
 - **Pagination** on every collection that can grow, preferably with cursors rather than page numbers.
-- **Filtering and sorting** through query parameters: `/devices?status=offline&sort=-lastSeen`.
+- **Filtering and sorting** in the address: `/devices?status=offline&sort=-lastSeen`.
 - **Versioning** from day one, in the path (`/v1/`) or a header, and a policy for how long old versions live.
 - **Caching** with `ETag` and `Cache-Control`; conditional requests (`If-Match`) also prevent lost updates.
 - **Security**: HTTPS only, tokens such as [OAuth 2.0](oauth-and-oidc.md) access tokens, rate limits, and input validation. See [OWASP Top 10](owasp-top-10.md).

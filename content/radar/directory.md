@@ -4,7 +4,7 @@ title: Directory
 
 # Directory
 
-All 74 entries, from A to Z. The numbers are the ones on the [radar chart](https://markbac.github.io/radar-chart/). To see what I think of an entry, open its page in the last column.
+All 73 entries, from A to Z. The numbers are the ones on the [radar chart](https://markbac.github.io/radar-chart/). To see what I think of an entry, open its page in the last column.
 
 | No. | Entry | Ring | Page |
 | --- | --- | --- | --- |
@@ -64,24 +64,23 @@ All 74 entries, from A to Z. The numbers are the ones on the [radar chart](https
 | 54 | [Python](../standards/python.md) | Adopt | [Languages and frameworks](languages-and-frameworks.md) |
 | 55 | [REST](../primers/rest-apis.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
 | 56 | [RFC 9457](../standards/api-design.md) | Assess | [Methods and patterns](methods-and-patterns.md) |
-| 57 | rRPC | Assess | [Methods and patterns](methods-and-patterns.md) |
-| 58 | [Rust](../primers/rust-for-systems.md) | Adopt | [Languages and frameworks](languages-and-frameworks.md) |
-| 59 | [Scrum](../primers/scrum-vs-kanban.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
-| 60 | [SEI ATAM](../primers/lightweight-architecture-evaluations.md) | Assess | [Methods and patterns](methods-and-patterns.md) |
-| 61 | SEI CBAM | Assess | [Methods and patterns](methods-and-patterns.md) |
-| 62 | [Serverless](../primers/serverless-computing.md) | Adopt | [Platforms and operations](platforms-and-operations.md) |
-| 63 | Service-oriented architecture | Assess | [Methods and patterns](methods-and-patterns.md) |
-| 64 | SQLite | Adopt | [Tools and utilities](tools-and-utilities.md) |
-| 65 | [Structurizr](../guides/c4-model/06-structurizr-dsl-reference.md) | Assess | [Tools and utilities](tools-and-utilities.md) |
-| 66 | [TOGAF](../handbook/01-introduction-to-architecture.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
-| 67 | [UML](../primers/plantuml-and-mermaid.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
-| 68 | [V-model](../primers/sdlc-models.md) | Assess | [Methods and patterns](methods-and-patterns.md) |
-| 69 | Visual Studio Code | Adopt | [Tools and utilities](tools-and-utilities.md) |
-| 70 | [Waterfall](../primers/sdlc-models.md) | Hold | [Methods and patterns](methods-and-patterns.md) |
-| 71 | [YAGNI](../primers/design-principles.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
-| 72 | [YAML](../primers/data-formats.md) | Adopt | [Languages and frameworks](languages-and-frameworks.md) |
-| 73 | Yocto Project | Adopt | [Platforms and operations](platforms-and-operations.md) |
-| 74 | [Zachman Framework](../handbook/01-introduction-to-architecture.md) | Assess | [Methods and patterns](methods-and-patterns.md) |
+| 57 | [Rust](../primers/rust-for-systems.md) | Adopt | [Languages and frameworks](languages-and-frameworks.md) |
+| 58 | [Scrum](../primers/scrum-vs-kanban.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
+| 59 | [SEI ATAM](../primers/lightweight-architecture-evaluations.md) | Assess | [Methods and patterns](methods-and-patterns.md) |
+| 60 | SEI CBAM | Assess | [Methods and patterns](methods-and-patterns.md) |
+| 61 | [Serverless](../primers/serverless-computing.md) | Adopt | [Platforms and operations](platforms-and-operations.md) |
+| 62 | Service-oriented architecture | Assess | [Methods and patterns](methods-and-patterns.md) |
+| 63 | SQLite | Adopt | [Tools and utilities](tools-and-utilities.md) |
+| 64 | [Structurizr](../guides/c4-model/06-structurizr-dsl-reference.md) | Assess | [Tools and utilities](tools-and-utilities.md) |
+| 65 | [TOGAF](../handbook/01-introduction-to-architecture.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
+| 66 | [UML](../primers/plantuml-and-mermaid.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
+| 67 | [V-model](../primers/sdlc-models.md) | Assess | [Methods and patterns](methods-and-patterns.md) |
+| 68 | Visual Studio Code | Adopt | [Tools and utilities](tools-and-utilities.md) |
+| 69 | [Waterfall](../primers/sdlc-models.md) | Hold | [Methods and patterns](methods-and-patterns.md) |
+| 70 | [YAGNI](../primers/design-principles.md) | Adopt | [Methods and patterns](methods-and-patterns.md) |
+| 71 | [YAML](../primers/data-formats.md) | Adopt | [Languages and frameworks](languages-and-frameworks.md) |
+| 72 | Yocto Project | Adopt | [Platforms and operations](platforms-and-operations.md) |
+| 73 | [Zachman Framework](../handbook/01-introduction-to-architecture.md) | Assess | [Methods and patterns](methods-and-patterns.md) |
 
 [[CAPTION:Table]] Every entry on the radar.
 
@@ -92,6 +91,6 @@ All 74 entries, from A to Z. The numbers are the ones on the [radar chart](https
 | [Languages and frameworks](languages-and-frameworks.md) | 11 | 0 | 2 | 0 |
 | [Platforms and operations](platforms-and-operations.md) | 6 | 0 | 1 | 0 |
 | [Tools and utilities](tools-and-utilities.md) | 6 | 0 | 2 | 0 |
-| [Methods and patterns](methods-and-patterns.md) | 34 | 0 | 11 | 1 |
+| [Methods and patterns](methods-and-patterns.md) | 34 | 0 | 10 | 1 |
 
 [[CAPTION:Table]] The number of entries in each ring.
